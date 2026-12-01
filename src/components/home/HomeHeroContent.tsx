@@ -1,7 +1,6 @@
 'use client'
 
 import React from 'react'
-import { ArrowRight } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 
@@ -35,7 +34,6 @@ export default function HomeHeroContent() {
             className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-brand-gold px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-md shadow-black/25 transition-colors hover:bg-brand-gold-light sm:w-auto sm:px-8 sm:text-base"
           >
             {t('primaryCta')}
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
           </Link>
           <a
             href="#choose-your-situation"

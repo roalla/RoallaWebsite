@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Image from 'next/image'
-import { ArrowRight, MonitorSmartphone, SearchCheck, Sparkles, Target } from 'lucide-react'
+import { ChevronDown, HelpCircle, MonitorSmartphone, SearchCheck, ShieldCheck, Sparkles, Target, Waypoints } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import Reveal from '../motion/Reveal'
@@ -28,6 +28,20 @@ const situations = [
     anchor: 'automation-ai',
     image: '/images/services/automation-hero.opt.webp',
     imagePosition: 'object-[center_40%]',
+  },
+  {
+    key: 'protect',
+    icon: ShieldCheck,
+    anchor: 'security-compliance',
+    image: '/images/executive-insights/cybersecurity.webp',
+    imagePosition: 'object-center',
+  },
+  {
+    key: 'choose',
+    icon: Waypoints,
+    anchor: 'security-compliance',
+    image: '/images/services/technology-advisory-hero.opt.webp',
+    imagePosition: 'object-[center_38%]',
   },
   {
     key: 'execute',
@@ -62,7 +76,7 @@ export default function HomeBusinessOutcomes() {
           <p className="mt-3 text-lg text-slate-600">{t('description')}</p>
         </Reveal>
 
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
           {situations.map(({ key, icon: Icon, anchor, image, imagePosition }, index) => (
             <Reveal key={key} delayMs={index * 40} className="h-full">
               <Link
@@ -95,7 +109,6 @@ export default function HomeBusinessOutcomes() {
                 </p>
                 <span className="mt-4 inline-flex items-center text-sm font-semibold text-primary-dark">
                   {t(`${key}Cta`)}
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                 </span>
               </Link>
             </Reveal>
@@ -104,21 +117,40 @@ export default function HomeBusinessOutcomes() {
         <Reveal className="mt-10">
           <Link href="/solutions" className="inline-flex items-center text-sm font-semibold text-primary-dark hover:underline">
             {t('allSituationsCta')}
-            <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
           </Link>
         </Reveal>
-        <nav className="mt-8 border-t border-slate-200 pt-8" aria-label={t('servicesLabel')}>
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{t('servicesLabel')}</p>
-          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
-            {serviceLinks.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="text-sm font-semibold text-slate-800 underline-offset-4 hover:text-primary-dark hover:underline">
-                  {t(link.key)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <Reveal className="mt-8 rounded-2xl border border-primary/20 bg-primary/[0.04] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <div className="flex items-start gap-3">
+            <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-primary-dark" aria-hidden />
+            <div>
+              <p className="font-serif text-lg font-bold text-slate-950">{t('unsureTitle')}</p>
+              <p className="mt-1 text-sm leading-6 text-slate-600">{t('unsureDescription')}</p>
+            </div>
+          </div>
+          <Link
+            href={{ pathname: '/contact', query: { intent: 'unsure', quick: 'outcome', from_page: '/', conversion_source: 'home_outcome_unsure' } }}
+            className="mt-4 inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-primary-dark px-5 text-sm font-semibold text-white transition hover:bg-primary-darker sm:mt-0"
+          >
+            {t('unsureCta')}
+          </Link>
+        </Reveal>
+        <details className="group mt-8 border-t border-slate-200 pt-6">
+          <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-slate-700 hover:text-primary-dark">
+            {t('servicesLabel')}
+            <ChevronDown className="h-4 w-4 transition group-open:rotate-180" aria-hidden />
+          </summary>
+          <nav className="mt-4" aria-label={t('servicesLabel')}>
+            <ul className="flex flex-wrap gap-x-6 gap-y-3">
+              {serviceLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm font-semibold text-slate-800 underline-offset-4 hover:text-primary-dark hover:underline">
+                    {t(link.key)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </details>
       </div>
     </section>
   )

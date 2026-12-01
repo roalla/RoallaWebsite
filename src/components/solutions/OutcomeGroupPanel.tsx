@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
-import { ArrowLeft, ArrowRight, Check, Circle, Globe2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Circle, Globe2 } from 'lucide-react'
 import { Link, useRouter } from '@/i18n/navigation'
 import { trackAnalyticsEvent } from '@/lib/analytics'
 import { readSolutionsResume, writeSolutionsResume } from '@/lib/conversion-attribution'
@@ -221,6 +221,10 @@ export default function OutcomeGroupPanel({
     (item) => item.id === situation.pathwaySlug,
   )
   const supportingServiceLabel = locale === 'fr' ? 'Voir le service associé' : 'See supporting service'
+  const possibleApproachesLabel =
+    locale === 'fr'
+      ? 'Approches possibles — après avoir compris le résultat'
+      : 'Possible approaches—after we understand the outcome'
   const supportingServiceLink = supportingPathway ? (
     <Link
       href={supportingPathway.href}
@@ -444,8 +448,12 @@ export default function OutcomeGroupPanel({
               <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-white">
                 3
               </span>
-              <div className="min-w-0 flex-1 border-l-2 border-primary/25 pl-4">
-                <p className="text-sm font-bold text-slate-950">{copy.detailSolutionsLabel}</p>
+              <details className="group min-w-0 flex-1 border-l-2 border-primary/25 pl-4">
+                <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-bold text-slate-950">
+                  {possibleApproachesLabel}
+                  <ChevronDown className="h-4 w-4 transition group-open:rotate-180" aria-hidden />
+                </summary>
+                <p className="mt-2 text-xs leading-5 text-slate-500">{copy.detailSolutionsLabel}</p>
                 <ul className="mt-2 space-y-2">
                   {situation.detail.solutions.map((solution) => (
                     <li key={solution} className="flex gap-2 text-sm leading-6 text-slate-700">
@@ -454,7 +462,7 @@ export default function OutcomeGroupPanel({
                     </li>
                   ))}
                 </ul>
-              </div>
+              </details>
             </li>
           </ol>
 

@@ -553,10 +553,11 @@ export default function ConsultationRequestForm({
   const missingFields = useMemo(() => {
     const email = form.email.trim();
     const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    const contactGaps = (): MissingField[] => {
+    const contactGaps = (requireCompany = true): MissingField[] => {
       const gaps: MissingField[] = [];
       if (!form.name.trim()) gaps.push({ id: "field-name", label: t("gapName") });
-      if (!form.company.trim()) gaps.push({ id: "field-company", label: t("gapCompany") });
+      if (requireCompany && !form.company.trim())
+        gaps.push({ id: "field-company", label: t("gapCompany") });
       if (!email) gaps.push({ id: "field-email", label: t("gapEmail") });
       else if (!emailValid)
         gaps.push({ id: "field-email", label: t("gapEmailInvalid") });
@@ -578,7 +579,7 @@ export default function ConsultationRequestForm({
       if (form.goal.trim().length < 5) {
         gaps.push({ id: "field-goal", label: t("gapQuickMessage") });
       }
-      gaps.push(...contactGaps());
+      gaps.push(...contactGaps(false));
       if (!form.timeline) gaps.push({ id: "field-timeline", label: t("gapTimeline") });
       return gaps;
     }
@@ -1121,8 +1122,8 @@ export default function ConsultationRequestForm({
                   required
                 />
               </Field>
-              <Field label={t("companyLabel")} required fieldId="field-company">
-                <input id="field-company" type="text" value={form.company} onChange={(e) => update({ company: e.target.value })} className={controlClass("field-company")} autoComplete="organization" aria-invalid={fieldInvalid("field-company") || undefined} required />
+              <Field label={t("companyOptionalLabel")} fieldId="field-company">
+                <input id="field-company" type="text" value={form.company} onChange={(e) => update({ company: e.target.value })} className={controlClass("field-company")} autoComplete="organization" />
               </Field>
             </div>
             <Field label={t("timelineLabel")} required fieldId="field-timeline">

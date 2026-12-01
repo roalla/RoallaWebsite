@@ -28,8 +28,8 @@ import StickyMobileCTA from '@/components/StickyMobileCTA'
 
 const experienceCopy = {
   en: {
-    heroTitle: 'What does your business need to do next?',
-    heroBody: 'Choose the outcome that matters now. ROALLA turns the pressure, opportunity, or technology decision into a practical route forward.',
+    heroTitle: 'What would you like to be better?',
+    heroBody: 'Choose the result that matters now. You do not need to know the service or technical answer—ROALLA turns the desired outcome into a practical route forward.',
     heroExplore: 'Find my starting point',
     heroTalk: 'Talk through my priorities',
     heroProofBadge: 'Real ROALLA products',
@@ -91,8 +91,8 @@ const experienceCopy = {
     closingSecondary: 'Discuss your priorities',
   },
   fr: {
-    heroTitle: 'Que doit accomplir votre entreprise maintenant?',
-    heroBody: 'Choisissez le résultat qui compte aujourd’hui. ROALLA transforme la pression, l’occasion ou la décision technologique en parcours pratique.',
+    heroTitle: 'Qu’aimeriez-vous voir s’améliorer?',
+    heroBody: 'Choisissez le résultat qui compte aujourd’hui. Vous n’avez pas besoin de connaître le service ni la réponse technique—ROALLA transforme le résultat recherché en parcours pratique.',
     heroExplore: 'Trouver mon point de départ',
     heroTalk: 'Discuter de mes priorités',
     heroProofBadge: 'De vrais produits ROALLA',
@@ -201,8 +201,8 @@ export default function SolutionsByNeedPage({ content, locale }: { content: Solu
   }, [groups])
 
   return (
-    <div className="page-shell bg-white">
-      <section data-header-tone="dark" className="relative isolate overflow-hidden bg-slate-950 px-4 pb-16 pt-32 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-36">
+    <div className="page-shell flex flex-col bg-white">
+      <section data-header-tone="dark" className="order-1 relative isolate overflow-hidden bg-slate-950 px-4 pb-16 pt-32 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-36">
         <div className="absolute inset-0 -z-10" aria-hidden>
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_28%,rgba(8,184,199,0.18),transparent_32%),radial-gradient(circle_at_12%_90%,rgba(14,116,144,0.16),transparent_28%)]" />
           <div className="absolute inset-0 opacity-[0.08] [background-image:linear-gradient(rgba(255,255,255,.18)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.18)_1px,transparent_1px)] [background-size:64px_64px]" />
@@ -272,7 +272,7 @@ export default function SolutionsByNeedPage({ content, locale }: { content: Solu
         </div>
       </section>
 
-      <section aria-label={copy.proofLabel} className="relative z-10 bg-white px-4 pb-12 sm:px-6 lg:px-8">
+      <section aria-label={copy.proofLabel} className="order-2 relative z-10 bg-white px-4 pb-12 sm:px-6 lg:px-8">
         <div className="mx-auto -mt-7 max-w-7xl rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-950/10 sm:p-6">
           <p className="px-2 text-[0.68rem] font-bold uppercase tracking-[0.2em] text-slate-500">{copy.proofLabel}</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -295,7 +295,7 @@ export default function SolutionsByNeedPage({ content, locale }: { content: Solu
         </div>
       </section>
 
-      <section className="bg-gradient-to-br from-cyan-50 via-white to-amber-50 px-4 py-14 sm:px-6 lg:px-8 lg:py-24">
+      <section className="order-4 bg-gradient-to-br from-cyan-50 via-white to-amber-50 px-4 py-14 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-dark">{copy.processEyebrow}</p>
@@ -323,7 +323,7 @@ export default function SolutionsByNeedPage({ content, locale }: { content: Solu
         </div>
       </section>
 
-      <section id="published-work" className="scroll-mt-24 border-y border-slate-200 bg-white px-4 py-12 sm:px-6 lg:px-8 lg:py-24">
+      <section id="published-work" className="order-5 scroll-mt-24 border-y border-slate-200 bg-white px-4 py-12 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,.78fr)_minmax(0,1.22fr)] lg:items-end">
             <div>
@@ -404,7 +404,7 @@ export default function SolutionsByNeedPage({ content, locale }: { content: Solu
         </div>
       </section>
 
-      <section id="outcome-finder" aria-labelledby="finder-title" className="relative isolate scroll-mt-24 overflow-hidden bg-slate-950 px-4 py-14 text-white sm:px-6 lg:px-8 lg:py-24">
+      <section id="outcome-finder" aria-labelledby="finder-title" className="order-3 relative isolate scroll-mt-24 overflow-hidden bg-slate-950 px-4 py-14 text-white sm:px-6 lg:px-8 lg:py-24">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_12%_18%,rgba(8,184,199,0.2),transparent_28%),radial-gradient(circle_at_88%_78%,rgba(245,158,11,0.12),transparent_25%)]" aria-hidden />
         <div className="relative mx-auto max-w-7xl">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)] lg:items-end">
@@ -456,7 +456,7 @@ export default function SolutionsByNeedPage({ content, locale }: { content: Solu
         </div>
       </section>
 
-      <section className="border-y border-slate-200 bg-slate-50 px-4 py-14 sm:px-6 lg:px-8 lg:py-24">
+      <section className="order-6 border-y border-slate-200 bg-slate-50 px-4 py-14 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:items-end">
             <div>
@@ -484,7 +484,7 @@ export default function SolutionsByNeedPage({ content, locale }: { content: Solu
         </div>
       </section>
 
-      <section className="bg-white px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section className="order-7 bg-white px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-primary/20 bg-gradient-to-br from-primary-lighter/55 via-white to-cyan-50 p-7 sm:p-10 lg:p-12">
           <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl" aria-hidden />
           <div className="relative grid gap-6 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:items-center">
@@ -497,7 +497,7 @@ export default function SolutionsByNeedPage({ content, locale }: { content: Solu
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-slate-950 px-4 py-14 text-white sm:px-6 lg:px-8 lg:py-20">
+      <section className="order-8 relative overflow-hidden bg-slate-950 px-4 py-14 text-white sm:px-6 lg:px-8 lg:py-20">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,rgba(8,184,199,0.18),transparent_34%)]" aria-hidden />
         <div className="relative mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-3xl">

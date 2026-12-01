@@ -307,6 +307,7 @@ function ScheduleContent() {
               fromFoundingOffer={fromPackageOffer}
               visibilityReview={visibilityReview}
               conversionReview={conversionReviewContext}
+              initialQuickMode={searchParams.get('quick') === 'outcome'}
             />
             <aside className="sticky top-28 hidden rounded-2xl border border-primary/25 border-l-4 border-l-brand-gold bg-gradient-to-br from-primary/[0.08] via-cyan-50/90 to-white p-6 lg:block">
               <p className="text-sm font-semibold text-slate-900 mb-4">

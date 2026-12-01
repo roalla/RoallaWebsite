@@ -190,21 +190,21 @@ export const outcomeGroups: Record<
     },
     {
       id: "experience-products",
-      title: "Improve an experience—or launch a new product or service",
-      description: "Create clearer customer and team experiences through websites, applications, communications, and digital services.",
+      title: "Make it easier for customers or employees to get things done",
+      description: "Simplify how people understand, use, book, buy, communicate, or get help—and launch a new experience when the current one cannot do the job.",
       pathwayIds: ["digital-experience", "communications"],
     },
     {
       id: "automation-ai",
-      title: "Automate valuable work—and apply AI with human control",
-      description: "Reduce repetitive work, connect approved systems, and use automation, IoT, or governed AI where the value is measurable.",
+      title: "Reduce repetitive work and errors—with people in control",
+      description: "Remove repeated entry, slow handoffs, and routine tasks while keeping clear ownership, review, and escalation.",
       pathwayIds: ["automation-ai", "iot"],
     },
     {
       id: "security-compliance",
-      title: "Reduce risk, strengthen security, and support compliance",
+      title: "Make operations safer, more reliable, and easier to prove",
       description:
-        "Address security gaps, privacy and cyber baselines (including SOC 2), continuity and recovery proof, resilience, cloud and network foundations, and control ownership in the right sequence.",
+        "Identify the most important risks, protect essential work, improve reliability, and provide the evidence customers, insurers, or leaders need.",
       pathwayIds: ["security", "cloud-infrastructure", "network"],
     },
     {
@@ -223,21 +223,21 @@ export const outcomeGroups: Record<
     },
     {
       id: "experience-products",
-      title: "Améliorer une expérience—ou lancer un nouveau produit ou service",
-      description: "Créer de meilleurs parcours clients et employés grâce aux sites, applications, communications et services numériques.",
+      title: "Faciliter les tâches des clients ou des employés",
+      description: "Simplifier la compréhension, l’utilisation, la réservation, l’achat, la communication ou l’obtention d’aide—et lancer une nouvelle expérience lorsque l’actuelle ne suffit plus.",
       pathwayIds: ["digital-experience", "communications"],
     },
     {
       id: "automation-ai",
-      title: "Automatiser le travail utile—et appliquer l’IA avec contrôle humain",
-      description: "Réduire le travail répétitif, connecter les systèmes approuvés et utiliser l’automatisation, l’IdO ou l’IA gouvernée lorsque la valeur est mesurable.",
+      title: "Réduire le travail répétitif et les erreurs—avec contrôle humain",
+      description: "Éliminer les saisies répétées, les transferts lents et les tâches routinières tout en conservant une responsabilité, une révision et une escalade claires.",
       pathwayIds: ["automation-ai", "iot"],
     },
     {
       id: "security-compliance",
-      title: "Réduire le risque, renforcer la sécurité et soutenir la conformité",
+      title: "Rendre les opérations plus sûres, plus fiables et plus faciles à prouver",
       description:
-        "Traiter les écarts de sécurité, les bases de confidentialité et de cybersécurité (y compris SOC 2), la preuve de continuité et de reprise, la résilience, les fondations infonuagiques et réseau, et la responsabilité des contrôles dans le bon ordre.",
+        "Repérer les risques les plus importants, protéger le travail essentiel, améliorer la fiabilité et fournir les preuves dont les clients, assureurs ou dirigeants ont besoin.",
       pathwayIds: ["security", "cloud-infrastructure", "network"],
     },
     {

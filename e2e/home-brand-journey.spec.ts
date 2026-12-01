@@ -8,26 +8,23 @@ test.describe("Homepage brand journey", () => {
 
     await expect(
       page.getByRole("heading", {
-        name: "What needs to change next?",
+        name: "What would you like to be better?",
       }),
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "Outcomes you can measure—and work you can click" }),
+      page.getByRole("heading", { name: "The kinds of change teams hire us for" }),
     ).toBeVisible();
     await expect(page.getByRole("heading", { name: "Advice and delivery stay connected" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "The right relationship, clearly explained." })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Explore the ecosystem" })).toBeVisible();
     await expect(page.locator("#why-roalla")).toBeVisible();
   });
 
-  test("programs strip links to business enablement", async ({ page }) => {
+  test("service terminology stays behind a secondary disclosure", async ({ page }) => {
     await page.goto("/en");
-    await page.getByRole("link", { name: "Business Advisory" }).first().click();
-    await expect(page).toHaveURL(/\/services\/business-advisory/);
-    await expect(
-      page.getByRole("heading", {
-        name: "Business guidance that turns priorities into execution.",
-        level: 1,
-      }),
-    ).toBeVisible();
+    const disclosure = page.getByText("Already know what you need? Browse services", { exact: true });
+    await expect(disclosure).toBeVisible();
+    await expect(page.getByRole("link", { name: "SEO and AI visibility" })).toBeHidden();
+    await disclosure.click();
+    await expect(page.getByRole("link", { name: "SEO and AI visibility" })).toBeVisible();
   });
 });

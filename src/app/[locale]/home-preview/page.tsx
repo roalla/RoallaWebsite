@@ -359,7 +359,7 @@ export default async function HomePreview({ params }: Props) {
   const c = content[locale === "fr" ? "fr" : "en"];
 
   return (
-    <div className="page-shell bg-[#f8fafc] font-sans">
+    <div className="page-shell bg-slate-50 font-sans">
       <JsonLd
         data={[
           webPageJsonLd(locale, path, `${c.metaTitle} | ROALLA Preview`, c.subtitle),
@@ -426,23 +426,23 @@ export default async function HomePreview({ params }: Props) {
 
       {/* How ROALLA works */}
       <section className="mx-auto max-w-7xl px-6 pb-16 sm:px-10 lg:px-12">
-        <div className="rounded-2xl bg-[#090e17] p-8 text-white lg:p-12">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00d2df]">
+        <div className="rounded-2xl bg-slate-950 p-8 text-white shadow-lg lg:p-12">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
             {c.proofEyebrow}
           </p>
-          <h2 className="mt-3 max-w-3xl text-2xl font-extrabold tracking-tight sm:text-3xl">
+          <h2 className="mt-3 max-w-3xl text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
             {c.proofTitle}
           </h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {c.steps.map((step) => (
               <div
                 key={step.num}
-                className="rounded-xl border border-white/10 bg-white/[0.04] p-5"
+                className="rounded-xl border border-slate-800 bg-slate-900 p-6"
               >
-                <span className="text-sm font-bold text-[#eab308]">{step.num}</span>
+                <span className="text-sm font-bold text-amber-400">{step.num}</span>
                 <p className="mt-2.5 text-lg font-bold text-white">{step.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">{step.body}</p>
-                <div className="mt-5 h-1 rounded-full bg-[#00c4d4]/70" />
+                <p className="mt-2 text-sm leading-relaxed text-slate-200">{step.body}</p>
+                <div className="mt-5 h-1 rounded-full bg-cyan-400/80" />
               </div>
             ))}
           </div>
@@ -459,7 +459,7 @@ export default async function HomePreview({ params }: Props) {
         </p>
         <Link
           href="/contact"
-          className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[#00c8d7] px-6 py-3.5 text-sm font-bold text-[#090e17] shadow-sm transition hover:bg-[#1ee2f0]"
+          className="mt-7 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-cyan-300"
         >
           {c.finalCta}
           <ArrowRight className="h-4 w-4" />

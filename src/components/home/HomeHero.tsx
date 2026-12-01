@@ -1,8 +1,12 @@
 import React from 'react'
-import HomeHeroContent from './HomeHeroContent'
+import HomeHeroContent, { type HomeHeroCtaOverrides } from './HomeHeroContent'
 import { ConnectedIntelligenceVisual } from '@/components/hero/RoallaHeroVisuals'
 
-export default function HomeHero() {
+type HomeHeroProps = {
+  ctaOverrides?: HomeHeroCtaOverrides
+}
+
+export default function HomeHero({ ctaOverrides }: HomeHeroProps = {}) {
   return (
     <section
       data-header-tone="dark"
@@ -24,7 +28,7 @@ export default function HomeHero() {
         aria-hidden
       />
 
-      <HomeHeroContent />
+      <HomeHeroContent ctaOverrides={ctaOverrides} />
     </section>
   )
 }

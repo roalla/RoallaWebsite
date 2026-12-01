@@ -1,10 +1,22 @@
 'use client'
 
 import React from 'react'
+import { ArrowRight } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 
-export default function HomeHeroContent() {
+export type HomeHeroCtaOverrides = {
+  primaryLabel: string
+  primaryHref: '/assessment' | '/contact'
+  secondaryLabel: string
+  secondaryHref: string
+}
+
+type HomeHeroContentProps = {
+  ctaOverrides?: HomeHeroCtaOverrides
+}
+
+export default function HomeHeroContent({ ctaOverrides }: HomeHeroContentProps = {}) {
   const t = useTranslations('home.hero')
   const tCommon = useTranslations('common')
 
@@ -28,20 +40,39 @@ export default function HomeHeroContent() {
           {t('subtitle')}
         </p>
 
-        <div className="mt-7 flex flex-col gap-4 sm:mt-8 sm:flex-row sm:items-center sm:gap-6">
-          <Link
-            href="/contact"
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-brand-gold px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-md shadow-black/25 transition-colors hover:bg-brand-gold-light sm:w-auto sm:px-8 sm:text-base"
-          >
-            {t('primaryCta')}
-          </Link>
-          <a
-            href="#choose-your-situation"
-            className="inline-flex items-center justify-center text-sm font-semibold text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline sm:justify-start"
-          >
-            {t('secondaryCta')}
-          </a>
-        </div>
+        {ctaOverrides ? (
+          <div className="mt-7 flex flex-col gap-3.5 sm:mt-8 sm:flex-row sm:items-center sm:gap-4">
+            <Link
+              href={ctaOverrides.primaryHref}
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg bg-primary px-6 py-3.5 text-sm font-bold text-slate-950 shadow-md shadow-black/25 transition-colors hover:bg-cyan-300 sm:w-auto sm:px-7 sm:text-base"
+            >
+              {ctaOverrides.primaryLabel}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <a
+              href={ctaOverrides.secondaryHref}
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg border border-white/60 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10 sm:w-auto sm:px-7 sm:text-base"
+            >
+              {ctaOverrides.secondaryLabel}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </a>
+          </div>
+        ) : (
+          <div className="mt-7 flex flex-col gap-4 sm:mt-8 sm:flex-row sm:items-center sm:gap-6">
+            <Link
+              href="/contact"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-brand-gold px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-md shadow-black/25 transition-colors hover:bg-brand-gold-light sm:w-auto sm:px-8 sm:text-base"
+            >
+              {t('primaryCta')}
+            </Link>
+            <a
+              href="#choose-your-situation"
+              className="inline-flex items-center justify-center text-sm font-semibold text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline sm:justify-start"
+            >
+              {t('secondaryCta')}
+            </a>
+          </div>
+        )}
 
         <p className="mt-5 text-xs font-medium tracking-wide text-white/70 sm:text-sm">{t('proofLine')}</p>
       </div>

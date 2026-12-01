@@ -405,10 +405,40 @@ export default async function HomePreview({ params }: Props) {
         ]}
       />
 
-      <HomeHero />
+      <HomeHero
+        ctaOverrides={{
+          primaryLabel: c.primary,
+          primaryHref: "/assessment",
+          secondaryLabel: c.secondary,
+          secondaryHref: "#lanes",
+        }}
+      />
 
-      {/* Three Primary Lane Cards */}
-      <section className="mx-auto max-w-7xl px-6 py-8 sm:px-10 lg:px-12">
+      {/* Hero bottom trust strip */}
+      <div className="border-t border-white/10 bg-slate-950 text-white">
+        <div className="mx-auto flex max-w-7xl items-center gap-5 px-6 py-4 sm:px-10 lg:px-12">
+          <div className="hidden h-[2px] flex-1 bg-amber-400/80 sm:block" aria-hidden="true" />
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm font-medium text-slate-200">
+            {c.trust.map((item, idx) => (
+              <span key={item} className="inline-flex items-center gap-3">
+                {idx > 0 && (
+                  <span className="text-slate-400" aria-hidden="true">
+                    •
+                  </span>
+                )}
+                <span>{item}</span>
+              </span>
+            ))}
+          </div>
+          <div className="hidden h-[2px] flex-1 bg-amber-400/80 sm:block" aria-hidden="true" />
+        </div>
+      </div>
+
+      {/* Four Primary Lane Cards */}
+      <section
+        id="lanes"
+        className="mx-auto max-w-7xl scroll-mt-24 px-6 py-8 sm:px-10 lg:px-12"
+      >
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {c.lanes.map((lane) => (
             <a
@@ -433,7 +463,7 @@ export default async function HomePreview({ params }: Props) {
       {/* Start with a focused review */}
       <section
         id="starting-points"
-        className="mx-auto max-w-7xl px-6 pb-16 pt-6 sm:px-10 lg:px-12"
+        className="mx-auto max-w-7xl px-6 pb-12 pt-6 sm:px-10 sm:pb-16 lg:px-12"
       >
         <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
           {c.reviewTitle}
@@ -460,18 +490,26 @@ export default async function HomePreview({ params }: Props) {
       </section>
 
       {/* How ROALLA works */}
-      <section className="mx-auto max-w-7xl px-6 pb-20 pt-4 sm:px-10 lg:px-12">
+      <section className="mx-auto max-w-7xl px-6 pb-20 pt-12 sm:px-10 sm:pt-16 lg:px-12">
         <style>{`
-          @keyframes hpFadeUp {
-            from { opacity: 0; transform: translateY(18px); }
-            to { opacity: 1; transform: translateY(0); }
+          @keyframes hpStepPulse {
+            0%, 34%, 100% {
+              transform: translateY(0) scale(1);
+              border-color: rgb(30 41 59);
+              box-shadow: 0 0 0 rgba(0, 188, 212, 0);
+            }
+            10%, 24% {
+              transform: translateY(-10px) scale(1.02);
+              border-color: rgba(34, 211, 238, 0.75);
+              box-shadow: 0 18px 38px rgba(0, 188, 212, 0.22);
+            }
           }
           @keyframes hpAmbientFloat {
             0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.25; }
             50% { transform: translate(-18px, 12px) scale(1.08); opacity: 0.4; }
           }
           .hp-step-tile {
-            animation: hpFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: hpStepPulse 6s ease-in-out infinite;
           }
           .hp-ambient-glow {
             animation: hpAmbientFloat 8s ease-in-out infinite;
@@ -502,11 +540,11 @@ export default async function HomePreview({ params }: Props) {
               {c.steps.map((step, index) => (
                 <div
                   key={step.num}
-                  style={{ animationDelay: `${index * 140}ms` }}
-                  className="hp-step-tile group relative flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/95 p-7 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-cyan-400/60 hover:bg-slate-900 hover:shadow-[0_16px_36px_rgba(0,188,212,0.18)] sm:p-8"
+                  style={{ animationDelay: `${index * 2}s` }}
+                  className="hp-step-tile group relative flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/95 p-7 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-cyan-400/70 hover:bg-slate-900 hover:shadow-[0_16px_36px_rgba(0,188,212,0.22)] sm:p-8"
                 >
                   <div>
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-400/10 text-sm font-bold text-amber-400 transition-transform duration-300 group-hover:scale-110 group-hover:border-amber-400/60">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400 text-sm font-extrabold text-slate-950 shadow-sm transition-transform duration-300 group-hover:scale-110">
                       {step.num}
                     </span>
                     <p className="mt-5 text-lg font-bold text-white transition-colors duration-300 group-hover:text-cyan-200">

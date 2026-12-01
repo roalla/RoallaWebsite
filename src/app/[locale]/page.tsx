@@ -192,178 +192,217 @@ function ReviewIcon({
   );
 }
 
+
 const content = {
   en: {
-    primary: "Find my best starting point",
-    secondary: "See how we help",
-    trust: [
-      "Needs-led advice",
-      "Practical implementation",
-      "Canadian business support",
-    ],
+    heroEyebrow: "Business enablement for Canadian companies",
+    heroTitle: "Turn a business challenge",
+    heroHighlight: "into a working solution.",
+    heroSubtitle:
+      "ROALLA helps you identify what is getting in the way, choose a practical path, and put the right technology and changes into action. Start with customer growth, operations, or risk.",
+    primary: "Tell us what needs to improve",
+    secondary: "See a customer example",
+    assessmentLink: "Prefer to explore on your own? Take the 5-minute assessment.",
+    proofLine: "About 3 minutes · No obligation · Reply within one business day",
+    trust: ["30+ years of experience", "Needs-led guidance", "Implementation support"],
+    outcomesTitle: "What would you like to improve?",
+    outcomesIntro:
+      "Start with the business result. We will help define the service, system, and next step.",
     lanes: [
       {
         icon: "customers" as const,
-        line1: "Get more",
+        line1: "Attract more",
         line2: "customers",
+        body: "Help the right people find you, understand your offer, and take the next step.",
         href: "/solutions/need/growth-visibility",
       },
       {
         icon: "operations" as const,
-        line1: "Improve",
-        line2: "operations",
+        line1: "Make work",
+        line2: "easier to run",
+        body: "Reduce repetitive work, slow handoffs, and disconnected systems.",
         href: "/solutions/need/automation-ai",
       },
       {
         icon: "technology" as const,
-        line1: "Choose",
-        line2: "technology",
+        line1: "Choose technology",
+        line2: "with confidence",
+        body: "Compare options, plan implementation, and address security or continuity concerns.",
         href: "/services/technology-advisory",
       },
       {
         icon: "security" as const,
         line1: "Reduce security",
         line2: "and compliance risk",
+        body: "Strengthen protection, continuity, and readiness for the obligations you face.",
         href: "/services/security-risk-compliance",
       },
     ],
-    reviewTitle: "Start with a focused review",
-    offers: [
+    storyEyebrow: "Illustrative customer situation",
+    storyTitle: "When new inquiries don’t turn into reliable follow-up",
+    storySituation:
+      "A growing service business receives inquiries through its website, phone, and email. Staff are busy, ownership of the next step is unclear, and some prospects wait too long for a response.",
+    storyAction:
+      "Map how inquiries move through the business, find where they stall, and recommend practical changes to the website, communications, and follow-up process. Where it fits, connect the tools the team already uses.",
+    storyOutcome:
+      "Faster responses, fewer missed handoffs, and a clearer view of what happens to each inquiry.",
+    storyMeasure:
+      "Track time to first response, completed follow-ups, and the share of inquiries that become meetings or opportunities.",
+    storyCta: "Talk through a challenge like this",
+    storyNote:
+      "This is an illustrative situation, not a client case study. The recommended work depends on each business’s needs.",
+    processEyebrow: "How ROALLA helps",
+    processTitle: "From business pressure to practical progress",
+    steps: [
       {
-        icon: "conversion" as const,
-        title: "Customer Conversion Review",
-        href: "/services/customer-conversion-systems",
+        num: "01",
+        title: "Understand what needs to change",
+        body: "Start with the business problem, the people affected, and the result you need.",
       },
       {
+        num: "02",
+        title: "Choose a path that fits",
+        body: "Compare options against your team, budget, existing systems, and timeline.",
+      },
+      {
+        num: "03",
+        title: "Put the change into practice",
+        body: "Implement the agreed solution and review whether it is improving the outcome.",
+      },
+    ],
+    reviewTitle: "Start with the question you need answered",
+    offers: [
+      {
         icon: "visibility" as const,
-        title: "Website & Visibility Review",
+        title: "Will my website attract and convert customers?",
         href: "/services/search-ai-visibility",
       },
       {
-        icon: "communications" as const,
-        title: "Communications Review",
-        href: "/services/unified-communications-contact-centres-ai-employees",
-      },
-      {
         icon: "automation" as const,
-        title: "Automation Opportunity Review",
+        title: "Where can we remove repetitive work?",
         href: "/automation-opportunity-review",
       },
       {
         icon: "technology" as const,
-        title: "Technology Decision Review",
+        title: "Which technology fits my needs?",
         href: "/technology-decision-review",
       },
     ],
-    proofEyebrow: "How ROALLA works",
-    proofTitle: "A clear path from business pressure to working capability.",
-    steps: [
-      {
-        num: "01",
-        title: "Clarify the outcome",
-        body: "Start with the friction or missed opportunity—not a vendor pitch.",
-      },
-      {
-        num: "02",
-        title: "Choose the right path",
-        body: "Compare practical options against your real team, budget, and timeline.",
-      },
-      {
-        num: "03",
-        title: "Implement and improve",
-        body: "Put working systems in place and measure what actually moves the needle.",
-      },
+    moreReviewsLabel: "Other focused reviews",
+    moreReviews: [
+      { title: "Customer Conversion Review", href: "/services/customer-conversion-systems" },
+      { title: "Communications Review", href: "/services/unified-communications-contact-centres-ai-employees" },
     ],
-    finalTitle: "Ready to decide what should happen next?",
+    finalTitle: "Tell us what you want to improve.",
     finalBody:
-      "Tell us what is creating pressure, and we will reply with a practical starting point.",
-    finalCta: "Start Here",
+      "Share the challenge in your own words. ROALLA will review it and reply with a practical next step within one business day.",
+    finalCta: "Get my practical next step",
+    finalNote: "No obligation. A sentence or two is enough.",
   },
   fr: {
-    primary: "Trouver mon meilleur point de départ",
-    secondary: "Voir notre approche",
-    trust: [
-      "Conseils axés sur vos besoins",
-      "Mise en œuvre pratique",
-      "Soutien aux entreprises canadiennes",
-    ],
+    heroEyebrow: "Accompagnement d’affaires pour les entreprises canadiennes",
+    heroTitle: "Transformez un défi d’affaires",
+    heroHighlight: "en solution concrète.",
+    heroSubtitle:
+      "ROALLA vous aide à cerner ce qui vous freine, à choisir une approche pratique et à mettre en place la technologie et les changements nécessaires. Commencez par la croissance, les opérations ou les risques.",
+    primary: "Dites-nous ce qui doit s’améliorer",
+    secondary: "Voir un exemple client",
+    assessmentLink: "Vous préférez explorer par vous-même? Faites l’évaluation de 5 minutes.",
+    proofLine: "Environ 3 minutes · Sans obligation · Réponse en un jour ouvrable",
+    trust: ["Plus de 30 ans d’expérience", "Conseils axés sur vos besoins", "Soutien à la mise en œuvre"],
+    outcomesTitle: "Qu’aimeriez-vous améliorer?",
+    outcomesIntro:
+      "Commencez par le résultat d’affaires. Nous vous aiderons à définir le service, le système et la prochaine étape.",
     lanes: [
       {
         icon: "customers" as const,
-        line1: "Gagner plus",
+        line1: "Attirer plus",
         line2: "de clients",
+        body: "Aidez les bonnes personnes à vous trouver, à comprendre votre offre et à passer à l’action.",
         href: "/solutions/need/growth-visibility",
       },
       {
         icon: "operations" as const,
-        line1: "Améliorer",
+        line1: "Simplifier",
         line2: "les opérations",
+        body: "Réduisez les tâches répétitives, les transferts lents et les systèmes déconnectés.",
         href: "/solutions/need/automation-ai",
       },
       {
         icon: "technology" as const,
-        line1: "Choisir la",
-        line2: "technologie",
+        line1: "Choisir la technologie",
+        line2: "en confiance",
+        body: "Comparez les options, planifiez la mise en œuvre et répondez aux enjeux de sécurité et de continuité.",
         href: "/services/technology-advisory",
       },
       {
         icon: "security" as const,
         line1: "Réduire les risques",
         line2: "de sécurité et conformité",
+        body: "Renforcez la protection, la continuité et votre préparation aux obligations applicables.",
         href: "/services/security-risk-compliance",
       },
     ],
-    reviewTitle: "Commencez par une revue ciblée",
-    offers: [
+    storyEyebrow: "Situation client illustrative",
+    storyTitle: "Quand les nouvelles demandes ne mènent pas à un suivi fiable",
+    storySituation:
+      "Une entreprise de services en croissance reçoit des demandes par son site, par téléphone et par courriel. L’équipe est occupée, le responsable de la prochaine étape n’est pas clair et certains prospects attendent trop longtemps.",
+    storyAction:
+      "Cartographier le parcours des demandes, repérer les blocages et recommander des changements pratiques au site, aux communications et au suivi. Au besoin, connecter les outils déjà utilisés par l’équipe.",
+    storyOutcome:
+      "Des réponses plus rapides, moins de transferts manqués et une meilleure visibilité sur le traitement de chaque demande.",
+    storyMeasure:
+      "Suivre le délai de première réponse, les suivis effectués et la proportion des demandes qui deviennent des rencontres ou des occasions d’affaires.",
+    storyCta: "Parler d’un défi similaire",
+    storyNote:
+      "Il s’agit d’une situation illustrative, et non d’une étude de cas client. Les recommandations dépendent des besoins de chaque entreprise.",
+    processEyebrow: "Comment ROALLA vous aide",
+    processTitle: "De la pression d’affaires aux progrès concrets",
+    steps: [
       {
-        icon: "conversion" as const,
-        title: "Revue de conversion client",
-        href: "/services/customer-conversion-systems",
+        num: "01",
+        title: "Comprendre ce qui doit changer",
+        body: "Partir du problème d’affaires, des personnes concernées et du résultat recherché.",
       },
       {
+        num: "02",
+        title: "Choisir une approche adaptée",
+        body: "Comparer les options selon votre équipe, votre budget, vos systèmes et vos délais.",
+      },
+      {
+        num: "03",
+        title: "Mettre le changement en pratique",
+        body: "Mettre en œuvre la solution convenue et vérifier si elle améliore le résultat.",
+      },
+    ],
+    reviewTitle: "Commencez par la question à laquelle vous devez répondre",
+    offers: [
+      {
         icon: "visibility" as const,
-        title: "Revue du site et de la visibilité",
+        title: "Mon site attire-t-il les bons clients et les convertit-il?",
         href: "/services/search-ai-visibility",
       },
       {
-        icon: "communications" as const,
-        title: "Revue des communications",
-        href: "/services/unified-communications-contact-centres-ai-employees",
-      },
-      {
         icon: "automation" as const,
-        title: "Revue des occasions d’automatisation",
+        title: "Où pouvons-nous éliminer le travail répétitif?",
         href: "/automation-opportunity-review",
       },
       {
         icon: "technology" as const,
-        title: "Revue de décision technologique",
+        title: "Quelle technologie répond à mes besoins?",
         href: "/technology-decision-review",
       },
     ],
-    proofEyebrow: "Notre façon de travailler",
-    proofTitle: "Un parcours clair, de la pression d’affaires à la capacité opérationnelle.",
-    steps: [
-      {
-        num: "01",
-        title: "Clarifier le résultat",
-        body: "Partez de votre pression opérationnelle, pas d’un argumentaire de fournisseur.",
-      },
-      {
-        num: "02",
-        title: "Choisir la bonne voie",
-        body: "Comparez les options pratiques selon votre équipe, votre budget et vos délais.",
-      },
-      {
-        num: "03",
-        title: "Mettre en œuvre et améliorer",
-        body: "Déployez des systèmes concrets et mesurez ce qui produit de vrais résultats.",
-      },
+    moreReviewsLabel: "Autres revues ciblées",
+    moreReviews: [
+      { title: "Revue de conversion client", href: "/services/customer-conversion-systems" },
+      { title: "Revue des communications", href: "/services/unified-communications-contact-centres-ai-employees" },
     ],
-    finalTitle: "Prêt à décider de la prochaine étape?",
+    finalTitle: "Dites-nous ce que vous souhaitez améliorer.",
     finalBody:
-      "Décrivez ce qui crée de la pression et nous vous répondrons avec un point de départ pratique.",
-    finalCta: "Commencer ici",
+      "Décrivez le défi avec vos propres mots. ROALLA l’examinera et vous répondra avec une prochaine étape pratique dans un jour ouvrable.",
+    finalCta: "Obtenir ma prochaine étape",
+    finalNote: "Sans obligation. Une ou deux phrases suffisent.",
   },
 } as const;
 
@@ -382,7 +421,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Home({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home" });
-  const c = content[locale === "fr" ? "fr" : "en"];
+  const language = locale === "fr" ? "fr" : "en";
+  const c = content[language];
 
   return (
     <div className="page-shell bg-slate-50 pb-24 font-sans lg:pb-0">
@@ -396,9 +436,16 @@ export default async function Home({ params }: Props) {
       <HomeHero
         ctaOverrides={{
           primaryLabel: c.primary,
-          primaryHref: "/assessment",
+          primaryHref: "/contact",
           secondaryLabel: c.secondary,
-          secondaryHref: "#lanes",
+          secondaryHref: "#customer-example",
+          eyebrow: c.heroEyebrow,
+          titleLine: c.heroTitle,
+          titleHighlight: c.heroHighlight,
+          subtitle: c.heroSubtitle,
+          proofLine: c.proofLine,
+          tertiaryLabel: c.assessmentLink,
+          tertiaryHref: "/assessment",
         }}
       />
 
@@ -430,154 +477,130 @@ export default async function Home({ params }: Props) {
         </div>
       </div>
 
-      {/* Four Primary Lane Cards */}
+      {/* Outcome choices */}
       <section
         id="lanes"
-        className="mx-auto max-w-7xl scroll-mt-24 px-6 py-8 sm:px-10 lg:px-12"
+        className="mx-auto max-w-7xl scroll-mt-24 px-6 py-12 sm:px-10 sm:py-16 lg:px-12"
       >
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-7 max-w-3xl">
+          <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">{c.outcomesTitle}</h2>
+          <p className="mt-3 text-base leading-7 text-slate-600">{c.outcomesIntro}</p>
+          <div className="mt-3 h-[3px] w-14 rounded-full bg-[#00c4d4]" aria-hidden="true" />
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {c.lanes.map((lane) => (
-            <a
+            <Link
               key={lane.href}
-              href={`/${locale}${lane.href}`}
-              className="group flex items-center justify-between gap-4 rounded-xl border border-slate-200/90 bg-white px-6 py-5 shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition hover:-translate-y-0.5 hover:border-[#00bcd4]/70 hover:shadow-[0_10px_28px_rgba(15,23,42,0.09)]"
+              href={lane.href}
+              className="group flex min-h-full flex-col rounded-xl border border-slate-200/90 bg-white p-5 shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition hover:-translate-y-0.5 hover:border-[#00bcd4]/70 hover:shadow-[0_10px_28px_rgba(15,23,42,0.09)] sm:p-6"
             >
-              <div className="flex items-center gap-5">
+              <div className="flex items-center justify-between gap-3">
                 <LaneIcon type={lane.icon} />
-                <div className="h-11 w-px bg-slate-200" aria-hidden="true" />
-                <h2 className="text-xl font-bold leading-snug text-slate-950">
-                  <span className="block">{lane.line1}</span>
-                  <span className="block">{lane.line2}</span>
-                </h2>
+                <ArrowRight className="h-5 w-5 shrink-0 text-[#00bcd4] transition group-hover:translate-x-1" />
               </div>
-              <ArrowRight className="h-5 w-5 shrink-0 text-[#00bcd4] transition group-hover:translate-x-1" />
-            </a>
+              <h3 className="mt-4 text-lg font-bold leading-snug text-slate-950">
+                <span className="block">{lane.line1}</span>
+                <span className="block">{lane.line2}</span>
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{lane.body}</p>
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* Start with a focused review */}
-      <section
-        id="starting-points"
-        className="mx-auto max-w-7xl px-6 pb-12 pt-6 sm:px-10 sm:pb-16 lg:px-12"
-      >
-        <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-          {c.reviewTitle}
-        </h2>
-        <div className="mt-2.5 h-[3px] w-14 rounded-full bg-[#00c4d4]" aria-hidden="true" />
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {c.offers.map((offer) => (
-            <a
-              key={offer.href}
-              href={`/${locale}${offer.href}`}
-              className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-white p-5 shadow-[0_2px_12px_rgba(15,23,42,0.04)] transition hover:-translate-y-0.5 hover:border-[#00bcd4]/70 hover:shadow-[0_8px_24px_rgba(15,23,42,0.08)]"
-            >
-              <div className="flex flex-col gap-3">
-                <ReviewIcon type={offer.icon} />
-                <h3 className="text-[15px] font-bold leading-snug text-slate-950">
-                  {offer.title}
-                </h3>
+      {/* Customer example */}
+      <section id="customer-example" className="scroll-mt-24 bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-sm">
+            <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
+              <div className="bg-slate-950 p-7 text-white sm:p-10 lg:p-12">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">{c.storyEyebrow}</p>
+                <h2 className="mt-4 text-2xl font-extrabold leading-tight sm:text-3xl">{c.storyTitle}</h2>
+                <p className="mt-5 text-sm leading-7 text-slate-300">{c.storySituation}</p>
+                <Link href="/contact" className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-300">
+                  {c.storyCta}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-[#00bcd4] transition group-hover:translate-x-1" />
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* How ROALLA works */}
-      <section className="mx-auto max-w-7xl px-6 pb-20 pt-12 sm:px-10 sm:pt-16 lg:px-12">
-        <style>{`
-          @keyframes hpStepPulse {
-            0%, 34%, 100% {
-              transform: translateY(0) scale(1);
-              border-color: rgb(30 41 59);
-              box-shadow: 0 0 0 rgba(0, 188, 212, 0);
-            }
-            10%, 24% {
-              transform: translateY(-10px) scale(1.02);
-              border-color: rgba(34, 211, 238, 0.75);
-              box-shadow: 0 18px 38px rgba(0, 188, 212, 0.22);
-            }
-          }
-          @keyframes hpAmbientFloat {
-            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.25; }
-            50% { transform: translate(-18px, 12px) scale(1.08); opacity: 0.4; }
-          }
-          .hp-step-tile {
-            animation: hpStepPulse 6s ease-in-out infinite;
-          }
-          .hp-ambient-glow {
-            animation: hpAmbientFloat 8s ease-in-out infinite;
-          }
-          @media (prefers-reduced-motion: reduce) {
-            .hp-step-tile, .hp-ambient-glow { animation: none; }
-          }
-        `}</style>
-        <div className="relative overflow-hidden rounded-3xl bg-slate-950 px-8 py-12 text-white shadow-xl sm:px-12 sm:py-14 lg:px-16 lg:py-16">
-          <div
-            className="hp-ambient-glow pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-cyan-400/25 blur-3xl"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-amber-400/10 blur-3xl"
-            aria-hidden="true"
-          />
-
-          <div className="relative">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
-              {c.proofEyebrow}
-            </p>
-            <h2 className="mt-3 max-w-3xl text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
-              {c.proofTitle}
-            </h2>
-
-            <div className="mt-10 grid gap-6 md:grid-cols-3 lg:gap-8">
-              {c.steps.map((step, index) => (
-                <div
-                  key={step.num}
-                  style={{ animationDelay: `${index * 2}s` }}
-                  className="hp-step-tile group relative flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/95 p-7 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-cyan-400/70 hover:bg-slate-900 hover:shadow-[0_16px_36px_rgba(0,188,212,0.22)] sm:p-8"
-                >
-                  <div>
-                    <span
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gold text-sm font-extrabold text-slate-950 shadow-sm transition-transform duration-300 group-hover:scale-110"
-                      style={{ backgroundColor: "#eab308", color: "#090e17" }}
-                    >
-                      {step.num}
-                    </span>
-                    <p className="mt-5 text-lg font-bold text-white transition-colors duration-300 group-hover:text-cyan-200">
-                      {step.title}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                      {step.body}
-                    </p>
+              <div className="grid content-center gap-5 p-7 sm:p-10 lg:p-12">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-700">{language === "fr" ? "Ce que ROALLA ferait" : "What ROALLA would do"}</p>
+                  <p className="mt-2 text-sm leading-7 text-slate-700">{c.storyAction}</p>
+                </div>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-cyan-100 bg-cyan-50/70 p-5">
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-800">{language === "fr" ? "Résultat visé" : "Result to aim for"}</p>
+                    <p className="mt-2 text-sm leading-6 text-slate-700">{c.storyOutcome}</p>
                   </div>
-                  <div className="mt-7 h-1 w-full overflow-hidden rounded-full bg-slate-800">
-                    <div className="h-full w-12 rounded-full bg-gradient-to-r from-cyan-400 to-amber-400 transition-all duration-500 ease-out group-hover:w-full" />
+                  <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-700">{language === "fr" ? "Comment le mesurer" : "How to measure it"}</p>
+                    <p className="mt-2 text-sm leading-6 text-slate-700">{c.storyMeasure}</p>
                   </div>
                 </div>
-              ))}
+                <p className="text-xs leading-5 text-slate-500">{c.storyNote}</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* How ROALLA helps */}
+      <section className="mx-auto max-w-7xl px-6 py-14 sm:px-10 sm:py-20 lg:px-12">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-700">{c.processEyebrow}</p>
+        <h2 className="mt-3 max-w-3xl text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">{c.processTitle}</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {c.steps.map((step) => (
+            <article key={step.num} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_20px_rgba(15,23,42,0.04)] sm:p-7">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#ffd700] text-sm font-extrabold text-slate-950">{step.num}</span>
+              <h3 className="mt-5 text-lg font-bold text-slate-950">{step.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-600">{step.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Focused starting points */}
+      <section id="starting-points" className="bg-slate-100/80 py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+          <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">{c.reviewTitle}</h2>
+          <div className="mt-2.5 h-[3px] w-14 rounded-full bg-[#00c4d4]" aria-hidden="true" />
+          <div className="mt-7 grid gap-4 md:grid-cols-3">
+            {c.offers.map((offer) => (
+              <Link key={offer.href} href={offer.href} className="group flex min-h-36 items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.04)] transition hover:-translate-y-0.5 hover:border-[#00bcd4]/70 hover:shadow-[0_8px_24px_rgba(15,23,42,0.08)]">
+                <div className="flex items-center gap-4">
+                  <ReviewIcon type={offer.icon} />
+                  <h3 className="text-base font-bold leading-snug text-slate-950">{offer.title}</h3>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#00bcd4] transition group-hover:translate-x-1" />
+              </Link>
+            ))}
+          </div>
+          <details className="mt-5 rounded-xl border border-slate-200 bg-white px-5 py-4">
+            <summary className="cursor-pointer text-sm font-semibold text-slate-800">{c.moreReviewsLabel}</summary>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+              {c.moreReviews.map((review) => (
+                <Link key={review.href} href={review.href} className="text-sm font-semibold text-cyan-800 underline decoration-cyan-700/40 underline-offset-4 hover:text-cyan-950">{review.title}</Link>
+              ))}
+            </div>
+          </details>
+        </div>
+      </section>
+
       {/* Final CTA */}
-      <section className="px-6 pb-20 pt-2 text-center sm:px-10 lg:px-12">
-        <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
+      <section className="bg-slate-950 px-6 py-16 text-center text-white sm:px-10 sm:py-20 lg:px-12">
+        <h2 className="mx-auto max-w-3xl text-2xl font-extrabold tracking-tight sm:text-3xl">
           {c.finalTitle}
         </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-slate-600">
+        <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-slate-300">
           {c.finalBody}
         </p>
         <Link
           href="/contact"
-          className="mt-7 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-cyan-300"
+          className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-cyan-300"
         >
           {c.finalCta}
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
+        <p className="mt-3 text-sm text-slate-400">{c.finalNote}</p>
       </section>
     </div>
   );

@@ -10,6 +10,13 @@ export type HomeHeroCtaOverrides = {
   primaryHref: '/assessment' | '/contact'
   secondaryLabel: string
   secondaryHref: string
+  eyebrow?: string
+  titleLine?: string
+  titleHighlight?: string
+  subtitle?: string
+  proofLine?: string
+  tertiaryLabel?: string
+  tertiaryHref?: '/assessment' | '/contact'
 }
 
 type HomeHeroContentProps = {
@@ -23,12 +30,12 @@ export default function HomeHeroContent({ ctaOverrides }: HomeHeroContentProps =
   return (
     <div className="container relative z-10 mx-auto px-4 pb-14 sm:px-6 sm:pb-16 lg:px-8 lg:pb-20">
       <div className="max-w-2xl lg:max-w-[39rem]">
-        <p className="mb-5 font-serif text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
-          {tCommon('companyName')}
+        <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-cyan-200 sm:text-sm">
+          {ctaOverrides?.eyebrow ?? tCommon('companyName')}
         </p>
         <h1 className="font-serif text-[2rem] font-extrabold leading-[1.06] tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl xl:text-[3.5rem]">
-          <span className="block">{t('titleLine')}</span>
-          <span className="hero-soar mt-1 block text-brand-gold">{t('titleHighlight')}</span>
+          <span className="block">{ctaOverrides?.titleLine ?? t('titleLine')}</span>
+          <span className="hero-soar mt-1 block text-brand-gold">{ctaOverrides?.titleHighlight ?? t('titleHighlight')}</span>
         </h1>
 
         <div
@@ -37,7 +44,7 @@ export default function HomeHeroContent({ ctaOverrides }: HomeHeroContentProps =
         />
 
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/90 sm:mt-5 sm:text-lg">
-          {t('subtitle')}
+          {ctaOverrides?.subtitle ?? t('subtitle')}
         </p>
 
         {ctaOverrides ? (
@@ -74,7 +81,14 @@ export default function HomeHeroContent({ ctaOverrides }: HomeHeroContentProps =
           </div>
         )}
 
-        <p className="mt-5 text-xs font-medium tracking-wide text-white/70 sm:text-sm">{t('proofLine')}</p>
+        <p className="mt-5 text-xs font-medium tracking-wide text-white/75 sm:text-sm">{ctaOverrides?.proofLine ?? t('proofLine')}</p>
+        {ctaOverrides?.tertiaryLabel && ctaOverrides.tertiaryHref && (
+          <p className="mt-3 text-sm text-white/75">
+            <Link href={ctaOverrides.tertiaryHref} className="font-semibold text-cyan-200 underline decoration-cyan-200/50 underline-offset-4 transition hover:text-white">
+              {ctaOverrides.tertiaryLabel}
+            </Link>
+          </p>
+        )}
       </div>
     </div>
   )

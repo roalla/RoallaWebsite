@@ -416,13 +416,17 @@ export default async function HomePreview({ params }: Props) {
 
       {/* Hero bottom trust strip */}
       <div className="border-t border-white/10 bg-slate-950 text-white">
-        <div className="mx-auto flex max-w-7xl items-center gap-5 px-6 py-4 sm:px-10 lg:px-12">
-          <div className="hidden h-[2px] flex-1 bg-amber-400/80 sm:block" aria-hidden="true" />
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm font-medium text-slate-200">
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-4 px-6 py-4 sm:gap-6 sm:px-10 lg:px-12">
+          <span
+            className="block h-0.5 min-w-[2rem] flex-1 rounded-full bg-amber-400"
+            style={{ backgroundColor: "#eab308", height: "2px" }}
+            aria-hidden="true"
+          />
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm font-medium text-slate-100 sm:shrink-0">
             {c.trust.map((item, idx) => (
               <span key={item} className="inline-flex items-center gap-3">
                 {idx > 0 && (
-                  <span className="text-slate-400" aria-hidden="true">
+                  <span className="text-slate-300" aria-hidden="true">
                     •
                   </span>
                 )}
@@ -430,7 +434,11 @@ export default async function HomePreview({ params }: Props) {
               </span>
             ))}
           </div>
-          <div className="hidden h-[2px] flex-1 bg-amber-400/80 sm:block" aria-hidden="true" />
+          <span
+            className="block h-0.5 min-w-[2rem] flex-1 rounded-full bg-amber-400"
+            style={{ backgroundColor: "#eab308", height: "2px" }}
+            aria-hidden="true"
+          />
         </div>
       </div>
 
@@ -544,7 +552,10 @@ export default async function HomePreview({ params }: Props) {
                   className="hp-step-tile group relative flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/95 p-7 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-cyan-400/70 hover:bg-slate-900 hover:shadow-[0_16px_36px_rgba(0,188,212,0.22)] sm:p-8"
                 >
                   <div>
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400 text-sm font-extrabold text-slate-950 shadow-sm transition-transform duration-300 group-hover:scale-110">
+                    <span
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gold text-sm font-extrabold text-slate-950 shadow-sm transition-transform duration-300 group-hover:scale-110"
+                      style={{ backgroundColor: "#eab308", color: "#090e17" }}
+                    >
                       {step.num}
                     </span>
                     <p className="mt-5 text-lg font-bold text-white transition-colors duration-300 group-hover:text-cyan-200">

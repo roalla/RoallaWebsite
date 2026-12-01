@@ -5,7 +5,6 @@ import {
   Menu,
   X,
   ChevronDown,
-  Globe,
   Target,
   Workflow,
   Flag,
@@ -604,22 +603,23 @@ const Header = ({
 
   const helpLinks: {
     nameKey:
-      | "helpBuildDigital"
-      | "helpUseAi"
       | "helpGetFound"
-      | "helpReduceRisk"
-      | "helpPlanExecution";
+      | "helpUseAi"
+      | "helpChooseTechnology"
+      | "helpReduceRisk";
     descKey:
-      | "helpBuildDigitalDesc"
-      | "helpUseAiDesc"
       | "helpGetFoundDesc"
-      | "helpReduceRiskDesc"
-      | "helpPlanExecutionDesc";
-    href: {
-      pathname: "/solutions/need/[groupId]";
-      params: { groupId: string };
-    };
-    icon: typeof Globe;
+      | "helpUseAiDesc"
+      | "helpChooseTechnologyDesc"
+      | "helpReduceRiskDesc";
+    href:
+      | "/services/technology-advisory"
+      | "/services/security-risk-compliance"
+      | {
+          pathname: "/solutions/need/[groupId]";
+          params: { groupId: string };
+        };
+    icon: typeof SearchCheck;
   }[] = [
     {
       nameKey: "helpGetFound",
@@ -631,15 +631,6 @@ const Header = ({
       icon: SearchCheck,
     },
     {
-      nameKey: "helpBuildDigital",
-      descKey: "helpBuildDigitalDesc",
-      href: {
-        pathname: "/solutions/need/[groupId]",
-        params: { groupId: "experience-products" },
-      },
-      icon: Globe,
-    },
-    {
       nameKey: "helpUseAi",
       descKey: "helpUseAiDesc",
       href: {
@@ -649,36 +640,25 @@ const Header = ({
       icon: Workflow,
     },
     {
-      nameKey: "helpReduceRisk",
-      descKey: "helpReduceRiskDesc",
-      href: {
-        pathname: "/solutions/need/[groupId]",
-        params: { groupId: "security-compliance" },
-      },
-      icon: ShieldCheck,
+      nameKey: "helpChooseTechnology",
+      descKey: "helpChooseTechnologyDesc",
+      href: "/services/technology-advisory",
+      icon: Target,
     },
     {
-      nameKey: "helpPlanExecution",
-      descKey: "helpPlanExecutionDesc",
-      href: {
-        pathname: "/solutions/need/[groupId]",
-        params: { groupId: "execution" },
-      },
-      icon: Target,
+      nameKey: "helpReduceRisk",
+      descKey: "helpReduceRiskDesc",
+      href: "/services/security-risk-compliance",
+      icon: ShieldCheck,
     },
   ];
 
-  /** Capability links regrouped under customer outcomes; execution engagements nest with Set Priorities. */
+  /** Capability links nested under the same four homepage outcomes. */
   const capabilityGroups = [
     {
       headingKey: "helpGroupGrowth" as const,
       links: [
         { nameKey: "digitalVisibility" as const, href: "/services/search-ai-visibility" as const },
-      ],
-    },
-    {
-      headingKey: "helpGroupExperience" as const,
-      links: [
         {
           nameKey: "unifiedCommunications" as const,
           href: "/services/unified-communications-contact-centres-ai-employees" as const,
@@ -695,27 +675,22 @@ const Header = ({
         { nameKey: "aiEmployee" as const, href: "/ai-employee" as const },
         { nameKey: "agentic" as const, href: "/services/ai-agents" as const },
         { nameKey: "digitalAutomation" as const, href: "/services/automation" as const },
+        { nameKey: "businessEnablement" as const, href: "/services/business-advisory" as const },
+        { nameKey: "teamWorkshops" as const, href: "/programs/workshops" as const },
+        { nameKey: "focusCircle" as const, href: "/programs/workshops/focus-circle" as const },
+        { nameKey: "helpManagedOptimization" as const, href: "/services/managed-optimization" as const },
+      ],
+    },
+    {
+      headingKey: "helpGroupExecution" as const,
+      links: [
+        { nameKey: "technologyAdvisory" as const, href: "/services/technology-advisory" as const },
       ],
     },
     {
       headingKey: "helpGroupSecurity" as const,
       links: [
         { nameKey: "helpSecurityServices" as const, href: "/services/security-risk-compliance" as const },
-        { nameKey: "technologyAdvisory" as const, href: "/services/technology-advisory" as const },
-      ],
-    },
-    {
-      headingKey: "helpGroupExecution" as const,
-      links: [
-        { nameKey: "businessEnablement" as const, href: "/services/business-advisory" as const },
-        { nameKey: "teamWorkshops" as const, href: "/programs/workshops" as const },
-        { nameKey: "focusCircle" as const, href: "/programs/workshops/focus-circle" as const },
-      ],
-    },
-    {
-      headingKey: "helpGroupOngoing" as const,
-      links: [
-        { nameKey: "helpManagedOptimization" as const, href: "/services/managed-optimization" as const },
       ],
     },
   ];
@@ -1053,7 +1028,7 @@ const Header = ({
                     >
                       {t("helpMorePathsHeading")}
                     </p>
-                    <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3 xl:grid-cols-6">
+                    <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4">
                       {capabilityGroups.map((group) => (
                         <div key={group.headingKey} className="min-w-0">
                           <p className="px-2 pb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-primary">
@@ -1617,7 +1592,9 @@ const Header = ({
                             });
                             handleMobileNavClick(
                               event,
-                              `/solutions/need/${item.href.params.groupId}`,
+                              typeof item.href === "string"
+                                ? item.href
+                                : `/solutions/need/${item.href.params.groupId}`,
                             );
                           }}
                         >

@@ -146,16 +146,17 @@ describe('Header', () => {
     expect(screen.getByRole('menuitem', { name: /resourcesUseCases/ })).toBeInTheDocument()
   })
 
-  it('renders How We Help around the five customer outcomes', () => {
+  it('renders How We Help around the four homepage outcomes', () => {
     render(<Header />)
     const digitalButton = screen.getByRole('button', { name: 'digitalEnablement' })
     expect(digitalButton).toBeInTheDocument()
     fireEvent.click(digitalButton)
     expect(screen.getByRole('menuitem', { name: /helpGetFound/i })).toHaveAttribute('href', '/solutions/need/growth-visibility')
-    expect(screen.getByRole('menuitem', { name: /helpBuildDigital/i })).toHaveAttribute('href', '/solutions/need/experience-products')
     expect(screen.getByRole('menuitem', { name: /helpUseAi/i })).toHaveAttribute('href', '/solutions/need/automation-ai')
-    expect(screen.getByRole('menuitem', { name: /helpReduceRisk/i })).toHaveAttribute('href', '/solutions/need/security-compliance')
-    expect(screen.getByRole('menuitem', { name: /helpPlanExecution/i })).toHaveAttribute('href', '/solutions/need/execution')
+    expect(screen.getByRole('menuitem', { name: /helpChooseTechnology/i })).toHaveAttribute('href', '/services/technology-advisory')
+    expect(screen.getByRole('menuitem', { name: /helpReduceRisk/i })).toHaveAttribute('href', '/services/security-risk-compliance')
+    expect(screen.queryByRole('menuitem', { name: /helpBuildDigital/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('menuitem', { name: /helpPlanExecution/i })).not.toBeInTheDocument()
   })
 
   it('renders one accessible Ecosystem dropdown with the approved destinations', () => {
@@ -242,10 +243,10 @@ describe('Header', () => {
       'href',
       '/assessment',
     )
-    expect(within(menu).getAllByRole('menuitem')).toHaveLength(22)
+    expect(within(menu).getAllByRole('menuitem')).toHaveLength(21)
   })
 
-  it('groups explore capabilities under the six outcomes including execution engagements', () => {
+  it('groups explore capabilities under the four homepage outcomes', () => {
     render(<Header />)
     fireEvent.click(screen.getByRole('button', { name: 'digitalEnablement' }))
 
@@ -253,14 +254,14 @@ describe('Header', () => {
     const capabilities = within(menu).getByRole('group', { name: 'helpMorePathsHeading' })
     ;[
       'helpGroupGrowth',
-      'helpGroupExperience',
       'helpGroupAutomation',
-      'helpGroupSecurity',
       'helpGroupExecution',
-      'helpGroupOngoing',
+      'helpGroupSecurity',
     ].forEach((heading) => {
       expect(within(capabilities).getByText(heading)).toBeInTheDocument()
     })
+    expect(within(capabilities).queryByText('helpGroupExperience')).not.toBeInTheDocument()
+    expect(within(capabilities).queryByText('helpGroupOngoing')).not.toBeInTheDocument()
 
     const expectedLinks: [RegExp, string][] = [
       [/digitalVisibility/i, '/services/search-ai-visibility'],
@@ -272,12 +273,12 @@ describe('Header', () => {
       [/aiEmployee/i, '/ai-employee'],
       [/agentic/i, '/services/ai-agents'],
       [/digitalAutomation/i, '/services/automation'],
-      [/helpSecurityServices/i, '/services/security-risk-compliance'],
-      [/technologyAdvisory/i, '/services/technology-advisory'],
       [/businessEnablement/i, '/services/business-advisory'],
       [/teamWorkshops/i, '/programs/workshops'],
       [/focusCircle/i, '/programs/workshops/focus-circle'],
       [/helpManagedOptimization/i, '/services/managed-optimization'],
+      [/technologyAdvisory/i, '/services/technology-advisory'],
+      [/helpSecurityServices/i, '/services/security-risk-compliance'],
     ]
     expectedLinks.forEach(([name, href]) => {
       expect(within(capabilities).getByRole('menuitem', { name })).toHaveAttribute('href', href)
@@ -299,11 +300,12 @@ describe('Header', () => {
 
     const panel = document.getElementById('how-we-help-mobile-panel')
     expect(panel).toBeInTheDocument()
-    expect(within(panel!).getByRole('link', { name: /helpBuildDigital/i })).toHaveAttribute('href', '/solutions/need/experience-products')
+    expect(within(panel!).getByRole('link', { name: /helpGetFound/i })).toHaveAttribute('href', '/solutions/need/growth-visibility')
     expect(within(panel!).getByRole('link', { name: /helpUseAi/i })).toHaveAttribute('href', '/solutions/need/automation-ai')
-    expect(within(panel!).getByRole('link', { name: /helpReduceRisk/i })).toHaveAttribute('href', '/solutions/need/security-compliance')
+    expect(within(panel!).getByRole('link', { name: /helpChooseTechnology/i })).toHaveAttribute('href', '/services/technology-advisory')
+    expect(within(panel!).getByRole('link', { name: /helpReduceRisk/i })).toHaveAttribute('href', '/services/security-risk-compliance')
     expect(within(panel!).getByRole('link', { name: /browseOutcomes/i })).toHaveAttribute('href', '/solutions')
-    expect(within(panel!).getByText('helpGroupExecution')).toBeInTheDocument()
+    expect(within(panel!).getByText('helpGroupAutomation')).toBeInTheDocument()
     expect(within(panel!).getByRole('link', { name: /businessEnablement/i })).toHaveAttribute(
       'href',
       '/services/business-advisory',

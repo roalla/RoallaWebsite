@@ -221,9 +221,9 @@ const content = {
       },
       {
         icon: "operations" as const,
-        line1: "Make work",
-        line2: "easier to run",
-        body: "Reduce repetitive work, slow handoffs, and disconnected systems.",
+        line1: "Stabilize and",
+        line2: "run operations",
+        body: "Reduce repetitive work and fragile handoffs, and protect continuity when people leave or knowledge is undocumented.",
         href: {
           pathname: "/solutions/need/[groupId]" as const,
           params: { groupId: "automation-ai" },
@@ -332,9 +332,9 @@ const content = {
       },
       {
         icon: "operations" as const,
-        line1: "Simplifier",
-        line2: "les opérations",
-        body: "Réduisez les tâches répétitives, les transferts lents et les systèmes déconnectés.",
+        line1: "Stabiliser et",
+        line2: "faire tourner les opérations",
+        body: "Réduisez le travail répétitif et les transferts fragiles, et protégez la continuité lorsque des personnes partent ou que le savoir n’est pas documenté.",
         href: {
           pathname: "/solutions/need/[groupId]" as const,
           params: { groupId: "automation-ai" },

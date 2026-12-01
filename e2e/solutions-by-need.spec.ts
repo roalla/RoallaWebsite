@@ -9,11 +9,11 @@ test.describe('Solutions by Need', () => {
     await trigger.hover()
     const menu = page.locator('[aria-labelledby="digital-dropdown-desktop"]')
     await expect(menu.getByText('What needs to change next?', { exact: true })).toBeVisible()
-    await expect(menu.getByRole('menuitem', { name: /Get Found & Win More Customers/ })).toBeVisible()
-    await expect(menu.getByRole('menuitem', { name: /Set Priorities & Deliver Measurable Results/ })).toBeVisible()
+    await expect(menu.getByRole('menuitem', { name: /Attract more customers/ })).toBeVisible()
+    await expect(menu.getByRole('menuitem', { name: /Stabilize and run operations/ })).toBeVisible()
   })
 
-  test('How We Help leads with five outcomes and preserves detailed capabilities', async ({ page }) => {
+  test('How We Help leads with four homepage outcomes and preserves detailed capabilities', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/en')
 
@@ -21,8 +21,10 @@ test.describe('Solutions by Need', () => {
     const menu = page.locator('[aria-labelledby="digital-dropdown-desktop"]')
     await expect(menu.getByText('What needs to change next?', { exact: true })).toBeVisible()
     await expect(menu.getByText('Browse by Business Outcome', { exact: true })).toBeVisible()
-    await expect(menu.getByRole('menuitem', { name: /Get Found & Win More Customers/ })).toHaveAttribute('href', '/en/solutions/need/growth-visibility')
-    await expect(menu.getByRole('menuitem', { name: /Strengthen Security, Reduce Risk/ })).toHaveAttribute('href', '/en/solutions/need/security-compliance')
+    await expect(menu.getByRole('menuitem', { name: /Attract more customers/ })).toHaveAttribute('href', '/en/solutions/need/growth-visibility')
+    await expect(menu.getByRole('menuitem', { name: /Stabilize and run operations/ })).toHaveAttribute('href', '/en/solutions/need/automation-ai')
+    await expect(menu.getByRole('menuitem', { name: /Choose technology with confidence/ })).toHaveAttribute('href', '/en/services/technology-advisory')
+    await expect(menu.getByRole('menuitem', { name: /Reduce security and compliance risk/ })).toHaveAttribute('href', '/en/services/security-risk-compliance')
     await expect(menu.getByRole('menuitem', { name: /Technology Advisory & Solution Sourcing/ })).toHaveAttribute('href', '/en/services/technology-advisory')
     await expect(menu.getByRole('menuitem', { name: /Security, Risk & Compliance/ })).toHaveAttribute('href', '/en/services/security-risk-compliance')
     await expect(menu.getByRole('menuitem', { name: /View all outcome pathways/ })).toHaveAttribute('href', '/en/solutions')
@@ -55,7 +57,8 @@ test.describe('Solutions by Need', () => {
     await mobileMenu.getByRole('button', { name: 'How We Help' }).click()
     await expect(mobileMenu.getByText('What needs to change next?', { exact: true })).toBeVisible()
     await expect(mobileMenu.getByText('Browse by Business Outcome', { exact: true })).toBeVisible()
-    await expect(mobileMenu.getByRole('link', { name: /Improve Experiences & Launch New Offerings/ })).toHaveAttribute('href', '/en/solutions/need/experience-products')
+    await expect(mobileMenu.getByRole('link', { name: /Attract more customers/ })).toHaveAttribute('href', '/en/solutions/need/growth-visibility')
+    await expect(mobileMenu.getByRole('link', { name: /Choose technology with confidence/ })).toHaveAttribute('href', '/en/services/technology-advisory')
     await expect(mobileMenu.getByRole('link', { name: /Security, Risk & Compliance/ })).toHaveAttribute('href', '/en/services/security-risk-compliance')
     await expect(mobileMenu.getByRole('link', { name: /Browse by Business Outcome/ })).toHaveAttribute('href', '/en/solutions')
   })

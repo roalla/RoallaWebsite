@@ -19,8 +19,6 @@ import {
 import ScheduleButton from "./ScheduleButton";
 import InquiryNextSteps from "@/components/conversion/InquiryNextSteps";
 import StickyMobileCTA from "./StickyMobileCTA";
-import { ConversionEntryLink } from "@/components/conversion/ConversionReviewLinks";
-import { CONVERSION_PATH } from "@/lib/customer-conversion";
 import TechnologyDecisionFramework from "./TechnologyDecisionFramework";
 import ServiceMiniFAQ from "./services/ServiceMiniFAQ";
 import ServiceTestimonialBand from "./services/ServiceTestimonialBand";
@@ -187,6 +185,15 @@ function DigitalBuildCard({
             {build.proofText}
             <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
           </a>
+          {build.anchor === "automation" && (
+            <Link
+              href="/services/customer-conversion-systems"
+              className="inline-flex items-center text-sm font-semibold text-primary-dark hover:underline"
+            >
+              {french ? "Voir les systèmes de conversion" : "Explore Customer Conversion Systems"}
+              <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
+            </Link>
+          )}
         </div>
       </div>
     </Reveal>
@@ -317,17 +324,6 @@ const DigitalBuilds = () => {
       link: t("outcomesGrowthLink"),
       href: "#platforms",
     },
-    {
-      image: "/images/insights/library/sales-pipeline-or-list-of-contacts.opt.webp",
-      alt: "",
-      kicker: locale === "fr" ? "Convertir" : "Convert",
-      title: locale === "fr" ? "Transformez vos demandes en rendez-vous." : "Turn inquiries into booked conversations.",
-      description: locale === "fr"
-        ? "Reliez vos sources de contacts au CRM, attribuez chaque suivi et mesurez ce qui mène à un rendez-vous."
-        : "Connect contact sources to your CRM, give every follow-up an owner, and measure what leads to a meeting.",
-      link: locale === "fr" ? "Explorer les systèmes de conversion client" : "Explore Customer Conversion Systems",
-      href: CONVERSION_PATH,
-    },
   ] as const;
 
   return (
@@ -409,8 +405,8 @@ const DigitalBuilds = () => {
               </p>
             </div>
 
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-              {digitalOutcomes.map((outcome) => (
+            <div className="mt-8 grid gap-5 lg:grid-cols-3">
+              {digitalOutcomes.map((outcome, index) => (
                 <article
                   key={outcome.href}
                   className="group overflow-hidden rounded-2xl border border-white/10 bg-white text-slate-950 shadow-lg"
@@ -423,9 +419,12 @@ const DigitalBuilds = () => {
                       loading="lazy"
                       unoptimized
                       decoding="async"
-                      sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 1024px) 33vw, 100vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.025]"
                     />
+                    <span className="absolute left-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-slate-950/80 text-xs font-bold text-white backdrop-blur-sm">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
                   <div className="p-6">
                     <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-dark">
@@ -437,17 +436,13 @@ const DigitalBuilds = () => {
                     <p className="mt-3 text-sm leading-6 text-slate-600">
                       {outcome.description}
                     </p>
-                    {outcome.href === CONVERSION_PATH ? (
-                      <ConversionEntryLink entry="digital-enablement" className="mt-5 inline-flex min-h-11 items-center text-sm font-bold text-primary-dark underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-cyan-600">
-                        {outcome.link}
-                      </ConversionEntryLink>
-                    ) : <a
+                    <a
                       href={outcome.href}
                       className="mt-5 inline-flex items-center text-sm font-bold text-primary-dark hover:underline"
                     >
                       {outcome.link}
                       <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden />
-                    </a>}
+                    </a>
                   </div>
                 </article>
               ))}

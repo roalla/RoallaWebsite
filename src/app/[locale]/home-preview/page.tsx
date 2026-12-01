@@ -9,7 +9,30 @@ import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/structured-data";
 type Props = { params: Promise<{ locale: string }> };
 const path = "/home-preview";
 
-function LaneIcon({ type }: { type: "customers" | "operations" | "technology" }) {
+function LaneIcon({
+  type,
+}: {
+  type: "customers" | "operations" | "technology" | "security";
+}) {
+  if (type === "security") {
+    return (
+      <svg viewBox="0 0 56 56" fill="none" className="h-12 w-12 shrink-0" aria-hidden="true">
+        <path
+          d="M28 7L44 13V26.5C44 36.2 37.6 44.6 28 48.5C18.4 44.6 12 36.2 12 26.5V13L28 7Z"
+          stroke="#00bcd4"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M21.5 27.5L26 32L35 22.5"
+          stroke="#eab308"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
   if (type === "customers") {
     return (
       <svg viewBox="0 0 56 56" fill="none" className="h-12 w-12 shrink-0" aria-hidden="true">
@@ -199,6 +222,12 @@ const content = {
         line2: "technology",
         href: "/services/technology-advisory",
       },
+      {
+        icon: "security" as const,
+        line1: "Reduce security",
+        line2: "and compliance risk",
+        href: "/services/security-risk-compliance",
+      },
     ],
     reviewTitle: "Start with a focused review",
     offers: [
@@ -283,6 +312,12 @@ const content = {
         line1: "Choisir la",
         line2: "technologie",
         href: "/services/technology-advisory",
+      },
+      {
+        icon: "security" as const,
+        line1: "Réduire les risques",
+        line2: "de sécurité et conformité",
+        href: "/services/security-risk-compliance",
       },
     ],
     reviewTitle: "Commencez par une revue ciblée",
@@ -374,7 +409,7 @@ export default async function HomePreview({ params }: Props) {
 
       {/* Three Primary Lane Cards */}
       <section className="mx-auto max-w-7xl px-6 py-8 sm:px-10 lg:px-12">
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {c.lanes.map((lane) => (
             <a
               key={lane.href}
@@ -425,26 +460,68 @@ export default async function HomePreview({ params }: Props) {
       </section>
 
       {/* How ROALLA works */}
-      <section className="mx-auto max-w-7xl px-6 pb-16 sm:px-10 lg:px-12">
-        <div className="rounded-2xl bg-slate-950 p-8 text-white shadow-lg lg:p-12">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
-            {c.proofEyebrow}
-          </p>
-          <h2 className="mt-3 max-w-3xl text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-            {c.proofTitle}
-          </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {c.steps.map((step) => (
-              <div
-                key={step.num}
-                className="rounded-xl border border-slate-800 bg-slate-900 p-6"
-              >
-                <span className="text-sm font-bold text-amber-400">{step.num}</span>
-                <p className="mt-2.5 text-lg font-bold text-white">{step.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-200">{step.body}</p>
-                <div className="mt-5 h-1 rounded-full bg-cyan-400/80" />
-              </div>
-            ))}
+      <section className="mx-auto max-w-7xl px-6 pb-20 pt-4 sm:px-10 lg:px-12">
+        <style>{`
+          @keyframes hpFadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          @keyframes hpAmbientFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.25; }
+            50% { transform: translate(-18px, 12px) scale(1.08); opacity: 0.4; }
+          }
+          .hp-step-tile {
+            animation: hpFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+          }
+          .hp-ambient-glow {
+            animation: hpAmbientFloat 8s ease-in-out infinite;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .hp-step-tile, .hp-ambient-glow { animation: none; }
+          }
+        `}</style>
+        <div className="relative overflow-hidden rounded-3xl bg-slate-950 px-8 py-12 text-white shadow-xl sm:px-12 sm:py-14 lg:px-16 lg:py-16">
+          <div
+            className="hp-ambient-glow pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-cyan-400/25 blur-3xl"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-amber-400/10 blur-3xl"
+            aria-hidden="true"
+          />
+
+          <div className="relative">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
+              {c.proofEyebrow}
+            </p>
+            <h2 className="mt-3 max-w-3xl text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+              {c.proofTitle}
+            </h2>
+
+            <div className="mt-10 grid gap-6 md:grid-cols-3 lg:gap-8">
+              {c.steps.map((step, index) => (
+                <div
+                  key={step.num}
+                  style={{ animationDelay: `${index * 140}ms` }}
+                  className="hp-step-tile group relative flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/95 p-7 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-cyan-400/60 hover:bg-slate-900 hover:shadow-[0_16px_36px_rgba(0,188,212,0.18)] sm:p-8"
+                >
+                  <div>
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-400/10 text-sm font-bold text-amber-400 transition-transform duration-300 group-hover:scale-110 group-hover:border-amber-400/60">
+                      {step.num}
+                    </span>
+                    <p className="mt-5 text-lg font-bold text-white transition-colors duration-300 group-hover:text-cyan-200">
+                      {step.title}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                      {step.body}
+                    </p>
+                  </div>
+                  <div className="mt-7 h-1 w-full overflow-hidden rounded-full bg-slate-800">
+                    <div className="h-full w-12 rounded-full bg-gradient-to-r from-cyan-400 to-amber-400 transition-all duration-500 ease-out group-hover:w-full" />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

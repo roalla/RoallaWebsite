@@ -1,83 +1,13 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import HomeHero from "@/components/home/HomeHero";
 import JsonLd from "@/components/JsonLd";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ locale: string }> };
 const path = "/home-preview";
-
-function GeometricButterfly({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 420 340"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="bf-cyan-bright" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#1ef2ff" />
-          <stop offset="100%" stopColor="#00bcd4" />
-        </linearGradient>
-        <linearGradient id="bf-cyan-mid" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#00d8e8" />
-          <stop offset="100%" stopColor="#008ca3" />
-        </linearGradient>
-        <linearGradient id="bf-cyan-deep" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#009bb0" />
-          <stop offset="100%" stopColor="#00576b" />
-        </linearGradient>
-        <linearGradient id="bf-cyan-dark" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#006d80" />
-          <stop offset="100%" stopColor="#003d4d" />
-        </linearGradient>
-        <filter id="bf-glow" x="-15%" y="-15%" width="130%" height="130%">
-          <feGaussianBlur stdDeviation="14" result="blur" />
-          <feComposite in="SourceGraphic" in2="blur" operator="over" />
-        </filter>
-      </defs>
-
-      <g filter="url(#bf-glow)" opacity="0.22">
-        <polygon points="210,165 36,24 62,155 152,188" fill="#00e5f2" />
-        <polygon points="210,165 384,24 358,155 268,188" fill="#00e5f2" />
-      </g>
-
-      {/* Left Upper Wing */}
-      <polygon points="36,24 148,88 106,124" fill="url(#bf-cyan-bright)" />
-      <polygon points="36,24 106,124 62,155" fill="#00d4e4" />
-      <polygon points="148,88 206,162 106,124" fill="url(#bf-cyan-mid)" />
-      <polygon points="106,124 206,162 146,184" fill="url(#bf-cyan-deep)" />
-      <polygon points="62,155 106,124 146,184" fill="#008ca0" />
-
-      {/* Left Lower Wing */}
-      <polygon points="146,184 206,168 182,238" fill="url(#bf-cyan-dark)" />
-      <polygon points="146,184 182,238 118,224" fill="url(#bf-cyan-deep)" />
-      <polygon points="118,224 182,238 148,308" fill="url(#bf-cyan-mid)" />
-      <polygon points="118,224 148,308 98,278" fill="#00b4c8" />
-      <polygon points="182,238 206,168 192,260" fill="#004d5e" />
-
-      {/* Right Upper Wing */}
-      <polygon points="384,24 272,88 314,124" fill="url(#bf-cyan-bright)" />
-      <polygon points="384,24 314,124 358,155" fill="#00cfe0" />
-      <polygon points="272,88 214,162 314,124" fill="url(#bf-cyan-mid)" />
-      <polygon points="314,124 214,162 274,184" fill="url(#bf-cyan-deep)" />
-      <polygon points="358,155 314,124 274,184" fill="#008396" />
-
-      {/* Right Lower Wing */}
-      <polygon points="274,184 214,168 238,238" fill="url(#bf-cyan-dark)" />
-      <polygon points="274,184 238,238 302,224" fill="url(#bf-cyan-deep)" />
-      <polygon points="302,224 238,238 272,308" fill="url(#bf-cyan-mid)" />
-      <polygon points="302,224 272,308 322,278" fill="#00c4d6" />
-      <polygon points="238,238 214,168 228,260" fill="#004d5e" />
-
-      {/* Center Facet / Body */}
-      <polygon points="210,138 216,166 210,192 204,166" fill="#003542" />
-    </svg>
-  );
-}
 
 function LaneIcon({ type }: { type: "customers" | "operations" | "technology" }) {
   if (type === "customers") {
@@ -440,83 +370,7 @@ export default async function HomePreview({ params }: Props) {
         ]}
       />
 
-      {/* Dark Hero Section */}
-      <section
-        data-header-tone="dark"
-        className="relative overflow-hidden bg-[#090e17] text-white"
-      >
-        {/* Diagonal teal light beams in bottom-right */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div
-            className="absolute -bottom-24 right-0 h-[320px] w-[62%] -skew-y-12 opacity-40"
-            style={{
-              background:
-                "linear-gradient(125deg, transparent 15%, rgba(0, 188, 212, 0.25) 55%, rgba(0, 216, 232, 0.55) 100%)",
-            }}
-          />
-          <div
-            className="absolute -bottom-10 right-16 h-[220px] w-[42%] -skew-y-[18deg] opacity-30"
-            style={{
-              background:
-                "linear-gradient(110deg, transparent 10%, rgba(0, 160, 180, 0.35) 60%, rgba(0, 229, 242, 0.45) 100%)",
-            }}
-          />
-          <div className="absolute right-[10%] top-[12%] h-72 w-72 rounded-full bg-[#00bcd4]/15 blur-3xl" />
-        </div>
-
-        <div className="relative mx-auto max-w-7xl px-6 pb-8 pt-24 sm:px-10 lg:px-12 lg:pb-10 lg:pt-28">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-            <div>
-              <h1 className="whitespace-pre-line text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
-                {c.titlePrefix}
-                <span className="text-[#eab308]">{c.titleHighlight}</span>
-              </h1>
-              <div className="mt-5 h-[3px] w-14 rounded-full bg-[#00d2df]" aria-hidden="true" />
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-200 sm:text-xl">
-                {c.subtitle}
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/assessment"
-                  className="inline-flex items-center gap-2.5 rounded-lg bg-[#00c8d7] px-6 py-3.5 text-sm font-bold text-[#090e17] shadow-[0_6px_24px_rgba(0,200,215,0.28)] transition hover:bg-[#1ee2f0]"
-                >
-                  {c.primary}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <a
-                  href="#starting-points"
-                  className="inline-flex items-center gap-2.5 rounded-lg border border-white/55 bg-white/[0.03] px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"
-                >
-                  {c.secondary}
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              </div>
-            </div>
-
-            <div className="relative mx-auto flex w-full max-w-[380px] items-center justify-center lg:max-w-[430px]">
-              <GeometricButterfly className="h-auto w-full drop-shadow-[0_14px_32px_rgba(0,200,215,0.22)]" />
-            </div>
-          </div>
-
-          {/* Trust bar with flanking gold lines */}
-          <div className="mt-10 flex items-center gap-5 pt-2">
-            <div className="hidden h-[2px] flex-1 bg-gradient-to-r from-[#eab308]/85 to-[#eab308]/40 sm:block" />
-            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm font-medium text-slate-200">
-              {c.trust.map((item, idx) => (
-                <span key={item} className="inline-flex items-center gap-3">
-                  {idx > 0 && (
-                    <span className="text-slate-400" aria-hidden="true">
-                      •
-                    </span>
-                  )}
-                  <span>{item}</span>
-                </span>
-              ))}
-            </div>
-            <div className="hidden h-[2px] flex-1 bg-gradient-to-l from-[#eab308]/85 to-[#eab308]/40 sm:block" />
-          </div>
-        </div>
-      </section>
+      <HomeHero />
 
       {/* Three Primary Lane Cards */}
       <section className="mx-auto max-w-7xl px-6 py-8 sm:px-10 lg:px-12">

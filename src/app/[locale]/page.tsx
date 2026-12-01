@@ -527,7 +527,7 @@ export default async function Home({ params }: Props) {
             <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
               <div className="bg-slate-950 p-7 text-white sm:p-10 lg:p-12">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">{c.storyEyebrow}</p>
-                <h2 className="mt-4 text-2xl font-extrabold leading-tight sm:text-3xl">{c.storyTitle}</h2>
+                <h2 className="mt-4 text-2xl font-extrabold leading-tight text-white sm:text-3xl">{c.storyTitle}</h2>
                 <p className="mt-5 text-sm leading-7 text-slate-300">{c.storySituation}</p>
                 <Link href="/contact" className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-300">
                   {c.storyCta}<ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -599,7 +599,7 @@ export default async function Home({ params }: Props) {
 
       {/* Final CTA */}
       <section className="bg-slate-950 px-6 py-16 text-center text-white sm:px-10 sm:py-20 lg:px-12">
-        <h2 className="mx-auto max-w-3xl text-2xl font-extrabold tracking-tight sm:text-3xl">
+        <h2 className="mx-auto max-w-3xl text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
           {c.finalTitle}
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-slate-300">

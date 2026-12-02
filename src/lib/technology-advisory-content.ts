@@ -69,7 +69,7 @@ export type TechnologyAdvisoryCopy = {
 const en: TechnologyAdvisoryCopy = {
   hero: {
     eyebrow: "Technology advisory & solution sourcing",
-    title: "Turn a technology decision into a business advantage.",
+    title: "Choose technology with confidence.",
     body: "ROALLA helps leaders cut through vendor noise, expose the real tradeoffs, and move from business case to implementation with confidence.",
     proof: "Needs-led advice · 400+ supplier network · Delivery support",
     lensTitle: "Before you buy, know",
@@ -242,7 +242,7 @@ const fr: TechnologyAdvisoryCopy = {
   ...en,
   hero: {
     eyebrow: "Conseil technologique et recherche de solutions",
-    title: "Transformez une décision technologique en avantage d’affaires.",
+    title: "Choisir la technologie en confiance.",
     body: "ROALLA aide les dirigeants à dépasser le bruit des fournisseurs, voir les vrais compromis et passer de l’analyse de rentabilité à la mise en œuvre avec confiance.",
     proof: "Conseil fondé sur les besoins · Réseau de 400+ fournisseurs · Soutien à la livraison",
     lensTitle: "Avant d’acheter, sachez",

@@ -104,7 +104,7 @@ test.describe("Header", () => {
     await page.goto("/en/services/technology-advisory");
     await expect(
       page.getByRole("heading", {
-        name: "Turn a technology decision into a business advantage.",
+        name: "Choose technology with confidence.",
         level: 1,
       }),
     ).toBeVisible();

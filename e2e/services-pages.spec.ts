@@ -21,7 +21,7 @@ test.describe("Service pages", () => {
     await page.goto("/en/services/technology-advisory");
     await expect(
       page.getByRole("heading", {
-        name: "Turn a technology decision into a business advantage.",
+        name: "Choose technology with confidence.",
         level: 1,
       }),
     ).toBeVisible();
@@ -90,7 +90,7 @@ test.describe("Service pages", () => {
     await expect(
       page.getByRole("heading", { name: /Tell us what needs to change/i, level: 1 }),
     ).toBeVisible();
-    await expect(page.getByRole("button", { name: /Be easier to find and win more customers/i })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Attract more customers/i })).toBeVisible();
   });
 
   test("new service architecture routes are bilingual and reachable", async ({

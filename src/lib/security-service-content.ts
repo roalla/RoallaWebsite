@@ -3,7 +3,7 @@ import type { ServiceLandingCopy } from "@/lib/service-landing-types";
 export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
   en: {
     eyebrow: "Secure",
-    title: "Reduce risk, strengthen security, and support compliance.",
+    title: "Reduce security and compliance risk.",
     description:
       "ROALLA helps leaders understand material security gaps, prioritize remediation, clarify control ownership, and evaluate qualified security and managed-service options around the organization’s real obligations and risk tolerance.",
     outcome:
@@ -93,13 +93,13 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
       { label: "Explore the security outcome", href: "/solutions/security" },
       { label: "Review security providers and disclosures", href: "/partners" },
     ],
-    metadataTitle: "Cybersecurity & Compliance Services | ROALLA",
+    metadataTitle: "Reduce Security and Compliance Risk | ROALLA",
     metadataDescription:
       "Security gap reviews, prioritized remediation, SOC 2 readiness, managed-security sourcing, and continuity planning for Canadian organizations.",
   },
   fr: {
     eyebrow: "Sécuriser",
-    title: "Réduire le risque, renforcer la sécurité et soutenir la conformité.",
+    title: "Réduire les risques de sécurité et de conformité.",
     description:
       "ROALLA aide les dirigeants à comprendre les écarts de sécurité importants, prioriser la remédiation, clarifier la responsabilité des contrôles et évaluer des options qualifiées de sécurité et de services gérés selon les obligations et la tolérance au risque de l’organisation.",
     outcome:
@@ -173,7 +173,7 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
       { label: "Explorer le résultat sécurité", href: "/solutions/security" },
       { label: "Voir les fournisseurs et divulgations", href: "/partners" },
     ],
-    metadataTitle: "Cybersécurité et services de conformité | ROALLA",
+    metadataTitle: "Réduire les risques de sécurité et de conformité | ROALLA",
     metadataDescription: "Revues des écarts, remédiation priorisée, préparation SOC 2, recherche de sécurité gérée et continuité pour les organisations canadiennes.",
   },
 };

@@ -34,8 +34,12 @@ export default function HomeHeroContent({ ctaOverrides }: HomeHeroContentProps =
           {ctaOverrides?.eyebrow ?? tCommon('companyName')}
         </p>
         <h1 className="font-serif text-[2rem] font-extrabold leading-[1.06] tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl xl:text-[3.5rem]">
-          <span className="block">{ctaOverrides?.titleLine ?? t('titleLine')}</span>
-          <span className="hero-soar mt-1 block text-brand-gold">{ctaOverrides?.titleHighlight ?? t('titleHighlight')}</span>
+          <span className="hero-title-line block origin-left">
+            {ctaOverrides?.titleLine ?? t('titleLine')}
+          </span>
+          <span className="hero-soar mt-1 block origin-left text-brand-gold">
+            {ctaOverrides?.titleHighlight ?? t('titleHighlight')}
+          </span>
         </h1>
 
         <div

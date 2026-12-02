@@ -33,7 +33,7 @@ type NeedGroupId =
 type L10n = { en: string; fr: string };
 
 const needGroupLabels: Record<NeedGroupId, L10n> = {
-  "growth-visibility": { en: "Be easier to find", fr: "Être plus facile à trouver" },
+  "growth-visibility": { en: "Attract more customers", fr: "Attirer plus de clients" },
   "experience-products": {
     en: "Improve an experience or launch something new",
     fr: "Améliorer une expérience ou lancer du nouveau",

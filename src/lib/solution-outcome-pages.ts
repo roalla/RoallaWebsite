@@ -184,8 +184,8 @@ export const outcomeGroups: Record<
   en: [
     {
       id: "growth-visibility",
-      title: "Be easier to find—and win more customers",
-      description: "Strengthen visibility, trust, accessibility, and conversion across search, AI, and customer journeys.",
+      title: "Attract more customers",
+      description: "Help the right people find you, understand your offer, and take the next step across search, AI, and customer journeys.",
       pathwayIds: ["visibility"],
     },
     {
@@ -196,15 +196,15 @@ export const outcomeGroups: Record<
     },
     {
       id: "automation-ai",
-      title: "Reduce repetitive work and errors—with people in control",
-      description: "Remove repeated entry, slow handoffs, and routine tasks while keeping clear ownership, review, and escalation.",
+      title: "Stabilize and run operations",
+      description: "Reduce repetitive work and fragile handoffs, and protect continuity when people leave or knowledge is undocumented—while keeping clear ownership and control.",
       pathwayIds: ["automation-ai", "iot"],
     },
     {
       id: "security-compliance",
-      title: "Make operations safer, more reliable, and easier to prove",
+      title: "Reduce security and compliance risk",
       description:
-        "Identify the most important risks, protect essential work, improve reliability, and provide the evidence customers, insurers, or leaders need.",
+        "Strengthen protection, continuity, and readiness for the obligations you face—and provide the evidence customers, insurers, or leaders need.",
       pathwayIds: ["security", "cloud-infrastructure", "network"],
     },
     {
@@ -217,8 +217,8 @@ export const outcomeGroups: Record<
   fr: [
     {
       id: "growth-visibility",
-      title: "Être plus facile à trouver—et gagner plus de clients",
-      description: "Renforcer la visibilité, la confiance, l’accessibilité et la conversion dans la recherche, l’IA et les parcours clients.",
+      title: "Attirer plus de clients",
+      description: "Aidez les bonnes personnes à vous trouver, à comprendre votre offre et à passer à l’action dans la recherche, l’IA et les parcours clients.",
       pathwayIds: ["visibility"],
     },
     {
@@ -229,15 +229,15 @@ export const outcomeGroups: Record<
     },
     {
       id: "automation-ai",
-      title: "Réduire le travail répétitif et les erreurs—avec contrôle humain",
-      description: "Éliminer les saisies répétées, les transferts lents et les tâches routinières tout en conservant une responsabilité, une révision et une escalade claires.",
+      title: "Stabiliser et faire tourner les opérations",
+      description: "Réduisez le travail répétitif et les transferts fragiles, et protégez la continuité lorsque des personnes partent ou que le savoir n’est pas documenté—avec une responsabilité et un contrôle clairs.",
       pathwayIds: ["automation-ai", "iot"],
     },
     {
       id: "security-compliance",
-      title: "Rendre les opérations plus sûres, plus fiables et plus faciles à prouver",
+      title: "Réduire les risques de sécurité et de conformité",
       description:
-        "Repérer les risques les plus importants, protéger le travail essentiel, améliorer la fiabilité et fournir les preuves dont les clients, assureurs ou dirigeants ont besoin.",
+        "Renforcez la protection, la continuité et votre préparation aux obligations applicables—et fournissez les preuves dont les clients, assureurs ou dirigeants ont besoin.",
       pathwayIds: ["security", "cloud-infrastructure", "network"],
     },
     {

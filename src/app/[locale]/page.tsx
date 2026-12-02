@@ -473,11 +473,7 @@ export default async function Home({ params }: Props) {
       {/* Hero bottom trust strip */}
       <div className="border-t border-white/10 bg-slate-950 text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-4 px-6 py-4 sm:gap-6 sm:px-10 lg:px-12">
-          <span
-            className="block h-0.5 min-w-[2rem] flex-1 rounded-full bg-amber-400"
-            style={{ backgroundColor: "#eab308", height: "2px" }}
-            aria-hidden="true"
-          />
+          <span className="home-trust-line" aria-hidden="true" />
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm font-medium text-slate-100 sm:shrink-0">
             {c.trust.map((item, idx) => (
               <span key={item} className="inline-flex items-center gap-3">
@@ -490,11 +486,7 @@ export default async function Home({ params }: Props) {
               </span>
             ))}
           </div>
-          <span
-            className="block h-0.5 min-w-[2rem] flex-1 rounded-full bg-amber-400"
-            style={{ backgroundColor: "#eab308", height: "2px" }}
-            aria-hidden="true"
-          />
+          <span className="home-trust-line home-trust-line-reverse" aria-hidden="true" />
         </div>
       </div>
 
@@ -569,12 +561,41 @@ export default async function Home({ params }: Props) {
 
       {/* How ROALLA helps */}
       <section className="mx-auto max-w-7xl px-6 py-14 sm:px-10 sm:py-20 lg:px-12">
+        <style>{`
+          @keyframes homeStepPulse {
+            0%, 34%, 100% {
+              transform: translateY(0) scale(1);
+              border-color: rgb(226 232 240);
+              box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+            }
+            10%, 24% {
+              transform: translateY(-10px) scale(1.02);
+              border-color: rgba(0, 188, 212, 0.7);
+              box-shadow: 0 18px 38px rgba(0, 188, 212, 0.18);
+            }
+          }
+          .home-step-tile {
+            animation: homeStepPulse 6s ease-in-out infinite;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .home-step-tile { animation: none; }
+          }
+        `}</style>
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-700">{c.processEyebrow}</p>
         <h2 className="mt-3 max-w-3xl text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">{c.processTitle}</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {c.steps.map((step) => (
-            <article key={step.num} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_20px_rgba(15,23,42,0.04)] sm:p-7">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#ffd700] text-sm font-extrabold text-slate-950">{step.num}</span>
+          {c.steps.map((step, index) => (
+            <article
+              key={step.num}
+              style={{ animationDelay: `${index * 2}s` }}
+              className="home-step-tile rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_20px_rgba(15,23,42,0.04)] sm:p-7"
+            >
+              <span
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-sm font-extrabold shadow-sm"
+                style={{ backgroundColor: "#090e17", color: "#eab308" }}
+              >
+                {step.num}
+              </span>
               <h3 className="mt-5 text-lg font-bold text-slate-950">{step.title}</h3>
               <p className="mt-3 text-sm leading-6 text-slate-600">{step.body}</p>
             </article>

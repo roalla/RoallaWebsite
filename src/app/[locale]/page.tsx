@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import HomeHero from "@/components/home/HomeHero";
+import TrackedOutcomeLink from "@/components/home/TrackedOutcomeLink";
 import JsonLd from "@/components/JsonLd";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { homeServiceCatalogJsonLd, webPageJsonLd } from "@/lib/structured-data";
@@ -448,7 +449,15 @@ export default async function Home({ params }: Props) {
       <HomeHero
         ctaOverrides={{
           primaryLabel: c.primary,
-          primaryHref: "/contact",
+          primaryHref: {
+            pathname: "/contact",
+            query: {
+              intent: "unsure",
+              quick: "outcome",
+              from_page: "/",
+              conversion_source: "home_hero_outcome",
+            },
+          },
           secondaryLabel: c.secondary,
           secondaryHref: "#customer-example",
           eyebrow: c.heroEyebrow,
@@ -501,9 +510,12 @@ export default async function Home({ params }: Props) {
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {c.lanes.map((lane) => (
-            <Link
+            <TrackedOutcomeLink
               key={lane.line1}
               href={lane.href}
+              analyticsLocation="home_outcome_lanes"
+              locale={language}
+              outcome={lane.icon}
               className="group flex min-h-full flex-col rounded-xl border border-slate-200/90 bg-white p-5 shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition hover:-translate-y-0.5 hover:border-[#00bcd4]/70 hover:shadow-[0_10px_28px_rgba(15,23,42,0.09)] sm:p-6"
             >
               <div className="flex items-center justify-between gap-3">
@@ -515,7 +527,7 @@ export default async function Home({ params }: Props) {
                 <span className="block">{lane.line2}</span>
               </h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">{lane.body}</p>
-            </Link>
+            </TrackedOutcomeLink>
           ))}
         </div>
       </section>
@@ -529,7 +541,7 @@ export default async function Home({ params }: Props) {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">{c.storyEyebrow}</p>
                 <h2 className="mt-4 text-2xl font-extrabold leading-tight text-white sm:text-3xl">{c.storyTitle}</h2>
                 <p className="mt-5 text-sm leading-7 text-slate-300">{c.storySituation}</p>
-                <Link href="/contact" className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-300">
+                <Link href={{ pathname: "/contact", query: { intent: "unsure", quick: "outcome", from_page: "/", conversion_source: "home_example_outcome" } }} className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-300">
                   {c.storyCta}<ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -606,7 +618,7 @@ export default async function Home({ params }: Props) {
           {c.finalBody}
         </p>
         <Link
-          href="/contact"
+          href={{ pathname: "/contact", query: { intent: "unsure", quick: "outcome", from_page: "/", conversion_source: "home_closing_outcome" } }}
           className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-cyan-300"
         >
           {c.finalCta}

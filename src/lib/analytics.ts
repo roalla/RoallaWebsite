@@ -49,6 +49,7 @@ export type AnalyticsEventName =
   | "service_framework_click"
   | "service_action_tile_click"
   | "service_trends_2027_click"
+  | "consultation_request_started"
   | "consultation_request_submitted"
   | "conversion_review_entry_click"
   | "conversion_review_cta_click"

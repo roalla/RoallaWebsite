@@ -1,13 +1,13 @@
 'use client'
 
-import React from 'react'
+import React, { type ComponentProps } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 
 export type HomeHeroCtaOverrides = {
   primaryLabel: string
-  primaryHref: '/assessment' | '/contact'
+  primaryHref: ComponentProps<typeof Link>['href']
   secondaryLabel: string
   secondaryHref: string
   eyebrow?: string
@@ -16,7 +16,7 @@ export type HomeHeroCtaOverrides = {
   subtitle?: string
   proofLine?: string
   tertiaryLabel?: string
-  tertiaryHref?: '/assessment' | '/contact'
+  tertiaryHref?: ComponentProps<typeof Link>['href']
 }
 
 type HomeHeroContentProps = {

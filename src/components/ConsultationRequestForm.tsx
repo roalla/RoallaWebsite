@@ -389,6 +389,7 @@ export default function ConsultationRequestForm({
   const locale = useLocale();
   const reviewCopy = conversionReview ? conversionReviewCopy[locale === "fr" ? "fr" : "en"] : null;
   const reviewStarted = useRef(false);
+  const inquiryStarted = useRef(false);
   const reviewAnalytics = conversionReview ? { offer: CONVERSION_OFFER, locale, ...conversionReview } : null;
   const trackReviewStart = () => {
     if (!reviewAnalytics || reviewStarted.current) return;
@@ -460,6 +461,26 @@ export default function ConsultationRequestForm({
     currentSiteUrl: initialWebsiteUrl ?? "",
     ...skippedStep2Defaults,
   });
+
+  const trackInquiryStart = () => {
+    if (inquiryStarted.current) return;
+    inquiryStarted.current = true;
+    trackAnalyticsEvent("consultation_request_started", {
+      locale,
+      journey: quickMode
+        ? "outcome_only"
+        : digitalLightMode
+          ? "digital_light"
+          : visibilityReview
+            ? "visibility_review"
+            : conversionReview
+              ? "conversion_review"
+              : "guided",
+      source: sourcePage || initialSourcePage || "contact",
+      outcome: initialOutcome ?? undefined,
+      intent: initialIntent ?? undefined,
+    });
+  };
 
   const isConversionReview = Boolean(conversionReview);
   useEffect(() => {
@@ -777,6 +798,10 @@ export default function ConsultationRequestForm({
           : sourcePage || initialSourcePage || undefined,
         outcome: initialOutcome ?? undefined,
         monitoring_interest: visibilityReview ? monitoringInterest : undefined,
+        ...(!reviewAnalytics ? {
+          locale,
+          journey: quickMode ? "outcome_only" : digitalLightMode ? "digital_light" : "guided",
+        } : {}),
         ...reviewAnalytics,
       });
       if (visibilityReview) {
@@ -903,7 +928,16 @@ export default function ConsultationRequestForm({
         )}
       </div>
 
-      <form noValidate onChange={trackReviewStart} onSubmit={handleSubmit} className="p-6 lg:p-8">
+      <form
+        noValidate
+        onFocusCapture={trackInquiryStart}
+        onChange={() => {
+          trackReviewStart();
+          trackInquiryStart();
+        }}
+        onSubmit={handleSubmit}
+        className="p-6 lg:p-8"
+      >
         <input
           type="text"
           name="website"

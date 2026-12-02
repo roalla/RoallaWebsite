@@ -3,48 +3,91 @@ import { test, expect } from '@playwright/test'
 test.describe('Homepage funnel', () => {
   test('hero starts with the desired outcome and primary CTAs', async ({ page }) => {
     await page.goto('/en')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/What would you like to improve/i)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/You bring the outcome/i)
-    await expect(page.getByRole('link', { name: /Describe the outcome you need/i }).first()).toBeVisible()
-    await expect(page.getByRole('link', { name: /See the results we help create/i }).first()).toHaveAttribute('href', '#choose-your-situation')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/Turn a business challenge/i)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/into a working solution/i)
+    await expect(page.getByRole('link', { name: /Tell us what needs to improve/i }).first()).toHaveAttribute('href', /quick=outcome/)
+    await expect(page.getByRole('link', { name: /See a customer example/i }).first()).toHaveAttribute('href', '#customer-example')
   })
 
-  test('customer situations and proof appear before the ecosystem', async ({ page }) => {
+  test('business outcomes appear before the customer example', async ({ page }) => {
     await page.goto('/en')
-    const situations = page.locator('#choose-your-situation')
-    const ourWork = page.locator('#our-work')
-    const ecosystem = page.getByRole('link', { name: 'Explore the ecosystem' })
-    const situationsBox = await situations.boundingBox()
-    const workBox = await ourWork.boundingBox()
-    const ecosystemBox = await ecosystem.boundingBox()
-    expect(situationsBox).not.toBeNull()
-    expect(workBox).not.toBeNull()
-    expect(ecosystemBox).not.toBeNull()
-    expect(situationsBox!.y).toBeLessThan(ecosystemBox!.y)
-    expect(workBox!.y).toBeLessThan(ecosystemBox!.y)
+    const outcomesBox = await page.locator('#lanes').boundingBox()
+    const exampleBox = await page.locator('#customer-example').boundingBox()
+    expect(outcomesBox).not.toBeNull()
+    expect(exampleBox).not.toBeNull()
+    expect(outcomesBox!.y).toBeLessThan(exampleBox!.y)
   })
 
   test('business outcomes and visibility positioning are present in English', async ({ page }) => {
     await page.goto('/en')
 
-    await expect(page.getByRole('heading', { name: 'I need more qualified customers' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'I want customers or employees to have an easier experience' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'I need to reduce repetitive work and errors' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'I need safer, more reliable operations' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'I need to make a technology decision with confidence' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'I need clearer priorities and an execution plan' })).toBeVisible()
-    await expect(page.locator('#choose-your-situation').getByRole('heading', { level: 3 })).toHaveCount(6)
+    await expect(page.getByRole('heading', { name: 'Attract more customers' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Stabilize and run operations' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Choose technology with confidence' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Reduce security and compliance risk' })).toBeVisible()
+    await expect(page.locator('#lanes').getByRole('heading', { level: 3 })).toHaveCount(4)
   })
 
   test('new homepage positioning has French parity', async ({ page }) => {
     await page.goto('/fr')
 
-    await expect(page.getByRole('heading', { name: 'J’ai besoin de plus de clients qualifiés' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Je veux simplifier l’expérience des clients ou des employés' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Je dois réduire le travail répétitif et les erreurs' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'J’ai besoin d’opérations plus sûres et plus fiables' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Je dois prendre une décision technologique avec confiance' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'J’ai besoin de priorités claires et d’un plan d’exécution' })).toBeVisible()
-    await expect(page.locator('#choose-your-situation').getByRole('heading', { level: 3 })).toHaveCount(6)
+    await expect(page.getByRole('heading', { name: 'Attirer plus de clients' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Stabiliser et faire tourner les opérations' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Choisir la technologie en confiance' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Réduire les risques de sécurité et conformité' })).toBeVisible()
+    await expect(page.locator('#lanes').getByRole('heading', { level: 3 })).toHaveCount(4)
+  })
+
+  test('outcome choices and the outcome-only inquiry emit measurable journey events', async ({ page }) => {
+    const events: { name: string; parameters: Record<string, string> }[] = []
+    await page.exposeFunction('captureOutcomeEvent', (name, parameters) => events.push({ name, parameters }))
+    await page.addInitScript(() => {
+      const analyticsWindow = window as typeof window & {
+        gtag?: (command: string, name: string, parameters: Record<string, string>) => void
+        captureOutcomeEvent: (name: string, parameters: Record<string, string>) => void
+      }
+      Object.defineProperty(analyticsWindow, 'gtag', {
+        configurable: true,
+        get: () => (command: string, name: string, parameters: Record<string, string>) => {
+          if (command === 'event') analyticsWindow.captureOutcomeEvent(name, parameters)
+        },
+        set: () => undefined,
+      })
+    })
+
+    await page.goto('/en')
+    await page
+      .locator('#lanes')
+      .getByRole('link')
+      .filter({ has: page.getByRole('heading', { name: 'Attract more customers' }) })
+      .click()
+    await expect(page).toHaveURL(/\/en\/solutions\/need\/growth-visibility$/)
+    await expect.poll(() => events).toContainEqual({
+      name: 'outcome_selection',
+      parameters: { location: 'home_outcome_lanes', outcome: 'customers', locale: 'en' },
+    })
+
+    await page.goto('/en')
+    await page.getByRole('link', { name: 'Tell us what needs to improve' }).first().click()
+    await expect(page).toHaveURL(/quick=outcome/)
+
+    await page.route('**/api/consultation-request', (route) => route.fulfill({ json: { success: true } }))
+    await page.locator('#field-goal').fill('We need fewer manual handoffs and a clearer customer response.')
+    await page.locator('#field-name').fill('Outcome Visitor')
+    await page.locator('#field-email').fill('outcome@example.com')
+    await page.locator('#field-timeline').selectOption('exploring')
+    await page.getByRole('button', { name: 'Send my request' }).click()
+
+    await expect.poll(() => events.some(({ name, parameters }) =>
+      name === 'consultation_request_started' &&
+      parameters.locale === 'en' &&
+      parameters.journey === 'outcome_only'
+    )).toBe(true)
+    await expect.poll(() => events.some(({ name, parameters }) =>
+      name === 'consultation_request_submitted' &&
+      parameters.intent === 'unsure' &&
+      parameters.locale === 'en' &&
+      parameters.journey === 'outcome_only'
+    )).toBe(true)
   })
 })

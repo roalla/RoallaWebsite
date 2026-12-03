@@ -32,7 +32,7 @@ export default async function DigitalEventsPage() {
   const servicesJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    serviceType: 'Digital Event Pages and Event Apps',
+    serviceType: tEvents('serviceType'),
     provider: {
       '@type': 'Organization',
       name: 'ROALLA Business Enablement Group',
@@ -43,11 +43,11 @@ export default async function DigitalEventsPage() {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: tEvents('title'),
-      itemListElement: [0, 1, 2, 3].map((i) => ({
+      itemListElement: ([0, 1, 2] as const).map((i) => ({
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: tEvents(`topic${i}Title` as 'topic0Title'),
+          name: tEvents(`topic${i}Title`),
         },
       })),
     },

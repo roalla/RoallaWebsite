@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import TechnologyDecisionBrief from "@/components/tools/TechnologyDecisionBrief";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getTechnologyAdvisoryCopy } from "@/lib/technology-advisory-content";
 import { getTranslations } from "next-intl/server";
 
 type Props = {
@@ -11,6 +12,7 @@ type Props = {
     portfolio?: string;
     need?: string;
     audience?: string;
+    selected_problem?: string;
   }>;
 };
 
@@ -57,6 +59,11 @@ export default async function Page({ params, searchParams }: Props) {
   const query = await searchParams;
   const fr = locale === "fr";
   let evaluationCriteria: string[] = [];
+  let advisoryContext: string | undefined;
+  if (query.from === "technology-advisory") {
+    const { advisorNeeds, categories } = getTechnologyAdvisoryCopy(locale).journeys;
+    advisoryContext = [...advisorNeeds, ...categories].find((item) => item.id === query.selected_problem)?.label;
+  }
 
   if (query.from === "partners-evaluation" && query.criteria) {
     const t = await getTranslations({ locale, namespace: "partnersPlatforms" });
@@ -97,7 +104,7 @@ export default async function Page({ params, searchParams }: Props) {
           </p>
         </header>
         <div className="mx-auto mt-10 max-w-6xl">
-          <TechnologyDecisionBrief locale={locale} evaluationCriteria={evaluationCriteria} />
+          <TechnologyDecisionBrief locale={locale} evaluationCriteria={evaluationCriteria} advisoryContext={advisoryContext} />
         </div>
       </div>
     </div>

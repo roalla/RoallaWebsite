@@ -148,6 +148,7 @@ function headerStartsOverDark(pathname: string): boolean {
     pathname === "/about" ||
     pathname === "/partners" ||
     pathname.startsWith("/partners/") ||
+    pathname === "/services/customer-conversion-systems" ||
     campaignReviewIds.some((id) => pathname === `/${id}`)
   );
 }
@@ -677,7 +678,6 @@ const Header = ({
         { nameKey: "digitalAutomation" as const, href: "/services/automation" as const },
         { nameKey: "businessEnablement" as const, href: "/services/business-advisory" as const },
         { nameKey: "teamWorkshops" as const, href: "/programs/workshops" as const },
-        { nameKey: "focusCircle" as const, href: "/programs/workshops/focus-circle" as const },
         { nameKey: "helpManagedOptimization" as const, href: "/services/managed-optimization" as const },
       ],
     },

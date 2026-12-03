@@ -8,11 +8,15 @@ import {
   Gauge,
   GitBranch,
   Globe2,
+  Inbox,
+  LineChart,
   MessageSquareText,
   Network,
+  Send,
   ShieldCheck,
   Sparkles,
   UserCheck,
+  Users,
 } from 'lucide-react'
 import { useLocale } from 'next-intl'
 import { useInViewOnce } from '@/hooks/useInViewOnce'
@@ -49,6 +53,67 @@ function StatusBar({ eyebrow, status }: { eyebrow: string; status: string }) {
       <span className={styles.eyebrow}>{eyebrow}</span>
       <span className={styles.liveStatus}><span className={styles.liveDot} aria-hidden />{status}</span>
     </div>
+  )
+}
+
+export function ConversionFollowUpMotion({ locale }: { locale?: string }) {
+  const intlLocale = useLocale()
+  const fr = (locale ?? intlLocale) === 'fr'
+  const steps = fr
+    ? [
+        { title: 'Sources de contacts', detail: 'Formulaires, appels, événements, listes', icon: Inbox },
+        { title: 'CRM simple', detail: 'Statut, notes et prochaines étapes', icon: Database },
+        { title: 'Suivi de campagne', detail: 'Messages utiles au bon moment', icon: Send },
+        { title: 'Mesurer', detail: 'Réponses, rencontres, pipeline', icon: LineChart },
+        { title: 'Conversation humaine', detail: 'Jugement et décision d’achat', icon: Users },
+      ]
+    : [
+        { title: 'Contact sources', detail: 'Forms, calls, events, lists', icon: Inbox },
+        { title: 'Simple CRM', detail: 'Status, notes, and next steps', icon: Database },
+        { title: 'Campaign follow-up', detail: 'Helpful messages at the right time', icon: Send },
+        { title: 'Measure', detail: 'Response, meetings, pipeline', icon: LineChart },
+        { title: 'Human conversation', detail: 'Judgment and buying decisions', icon: Users },
+      ]
+
+  return (
+    <MotionShell
+      tone="light"
+      label={fr ? 'Flux animé du suivi de conversion' : 'Animated customer conversion follow-up flow'}
+      className={styles.conversionShell}
+    >
+      <StatusBar
+        eyebrow={fr ? 'Suivi de conversion' : 'Conversion follow-up'}
+        status={fr ? 'Connecté' : 'Connected'}
+      />
+      <div className={styles.agentCanvas}>
+        <div className={styles.agentRail} aria-hidden>
+          <span />
+        </div>
+        <ol className={styles.agentSteps}>
+          {steps.map(({ title, detail, icon: Icon }, index) => (
+            <li
+              className={`${styles.agentStep} ${styles.conversionStep}`}
+              style={{ '--step': index } as React.CSSProperties}
+              key={title}
+            >
+              <span className={styles.agentIcon}>
+                <Icon aria-hidden />
+              </span>
+              <span className={styles.agentCopy}>
+                <strong>{title}</strong>
+                <small>{detail}</small>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <figcaption className={styles.caption}>
+        <GitBranch aria-hidden />
+        {fr
+          ? 'Exemple illustratif : relier les sources, le suivi et la conversation humaine.'
+          : 'Illustrative flow: connect sources, follow-up, and human conversation.'}
+      </figcaption>
+    </MotionShell>
   )
 }
 

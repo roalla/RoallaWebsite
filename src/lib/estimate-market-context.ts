@@ -10,7 +10,7 @@ import {
   isEstimateRegionId,
 } from '@/lib/estimate-regions'
 
-export type EstimateToolKind = 'website' | 'visibility' | 'email' | 'workshop' | 'pci-dss'
+export type EstimateToolKind = 'website' | 'visibility' | 'email' | 'workshop' | 'pci-dss' | 'conversion-review'
 
 export type EstimateMarketId = IndustryHubId | 'other'
 
@@ -72,6 +72,10 @@ function toolAngle(locale: string, tool: EstimateToolKind, marketId: IndustryHub
       return fr
         ? `Pour ${getEstimateMarketLabel(locale, marketId)}, le site doit rendre l’offre et le prochain pas évidents pour ce type de client.`
         : `For ${getEstimateMarketLabel(locale, marketId)}, the site should make the offer and next step obvious for this type of buyer.`
+    case 'conversion-review':
+      return fr
+        ? `Pour ${getEstimateMarketLabel(locale, marketId)}, comparez les sources de demandes, les délais de réponse et les passages de relais.`
+        : `For ${getEstimateMarketLabel(locale, marketId)}, compare inquiry sources, response times, and handoffs.`
     case 'visibility':
       return fr
         ? `Pour ${getEstimateMarketLabel(locale, marketId)}, alignez la présence publique sur les endroits où ces clients cherchent réellement.`

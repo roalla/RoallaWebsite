@@ -1,27 +1,31 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import {
   ArrowRight,
   Bot,
   Check,
-  Headphones,
   MessagesSquare,
   Network,
   PhoneCall,
-  ShieldCheck,
-  Sparkles,
   UsersRound,
 } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import ConsultationRequestForm from '@/components/ConsultationRequestForm'
-import CommunicationsValueBrief from '@/components/tools/CommunicationsValueBrief'
 import Reveal from '@/components/motion/Reveal'
 import UnifiedCommunicationsLogoStrip from '@/components/UnifiedCommunicationsLogoStrip'
 import { trackAnalyticsEvent } from '@/lib/analytics'
+import type { CommunicationsSituation } from '@/lib/communications-value-brief'
 
 type ChallengeId = 'missed' | 'fragmented' | 'legacy' | 'capacity' | 'ai'
+
+const briefSituation: Record<ChallengeId, CommunicationsSituation> = {
+  missed: 'current-cloud-unsure',
+  fragmented: 'fragmented',
+  legacy: 'pots-legacy',
+  capacity: 'current-cloud-unsure',
+  ai: 'current-cloud-unsure',
+}
 
 const challengeIcons = {
   missed: PhoneCall,
@@ -38,7 +42,7 @@ const copy = {
     title: 'Turn every conversation into connected, accountable work.',
     lead: 'ROALLA helps organizations design and source cloud calling, collaboration, contact-centre and AI Employee capabilities around the customer and employee experience—not a vendor catalogue.',
     primary: 'Choose your business challenge',
-    secondary: 'Discuss the opportunity',
+    secondary: 'Talk through this challenge',
     heroImageAlt: 'Contact-centre professional supporting customers in a modern communications environment',
     heroVisualTitle: 'Never miss an opportunity to connect.',
     capabilityChips: ['Voice & collaboration', 'Customer experience', 'AI-powered service'],
@@ -83,36 +87,13 @@ const copy = {
     recommendation: 'Recommended starting point',
     recommendationCta: 'Bring this challenge to ROALLA',
     briefCta: 'Build the free communications value brief',
-    architectureEyebrow: 'One communication operating model',
-    architectureTitle: 'Design the experience across people, platforms and AI.',
-    architectureLead: 'The technology works only when routing, context, accountability and resilience work together.',
-    architecture: [
-      ['Connect', 'Business calling, meetings and team collaboration across locations and devices.'],
-      ['Serve', 'Omnichannel queues, workforce practices, quality, analytics and CRM context.'],
-      ['Assist', 'AI Employees that answer, qualify, book and follow up within approved boundaries.'],
-      ['Govern', 'Identity, consent, recording, retention, resilience, human handoff and measurable ownership.'],
-    ],
-    pathwayEyebrow: 'A decision path—not a platform pitch',
-    pathwayTitle: 'Move from operating evidence to a confident transition.',
-    pathway: [
-      ['Discover', 'Inventory demand, call flows, channels, contracts, integrations, risks and service expectations.'],
-      ['Design', 'Define the target experience, AI boundaries, evaluation criteria and commercial baseline.'],
-      ['Select', 'Compare qualified options on the same scorecard with relationships and compensation disclosed.'],
-      ['Adopt', 'Pilot, port, integrate, train, measure and retire legacy services in controlled stages.'],
-    ],
-    assessmentEyebrow: 'Lead-generation path 1 · self-guided',
-    assessmentTitle: 'Quantify the communications opportunity.',
-    assessmentLead: 'Complete the guided value brief to estimate avoidable cost, service friction and modernization priorities. Download the result or carry it into a conversation.',
-    inquiryEyebrow: 'Lead-generation path 2 · advisor-guided',
-    inquiryTitle: 'Send the challenge while it is still specific.',
-    inquiryLead: 'The selected challenge is attached to this request. ROALLA will respond with a practical next step, not an unsolicited vendor quote.',
     relatedTitle: 'Already exploring one part of the model?',
     techLink: 'Explore Technology Advisory',
     aiLink: 'Explore AI Employee by industry',
     logoStripEyebrow: 'Platforms and partners we can source through',
     logoStripLabel: 'Communications platform partners',
     allianceLine:
-      'When CX or contact-centre delivery needs specialized partners, ROALLA can extend the engagement through the Alliance Network—while you keep ROALLA as your guide.',
+      'Need a contact-centre specialist? ROALLA can coordinate delivery through the Alliance Network.',
     allianceCta: 'See Alliance Network delivery',
   },
   fr: {
@@ -120,7 +101,7 @@ const copy = {
     eyebrow: 'Communications unifiées · Centres de contact · Employés IA',
     title: 'Transformez chaque conversation en travail connecté et responsable.',
     lead: 'ROALLA aide les organisations à concevoir et sourcer la téléphonie infonuagique, la collaboration, le centre de contact et les employés IA autour de l’expérience client et employé—pas d’un catalogue fournisseur.',
-    primary: 'Choisir votre enjeu d’affaires', secondary: 'Discuter de l’occasion',
+    primary: 'Choisir votre enjeu d’affaires', secondary: 'Discuter de cet enjeu',
     heroImageAlt: 'Professionnelle de centre de contact au service des clients dans un environnement de communications moderne',
     heroVisualTitle: 'Ne manquez jamais une occasion de créer un lien.',
     capabilityChips: ['Voix et collaboration', 'Expérience client', 'Service propulsé par l’IA'],
@@ -134,17 +115,11 @@ const copy = {
       ai: { label: 'Nous avons besoin d’un employé IA en première ligne', title: 'Donnez à l’employé IA un rôle défini, des connaissances approuvées et une sortie humaine.', body: 'Définissez ce qu’il peut répondre et faire, les systèmes accessibles et le moment exact où une personne reprend avec le contexte intact.', result: 'Charte du rôle, préparation des connaissances et portée d’un pilote gouverné.' },
     },
     recommendation: 'Point de départ recommandé', recommendationCta: 'Présenter cet enjeu à ROALLA', briefCta: 'Créer la fiche de valeur communications gratuite',
-    architectureEyebrow: 'Un seul modèle opérationnel', architectureTitle: 'Concevez l’expérience entre personnes, plateformes et IA.', architectureLead: 'La technologie fonctionne seulement lorsque l’acheminement, le contexte, la responsabilité et la résilience fonctionnent ensemble.',
-    architecture: [['Connecter', 'Téléphonie d’affaires, réunions et collaboration sur tous les sites et appareils.'], ['Servir', 'Files omnicanales, pratiques de main-d’œuvre, qualité, analytique et contexte CRM.'], ['Assister', 'Employés IA qui répondent, qualifient, réservent et relancent dans des limites approuvées.'], ['Gouverner', 'Identité, consentement, enregistrement, conservation, résilience, relais humain et responsabilités mesurables.']],
-    pathwayEyebrow: 'Un chemin de décision—pas un pitch de plateforme', pathwayTitle: 'Passez des preuves opérationnelles à une transition maîtrisée.',
-    pathway: [['Découvrir', 'Inventorier demande, parcours, canaux, contrats, intégrations, risques et attentes de service.'], ['Concevoir', 'Définir l’expérience cible, les limites IA, les critères et la base commerciale.'], ['Sélectionner', 'Comparer des options qualifiées sur la même grille avec les relations et la rémunération divulguées.'], ['Adopter', 'Piloter, transférer, intégrer, former, mesurer et retirer les services par étapes contrôlées.']],
-    assessmentEyebrow: 'Parcours de génération 1 · autonome', assessmentTitle: 'Chiffrez l’occasion communications.', assessmentLead: 'Remplissez la fiche guidée pour estimer les coûts évitables, les frictions de service et les priorités. Téléchargez le résultat ou apportez-le à une conversation.',
-    inquiryEyebrow: 'Parcours de génération 2 · avec conseiller', inquiryTitle: 'Envoyez l’enjeu pendant qu’il est encore précis.', inquiryLead: 'L’enjeu sélectionné est joint à la demande. ROALLA répondra avec une prochaine étape pratique, pas une soumission fournisseur non sollicitée.',
     relatedTitle: 'Vous explorez déjà une partie du modèle?', techLink: 'Explorer le conseil technologique', aiLink: 'Explorer l’employé IA par industrie',
     logoStripEyebrow: 'Plateformes et partenaires que nous pouvons sourcer',
     logoStripLabel: 'Partenaires de plateformes de communications',
     allianceLine:
-      'Lorsque la livraison CX ou centre de contact exige des partenaires spécialisés, ROALLA peut étendre le mandat via le réseau d’alliances—pendant que vous gardez ROALLA comme guide.',
+      'Besoin d’un spécialiste des centres de contact? ROALLA peut coordonner le mandat avec son réseau d’alliances.',
     allianceCta: 'Voir la livraison du réseau d’alliances',
   },
 } as const
@@ -153,6 +128,7 @@ export default function UnifiedCommunicationsLanding({ locale }: { locale: strin
   const language = locale === 'fr' ? 'fr' : 'en'
   const c = copy[language]
   const [challengeId, setChallengeId] = useState<ChallengeId>('missed')
+  const recommendationRef = useRef<HTMLDivElement>(null)
   const challenge = c.challenges[challengeId]
   const challengeEntries = useMemo(
     () => (Object.entries(c.challenges) as [ChallengeId, (typeof c.challenges)[ChallengeId]][]),
@@ -161,9 +137,25 @@ export default function UnifiedCommunicationsLanding({ locale }: { locale: strin
 
   const chooseChallenge = (id: ChallengeId) => {
     setChallengeId(id)
+    if (window.matchMedia('(max-width: 1023px)').matches) {
+      requestAnimationFrame(() => recommendationRef.current?.scrollIntoView({
+        block: 'start',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      }))
+    }
     trackAnalyticsEvent('technology_category_selected', { category: `unified-comms-${id}` })
   }
 
+  const attribution = {
+    selected_problem: challengeId,
+    campaign: 'unified-communications-contact-centres-ai-employees',
+    conversion_source: 'unified_comms_landing',
+    entry_page: c.metadataPath,
+  }
+  const briefHref = {
+    pathname: '/tools/communications-value-brief' as const,
+    query: { ...attribution, situation: briefSituation[challengeId], ...(challengeId === 'fragmented' || challengeId === 'legacy' ? {} : { scope: 'cc' }) },
+  }
   const contactHref = {
     pathname: '/contact' as const,
     query: {
@@ -172,9 +164,7 @@ export default function UnifiedCommunicationsLanding({ locale }: { locale: strin
       need: 'communications-modernization',
       goal: challenge.label,
       signal: challengeId,
-      campaign: 'unified-communications-contact-centres-ai-employees',
-      conversion_source: 'unified_comms_landing',
-      entry_page: c.metadataPath,
+      ...attribution,
       from_page: c.metadataPath,
     },
   }
@@ -238,11 +228,9 @@ export default function UnifiedCommunicationsLanding({ locale }: { locale: strin
           </Reveal>
         </section>
 
-        <UnifiedCommunicationsLogoStrip eyebrow={c.logoStripEyebrow} listLabel={c.logoStripLabel} />
-
-        <div className="border-b border-slate-200 bg-white py-8">
-          <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-            <p className="max-w-3xl text-sm leading-6 text-slate-600">{c.allianceLine}</p>
+        <UnifiedCommunicationsLogoStrip eyebrow={c.logoStripEyebrow} listLabel={c.logoStripLabel}>
+          <p className="mt-4 text-center text-sm leading-6 text-slate-600">
+            {c.allianceLine}{' '}
             <Link
               href={{ pathname: '/partners/strategic-relationships', hash: 'alliance-network' }}
               className="inline-flex shrink-0 items-center text-sm font-semibold text-primary-dark hover:underline"
@@ -250,8 +238,8 @@ export default function UnifiedCommunicationsLanding({ locale }: { locale: strin
               {c.allianceCta}
               <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
             </Link>
-          </div>
-        </div>
+          </p>
+        </UnifiedCommunicationsLogoStrip>
 
         <section id="challenge-selector" className="scroll-mt-24 border-b border-slate-200 bg-slate-50 py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -274,7 +262,7 @@ export default function UnifiedCommunicationsLanding({ locale }: { locale: strin
                   )
                 })}
               </div>
-              <div key={challengeId} aria-live="polite" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+              <div ref={recommendationRef} aria-live="polite" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-dark">{c.recommendation}</p>
                 <h3 className="mt-3 font-serif text-2xl font-bold text-slate-950 sm:text-3xl">{challenge.title}</h3>
                 <p className="mt-4 text-base leading-7 text-slate-700">{challenge.body}</p>
@@ -283,55 +271,15 @@ export default function UnifiedCommunicationsLanding({ locale }: { locale: strin
                   <p className="text-sm font-semibold leading-6 text-slate-800">{challenge.result}</p>
                 </div>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                  <Link href={contactHref} className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary-dark px-5 py-3 text-sm font-bold text-white hover:bg-primary-darker">{c.recommendationCta}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link>
-                  <a href="#value-brief" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-900 hover:border-primary">{c.briefCta}</a>
+                  <Link href={contactHref} className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-gold px-5 py-3 text-sm font-bold text-slate-950 hover:bg-brand-gold-light">{c.recommendationCta}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link>
+                  <Link href={briefHref} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-900 hover:border-primary">{c.briefCta}</Link>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <Reveal className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-dark">{c.architectureEyebrow}</p><h2 className="mt-3 font-serif text-3xl font-bold text-slate-950 sm:text-4xl">{c.architectureTitle}</h2><p className="mt-4 text-base leading-7 text-slate-600">{c.architectureLead}</p></Reveal>
-            <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-              {c.architecture.map(([title, body], index) => {
-                const Icon = [PhoneCall, Headphones, Sparkles, ShieldCheck][index]
-                return <Reveal key={title} delayMs={index * 50} className="rounded-2xl border border-slate-200 p-5"><Icon className="h-6 w-6 text-primary-dark" aria-hidden /><h3 className="mt-5 font-serif text-xl font-bold text-slate-950">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{body}</p></Reveal>
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-slate-950 py-20 text-white">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <Reveal className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">{c.pathwayEyebrow}</p><h2 className="mt-3 font-serif text-3xl font-bold text-white sm:text-4xl">{c.pathwayTitle}</h2></Reveal>
-            <ol className="mt-10 grid gap-8 lg:grid-cols-4">
-              {c.pathway.map(([title, body], index) => <Reveal as="li" key={title} delayMs={index * 50} className="border-t border-white/20 pt-5"><span className="text-xs font-bold tracking-[0.18em] text-brand-gold">0{index + 1}</span><h3 className="mt-3 font-serif text-xl font-bold text-white">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-300">{body}</p></Reveal>)}
-            </ol>
-          </div>
-        </section>
-
-        <section id="value-brief" className="scroll-mt-24 bg-slate-50 py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <Reveal className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-dark">{c.assessmentEyebrow}</p><h2 className="mt-3 font-serif text-3xl font-bold text-slate-950 sm:text-4xl">{c.assessmentTitle}</h2><p className="mt-4 text-base leading-7 text-slate-600">{c.assessmentLead}</p></Reveal>
-            <div className="mt-10"><CommunicationsValueBrief locale={language} /></div>
-          </div>
-        </section>
-
-        <section id="advisor-form" className="scroll-mt-24 border-t border-slate-200 py-20">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
-            <Reveal>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-dark">{c.inquiryEyebrow}</p>
-              <h2 className="mt-3 font-serif text-3xl font-bold text-slate-950 sm:text-4xl">{c.inquiryTitle}</h2>
-              <p className="mt-4 text-base leading-7 text-slate-600">{c.inquiryLead}</p>
-              <div className="mt-7 rounded-xl border border-primary/20 bg-primary/[0.06] p-4"><p className="text-xs font-bold uppercase tracking-wider text-primary-dark">{c.selected}</p><p className="mt-2 font-semibold text-slate-900">{challenge.label}</p></div>
-            </Reveal>
-            <div key={challengeId} className="rounded-2xl border border-slate-200 bg-white shadow-sm"><ConsultationRequestForm initialIntent="consulting" initialFocus="technology" initialGoal={challenge.label} initialSourcePage={`${c.metadataPath}?selected_problem=${challengeId}&campaign=unified-communications-contact-centres-ai-employees`} initialQuickMode /></div>
-          </div>
-        </section>
-
-        <section className="border-t border-slate-200 bg-white py-14">
+        <section className="bg-white py-5">
           <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8"><h2 className="font-serif text-2xl font-bold text-slate-950">{c.relatedTitle}</h2><div className="flex flex-col gap-3 sm:flex-row"><Link href="/services/technology-advisory" className="inline-flex min-h-11 items-center font-bold text-primary-dark hover:underline">{c.techLink}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link><Link href="/ai-employee" className="inline-flex min-h-11 items-center font-bold text-primary-dark hover:underline">{c.aiLink}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link></div></div>
         </section>
       </main>

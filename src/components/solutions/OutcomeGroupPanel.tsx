@@ -10,6 +10,7 @@ import { solutionsByNeedContent } from '@/lib/solutions-by-need'
 import type { OutcomeGroupId } from '@/lib/solution-outcome-pages'
 import {
   getOutcomeGroupPanelCopy,
+  type EstimatePath,
   type OutcomeGroupSituation,
 } from '@/lib/outcome-group-panels'
 
@@ -38,6 +39,7 @@ export default function OutcomeGroupPanel({
   const domainId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
   const evidenceRef = useRef<HTMLDivElement>(null)
+  const estimateRef = useRef<HTMLAnchorElement>(null)
   const [situationId, setSituationId] = useState(copy.situations[0].id)
   const [domain, setDomain] = useState('')
   const [ladderStep, setLadderStep] = useState(0)
@@ -75,18 +77,21 @@ export default function OutcomeGroupPanel({
   const roallaHelpLabel = locale === 'fr' ? 'Comment ROALLA peut aider' : 'How ROALLA can help'
   const selectedChallengeLabel = locale === 'fr' ? 'Défi sélectionné' : 'Selected challenge'
   const nextStepLabel = locale === 'fr' ? 'Prochaine étape recommandée' : 'Recommended next step'
-  const seeCtaLabel = locale === 'fr' ? 'Aller aux preuves' : 'Go to evidence'
+  const hasEstimate = Boolean(situation.estimatePath && situation.estimateLabel)
+  const seeCtaLabel = hasEstimate
+    ? (locale === 'fr' ? 'Aller à l’estimation' : 'Go to quote')
+    : (locale === 'fr' ? 'Aller aux preuves' : 'Go to evidence')
   const interpretCtaLabel = copy.contactCta
   const improveCtaLabel =
     locale === 'fr' ? 'Voir les détails du parcours' : 'See pathway details'
-  const evidenceThenEstimateNote =
+  const estimateNote =
     locale === 'fr'
-      ? 'Vérifiez d’abord, puis estimez le travail avant de demander une réponse.'
-      : 'Check first, then estimate the work before you request a fit reply.'
-  const showEvidenceThenEstimate =
-    Boolean(situation.estimatePath && situation.estimateLabel) &&
-    Boolean(situation.evidencePath) &&
-    !situation.evidencePath.includes('estimate')
+      ? 'Obtenez une estimation préliminaire dès maintenant. Utilisez la vérification gratuite si vous souhaitez des éléments concrets avant de vous décider.'
+      : 'Get a preliminary quote now. Use the free check if you want evidence before you decide.'
+  const primaryClass = 'inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-brand-gold px-5 text-sm font-semibold text-slate-950 transition hover:bg-brand-gold-light'
+  const secondaryClass = 'inline-flex min-h-11 items-center justify-center rounded-lg border border-white/35 px-4 text-sm font-semibold text-white transition hover:bg-white/10'
+  const tertiaryClass = 'inline-flex min-h-11 items-center px-2 text-sm font-semibold text-slate-300 underline-offset-4 hover:text-white hover:underline'
+  const supportingClass = hasEstimate ? tertiaryClass : 'inline-flex min-h-11 items-center justify-center rounded-lg border border-white/25 bg-white/5 px-4 text-sm font-semibold text-white transition hover:bg-white/10'
   const primaryPathway =
     copy.pathwayLinks.find((link) => link.slug === situation.pathwaySlug) ?? copy.pathwayLinks[0]
   const needPage = `/solutions/need/${groupId}`
@@ -192,12 +197,9 @@ export default function OutcomeGroupPanel({
     } as const
   }
 
-  function estimateHref(path: string) {
+  function estimateHref(path: EstimatePath) {
     return {
-      pathname: path as
-        | '/website-estimate'
-        | '/email-reach-estimate'
-        | '/visibility-improvement-estimate',
+      pathname: path,
       query: campaignQuery({ selected_problem: selectedProblem(situation) }),
     } as const
   }
@@ -236,7 +238,7 @@ export default function OutcomeGroupPanel({
           signal: situation.id,
         })
       }
-      className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/25 bg-white/5 px-4 text-sm font-semibold text-white transition hover:bg-white/10"
+      className={supportingClass}
     >
       <span>
         {supportingServiceLabel}
@@ -246,9 +248,11 @@ export default function OutcomeGroupPanel({
     </Link>
   ) : null
 
-  function scrollToEvidence() {
+  function scrollToPrimaryCta() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    evidenceRef.current?.scrollIntoView({
+    const target = estimateRef.current ?? evidenceRef.current
+    estimateRef.current?.focus({ preventScroll: true })
+    target?.scrollIntoView({
       behavior: reduceMotion ? 'auto' : 'smooth',
       block: 'nearest',
     })
@@ -476,6 +480,27 @@ export default function OutcomeGroupPanel({
       </div>
 
       <div ref={evidenceRef} className="border border-slate-200 bg-slate-950 px-4 py-5 text-white sm:px-5">
+        {situation.estimatePath && situation.estimateLabel ? (
+          <div className="mb-4">
+            <Link
+              ref={estimateRef}
+              href={estimateHref(situation.estimatePath)}
+              onClick={() =>
+                trackAnalyticsEvent('solutions_tool_click', {
+                  location: `${groupId}_estimate`,
+                  tool: situation.estimatePath,
+                  group: groupId,
+                  signal: situation.id,
+                })
+              }
+              className={primaryClass}
+            >
+              {situation.estimateLabel}
+              <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
+            </Link>
+            <p className="mt-2 text-xs leading-5 text-slate-300">{estimateNote}</p>
+          </div>
+        ) : null}
         {showWebsiteChecker ? (
           <>
             <form onSubmit={runDomainEvidence} className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
@@ -501,7 +526,7 @@ export default function OutcomeGroupPanel({
               </label>
               <button
                 type="submit"
-                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-gold px-5 text-sm font-semibold text-slate-950 transition hover:bg-brand-gold-light"
+                className={hasEstimate ? secondaryClass : primaryClass}
               >
                 {situation.evidenceLabel}
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
@@ -510,9 +535,6 @@ export default function OutcomeGroupPanel({
             <p className="mt-3 text-xs leading-5 text-slate-400">
               {situation.evidenceNote ?? copy.evidenceNote}
             </p>
-            {showEvidenceThenEstimate ? (
-              <p className="mt-2 text-xs leading-5 text-slate-300">{evidenceThenEstimateNote}</p>
-            ) : null}
             <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 href={contactHref}
@@ -524,27 +546,11 @@ export default function OutcomeGroupPanel({
                     signal: situation.id,
                   })
                 }
-                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/25 bg-white/5 px-4 text-sm font-semibold text-white transition hover:bg-white/10"
+                className={supportingClass}
               >
                 {copy.contactCta}
               </Link>
               {supportingServiceLink}
-              {situation.estimatePath && situation.estimateLabel ? (
-                <Link
-                  href={estimateHref(situation.estimatePath)}
-                  onClick={() =>
-                    trackAnalyticsEvent('solutions_tool_click', {
-                      location: `${groupId}_estimate`,
-                      tool: situation.estimatePath,
-                      group: groupId,
-                      signal: situation.id,
-                    })
-                  }
-                  className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-brand-gold underline-offset-4 hover:text-brand-gold-light hover:underline"
-                >
-                  {situation.estimateLabel}
-                </Link>
-              ) : null}
               {copy.pathwayLinks.map((link) => (
                 <Link
                   key={link.slug}
@@ -619,12 +625,12 @@ export default function OutcomeGroupPanel({
         ) : (
           <>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div>
+              {!hasEstimate && <div>
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-gold">
                   {locale === 'fr' ? 'Prochaine étape' : 'Next step'}
                 </p>
                 <p className="mt-1 text-sm font-semibold text-white">{situation.evidenceLabel}</p>
-              </div>
+              </div>}
               <Link
                 href={evidenceHref(situation)}
                 onClick={() =>
@@ -635,7 +641,7 @@ export default function OutcomeGroupPanel({
                     signal: situation.id,
                   })
                 }
-                className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-brand-gold px-5 text-sm font-semibold text-slate-950 transition hover:bg-brand-gold-light"
+                className={hasEstimate ? secondaryClass : primaryClass}
               >
                 {situation.evidenceLabel}
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
@@ -644,9 +650,6 @@ export default function OutcomeGroupPanel({
             <p className="mt-3 text-xs leading-5 text-slate-400">
               {situation.evidenceNote ?? copy.evidenceNote}
             </p>
-            {showEvidenceThenEstimate ? (
-              <p className="mt-2 text-xs leading-5 text-slate-300">{evidenceThenEstimateNote}</p>
-            ) : null}
             <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 href={contactHref}
@@ -658,7 +661,7 @@ export default function OutcomeGroupPanel({
                     signal: situation.id,
                   })
                 }
-                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/25 bg-white/5 px-4 text-sm font-semibold text-white transition hover:bg-white/10"
+                className={supportingClass}
               >
                 {copy.contactCta}
               </Link>
@@ -680,22 +683,6 @@ export default function OutcomeGroupPanel({
                   className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-brand-gold underline-offset-4 hover:text-brand-gold-light hover:underline"
                 >
                   {fitReviewLabel}
-                </Link>
-              ) : null}
-              {situation.estimatePath && situation.estimateLabel ? (
-                <Link
-                  href={estimateHref(situation.estimatePath)}
-                  onClick={() =>
-                    trackAnalyticsEvent('solutions_tool_click', {
-                      location: `${groupId}_estimate`,
-                      tool: situation.estimatePath,
-                      group: groupId,
-                      signal: situation.id,
-                    })
-                  }
-                  className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-brand-gold underline-offset-4 hover:text-brand-gold-light hover:underline"
-                >
-                  {situation.estimateLabel}
                 </Link>
               ) : null}
               {copy.pathwayLinks.map((link) => (
@@ -833,7 +820,7 @@ export default function OutcomeGroupPanel({
                 {ladderStep === 0 ? (
                   <button
                     type="button"
-                    onClick={scrollToEvidence}
+                    onClick={scrollToPrimaryCta}
                     className="inline-flex min-h-10 items-center justify-center rounded-lg bg-primary-dark px-3.5 text-sm font-semibold text-white transition hover:bg-primary-darker"
                   >
                     {seeCtaLabel}

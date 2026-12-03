@@ -243,7 +243,7 @@ describe('Header', () => {
       'href',
       '/assessment',
     )
-    expect(within(menu).getAllByRole('menuitem')).toHaveLength(21)
+    expect(within(menu).getAllByRole('menuitem')).toHaveLength(20)
   })
 
   it('groups explore capabilities under the four homepage outcomes', () => {
@@ -275,7 +275,6 @@ describe('Header', () => {
       [/digitalAutomation/i, '/services/automation'],
       [/businessEnablement/i, '/services/business-advisory'],
       [/teamWorkshops/i, '/programs/workshops'],
-      [/focusCircle/i, '/programs/workshops/focus-circle'],
       [/helpManagedOptimization/i, '/services/managed-optimization'],
       [/technologyAdvisory/i, '/services/technology-advisory'],
       [/helpSecurityServices/i, '/services/security-risk-compliance'],
@@ -283,7 +282,7 @@ describe('Header', () => {
     expectedLinks.forEach(([name, href]) => {
       expect(within(capabilities).getByRole('menuitem', { name })).toHaveAttribute('href', href)
     })
-    expect(within(capabilities).getAllByRole('menuitem')).toHaveLength(15)
+    expect(within(capabilities).getAllByRole('menuitem')).toHaveLength(14)
     expect(within(menu).queryByRole('menuitem', { name: /helpDevelopTeam/i })).not.toBeInTheDocument()
     expect(within(menu).getByRole('menuitem', { name: /browseOutcomesCta/i })).toHaveAttribute('href', '/solutions')
     expect(within(menu).getByRole('menuitem', { name: /Explore Your Options/i })).toHaveAttribute('href', '/assessment')
@@ -314,10 +313,7 @@ describe('Header', () => {
       'href',
       '/programs/workshops',
     )
-    expect(within(panel!).getByRole('link', { name: /focusCircle/i })).toHaveAttribute(
-      'href',
-      '/programs/workshops/focus-circle',
-    )
+    expect(within(panel!).queryByRole('link', { name: /focusCircle/i })).not.toBeInTheDocument()
   })
 
   it('exposes the Ecosystem destinations in mobile navigation', () => {
@@ -374,10 +370,7 @@ describe('Header', () => {
       'href',
       '/programs/workshops',
     )
-    expect(within(menu).getByRole('menuitem', { name: /focusCircle/i })).toHaveAttribute(
-      'href',
-      '/programs/workshops/focus-circle',
-    )
+    expect(within(menu).queryByRole('menuitem', { name: /focusCircle/i })).not.toBeInTheDocument()
     expect(within(menu).queryByRole('menuitem', { name: /businessOutcomeDirection/i })).not.toBeInTheDocument()
     expect(within(menu).queryByRole('menuitem', { name: /workloadConversation/i })).not.toBeInTheDocument()
     expect(within(menu).queryByRole('menuitem', { name: /digitalCalm/i })).not.toBeInTheDocument()

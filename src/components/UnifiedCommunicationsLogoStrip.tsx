@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import type { ReactNode } from 'react'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 
 type UcLogo = {
@@ -82,9 +83,10 @@ const UC_LOGOS: readonly UcLogo[] = [
 type Props = {
   eyebrow: string
   listLabel: string
+  children?: ReactNode
 }
 
-export default function UnifiedCommunicationsLogoStrip({ eyebrow, listLabel }: Props) {
+export default function UnifiedCommunicationsLogoStrip({ eyebrow, listLabel, children }: Props) {
   const reduceMotion = usePrefersReducedMotion()
   const useMarquee = !reduceMotion && UC_LOGOS.length > 3
   const sequence = useMarquee ? [...UC_LOGOS, ...UC_LOGOS] : UC_LOGOS
@@ -92,7 +94,7 @@ export default function UnifiedCommunicationsLogoStrip({ eyebrow, listLabel }: P
   return (
     <section
       aria-labelledby="uc-logo-strip-heading"
-      className="border-b border-slate-200 bg-slate-50 py-10 lg:py-12"
+      className="border-b border-slate-200 bg-white py-6"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <p
@@ -147,6 +149,7 @@ export default function UnifiedCommunicationsLogoStrip({ eyebrow, listLabel }: P
             </div>
           </div>
         </div>
+        {children}
       </div>
     </section>
   )

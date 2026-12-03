@@ -248,9 +248,11 @@ function choiceButton(active: boolean) {
 export default function TechnologyDecisionBrief({
   locale,
   evaluationCriteria = [],
+  advisoryContext,
 }: {
   locale: string;
   evaluationCriteria?: string[];
+  advisoryContext?: string;
 }) {
   const language = locale === "fr" ? "fr" : "en";
   const t = copy[language];
@@ -323,6 +325,7 @@ export default function TechnologyDecisionBrief({
 
   const contactGoal = [
     printTitle,
+    ...(advisoryContext ? [`${t.contextLabel}: ${advisoryContext}`] : []),
     `Objective: ${fieldLabels("objective")}`,
     `Urgency: ${fieldLabels("urgency")}`,
     `Data: ${fieldLabels("dataSensitivity")}`,
@@ -396,6 +399,7 @@ export default function TechnologyDecisionBrief({
     <section className="rounded-2xl border border-primary/25 bg-white p-6 shadow-sm sm:p-8">
       <ShieldCheck className="h-8 w-8 text-primary-dark" />
       <h2 className="mt-4 text-2xl font-serif font-bold text-slate-950">{printTitle}</h2>
+      {advisoryContext && <p className="mt-2 text-sm font-semibold text-primary-dark">{t.contextLabel}: {advisoryContext}</p>}
       <p className="mt-1 text-sm text-slate-600">{t.resultsTitle}</p>
       <ol className="mt-5 space-y-3">
         {priorities.map((item, index) => (
@@ -583,7 +587,7 @@ export default function TechnologyDecisionBrief({
         title={printTitle}
         subtitle={processText}
         contextLabel={t.contextLabel}
-        contextValue={fieldOrder.map((key) => fieldLabels(key)).join(" · ")}
+        contextValue={[advisoryContext, ...fieldOrder.map((key) => fieldLabels(key))].filter(Boolean).join(" · ")}
         processLabel={t.processLabel}
         processValue={processText}
         fields={[

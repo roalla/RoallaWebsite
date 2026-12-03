@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import {
@@ -9,7 +9,6 @@ import {
   ChevronDown,
   Circle,
   Compass,
-  ExternalLink,
   Layers3,
   Network,
   Scale,
@@ -20,6 +19,7 @@ import { TechnologyDecisionMotion } from './motion/OperationalMotion'
 import ServiceMiniFAQ from './services/ServiceMiniFAQ'
 import StickyMobileCTA from './StickyMobileCTA'
 import { TECHNOLOGY_PAGE_FAQ_KEYS } from '@/lib/service-faq-jsonld'
+import { readAttributionFromSearch, type AttributionBag } from '@/lib/conversion-attribution'
 import { trackAnalyticsEvent } from '@/lib/analytics'
 import { getTechnologyAdvisoryCopy, type AdvisorNeedId } from '@/lib/technology-advisory-content'
 import { DigitalCommandCentreVisual } from '@/components/hero/RoallaHeroVisuals'
@@ -75,54 +75,48 @@ function DetailList({ items }: { items: string[] }) {
   )
 }
 
-function campaignQuery(extra?: Record<string, string>) {
-  return {
-    campaign: 'technology-advisory',
-    conversion_source: 'technology_advisory_page',
-    entry_page: ENTRY_PAGE,
-    ...extra,
-  }
-}
-
 const TechnologyAdvisory = () => {
   const locale = useLocale()
   const t = useTranslations('services')
   const tCommon = useTranslations('common')
   const copy = getTechnologyAdvisoryCopy(locale)
-  const [advisorNeed, setAdvisorNeed] = useState<AdvisorNeedId>(copy.journeys.advisorNeeds[0].id)
-  const [categoryId, setCategoryId] = useState<string>(copy.journeys.categories[0].id)
-
-  const selectedNeed = useMemo(
-    () => copy.journeys.advisorNeeds.find((item) => item.id === advisorNeed) ?? copy.journeys.advisorNeeds[0],
-    [advisorNeed, copy.journeys.advisorNeeds],
-  )
-  const selectedCategory = useMemo(
-    () => copy.journeys.categories.find((item) => item.id === categoryId) ?? copy.journeys.categories[0],
-    [categoryId, copy.journeys.categories],
-  )
+  const [selection, setSelection] = useState('')
+  const selectedNeed = copy.journeys.advisorNeeds.find((item) => item.id === selection)
+  const selectedCategory = copy.journeys.categories.find((item) => item.id === selection)
+  const [inbound, setInbound] = useState<AttributionBag>({})
+  useEffect(() => {
+    setInbound(readAttributionFromSearch(window.location.search))
+  }, [])
+  const query = {
+    campaign: 'technology-advisory',
+    conversion_source: 'technology_advisory_page',
+    entry_page: ENTRY_PAGE,
+    ...inbound,
+    ...(selection ? { signal: selection, selected_problem: selection } : {}),
+  }
 
   const chooseNeed = (id: AdvisorNeedId) => {
-    setAdvisorNeed(id)
+    setSelection(id)
     trackAnalyticsEvent('technology_advisor_flow_step', { step: 1, need: id })
     trackAnalyticsEvent('technology_advisor_flow_completed', { need: id, priority: 'executive_concern' })
   }
 
   const chooseCategory = (id: string) => {
-    setCategoryId(id)
+    setSelection(id)
     trackAnalyticsEvent('technology_category_selected', { category: id })
   }
 
   const resetNeed = () => {
-    setAdvisorNeed(copy.journeys.advisorNeeds[0].id)
+    setSelection('')
     trackAnalyticsEvent('technology_advisor_flow_step', { step: 0, need: 'restart' })
   }
 
   const resetCategory = () => {
-    setCategoryId(copy.journeys.categories[0].id)
+    setSelection('')
     trackAnalyticsEvent('technology_category_selected', { category: 'restart' })
   }
 
-  const trackJourneyCta = (journey: 'advisor' | 'category' | 'brief' | 'hero' | 'mid' | 'final', detail?: string) => {
+  const trackJourneyCta = (journey: 'advisor' | 'category' | 'brief' | 'hero' | 'final', detail?: string) => {
     trackAnalyticsEvent('technology_journey_cta_click', { journey, detail })
   }
 
@@ -132,20 +126,14 @@ const TechnologyAdvisory = () => {
     t('technologyPartnerProof3Body'),
   ]
 
-  const contactHref = (need: string) => ({
+  const contactHref = {
     pathname: '/contact' as const,
-    query: {
-      intent: 'consulting',
-      focus: 'technology',
-      need,
-      ...campaignQuery({ signal: need }),
-    },
-  })
-
-  const briefHref = (detail: string) => ({
+    query: { ...query, intent: 'consulting', focus: 'technology', ...(selection ? { need: selection } : {}) },
+  }
+  const briefHref = {
     pathname: '/tools/technology-decision-brief' as const,
-    query: campaignQuery({ selected_problem: detail }),
-  })
+    query: { ...query, from: 'technology-advisory' },
+  }
 
   return (
     <section id="technology-advisory" className="relative bg-white pb-10">
@@ -183,18 +171,11 @@ const TechnologyAdvisory = () => {
               <a
                 href="#choose-your-path"
                 onClick={() => trackJourneyCta('hero', 'choose-path')}
-                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-gold px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-brand-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="inline-flex min-h-12 items-center justify-center text-sm font-semibold text-cyan-200 underline underline-offset-4 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 {copy.hero.primary}
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
               </a>
-              <Link
-                href={briefHref('hero')}
-                onClick={() => trackJourneyCta('brief', 'hero')}
-                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/30 bg-white/5 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                {copy.hero.secondary}
-              </Link>
             </div>
           </Reveal>
           <Reveal when="mount" delayMs={220}>
@@ -229,15 +210,6 @@ const TechnologyAdvisory = () => {
               </div>
             ))}
           </div>
-          <p className="mt-5 max-w-4xl text-sm leading-6 text-slate-700">
-            {copy.trust.disclosureLine}{' '}
-            <Link
-              href="/partners/compensation"
-              className="font-semibold text-primary-dark underline-offset-4 hover:underline"
-            >
-              {copy.trust.partnersCta}
-            </Link>
-          </p>
           <p className="mt-3 max-w-4xl text-sm leading-6 text-slate-700">
             {copy.trust.allianceLine}{' '}
             <Link
@@ -274,7 +246,7 @@ const TechnologyAdvisory = () => {
                 <p className="mt-1 text-xs text-slate-500">{copy.journeys.selectHint}</p>
                 <div className="mt-4 grid gap-2 sm:grid-cols-2">
                   {copy.journeys.advisorNeeds.map((need) => {
-                    const selected = need.id === advisorNeed
+                    const selected = need.id === selection
                     return (
                       <button
                         key={need.id}
@@ -306,7 +278,7 @@ const TechnologyAdvisory = () => {
                     )
                   })}
                 </div>
-                <div key={selectedNeed.id} className="outcome-ladder-step mt-5 rounded-xl border border-slate-200 bg-slate-50 p-5">
+                {selectedNeed && <div key={selectedNeed.id} className="outcome-ladder-step mt-5 rounded-xl border border-slate-200 bg-slate-50 p-5">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <h4 className="font-serif text-xl font-bold leading-tight text-slate-950">{selectedNeed.title}</h4>
                     <button
@@ -333,24 +305,7 @@ const TechnologyAdvisory = () => {
                     {copy.journeys.decisionOutput}
                   </p>
                   <p className="mt-2 text-sm leading-6 text-slate-700">{selectedNeed.output}</p>
-                  <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                    <Link
-                      href={contactHref(selectedNeed.id)}
-                      onClick={() => trackJourneyCta('advisor', selectedNeed.id)}
-                      className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary-dark px-5 py-3 text-sm font-bold text-white transition hover:bg-primary-darker"
-                    >
-                      {copy.journeys.reviewCta}
-                      <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-                    </Link>
-                    <Link
-                      href={briefHref(selectedNeed.id)}
-                      onClick={() => trackJourneyCta('brief', selectedNeed.id)}
-                      className="inline-flex min-h-12 items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-900 transition hover:border-primary hover:text-primary-dark"
-                    >
-                      {copy.journeys.briefCta}
-                    </Link>
-                  </div>
-                </div>
+                </div>}
               </div>
             </article>
 
@@ -367,7 +322,7 @@ const TechnologyAdvisory = () => {
                 <p className="mt-1 text-xs text-slate-500">{copy.journeys.selectHint}</p>
                 <div className="mt-4 flex flex-wrap gap-2" role="list" aria-label={copy.journeys.categoryPrompt}>
                   {copy.journeys.categories.map((category) => {
-                    const selected = category.id === categoryId
+                    const selected = category.id === selection
                     return (
                       <button
                         key={category.id}
@@ -390,7 +345,7 @@ const TechnologyAdvisory = () => {
                     )
                   })}
                 </div>
-                <div key={selectedCategory.id} className="outcome-ladder-step mt-5 rounded-xl border border-slate-200 bg-slate-50 p-5" aria-live="polite">
+                {selectedCategory && <div key={selectedCategory.id} className="outcome-ladder-step mt-5 rounded-xl border border-slate-200 bg-slate-50 p-5" aria-live="polite">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <h4 className="font-serif text-xl font-bold text-slate-950">{selectedCategory.label}</h4>
                     <button
@@ -430,26 +385,34 @@ const TechnologyAdvisory = () => {
                     {copy.journeys.decisionOutput}
                   </p>
                   <p className="mt-2 text-sm leading-6 text-slate-700">{selectedCategory.output}</p>
-                  <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  {selectedCategory.id === 'communications-contact-centre' && (
                     <Link
-                      href={contactHref(selectedCategory.id)}
-                      onClick={() => trackJourneyCta('category', selectedCategory.id)}
-                      className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary-dark px-4 py-3 text-sm font-bold text-white transition hover:bg-primary-darker"
+                      href={{ pathname: '/services/unified-communications-contact-centres-ai-employees', query }}
+                      className="mt-4 inline-flex text-sm font-semibold text-primary-dark underline underline-offset-4"
                     >
-                      {copy.journeys.inquiryCta} {selectedCategory.label}
-                      <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
+                      {copy.journeys.communicationsLink}
                     </Link>
-                    <Link
-                      href={briefHref(selectedCategory.id)}
-                      onClick={() => trackJourneyCta('brief', selectedCategory.id)}
-                      className="inline-flex min-h-12 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 transition hover:border-primary hover:text-primary-dark"
-                    >
-                      {copy.journeys.compareCta}
-                    </Link>
-                  </div>
-                </div>
+                  )}
+                </div>}
               </div>
             </article>
+          </div>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href={contactHref}
+              onClick={() => trackJourneyCta(selectedCategory ? 'category' : 'advisor', selection)}
+              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary-dark px-5 py-3 text-sm font-bold text-white hover:bg-primary-darker"
+            >
+              {copy.finalCta.primary}
+              <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
+            </Link>
+            <Link
+              href={briefHref}
+              onClick={() => trackJourneyCta('brief', selection)}
+              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-slate-300 px-5 py-3 text-sm font-bold text-slate-900 hover:border-primary"
+            >
+              {copy.finalCta.secondary}
+            </Link>
           </div>
         </Reveal>
 
@@ -469,89 +432,6 @@ const TechnologyAdvisory = () => {
                 <p className="mt-2 text-sm leading-6 text-slate-700">{item.body}</p>
               </article>
             ))}
-          </div>
-        </Reveal>
-
-        <Reveal className="mb-4 rounded-2xl border border-primary/20 bg-primary/[0.05] px-6 py-8 sm:px-8">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-dark">{copy.midCta.eyebrow}</p>
-              <h2 className="mt-2 font-serif text-2xl font-bold text-slate-950 sm:text-3xl">{copy.midCta.title}</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-700">{copy.midCta.body}</p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Link
-                href={contactHref(advisorNeed)}
-                onClick={() => trackJourneyCta('mid', advisorNeed)}
-                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary-dark px-5 py-3 text-sm font-bold text-white transition hover:bg-primary-darker"
-              >
-                {copy.midCta.primary}
-                <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-              </Link>
-              <Link
-                href={briefHref('mid')}
-                onClick={() => trackJourneyCta('brief', 'mid')}
-                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-900 transition hover:border-primary"
-              >
-                {copy.midCta.secondary}
-              </Link>
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal className="mt-10 overflow-hidden rounded-2xl bg-slate-950 px-6 py-8 text-white sm:px-8">
-          <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-300">
-                {locale === 'fr' ? 'Parcours spécialisé' : 'Specialized pathway'}
-              </p>
-              <h2 className="mt-2 font-serif text-2xl font-bold text-white sm:text-3xl">
-                {locale === 'fr'
-                  ? 'Communications unifiées, centres de contact et employés IA'
-                  : 'Unified Communications, Contact Centres & AI Employees'}
-              </h2>
-              <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-300">
-                {locale === 'fr'
-                  ? 'Reliez téléphonie, canaux clients, contexte CRM, automatisation et relais humain dans un même modèle opérationnel.'
-                  : 'Connect business calling, customer channels, CRM context, automation and human handoff in one operating model.'}
-              </p>
-            </div>
-            <Link
-              href="/services/unified-communications-contact-centres-ai-employees"
-              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-gold px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-brand-gold-light"
-            >
-              {locale === 'fr' ? 'Explorer le parcours' : 'Explore the pathway'}
-              <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-            </Link>
-          </div>
-        </Reveal>
-
-        <Reveal className="relative mt-10 overflow-hidden bg-slate-950 px-6 py-10 text-white sm:px-8 lg:px-10 lg:py-12">
-          <div className="pointer-events-none absolute -right-28 -top-28 h-72 w-72 rounded-full bg-primary/15 blur-3xl" aria-hidden />
-          <div className="relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">{copy.credibility.eyebrow}</p>
-              <h2 className="mt-3 max-w-2xl font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">
-                {copy.credibility.title}
-              </h2>
-              <p className="mt-4 max-w-3xl text-base leading-7 text-slate-300">{copy.credibility.body}</p>
-              <Link
-                href="/partners"
-                className="mt-5 inline-flex items-center text-sm font-bold text-cyan-300 hover:text-white hover:underline"
-              >
-                {t('technologyPartnersLink')}
-                <ExternalLink className="ml-2 h-4 w-4" aria-hidden />
-              </Link>
-            </div>
-            <div className="grid gap-4">
-              {copy.credibility.principles.map((principle, index) => (
-                <div key={principle.title} className="border-l-2 border-cyan-300/60 pl-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-cyan-300">0{index + 1}</p>
-                  <h3 className="mt-1 font-serif text-lg font-bold text-white">{principle.title}</h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-300">{principle.body}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </Reveal>
 
@@ -590,12 +470,6 @@ const TechnologyAdvisory = () => {
             </h2>
             <p className="mt-3 text-base leading-7 text-slate-700">{copy.details.body}</p>
           </div>
-          <p className="mt-5 max-w-3xl rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
-            {t('technologyCompensation')}{' '}
-            <Link href="/partners/compensation" className="font-semibold underline-offset-4 hover:underline">
-              {copy.trust.partnersCta}
-            </Link>
-          </p>
           <div className="mt-6 divide-y divide-slate-200 border-y border-slate-200">
             {[
               {
@@ -625,7 +499,10 @@ const TechnologyAdvisory = () => {
                   <div className="pt-5">
                     <DetailList items={disclosureItems} />
                     <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
-                      {t('technologyCompensation')}
+                      {t('technologyCompensation')}{' '}
+                      <Link href="/partners/compensation" className="font-semibold underline underline-offset-4">
+                        {copy.trust.partnersCta}
+                      </Link>
                     </p>
                     <p className="mt-3 text-sm leading-6 text-slate-600">{t('technologyPricingNote')}</p>
                   </div>
@@ -659,20 +536,20 @@ const TechnologyAdvisory = () => {
                 {copy.finalCta.title}
               </h2>
               <p className="mt-3 text-base leading-7 text-cyan-50/90">{copy.finalCta.body}</p>
-              <p className="mt-4 text-sm font-medium text-cyan-100">{t('technologyCallNext')}</p>
+              <p className="mt-4 text-sm font-medium text-cyan-100">{copy.finalCta.clarity}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
               <Link
-                href={contactHref(advisorNeed)}
-                onClick={() => trackJourneyCta('final', advisorNeed)}
+                href={contactHref}
+                onClick={() => trackJourneyCta('final', selection)}
                 className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-gold px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-brand-gold-light"
               >
                 {copy.finalCta.primary}
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
               </Link>
               <Link
-                href={briefHref('final')}
-                onClick={() => trackJourneyCta('brief', 'final')}
+                href={briefHref}
+                onClick={() => trackJourneyCta('brief', selection)}
                 className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10"
               >
                 {copy.finalCta.secondary}
@@ -691,8 +568,7 @@ const TechnologyAdvisory = () => {
       <StickyMobileCTA
         label={copy.finalCta.primary}
         sublabel={tCommon('ctaSubtext')}
-        intent="consulting"
-        focus="technology"
+        contactQuery={contactHref.query}
       />
     </section>
   )

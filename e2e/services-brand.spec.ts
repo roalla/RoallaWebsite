@@ -89,57 +89,28 @@ test.describe("Services brand journey", () => {
     await expect(page.getByRole("link", { name: /Strategic Relationships/i }).first()).toHaveAttribute("href", "/en/partners/strategic-relationships");
   });
 
-  test("digital page leads with build offers and process line", async ({
-    page,
-  }) => {
-    await page.goto("/en/services/digital");
-
-    await expect(
-      page.getByRole("heading", {
-        name: "Websites & Brand Presence",
-        level: 3,
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", {
-        name: "Applications & Digital Products",
-        level: 3,
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", {
-        name: "Workflow Automation & Integrations",
-        level: 3,
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", {
-        name: "AI Support & Intelligent Workflows",
-        level: 3,
-      }),
-    ).toBeVisible();
-    await expect(page.locator("#websites")).toBeVisible();
-    await expect(page.locator("#ai-support")).toBeVisible();
-    const outcomes = page.locator("#digital-outcomes");
-    await expect(
-      outcomes.getByRole("heading", {
-        name: "Launch digital work that creates value—and keeps improving.",
-        level: 2,
-      }),
-    ).toBeVisible();
-    await expect(outcomes.locator("img")).toHaveCount(4);
-    await expect(
-      outcomes.getByRole("link", {
-        name: "Explore automation and integrations",
-      }),
-    ).toHaveAttribute("href", "#automation");
-    await expect(
-      page
-        .locator("#digital-builds")
-        .getByText(/Prepare.*Transform.*Emerge.*Soar/)
-        .first(),
-    ).toBeVisible();
-  });
+  for (const locale of ["en", "fr"]) {
+    test(`digital index routes to eight specialized pages in ${locale}`, async ({ page }) => {
+      await page.goto(`/${locale}/services/digital`);
+      const hub = page.locator("#digital-builds");
+      await expect(hub.locator("header a")).toHaveCount(1);
+      const schema = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts =>
+        scripts.map(script => JSON.parse(script.textContent ?? "{}")).find(item => item["@type"] === "CollectionPage"),
+      );
+      expect(schema?.mainEntity.itemListElement).toHaveLength(8);
+      expect(schema?.inLanguage).toBe(locale);
+      await expect(hub.locator("ol a").filter({ hasText: locale === "en" ? "regular rhythm" : "rythme régulier" })).toHaveAttribute("href", `/${locale}/services/managed-optimization`);
+      const primary = hub.getByRole("navigation", { name: locale === "en" ? "Build or connect" : "Créer ou relier" });
+      const secondary = hub.getByRole("navigation", { name: locale === "en" ? "More digital services" : "Autres services numériques" });
+      for (const [nav, paths] of [
+        [primary, ["website-design", "services/digital-products", "services/automation", "services/ai-agents"]],
+        [secondary, ["services/search-ai-visibility", "services/digital-events", "services/customer-conversion-systems?entry=digital-enablement", "services/managed-optimization"]],
+      ] as const) {
+        await expect(nav.getByRole("link")).toHaveCount(paths.length);
+        for (const path of paths) await expect(nav.locator(`a[href="/${locale}/${path}"]`)).toBeVisible();
+      }
+    });
+  }
 
   test("service jump nav scrolls to section", async ({ page }) => {
     await page.goto("/en/services/business-advisory");

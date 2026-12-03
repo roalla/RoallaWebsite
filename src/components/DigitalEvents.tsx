@@ -3,27 +3,20 @@
 import React from 'react'
 import Image from 'next/image'
 import Reveal from './motion/Reveal'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import {
   ArrowRight,
   CheckCircle,
   QrCode,
   CalendarDays,
-  Smartphone,
   Rocket,
-  ExternalLink,
-  Briefcase,
-  BookOpen,
-  Mic,
+  Handshake,
 } from 'lucide-react'
 import ScheduleButton from './ScheduleButton'
 import StickyMobileCTA from './StickyMobileCTA'
 import ServiceMiniFAQ from './services/ServiceMiniFAQ'
 import ServiceTestimonialBand from './services/ServiceTestimonialBand'
-import BrowserFrame from './digital/BrowserFrame'
-import { companyApps, type CompanyAppId } from '@/lib/companyApps'
-import { portfolioItems, portfolioImageAlts } from '@/lib/digitalPortfolio'
 import {
   ServicePageHero,
   ConsultingHeroVisual,
@@ -37,25 +30,17 @@ import {
   serviceHeroSecondaryButtonClass,
 } from './services/ServicePageSections'
 
-const capabilityIcons = [QrCode, CalendarDays, Smartphone, Rocket] as const
-const capabilityAnchors = ['booth', 'microsites', 'apps', 'activations'] as const
+const capabilityIcons = [QrCode, CalendarDays, Handshake] as const
+const capabilityAnchors = ['booth', 'microsites', 'sponsors'] as const
 const capabilityImages = [
   '/images/insights/library/trade-show-leads-after-qr-scan.opt.webp',
-  '/ColdBru-Event.opt.webp',
-  '/boothlio-pic.opt.webp',
+  '/images/services/workshops-hero.opt.webp',
   '/images/services/digital-outcome-launch.opt.webp',
 ] as const
 const formatKeys = ['format1', 'format2', 'format3'] as const
-const formatIcons = [QrCode, CalendarDays, Smartphone] as const
+const formatIcons = [CalendarDays, QrCode, Handshake] as const
+const methodKeys = ['target', 'offer', 'assets', 'capture', 'followThrough'] as const
 const fitKeys = ['fit1', 'fit2', 'fit3'] as const
-
-const appIcons: Record<CompanyAppId, typeof Briefcase> = {
-  '4theblueprint': BookOpen,
-  boothlio: CalendarDays,
-  'pitch-hotshots': Mic,
-}
-
-const eventProof = portfolioItems.find((p) => p.id === 'cold-dejabru-event')!
 
 type EventCapability = {
   title: string
@@ -134,10 +119,7 @@ function EventCapabilityCard({
 }
 
 export default function DigitalEvents() {
-  const locale = useLocale()
-  const french = locale === 'fr'
   const t = useTranslations('digitalEvents')
-  const tNav = useTranslations('nav')
   const tCommon = useTranslations('common')
 
   const stats = [
@@ -207,69 +189,23 @@ export default function DigitalEvents() {
             description={t('catalogDesc')}
             className="mb-8"
           />
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid lg:grid-cols-3 gap-6">
             {capabilities.map((topic) => (
               <EventCapabilityCard key={topic.anchor} topic={topic} t={t} />
             ))}
           </div>
         </section>
 
-        <Reveal className="mt-16 pt-12 border-t border-slate-200">
-          <ServiceSectionHeading
-            eyebrow={t('appsEyebrow')}
-            title={t('appsTitle')}
-            description={t('appsDesc')}
-            className="mb-6"
-          />
-          <div className="grid sm:grid-cols-2 gap-4">
-            {companyApps.map((app) => {
-              const Icon = appIcons[app.id]
-              return (
-                <a
-                  key={app.id}
-                  href={app.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-primary/40 hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300"
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Icon className="h-4 w-4" aria-hidden />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-1.5 text-sm font-semibold text-slate-900 group-hover:text-primary-dark">
-                      {tNav(app.nameKey)}
-                      <ExternalLink className="w-3 h-3 opacity-60" aria-hidden />
-                    </p>
-                    <p className="mt-1 text-xs text-slate-500 leading-relaxed">{tNav(app.descKey)}</p>
-                    <p className="mt-1 text-[11px] text-slate-400">{app.domain}</p>
-                  </div>
-                </a>
-              )
-            })}
-          </div>
-        </Reveal>
-
-        <Reveal className="mt-16 pt-12 border-t border-slate-200">
-          <ServiceSectionHeading
-            eyebrow={t('proofEyebrow')}
-            title={t('proofTitle')}
-            description={t('proofDesc')}
-            className="mb-6"
-          />
-          <div className="max-w-md">
-            <a href={eventProof.tryUrl} target="_blank" rel="noopener noreferrer" className="block group">
-              <BrowserFrame
-                imageUrl={eventProof.imageUrl}
-                imageAlt={portfolioImageAlts['cold-dejabru-event']}
-                domain={eventProof.domain}
-                className="group-hover:shadow-card-hover transition-shadow duration-300"
-              />
-            </a>
-            <Link href="/services/portfolio" className="mt-4 inline-flex items-center text-sm font-semibold text-primary-dark hover:underline">
-              {t('proofCta')}
-              <ArrowRight className="ml-1.5 w-4 h-4" />
-            </Link>
-          </div>
+        <Reveal as="section" className="mt-16 rounded-xl border border-slate-200 bg-slate-50 p-6 lg:p-8">
+          <ServiceSectionHeading title={t('methodTitle')} className="mb-6" />
+          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {methodKeys.map((key, index) => (
+              <li key={key}>
+                <h3 className="font-semibold text-slate-900"><span className="mr-2 text-primary">0{index + 1}</span>{t(`method.${key}.title`)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{t(`method.${key}.desc`)}</p>
+              </li>
+            ))}
+          </ol>
         </Reveal>
 
         <Reveal className="mt-16 pt-12 border-t border-slate-200">
@@ -289,26 +225,26 @@ export default function DigitalEvents() {
 
         <Reveal className="mt-16 rounded-2xl border border-brand-gold/50 bg-brand-gold/10 p-7 lg:p-9">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-700">
-            {french ? 'Point de départ à faible risque' : 'Low-risk starting point'}
+            {t('sprintEyebrow')}
           </p>
           <div className="mt-3 grid gap-7 lg:grid-cols-[1fr_.9fr]">
             <div>
               <h2 className="text-3xl font-serif font-bold text-slate-950">
-                {french ? 'Sprint de préparation numérique à l’événement' : 'Event Digital Readiness Sprint'}
+                {t('sprintTitle')}
               </h2>
               <p className="mt-3 text-slate-700 leading-relaxed">
-                {french ? 'Clarifiez le parcours du kiosque ou de l’événement, les appels à l’action, la collecte d’intérêt et le suivi avant de construire.' : 'Clarify the booth or event journey, calls to action, lead capture, and follow-up before building.'}
+                {t('sprintDesc')}
               </p>
               <p className="mt-4 text-sm font-semibold text-slate-800">
-                {french ? 'Délai habituel : 1 à 2 semaines. Portée et prix fixes confirmés après une revue gratuite.' : 'Typical timeline: 1 to 2 weeks. Fixed scope and pricing are confirmed after a free fit review.'}
+                {t('sprintTimeline')}
               </p>
             </div>
             <div>
               <ul className="space-y-2">
-                {(french ? ['Parcours des visiteurs et publics prioritaires', 'Plan QR, page et appel à l’action', 'Flux de collecte et de suivi des contacts', 'Portée, échéancier et mesures de succès'] : ['Visitor journey and priority audiences', 'QR, page, and call-to-action plan', 'Lead capture and follow-up workflow', 'Scope, timeline, and success measures']).map((item) => <li key={item} className="flex gap-2 rounded-lg bg-white/80 p-3 text-sm text-slate-700"><CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />{item}</li>)}
+                {(['sprintAudience', 'sprintAssets', 'sprintCapture', 'sprintScope'] as const).map((key) => <li key={key} className="flex gap-2 rounded-lg bg-white/80 p-3 text-sm text-slate-700"><CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />{t(key)}</li>)}
               </ul>
-              <Link href={{ pathname: '/contact', query: { intent: 'digital-events', goal: french ? 'Sprint de préparation numérique à l’événement' : 'Event Digital Readiness Sprint' } }} className="mt-5 inline-flex min-h-[48px] items-center rounded-lg bg-primary px-5 py-3 font-semibold text-white hover:bg-primary-dark">
-                {french ? 'Planifier mon événement numérique' : 'Plan my event digital experience'}<ArrowRight className="ml-2 h-4 w-4" aria-hidden />
+              <Link href={{ pathname: '/contact', query: { intent: 'digital-events', goal: t('sprintTitle') } }} className="mt-5 inline-flex min-h-[48px] items-center rounded-lg bg-primary px-5 py-3 font-semibold text-white hover:bg-primary-dark">
+                {t('sprintCta')}<ArrowRight className="ml-2 h-4 w-4" aria-hidden />
               </Link>
             </div>
           </div>

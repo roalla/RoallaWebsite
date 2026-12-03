@@ -145,6 +145,7 @@ function ScheduleContent() {
     offerParam === 'estimate' &&
     (estimateFromPage === '/website-estimate' ||
       estimateFromPage === '/visibility-improvement-estimate' ||
+      estimateFromPage === '/conversion-review-estimate' ||
       estimateFromPage === '/email-reach-estimate' ||
       estimateFromPage === '/workshop-estimate' ||
       Boolean(searchParams.get('estimate_total')))

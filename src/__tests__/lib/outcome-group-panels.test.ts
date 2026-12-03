@@ -82,8 +82,8 @@ describe('outcome group panels', () => {
       estimatePath: '/email-reach-estimate',
       estimateLabel:
         locale === 'fr'
-          ? 'Estimer la configuration et la portée courriel'
-          : 'Estimate email setup and reach work',
+          ? 'Obtenir une estimation pour améliorer la portée des courriels'
+          : 'Get a quote for email reach',
       pathwaySlug: 'visibility',
       contactIntent: 'visibility',
     })
@@ -91,7 +91,7 @@ describe('outcome group panels', () => {
   })
 
   it.each(['en', 'fr'] as const)(
-    'wires visibility estimate secondary CTAs for findability and AI clarity in %s',
+    'wires visibility quote CTAs for findability and AI clarity in %s',
     (locale) => {
       const copy = getOutcomeGroupPanelCopy('growth-visibility', locale)
       const findability = copy.situations.find((item) => item.id === 'findability')
@@ -100,19 +100,19 @@ describe('outcome group panels', () => {
       expect(findability).toMatchObject({
         estimatePath: '/visibility-improvement-estimate',
         estimateLabel:
-          locale === 'fr' ? 'Estimer l’investissement d’amélioration' : 'Estimate improvement investment',
+          locale === 'fr' ? 'Obtenir une estimation des améliorations' : 'Get a quote for improvements',
       })
       expect(aiClarity).toMatchObject({
         estimatePath: '/visibility-improvement-estimate',
         estimateLabel:
-          locale === 'fr' ? 'Estimer l’investissement d’amélioration' : 'Estimate improvement investment',
+          locale === 'fr' ? 'Obtenir une estimation des améliorations' : 'Get a quote for improvements',
       })
       expect(copy.evidenceMode).toBe('link')
     },
   )
 
   it.each(['en', 'fr'] as const)(
-    'wires website launch estimate secondary CTA on experience website-or-product for %s',
+    'wires the website launch estimate CTA on experience website-or-product for %s',
     (locale) => {
       const situation = getOutcomeGroupPanelCopy('experience-products', locale).situations.find(
         (item) => item.id === 'website-or-product',

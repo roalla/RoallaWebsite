@@ -18,7 +18,9 @@ test("dark service headings stay white and visibility has one main landmark", as
 test("growth pathway preserves the offer and attribution through review confirmation", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const events: { name: string; parameters: Record<string, string> }[] = [];
-  await page.exposeFunction("captureReviewEvent", (name, parameters) => events.push({ name, parameters }));
+  await page.exposeFunction("captureReviewEvent", (name: string, parameters: Record<string, string>) =>
+    events.push({ name, parameters }),
+  );
   await page.addInitScript(() => {
     const analyticsWindow = window as typeof window & {
       gtag?: (command: string, name: string, parameters: Record<string, string>) => void;
@@ -78,7 +80,7 @@ test("mobile Digital Enablement visitors retain the review when switching langua
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en/services/digital");
-  await page.locator("#digital-outcomes").getByRole("link", { name: "Explore Customer Conversion Systems" }).click();
+  await page.getByRole("navigation", { name: "More digital services" }).getByRole("link", { name: /^Customer conversion systems/i }).click();
   await expect(page).toHaveURL(/entry=digital-enablement/);
   await page.locator("#conversion-review").scrollIntoViewIfNeeded();
   const mobileCta = page.getByRole("region", { name: "Request a Customer Conversion Review" });

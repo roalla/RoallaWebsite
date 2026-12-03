@@ -17,7 +17,8 @@ export const serviceLandingContent: Record<
       description:
         "We design and build customer portals, operational platforms, workflow systems, and digital services that help organizations generate revenue, serve customers, and operate more effectively.",
       outcome:
-        "The result is a maintainable business capability—not a collection of features.",
+        "Discovery → Validation Sprint → MVP. Define the outcome, test the riskiest assumption, then build the first release.",
+      sibling: { description: "This path is for building a custom product. For the broader menu of digital services, explore", label: "Digital Enablement", href: "/services/digital" },
       capabilities: [
         [
           "Create Revenue",
@@ -62,11 +63,11 @@ export const serviceLandingContent: Record<
         "Launch documentation, measurement plan, and an improvement backlog",
       ],
       starter: {
-        eyebrow: "Low-risk starting point",
+        eyebrow: "After Discovery",
         name: "Digital Product Validation Sprint",
         description: "Validate the problem, user journey, business value, and smallest useful release before committing to a full build.",
         timeline: "Typical timeline: 1–2 weeks",
-        investment: "Fixed scope and price confirmed after a free fit review",
+        investment: "We confirm the sprint scope and fixed price after Discovery.",
         includes: [
           "Business outcome and user definition",
           "Journey and workflow prototype",
@@ -79,9 +80,9 @@ export const serviceLandingContent: Record<
       },
       packagesTitle: "Ways to continue",
       packages: [
-        { name: "Validation Sprint", description: "Resolve the riskiest assumptions and define the smallest useful release.", cadence: "1–2 weeks" },
-        { name: "MVP Build", description: "Design, build, integrate, and launch a focused production release.", cadence: "Usually 8–16 weeks" },
-        { name: "Product Evolution", description: "Improve adoption, journeys, and features using real usage evidence.", cadence: "Monthly or quarterly" },
+        { name: "Validation Sprint", description: "Resolve the riskiest assumptions and define the smallest useful release.", cadence: "1–2 weeks", action: { label: "Start with Discovery", href: "/digital-product-discovery" } },
+        { name: "MVP Build", description: "Design, build, integrate, and launch a focused production release.", cadence: "Usually 8–16 weeks", action: { label: "Discuss an MVP build", href: "/contact" } },
+        { name: "Product Evolution", description: "Improve adoption, journeys, and features using real usage evidence.", cadence: "Monthly or quarterly", action: { label: "Discuss product evolution", href: "/contact" } },
       ],
       proof: {
         eyebrow: "Relevant live proof",
@@ -100,7 +101,8 @@ export const serviceLandingContent: Record<
         ["Who owns the product?", "Ownership, hosting, support, licences, and handoff expectations are documented in the proposal before work begins."],
       ],
       finalTitle: "Turn the idea into a decision-ready product plan.",
-      finalBody: "Begin with a free fit review. We will recommend validation, a focused build, or a simpler option when that creates better value.",
+      finalBody: "Start with Discovery to identify who will use the product, what they need to do, and what would make a first release worthwhile.",
+      resources: [],
       cta: "Discuss a digital product",
       metadataTitle: "Custom Business Apps & Client Portals | ROALLA",
       metadataDescription:
@@ -199,28 +201,28 @@ export const serviceLandingContent: Record<
         "Connect CRM, email, forms, and internal systems. Automate handoffs for Canadian teams with maintainable integrations and a named owner for exceptions.",
     },
     "managed-optimization": {
-      eyebrow: "Evolve",
-      title: "Keep digital assets useful after launch.",
+      eyebrow: "Managed Optimization",
+      title: "Give your live website or product a monthly improvement cycle.",
       description:
-        "ROALLA supports websites and digital products through monitoring, analytics review, performance and visibility improvements, conversion work, product enhancement, and practical advisory.",
+        "We establish a baseline, keep one prioritized backlog, release agreed changes and review the results with you each month.",
       outcome:
-        "A launch becomes the beginning of measured improvement instead of the end of the engagement.",
+        "Know who owns each issue, what shipped and what comes next. This is not a new build, a one-off SEO project or a security program.",
       capabilities: [
         [
-          "Website and Application Care",
-          "Updates, issue resolution, technical review, and release support.",
+          "Ownership and priorities",
+          "A named owner maintains the backlog, confirms priorities with you and routes specialist work to the right team.",
         ],
         [
-          "Performance and Visibility Monitoring",
-          "Technical health, accessibility, discovery signals, analytics, and agreed baselines.",
+          "Baseline and scorecard",
+          "Choose the measures that matter for this site or product, record the starting values and track how they change.",
         ],
         [
-          "Conversion and Product Improvement",
-          "Improve journeys, content, workflows, and features based on evidence.",
+          "Release capacity",
+          "Where your plan includes delivery, use the agreed capacity for the highest-priority changes and keep a record of each release.",
         ],
         [
-          "Advisory and Training",
-          "Fractional technology leadership, prioritization, governance, and team enablement.",
+          "Monthly review",
+          "Review the scorecard and recent releases together. Decide what to keep, change or move up the backlog.",
         ],
       ],
       process: [
@@ -263,9 +265,9 @@ export const serviceLandingContent: Record<
       },
       packagesTitle: "Managed service levels",
       packages: [
-        { name: "Monitor", description: "Health checks, agreed alerts, and a plain-language monthly summary.", cadence: "Monthly" },
-        { name: "Improve", description: "Monitoring plus a defined amount of prioritized implementation work.", cadence: "Monthly" },
-        { name: "Evolve", description: "Roadmap ownership, improvement delivery, advisory, and quarterly planning.", cadence: "Monthly with quarterly reviews" },
+        { name: "Monitor", description: "Includes health checks, alerts and a monthly scorecard. No release capacity is included; fixes go to your team or a separately scoped specialist.", cadence: "Monthly" },
+        { name: "Improve", description: "Adds an agreed monthly amount of release capacity for backlog items. Work beyond that capacity or requiring a specialist is scoped separately.", cadence: "Monthly" },
+        { name: "Evolve", description: "Includes agreed release capacity, roadmap ownership and quarterly planning. Major builds and specialist programs get their own scope and team.", cadence: "Monthly with quarterly planning" },
       ],
       proof: {
         eyebrow: "Transparent client value",
@@ -279,16 +281,16 @@ export const serviceLandingContent: Record<
       measures: ["Availability and unresolved issues", "Performance, accessibility, and visibility trends", "Conversion and journey changes", "Backlog progress and release outcomes"],
       faqTitle: "Managed optimization questions",
       faqs: [
-        ["Is this hosting or maintenance?", "It can include care and technical support, but the service is broader: measurement, prioritization, conversion, visibility, product improvement, and advisory."],
+        ["Is this hosting or maintenance?", "The service gives a live site or product an owner, a scorecard and a monthly review. Delivery capacity depends on the plan."],
         ["What is included each month?", "The proposal defines monitored assets, review cadence, response expectations, included delivery capacity, exclusions, and approval rules."],
         ["Can we cancel or change levels?", "Commercial terms, notice periods, rollover rules, and transition support are confirmed in writing before the service begins."],
       ],
       finalTitle: "Give your digital assets an accountable improvement rhythm.",
       finalBody: "Start with a baseline. ROALLA will recommend the monitoring and delivery level that fits the asset, risk, and pace of change.",
       cta: "Discuss managed optimization",
-      metadataTitle: "Website Maintenance & Ongoing SEO | ROALLA",
+      metadataTitle: "Managed Optimization: Monthly Website & Product Care | ROALLA",
       metadataDescription:
-        "Ongoing website and application care for Canadian organizations: performance, SEO, conversion, product improvement, and a named review rhythm.",
+        "Give your live site or product a named owner, a baseline scorecard, a prioritized backlog and a monthly release review.",
     },
   },
   fr: {
@@ -299,7 +301,8 @@ export const serviceLandingContent: Record<
       description:
         "Nous concevons des portails clients, plateformes opérationnelles, systèmes de flux et services numériques qui aident les organisations à générer des revenus, servir leurs clients et mieux fonctionner.",
       outcome:
-        "Le résultat est une capacité d’affaires maintenable—pas une collection de fonctionnalités.",
+        "Découverte → Sprint de validation → MVP. Précisez le résultat attendu, vérifiez l’hypothèse la plus risquée, puis développez la première version.",
+      sibling: { description: "Ce parcours porte sur le développement d’un produit sur mesure. Pour l’ensemble des services numériques, consultez la page", label: "Accompagnement numérique", href: "/services/digital" },
       capabilities: [
         [
           "Créer des revenus",
@@ -344,11 +347,11 @@ export const serviceLandingContent: Record<
         "Une documentation de lancement, un plan de mesure et un carnet d’améliorations",
       ],
       starter: {
-        eyebrow: "Point de départ à faible risque",
+        eyebrow: "Après la découverte",
         name: "Sprint de validation de produit numérique",
         description: "Validez le problème, le parcours, la valeur et la plus petite version utile avant un développement complet.",
         timeline: "Délai habituel : 1 à 2 semaines",
-        investment: "Portée et prix fixes confirmés après une revue gratuite",
+        investment: "Nous confirmons la portée du sprint et son prix fixe après la découverte.",
         includes: ["Définition du résultat et des utilisateurs", "Prototype du parcours et du flux", "Revue des risques, dépendances et intégrations", "Recommandation prête à décider"],
         fit: "Pour les équipes ayant une idée de produit ou de portail qui exige encore des preuves et une portée claire.",
         exclusion: "N’inclut pas le développement complet ni des prévisions de revenus non vérifiées.",
@@ -356,9 +359,9 @@ export const serviceLandingContent: Record<
       },
       packagesTitle: "Façons de poursuivre",
       packages: [
-        { name: "Sprint de validation", description: "Résoudre les hypothèses les plus risquées et définir la plus petite version utile.", cadence: "1 à 2 semaines" },
-        { name: "Développement MVP", description: "Concevoir, intégrer et lancer une version de production ciblée.", cadence: "Habituellement 8 à 16 semaines" },
-        { name: "Évolution du produit", description: "Améliorer l’adoption, les parcours et les fonctions selon l’usage réel.", cadence: "Mensuel ou trimestriel" },
+        { name: "Sprint de validation", description: "Tester les hypothèses les plus risquées et définir la plus petite version utile.", cadence: "1 à 2 semaines", action: { label: "Commencer par la découverte", href: "/digital-product-discovery" } },
+        { name: "Développement MVP", description: "Concevoir, intégrer et lancer une version de production ciblée.", cadence: "Habituellement 8 à 16 semaines", action: { label: "Discuter du développement d’un MVP", href: "/contact" } },
+        { name: "Évolution du produit", description: "Améliorer l’adoption, les parcours et les fonctions selon l’usage réel.", cadence: "Mensuel ou trimestriel", action: { label: "Discuter de l’évolution du produit", href: "/contact" } },
       ],
       proof: {
         eyebrow: "Preuves pertinentes en ligne",
@@ -377,7 +380,8 @@ export const serviceLandingContent: Record<
         ["À qui appartient le produit?", "La propriété, l’hébergement, le soutien, les licences et le transfert sont précisés dans la proposition."],
       ],
       finalTitle: "Transformez l’idée en plan de produit prêt à décider.",
-      finalBody: "Commencez par une revue gratuite. Nous recommanderons une validation, un développement ciblé ou une solution plus simple si elle crée plus de valeur.",
+      finalBody: "Commencez par la découverte pour préciser qui utilisera le produit, pour quelle tâche et ce qui justifierait une première version.",
+      resources: [],
       cta: "Discuter d’un produit numérique",
       metadataTitle: "Applis d'affaires et portails clients | ROALLA",
       metadataDescription:
@@ -474,28 +478,28 @@ export const serviceLandingContent: Record<
         "Reliez CRM, courriel, formulaires et systèmes internes. Automatisez les transferts pour les équipes canadiennes, avec un responsable des exceptions.",
     },
     "managed-optimization": {
-      eyebrow: "Évoluer",
-      title: "Gardez vos actifs numériques utiles après le lancement.",
+      eyebrow: "Optimisation gérée",
+      title: "Améliorez votre site ou votre produit en ligne chaque mois.",
       description:
-        "ROALLA soutient sites Web et produits numériques par le suivi, l’analyse, la performance, la visibilité, la conversion, l’évolution produit et le conseil pratique.",
+        "Nous établissons un bilan initial, tenons un carnet de priorités, livrons les changements convenus et examinons les résultats avec vous chaque mois.",
       outcome:
-        "Le lancement devient le début d’une amélioration mesurée plutôt que la fin du mandat.",
+        "Sachez qui est responsable, ce qui a été livré et ce qui suivra. Il ne s’agit ni d’une refonte, ni d’un mandat ponctuel de référencement, ni d’un programme de sécurité.",
       capabilities: [
         [
-          "Entretien des sites et applications",
-          "Mises à jour, résolution de problèmes, revue technique et soutien aux versions.",
+          "Responsabilités et priorités",
+          "Une personne désignée tient le carnet à jour, confirme les priorités avec vous et oriente les travaux spécialisés vers la bonne équipe.",
         ],
         [
-          "Suivi de performance et visibilité",
-          "Santé technique, accessibilité, découverte, analytique et références convenues.",
+          "Bilan initial et tableau de bord",
+          "Choisissez les indicateurs utiles pour votre site ou produit, notez leurs valeurs de départ et suivez leur évolution.",
         ],
         [
-          "Amélioration de conversion et produit",
-          "Améliorer parcours, contenu, flux et fonctionnalités selon les preuves.",
+          "Capacité de livraison",
+          "Si votre forfait inclut des livraisons, la capacité convenue sert aux changements prioritaires. Chaque mise en production est consignée.",
         ],
         [
-          "Conseil et formation",
-          "Leadership technologique fractionnel, priorisation, gouvernance et développement d’équipe.",
+          "Revue mensuelle",
+          "Examinons ensemble le tableau de bord et les dernières livraisons pour décider des changements à conserver et des priorités du mois suivant.",
         ],
       ],
       process: [
@@ -536,9 +540,9 @@ export const serviceLandingContent: Record<
       },
       packagesTitle: "Niveaux de service géré",
       packages: [
-        { name: "Surveiller", description: "Contrôles de santé, alertes convenues et sommaire mensuel clair.", cadence: "Mensuel" },
-        { name: "Améliorer", description: "Suivi avec une capacité définie de mise en œuvre prioritaire.", cadence: "Mensuel" },
-        { name: "Évoluer", description: "Responsabilité de la feuille de route, livraison, conseil et planification trimestrielle.", cadence: "Mensuel avec revues trimestrielles" },
+        { name: "Surveiller", description: "Comprend les vérifications, les alertes et le tableau de bord mensuel. Aucune livraison incluse : votre équipe traite les correctifs, ou un spécialiste le fait dans un mandat distinct.", cadence: "Mensuel" },
+        { name: "Améliorer", description: "Ajoute une capacité mensuelle convenue pour livrer les changements prioritaires. Les travaux qui la dépassent ou exigent un spécialiste font l’objet d’un mandat distinct.", cadence: "Mensuel" },
+        { name: "Évoluer", description: "Comprend la capacité de livraison convenue, le suivi de la feuille de route et la planification trimestrielle. Les refontes majeures et les programmes spécialisés ont leur propre mandat et leur propre équipe.", cadence: "Mensuel avec planification trimestrielle" },
       ],
       proof: {
         eyebrow: "Valeur client transparente",
@@ -552,16 +556,16 @@ export const serviceLandingContent: Record<
       measures: ["Disponibilité et problèmes ouverts", "Tendances de performance, accessibilité et visibilité", "Changements de conversion et de parcours", "Progression du carnet et résultats des versions"],
       faqTitle: "Questions sur l’optimisation gérée",
       faqs: [
-        ["Est-ce de l’hébergement ou de la maintenance?", "Cela peut inclure les soins techniques, mais couvre aussi la mesure, les priorités, la conversion, la visibilité, l’évolution produit et le conseil."],
+        ["Est-ce de l’hébergement ou de la maintenance?", "Le service donne à un site ou produit en ligne un responsable, un tableau de bord et une revue mensuelle. La capacité de livraison dépend du forfait."],
         ["Qu’est-ce qui est inclus chaque mois?", "La proposition précise les actifs suivis, la cadence, les délais, la capacité incluse, les exclusions et les règles d’approbation."],
         ["Pouvons-nous changer de niveau?", "Les modalités, avis, reports et soutien de transition sont confirmés par écrit avant le début."],
       ],
       finalTitle: "Donnez à vos actifs numériques un rythme d’amélioration responsable.",
       finalBody: "Commencez par une référence. ROALLA recommandera le niveau de suivi et de livraison adapté à l’actif, au risque et au rythme de changement.",
       cta: "Discuter d’optimisation gérée",
-      metadataTitle: "Entretien de site Web et SEO continu | ROALLA",
+      metadataTitle: "Optimisation gérée : suivi mensuel des sites et produits | ROALLA",
       metadataDescription:
-        "Entretien continu des sites et applications pour les organisations canadiennes : performance, SEO, conversion, évolution produit et revue nommée.",
+        "Confiez votre site ou produit en ligne à une personne responsable : bilan initial, tableau de bord, carnet de priorités et revue mensuelle des livraisons.",
     },
   },
 };

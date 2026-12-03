@@ -139,9 +139,23 @@ export default function OutcomeGroupNeedPage({
                     : 'Find where follow-up breaks down and turn more inquiries into booked conversations.'}
                 </p>
               </div>
-              <ConversionEntryLink entry="growth-pathway" className="mt-4 inline-flex min-h-11 shrink-0 items-center rounded-lg bg-primary-dark px-5 py-2 text-sm font-semibold text-white hover:bg-primary-darker focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-2 sm:mt-0">
-                {locale === 'fr' ? 'Explorer les systèmes de conversion client' : 'Explore Customer Conversion Systems'}
-              </ConversionEntryLink>
+              <div className="mt-4 flex shrink-0 flex-col gap-2 sm:mt-0 sm:items-end">
+                <Link
+                  href={{
+                    pathname: '/conversion-review-estimate',
+                    query: {
+                      entry: 'growth-pathway',
+                      from_page: '/solutions/need/growth-visibility',
+                    },
+                  }}
+                  className="inline-flex min-h-11 items-center rounded-lg bg-primary-dark px-5 py-2 text-sm font-semibold text-white hover:bg-primary-darker focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-2"
+                >
+                  {locale === 'fr' ? 'Estimer une revue de conversion' : 'Estimate a Conversion Review'}
+                </Link>
+                <ConversionEntryLink entry="growth-pathway" className="inline-flex min-h-11 items-center rounded-lg border border-primary-dark/30 bg-white px-5 py-2 text-sm font-semibold text-primary-dark hover:bg-cyan-50 focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-2">
+                  {locale === 'fr' ? 'Explorer les systèmes de conversion' : 'Explore Customer Conversion Systems'}
+                </ConversionEntryLink>
+              </div>
             </div>
           )}
           <OutcomeGroupPanel groupId={groupId} locale={locale} highlighted expandCommitment />

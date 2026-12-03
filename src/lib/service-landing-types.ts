@@ -3,6 +3,7 @@ export type ServiceLandingCopy = {
   eyebrow: string;
   description: string;
   outcome: string;
+  sibling?: { description: string; label: string; href: "/services/digital" };
   capabilities: readonly (readonly [string, string])[];
   process: readonly (readonly [string, string])[];
   deliverablesTitle: string;
@@ -23,6 +24,7 @@ export type ServiceLandingCopy = {
     name: string;
     description: string;
     cadence: string;
+    action?: { label: string; href: "/digital-product-discovery" | "/contact" };
   }[];
   proof: {
     eyebrow: string;

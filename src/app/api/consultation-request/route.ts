@@ -173,6 +173,7 @@ const EMAIL_LABELS: Record<string, string> = {
   userDiscoveryCta: "Start your digital brief",
   engagementKind: "Engagement",
   "engagementKind_visibility-estimate": "Visibility estimate",
+  "engagementKind_conversion-review-estimate": "Conversion Review estimate",
   "engagementKind_email-reach-estimate": "Email reach estimate",
   "engagementKind_website-estimate": "Website estimate",
   "engagementKind_workshop-estimate": "Workshop estimate",

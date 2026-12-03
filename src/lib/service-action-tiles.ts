@@ -175,8 +175,8 @@ export const serviceActionBands: Record<ServiceActionServiceId, ServiceActionBan
           fr: 'La couverture semble faible ou floue',
         },
         outcome: {
-          en: 'Turn scattered concerns into prioritized risk, ownership, and next steps.',
-          fr: 'Transformez des préoccupations dispersées en risques priorisés, responsabilités et prochaines étapes.',
+          en: 'Check what your managed detection and response (MDR) provider monitors and who responds when an alert fires.',
+          fr: 'Vérifiez ce que surveille votre fournisseur de détection et réponse gérées (MDR) et qui intervient en cas d’alerte.',
         },
         cta: {
           en: 'Start the Security Risk Coverage Review',
@@ -184,9 +184,25 @@ export const serviceActionBands: Record<ServiceActionServiceId, ServiceActionBan
         },
       },
       {
+        id: 'compliance-readiness',
+        icon: 'need',
+        href: '/compliance-readiness-review',
+        label: { en: 'A customer is asking for SOC 2 evidence', fr: 'Un client demande des preuves pour SOC 2' },
+        outcome: { en: 'Identify missing control evidence and assign owners before the examination.', fr: 'Repérez les preuves manquantes et désignez les responsables des contrôles avant l’examen.' },
+        cta: { en: 'Explore the Compliance Readiness Review', fr: 'Découvrir la revue de préparation à la conformité' },
+      },
+      {
+        id: 'continuity-recovery',
+        icon: 'health',
+        href: '/continuity-recovery-review',
+        label: { en: 'We are unsure how quickly we could recover', fr: 'Nous ignorons combien de temps prendrait la reprise' },
+        outcome: { en: 'Review critical services, recovery targets and what your last exercise demonstrated.', fr: 'Examinez les services essentiels, les objectifs de reprise et les résultats de votre dernier exercice.' },
+        cta: { en: 'Explore the Continuity and Recovery Review', fr: 'Découvrir la revue de continuité et de reprise' },
+      },
+      {
         id: 'pci-dss-readiness',
         icon: 'shield',
-        href: '/pci-dss-readiness-estimate',
+        href: '/pci-dss-readiness-review',
         label: {
           en: 'Card-payment responsibilities are unclear',
           fr: 'Les responsabilités liées aux paiements par carte sont floues',
@@ -196,42 +212,8 @@ export const serviceActionBands: Record<ServiceActionServiceId, ServiceActionBan
           fr: 'Cartographiez les canaux de paiement, la portée PCI DSS, les responsabilités des fournisseurs, les preuves et les écarts prioritaires.',
         },
         cta: {
-          en: 'Build a PCI DSS readiness estimate',
-          fr: 'Estimer une revue de préparation PCI DSS',
-        },
-      },
-      {
-        id: 'security-situations',
-        icon: 'need',
-        href: '/solutions/need/security-compliance',
-        label: {
-          en: 'We need to match a security situation',
-          fr: 'Nous devons faire correspondre une situation de sécurité',
-        },
-        outcome: {
-          en: 'Explore common security and compliance pressures and practical pathways.',
-          fr: 'Explorez les pressions courantes de sécurité et conformité et les parcours pratiques.',
-        },
-        cta: {
-          en: 'Explore security situations',
-          fr: 'Explorer les situations de sécurité',
-        },
-      },
-      {
-        id: 'grc-proof',
-        icon: 'proof',
-        href: '/services/portfolio/grcstatus',
-        label: {
-          en: 'Show me how readiness is organized',
-          fr: 'Montrez-moi comment la préparation est organisée',
-        },
-        outcome: {
-          en: 'See a live compliance readiness application ROALLA built and operates.',
-          fr: 'Voyez une application de préparation à la conformité construite et opérée par ROALLA.',
-        },
-        cta: {
-          en: 'View GRC Status',
-          fr: 'Voir GRC Status',
+          en: 'Explore the PCI DSS Readiness Review',
+          fr: 'Découvrir la revue de préparation PCI DSS',
         },
       },
     ],

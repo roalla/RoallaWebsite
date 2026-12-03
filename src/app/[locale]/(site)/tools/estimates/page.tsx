@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Link } from '@/i18n/navigation'
 import { buildPageMetadata } from '@/lib/page-metadata'
-import { Globe2, Inbox, SearchCheck, Users } from 'lucide-react'
+import { Globe2, Inbox, SearchCheck, Users, Workflow } from 'lucide-react'
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -9,10 +9,10 @@ const content = {
   en: {
     title: 'Package estimators | ROALLA',
     description:
-      'Choose the right preliminary estimate: website launch, visibility improvement, email reach, or a facilitated workshop session.',
+      'Choose a preliminary estimate for a website launch, visibility improvement, Conversion Review, email reach, or a facilitated workshop.',
     eyebrow: 'Package estimators',
     heading: 'What do you need to estimate?',
-    lead: 'Each tool prices a different job. A new-site launch includes a search & AI baseline. Improving an existing footprint, email reach, and workshops are separate estimates. Every estimator also offers optional guided steps if you prefer one question at a time.',
+    lead: 'Each tool prices a different job. A new-site launch includes a search & AI baseline. Visibility work, conversion reviews, email reach, and workshops have separate estimates. Choose guided steps if you prefer one question at a time.',
     cards: [
       {
         href: '/website-estimate' as const,
@@ -25,6 +25,12 @@ const content = {
         icon: SearchCheck,
         title: 'Visibility improvement',
         body: 'Retrofit work for an existing site or listings: foundation, optional Maps help, offer rewrite, and first-year check-ins.',
+      },
+      {
+        href: '/conversion-review-estimate' as const,
+        icon: Workflow,
+        title: 'Conversion Review',
+        body: 'Map where inquiries stall and plan your CRM, follow-up, and measurement. Add implementation only if you need it.',
       },
       {
         href: '/email-reach-estimate' as const,
@@ -44,10 +50,10 @@ const content = {
   fr: {
     title: 'Estimateurs de forfaits | ROALLA',
     description:
-      'Choisissez la bonne estimation préliminaire: lancement de site, amélioration de visibilité, portée courriel ou séance d’atelier facilitée.',
+      'Choisissez une estimation préliminaire : lancement de site, visibilité, analyse de conversion, portée courriel ou atelier.',
     eyebrow: 'Estimateurs de forfaits',
     heading: 'Que souhaitez-vous estimer?',
-    lead: 'Chaque outil tarifie un travail différent. Un lancement de site inclut une base recherche et IA. Visibilité, courriel et ateliers sont des estimations séparées. Chaque estimateur offre aussi des étapes guidées si vous préférez une question à la fois.',
+    lead: 'Chaque outil chiffre un travail différent. Un lancement de site inclut une base recherche et IA. La visibilité, l’analyse de conversion, le courriel et les ateliers ont des estimations distinctes. Choisissez les étapes guidées si vous préférez une question à la fois.',
     cards: [
       {
         href: '/website-estimate' as const,
@@ -60,6 +66,12 @@ const content = {
         icon: SearchCheck,
         title: 'Amélioration de visibilité',
         body: 'Remise à niveau pour un site ou des fiches existants: fondation, aide Maps optionnelle, réécriture d’offre et suivis de première année.',
+      },
+      {
+        href: '/conversion-review-estimate' as const,
+        icon: Workflow,
+        title: 'Analyse de conversion',
+        body: 'Repérez où les demandes bloquent et planifiez le CRM, le suivi et la mesure des résultats. Ajoutez la mise en œuvre au besoin.',
       },
       {
         href: '/email-reach-estimate' as const,

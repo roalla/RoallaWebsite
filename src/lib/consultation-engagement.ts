@@ -14,6 +14,7 @@ import {
 
 export const ENGAGEMENT_KINDS = [
   "visibility-estimate",
+  "conversion-review-estimate",
   "email-reach-estimate",
   "website-estimate",
   "workshop-estimate",
@@ -310,6 +311,7 @@ function inferEngagementKind(options: {
   fromTool?: string | null;
 }): EngagementKind | null {
   const tool = options.estimateTool?.trim().toLowerCase() || "";
+  if (tool === "conversion-review" || tool === "conversion-review-estimate") return "conversion-review-estimate";
   if (tool === "visibility" || tool === "visibility-estimate") {
     return "visibility-estimate";
   }
@@ -321,6 +323,7 @@ function inferEngagementKind(options: {
   if (tool === "pci-dss" || tool === "pci-dss-estimate") return "pci-dss-estimate";
 
   const page = options.fromPage?.trim().toLowerCase() || "";
+  if (page.includes("conversion-review-estimate")) return "conversion-review-estimate";
   if (page.includes("visibility-improvement-estimate")) return "visibility-estimate";
   if (page.includes("email-reach-estimate")) return "email-reach-estimate";
   if (page.includes("website-estimate")) return "website-estimate";
@@ -925,6 +928,7 @@ export function buildPlanningReportEmailSubject(
   engagement: ConsultationEngagement,
 ): string {
   const kindTitles: Record<EngagementKind, string> = {
+    "conversion-review-estimate": "Conversion Review estimate",
     "visibility-estimate": "Visibility estimate",
     "email-reach-estimate": "Email reach estimate",
     "website-estimate": "Website estimate",

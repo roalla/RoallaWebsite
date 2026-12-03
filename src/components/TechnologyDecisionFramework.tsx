@@ -16,9 +16,11 @@ const paths = [
 export default function TechnologyDecisionFramework({
   className = '',
   compact = false,
+  improveDescription,
 }: {
   className?: string
   compact?: boolean
+  improveDescription?: string
 }) {
   const t = useTranslations('technologyFramework')
 
@@ -52,7 +54,7 @@ export default function TechnologyDecisionFramework({
               </h3>
               {!compact && (
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {t(`${key}Description`)}
+                  {key === 'improve' && improveDescription ? improveDescription : t(`${key}Description`)}
                 </p>
               )}
               <span className={`${compact ? 'mt-2' : 'mt-4'} inline-flex text-xs font-bold text-primary-dark`}>

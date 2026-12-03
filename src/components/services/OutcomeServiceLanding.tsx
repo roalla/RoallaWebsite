@@ -20,7 +20,7 @@ type EvidenceHref =
   | "/automation-opportunity-review"
   | "/digital-product-discovery"
   | "/website-estimate"
-  | "/security-risk-coverage-review"
+  | "/contact"
   | "/digital-asset-health-review";
 
 type NeedGroupId =
@@ -31,6 +31,13 @@ type NeedGroupId =
   | "execution";
 
 type L10n = { en: string; fr: string };
+
+const specialistRoutes = [
+  { href: "/services/search-ai-visibility", en: "Improve search and AI visibility", fr: "Améliorer la visibilité dans les moteurs de recherche et les outils d’IA" },
+  { href: "/services/digital-products", en: "Build a new digital product", fr: "Créer un produit numérique" },
+  { href: "/services/automation", en: "Automate a workflow or integration", fr: "Automatiser un processus ou une intégration" },
+  { href: "/services/security-risk-compliance", en: "Establish a security or compliance program", fr: "Mettre en place un programme de sécurité ou de conformité" },
+] as const;
 
 const needGroupLabels: Record<NeedGroupId, L10n> = {
   "growth-visibility": { en: "Attract more customers", fr: "Attirer plus de clients" },
@@ -57,7 +64,12 @@ type ServiceEngagement = {
   situations: readonly NeedGroupId[];
 };
 
-const serviceEngagement: Record<OutcomeServiceId, ServiceEngagement> = {
+const productDiscovery = {
+  href: "/digital-product-discovery",
+  label: { en: "Start Digital Product Discovery", fr: "Lancer la découverte de produit numérique" },
+} as const;
+
+const serviceEngagement: Record<Exclude<OutcomeServiceId, "digital-products">, ServiceEngagement> = {
   automation: {
     eyebrow: { en: "Evidence first", fr: "Les preuves d’abord" },
     title: {
@@ -74,45 +86,19 @@ const serviceEngagement: Record<OutcomeServiceId, ServiceEngagement> = {
     },
     situations: ["automation-ai", "execution"],
   },
-  "digital-products": {
-    eyebrow: { en: "Evidence first", fr: "Les preuves d’abord" },
-    title: {
-      en: "Define the smallest useful product before committing to a build",
-      fr: "Définissez le plus petit produit utile avant de vous engager dans une construction",
-    },
-    body: {
-      en: "Discovery connects one audience, one valuable journey, and one measurable outcome. If a website is the right first step, a launch estimate gives you scope and investment ranges.",
-      fr: "La découverte relie un public, un parcours utile et un résultat mesurable. Si un site Web est la bonne première étape, une estimation de lancement précise la portée et l’investissement.",
-    },
-    primary: {
-      href: "/digital-product-discovery",
-      label: { en: "Start Digital Product Discovery", fr: "Lancer la découverte de produit numérique" },
-    },
-    secondary: {
-      kind: "evidence",
-      href: "/website-estimate",
-      label: { en: "Estimate a website launch", fr: "Estimer un lancement de site Web" },
-    },
-    situations: ["experience-products", "growth-visibility"],
-  },
   security: {
     eyebrow: { en: "Evidence first", fr: "Les preuves d’abord" },
     title: {
-      en: "See where security coverage is thin before deciding what to fix",
-      fr: "Voyez où la couverture de sécurité est faible avant de décider quoi corriger",
+      en: "Security and Compliance Readiness Review",
+      fr: "Revue de préparation en sécurité et conformité",
     },
     body: {
-      en: "A coverage review turns scattered concerns into a prioritized view of risk, control ownership, and the next practical step. Independent SOC 2 examinations remain with a qualified CPA firm.",
-      fr: "Une revue de couverture transforme des préoccupations dispersées en une vue priorisée des risques, des responsabilités de contrôle et de la prochaine étape pratique. Les examens SOC 2 indépendants demeurent confiés à un cabinet de CPA qualifié.",
+      en: "Bring a customer questionnaire, a control with no owner, or a recurring risk. The review identifies what evidence you already have, what is missing, and which gap to address first.",
+      fr: "Apportez un questionnaire client, un contrôle sans responsable ou un risque récurrent. La revue précise les preuves disponibles, celles qui manquent et l’écart à corriger en premier.",
     },
     primary: {
-      href: "/security-risk-coverage-review",
-      label: { en: "Start the Security Risk Coverage Review", fr: "Lancer la revue de couverture des risques de sécurité" },
-    },
-    secondary: {
-      kind: "need",
-      groupId: "security-compliance",
-      label: { en: "Explore security and compliance situations", fr: "Explorer les situations de sécurité et de conformité" },
+      href: "/contact",
+      label: { en: "Request the Security and Compliance Readiness Review", fr: "Demander la revue de préparation en sécurité et conformité" },
     },
     situations: ["security-compliance", "execution"],
   },
@@ -153,13 +139,18 @@ export default function OutcomeServiceLanding({
   service?: OutcomeServiceId;
 }) {
   const lang: "en" | "fr" = locale === "fr" ? "fr" : "en";
-  const engagement = service ? serviceEngagement[service] : undefined;
+  const isProduct = service === "digital-products";
+  const engagement = service && !isProduct ? serviceEngagement[service] : undefined;
+  const primary = isProduct ? productDiscovery : engagement?.primary;
   const actionServiceId: ServiceActionServiceId | undefined =
     service === "digital-products" || service === "security" || service === "managed-optimization"
       ? service
       : undefined;
-  const heroEvidenceHref = engagement
-    ? attributedServiceTileHref(engagement.primary.href, (actionServiceId ?? "digital-products"), "hero-evidence")
+  const starterContact = { pathname: "/contact" as const, query: { goal: content.starter.name, ...(service === "security" ? { intent: "security", offer: content.starter.name } : {}) } };
+  const heroEvidenceHref = service === "security"
+    ? { ...starterContact, query: { ...starterContact.query, campaign: "service-security", conversion_source: "service_action_tile", signal: "hero-evidence" } }
+    : primary
+    ? attributedServiceTileHref(primary.href, (actionServiceId ?? "digital-products"), "hero-evidence")
     : null;
   const journey = [
     {
@@ -183,7 +174,7 @@ export default function OutcomeServiceLanding({
       href: "/services/security-risk-compliance" as const,
     },
     {
-      label: lang === "fr" ? "Évoluer" : "Evolve",
+      label: lang === "fr" ? "Optimisation gérée" : "Managed Optimization",
       href: "/services/managed-optimization" as const,
     },
   ];
@@ -196,6 +187,39 @@ export default function OutcomeServiceLanding({
         ? "managed-optimization"
         : undefined;
 
+  const proof = (
+    <section className={`${isProduct ? "mt-8 " : ""}grid gap-6 rounded-2xl bg-slate-950 p-7 text-white sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center`}>
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[.16em] text-primary-light">{content.proof.eyebrow}</p>
+        <h2 className="mt-2 text-2xl font-serif font-bold text-white">{content.proof.title}</h2>
+        <p className="mt-3 max-w-3xl text-slate-300">{content.proof.description}</p>
+        <p className="mt-3 text-xs text-slate-400">{content.proof.typeLabel}</p>
+      </div>
+      <a href={`/${locale}${content.proof.href}`} className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-white px-5 py-3 font-semibold text-slate-950 hover:bg-slate-100">
+        {content.proof.label}<ArrowRight className="ml-2 h-4 w-4" aria-hidden />
+      </a>
+    </section>
+  );
+  const journeyNav = (
+    <nav aria-label={lang === "fr" ? "Parcours de services ROALLA" : "ROALLA service journey"} className="mt-8 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <ol className="flex flex-wrap items-center justify-center gap-2">
+        {journey.map((stage, index) => (
+          <li key={stage.label} className="flex items-center gap-2">
+            {index > 0 ? <span className="text-slate-300" aria-hidden>→</span> : null}
+            <Link
+              href={stage.href}
+              aria-current={stage.href === currentJourneyHref ? "page" : undefined}
+              className={`inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold hover:bg-primary/10 hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                stage.href === currentJourneyHref ? "bg-primary/10 text-primary-dark" : "text-slate-700"
+              }`}
+            >
+              {stage.label}
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-28 pb-16">
       <header className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 px-7 py-12 lg:px-12 lg:py-16 text-white">
@@ -243,60 +267,54 @@ export default function OutcomeServiceLanding({
             {content.outcome}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            {engagement && heroEvidenceHref ? (
+            {primary && heroEvidenceHref ? (
               <Link
                 href={heroEvidenceHref}
                 className="inline-flex min-h-[48px] items-center rounded-lg bg-brand-gold px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-black/30 transition-colors hover:bg-brand-gold-light"
               >
-                {engagement.primary.label[lang]}
+                {primary.label[lang]}
                 <ArrowRight className="ml-2 w-4 h-4" aria-hidden />
               </Link>
             ) : null}
-            <Link
+            {service !== "security" && <Link
               href="/contact"
               className={`inline-flex min-h-[48px] items-center rounded-lg px-6 py-3 font-semibold shadow-lg shadow-black/30 transition-colors ${
-                engagement
+                primary
                   ? "border border-white/30 bg-white/5 text-white hover:bg-white/10"
                   : "bg-primary text-white hover:bg-primary-dark"
               }`}
             >
               {content.cta}
               <ArrowRight className="ml-2 w-4 h-4" aria-hidden />
-            </Link>
+            </Link>}
           </div>
+          {content.sibling ? (
+            <p className="mt-5 text-sm text-slate-200">
+              {content.sibling.description} <Link href={content.sibling.href} className="underline underline-offset-4">{content.sibling.label}</Link>.
+            </p>
+          ) : null}
         </div>
       </header>
       <main className="max-w-6xl mx-auto">
+        {service === "managed-optimization" && (
+          <section aria-labelledby="managed-fit-title" className="mt-8 grid gap-6 rounded-xl border border-slate-200 bg-slate-50 p-6 sm:grid-cols-2">
+            <div>
+              <h2 id="managed-fit-title" className="font-serif text-xl font-bold">{lang === "fr" ? "Choisissez ce service si…" : "Use this when…"}</h2>
+              <p className="mt-2 text-slate-700">{content.starter.fit}</p>
+            </div>
+            <div>
+              <h3 className="font-serif text-xl font-bold">{lang === "fr" ? "Choisissez un autre service si vous voulez…" : "Use a specialist service when you need to…"}</h3>
+              <ul className="mt-2 space-y-2">
+                {specialistRoutes.map((route) => (
+                  <li key={route.href}><Link className="font-semibold text-primary-dark underline underline-offset-4" href={route.href}>{route[lang]}</Link></li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+        {isProduct ? proof : null}
         {actionServiceId ? <ServiceActionTiles serviceId={actionServiceId} locale={lang} /> : null}
-        <nav
-          aria-label={
-            locale === "fr"
-              ? "Parcours de services ROALLA"
-              : "ROALLA service journey"
-          }
-          className="mt-8 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
-        >
-          <ol className="flex flex-wrap items-center justify-center gap-2">
-            {journey.map((stage, index) => (
-              <li key={stage.label} className="flex items-center gap-2">
-                {index > 0 ? (
-                  <span className="text-slate-300" aria-hidden>
-                    →
-                  </span>
-                ) : null}
-                <Link
-                  href={stage.href}
-                  aria-current={stage.href === currentJourneyHref ? "page" : undefined}
-                  className={`inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold hover:bg-primary/10 hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                    stage.href === currentJourneyHref ? "bg-primary/10 text-primary-dark" : "text-slate-700"
-                  }`}
-                >
-                  {stage.label}
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        {!isProduct ? journeyNav : null}
         {engagement ? (
           <section
             aria-labelledby="service-evidence-title"
@@ -310,7 +328,7 @@ export default function OutcomeServiceLanding({
               {engagement.title[lang]}
             </h2>
             <p className="mt-3 max-w-3xl text-slate-300">{engagement.body[lang]}</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            {service !== "security" && <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 href={
                   actionServiceId
@@ -345,7 +363,7 @@ export default function OutcomeServiceLanding({
                   {engagement.secondary.label[lang]}
                 </Link>
               ) : null}
-            </div>
+            </div>}
             <div className="mt-7 border-t border-white/10 pt-5">
               <p className="text-xs font-bold uppercase tracking-[.14em] text-slate-400">
                 {lang === "fr" ? "Partir d’une situation" : "Start from a situation"}
@@ -460,7 +478,7 @@ export default function OutcomeServiceLanding({
                   </li>
                 ))}
               </ul>
-              <Link href={{ pathname: "/contact", query: { goal: content.starter.name } }} className="mt-5 inline-flex min-h-[48px] items-center rounded-lg bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-dark">
+              <Link href={isProduct ? attributedServiceTileHref(productDiscovery.href, "digital-products", "starter") : starterContact} className="mt-5 inline-flex min-h-[48px] items-center rounded-lg bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-dark">
                 {content.starter.cta}<ArrowRight className="ml-2 h-4 w-4" aria-hidden />
               </Link>
             </div>
@@ -475,22 +493,17 @@ export default function OutcomeServiceLanding({
                 <p className="text-xs font-bold uppercase tracking-wide text-primary-dark">{item.cadence}</p>
                 <h3 className="mt-2 text-xl font-serif font-bold text-slate-950">{item.name}</h3>
                 <p className="mt-3 text-sm leading-6 text-slate-700">{item.description}</p>
+                {item.action ? (
+                  <Link href={item.action.href === "/contact" ? { pathname: "/contact", query: { goal: item.name, ...(service === "security" ? { intent: "security", offer: item.name } : {}) } } : item.action.href} className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
+                    {item.action.label}
+                  </Link>
+                ) : null}
               </article>
             ))}
           </div>
         </section>
 
-        <section className="grid gap-6 rounded-2xl bg-slate-950 p-7 text-white sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[.16em] text-primary-light">{content.proof.eyebrow}</p>
-            <h2 className="mt-2 text-2xl font-serif font-bold text-white">{content.proof.title}</h2>
-            <p className="mt-3 max-w-3xl text-slate-300">{content.proof.description}</p>
-            <p className="mt-3 text-xs text-slate-400">{content.proof.typeLabel}</p>
-          </div>
-          <a href={`/${locale}${content.proof.href}`} className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-white px-5 py-3 font-semibold text-slate-950 hover:bg-slate-100">
-            {content.proof.label}<ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-          </a>
-        </section>
+        {!isProduct ? proof : null}
 
         {actionServiceId ? <ServiceTrends2027 serviceId={actionServiceId} locale={lang} /> : null}
 
@@ -510,7 +523,12 @@ export default function OutcomeServiceLanding({
           <h2 className="text-3xl font-serif font-bold text-slate-950">{content.finalTitle}</h2>
           <p className="mt-3 max-w-3xl text-slate-700">{content.finalBody}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={{ pathname: "/contact", query: { goal: content.finalTitle } }} className="inline-flex min-h-[48px] items-center rounded-lg bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-dark">
+            {isProduct ? (
+              <Link href={attributedServiceTileHref(productDiscovery.href, "digital-products", "final")} className="inline-flex min-h-[48px] items-center rounded-lg bg-brand-gold px-6 py-3 font-semibold text-slate-950 hover:bg-brand-gold-light">
+                {productDiscovery.label[lang]}<ArrowRight className="ml-2 h-4 w-4" aria-hidden />
+              </Link>
+            ) : null}
+            <Link href={{ pathname: "/contact", query: { goal: content.finalTitle } }} className={`inline-flex min-h-[48px] items-center rounded-lg px-6 py-3 font-semibold ${isProduct ? "border border-slate-300 text-slate-800 hover:bg-white" : "bg-primary text-white hover:bg-primary-dark"}`}>
               {content.cta}<ArrowRight className="ml-2 h-4 w-4" aria-hidden />
             </Link>
             {(content.resources ?? [
@@ -529,6 +547,7 @@ export default function OutcomeServiceLanding({
             ))}
           </div>
         </section>
+        {isProduct ? journeyNav : null}
       </main>
     </div>
   );

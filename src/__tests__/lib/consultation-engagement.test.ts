@@ -1,3 +1,4 @@
+import { describe, expect, it } from '@jest/globals'
 import {
   assembleEngagementFromContactHandoff,
   buildPlanningReportSalesHtml,
@@ -181,6 +182,16 @@ describe('parseEngagementFromBody', () => {
 })
 
 describe('assembleEngagementFromContactHandoff', () => {
+  it.each([{ estimateTool: 'conversion-review' }, { fromPage: '/conversion-review-estimate' }])(
+    'recognizes a Conversion Review handoff via %j', (source) => {
+      const engagement = assembleEngagementFromContactHandoff({
+        ...source, estimateTotal: '$1,695', estimateSummary: 'Conversion Review foundation',
+      })
+      expect(engagement?.kind).toBe('conversion-review-estimate')
+      expect(parseEngagementFromBody(engagement).ok).toBe(true)
+    },
+  )
+
   it('builds engagement from estimate URL fields + session evidence', () => {
     const engagement = assembleEngagementFromContactHandoff({
       estimateTotal: '$8,200 CAD',

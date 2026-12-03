@@ -55,13 +55,13 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
       fit: "Best for organizations facing customer questionnaires, SOC 2 preparation, unclear security ownership, recurring risk concerns, or a managed-security decision.",
       exclusion:
         "This is not legal advice, a penetration test, a formal audit, certification, or an independent SOC 2 examination. Specialist or licensed work is scoped separately with qualified providers.",
-      cta: "Review our security readiness",
+      cta: "Request the readiness review",
     },
     packagesTitle: "Ways to continue",
     packages: [
-      { name: "Readiness Review", description: "Clarify obligations, material gaps, owners, evidence, and the first remediation priorities.", cadence: "1–2 weeks" },
-      { name: "Remediation and Sourcing", description: "Support control improvements and compare qualified security or managed-service options against the same requirements.", cadence: "Phased engagement" },
-      { name: "Security Improvement Rhythm", description: "Maintain the roadmap, evidence, ownership, supplier accountability, and periodic review cadence.", cadence: "Monthly or quarterly" },
+      { name: "Security and Compliance Readiness Review", description: "Clarify obligations, material gaps, owners, evidence, and the first remediation priorities.", cadence: "1–2 weeks", action: { href: "/contact", label: "Request a readiness review" } },
+      { name: "Remediation and Sourcing", description: "Support control improvements and compare qualified security or managed-service options against the same requirements.", cadence: "Phased engagement", action: { href: "/contact", label: "Discuss remediation priorities" } },
+      { name: "Security Improvement Rhythm", description: "Maintain the roadmap, evidence, ownership, supplier accountability, and periodic review cadence.", cadence: "Monthly or quarterly", action: { href: "/contact", label: "Plan recurring security reviews" } },
     ],
     proof: {
       eyebrow: "Relevant published proof",
@@ -125,7 +125,7 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
     ],
     starter: {
       eyebrow: "Point de départ à faible risque",
-      name: "Revue de préparation sécurité et conformité",
+      name: "Revue de préparation en sécurité et conformité",
       description: "Établir l’état actuel, les obligations importantes, les écarts matériels et la plus petite étape utile avant un vaste programme ou un nouvel ensemble d’outils.",
       timeline: "Délai habituel : 1 à 2 semaines",
       investment: "Portée et prix fixes confirmés après une revue gratuite",
@@ -137,13 +137,13 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
       ],
       fit: "Idéal pour les organisations confrontées à des questionnaires clients, à la préparation SOC 2, à une responsabilité de sécurité floue, à des risques récurrents ou à une décision de sécurité gérée.",
       exclusion: "Il ne s’agit pas de conseil juridique, d’un test d’intrusion, d’un audit formel, d’une certification ou d’un examen SOC 2 indépendant. Le travail spécialisé ou réglementé est cadré séparément avec des fournisseurs qualifiés.",
-      cta: "Examiner notre préparation sécurité",
+      cta: "Demander la revue de préparation",
     },
     packagesTitle: "Façons de poursuivre",
     packages: [
-      { name: "Revue de préparation", description: "Clarifier les obligations, les écarts importants, les responsables, les preuves et les premières priorités.", cadence: "1 à 2 semaines" },
-      { name: "Remédiation et recherche de solutions", description: "Soutenir l’amélioration des contrôles et comparer des options qualifiées selon les mêmes exigences.", cadence: "Mandat par phases" },
-      { name: "Rythme d’amélioration de la sécurité", description: "Maintenir la feuille de route, les preuves, les responsabilités, les fournisseurs et les revues périodiques.", cadence: "Mensuel ou trimestriel" },
+      { name: "Revue de préparation en sécurité et conformité", description: "Clarifier les obligations, les écarts importants, les responsables, les preuves et les premières priorités.", cadence: "1 à 2 semaines", action: { href: "/contact", label: "Demander une revue de préparation" } },
+      { name: "Remédiation et recherche de solutions", description: "Soutenir l’amélioration des contrôles et comparer des options qualifiées selon les mêmes exigences.", cadence: "Mandat par phases", action: { href: "/contact", label: "Discuter des correctifs prioritaires" } },
+      { name: "Rythme d’amélioration de la sécurité", description: "Maintenir la feuille de route, les preuves, les responsabilités, les fournisseurs et les revues périodiques.", cadence: "Mensuel ou trimestriel", action: { href: "/contact", label: "Planifier les revues de sécurité périodiques" } },
     ],
     proof: {
       eyebrow: "Preuve publiée pertinente",

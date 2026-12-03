@@ -48,15 +48,13 @@ describe('service action tiles', () => {
     })
   })
 
-  it('links the public security service page to the PCI DSS readiness estimator', () => {
-    expect(getServiceActionBand('security').tiles).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          id: 'pci-dss-readiness',
-          href: '/pci-dss-readiness-estimate',
-        }),
-      ]),
-    )
+  it('routes each security pressure to a review, not proof or an estimate', () => {
+    expect(getServiceActionBand('security').tiles.map(tile => tile.href)).toEqual([
+      '/security-risk-coverage-review',
+      '/compliance-readiness-review',
+      '/continuity-recovery-review',
+      '/pci-dss-readiness-review',
+    ])
   })
 })
 

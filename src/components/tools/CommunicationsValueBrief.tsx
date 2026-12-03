@@ -579,7 +579,9 @@ export default function CommunicationsValueBrief({ locale }: { locale: string })
       const value = current.get(key);
       if (value) source.searchParams.set(key, value.slice(0, 240));
     }
-    source.searchParams.set("selected_problem", input.frictions[0] ?? input.situation);
+    const selectedProblem = current.get("selected_problem")?.slice(0, 240) || input.frictions[0] || input.situation;
+    source.searchParams.set("selected_problem", selectedProblem);
+    target.searchParams.set("selected_problem", selectedProblem);
     target.searchParams.set("from_page", `${source.pathname}${source.search}`);
     setContactHref(`${target.pathname}${target.search}`);
   }, [baseContactHref, input.frictions, input.situation]);

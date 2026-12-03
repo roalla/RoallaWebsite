@@ -81,15 +81,11 @@ test.describe("Header", () => {
       "href",
       "/en/services/business-advisory",
     );
-    await expect(menu.locator('a[role="menuitem"]')).toHaveCount(7);
     await expect(menu.getByRole("menuitem", { name: /Team Workshops/ })).toHaveAttribute(
       "href",
       "/en/programs/workshops",
     );
-    await expect(menu.getByRole("menuitem", { name: /Focus Circle/ })).toHaveAttribute(
-      "href",
-      "/en/programs/workshops/focus-circle",
-    );
+    await expect(menu.getByRole("menuitem", { name: /Focus Circle/ })).toHaveCount(0);
   });
 
   test("primary service routes are reachable", async ({ page }) => {

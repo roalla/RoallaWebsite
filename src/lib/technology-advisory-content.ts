@@ -27,10 +27,8 @@ export type TechnologyAdvisoryCopy = {
     lensTitle: string
     questions: string[]
     primary: string
-    secondary: string
   }
   trust: {
-    disclosureLine: string
     partnersCta: string
     allianceLine: string
     allianceCta: string
@@ -47,23 +45,19 @@ export type TechnologyAdvisoryCopy = {
     restart: string
     selectHint: string
     selectedLabel: string
-    reviewCta: string
-    briefCta: string
     readyTitle: string
     readyBody: string
     categoryPrompt: string
+    communicationsLink: string
     compareLabel: string
-    compareCta: string
-    inquiryCta: string
     advisorNeeds: AdvisorNeed[]
     categories: TechnologyCategory[]
   }
   leadership: { eyebrow: string; title: string; body: string; items: Array<{ title: string; body: string }> }
-  midCta: { eyebrow: string; title: string; body: string; primary: string; secondary: string }
-  credibility: { eyebrow: string; title: string; body: string; principles: Array<{ title: string; body: string }> }
+  credibility: { eyebrow: string; principles: Array<{ title: string; body: string }> }
   process: { eyebrow: string; title: string; body: string; steps: Array<{ title: string; body: string }> }
   details: { eyebrow: string; title: string; body: string; scope: string; delivery: string; disclosure: string }
-  finalCta: { eyebrow: string; title: string; body: string; primary: string; secondary: string }
+  finalCta: { clarity: string; eyebrow: string; title: string; body: string; primary: string; secondary: string }
 }
 
 const en: TechnologyAdvisoryCopy = {
@@ -74,12 +68,9 @@ const en: TechnologyAdvisoryCopy = {
     proof: "Needs-led advice · 400+ supplier network · Delivery support",
     lensTitle: "Before you buy, know",
     questions: ["What creates value", "What introduces risk", "What it takes to deliver"],
-    primary: "Find my smartest next move",
-    secondary: "Build a free decision brief",
+    primary: "Choose your path",
   },
   trust: {
-    disclosureLine:
-      "Needs-led advice with disclosed supplier relationships—recommendations start from your requirements, not a preferred product.",
     partnersCta: "Review supplier access and disclosures",
     allianceLine:
       "When specialized delivery is required, ROALLA can extend the engagement through the Telarus Alliance Network—while you keep ROALLA as your guide.",
@@ -97,14 +88,11 @@ const en: TechnologyAdvisoryCopy = {
     restart: "Choose a different priority",
     selectHint: "Select one to continue",
     selectedLabel: "Selected",
-    reviewCta: "Talk it through with ROALLA",
-    briefCta: "Build a free decision brief",
     readyTitle: "I know the domain",
     readyBody: "See the technical, operational, and commercial factors we evaluate before you commit.",
     categoryPrompt: "Select a technology domain",
     compareLabel: "We compare",
-    compareCta: "Build a comparison brief",
-    inquiryCta: "Discuss",
+    communicationsLink: "Explore unified communications, contact centres and AI employees",
     advisorNeeds: [
       {
         id: "growth",
@@ -194,17 +182,8 @@ const en: TechnologyAdvisoryCopy = {
       { title: "Implementation roadmap", body: "Ownership, sequence, dependencies, migration, integration, change, adoption, and measures of realized value." },
     ],
   },
-  midCta: {
-    eyebrow: "Ready when you are",
-    title: "Bring the pressure—or the shortlist.",
-    body: "Book a focused technology review, or start with a free decision brief you can reuse in the conversation.",
-    primary: "Book an executive technology review",
-    secondary: "Build a free decision brief",
-  },
   credibility: {
     eyebrow: "Independent advice · Broader supplier access",
-    title: "A decision partner—not another product pitch.",
-    body: "ROALLA is a Telarus Technology Advisor through a non-exclusive relationship, expanding access to more than 400 suppliers, sales engineers, and domain specialists. That network strengthens market coverage; it does not replace a needs-led evaluation.",
     principles: [
       { title: "Needs-led", body: "The business outcome, constraints, risks, and operating reality define the shortlist." },
       { title: "Evidence-based", body: "Options are assessed on the same fit, cost, terms, support, risk, and delivery criteria." },
@@ -230,6 +209,7 @@ const en: TechnologyAdvisoryCopy = {
     disclosure: "Supplier access, independence, and compensation",
   },
   finalCta: {
+    clarity: "No public price list—start with a free decision brief or a 20–30 minute review.",
     eyebrow: "Technology advisory",
     title: "Make the next technology move with confidence.",
     body: "Bring the pressure, the opportunity, or the shortlist. In one focused conversation, we will identify the smartest next step.",
@@ -247,12 +227,9 @@ const fr: TechnologyAdvisoryCopy = {
     proof: "Conseil fondé sur les besoins · Réseau de 400+ fournisseurs · Soutien à la livraison",
     lensTitle: "Avant d’acheter, sachez",
     questions: ["Ce qui crée la valeur", "Ce qui introduit le risque", "Ce qu’exige la livraison"],
-    primary: "Trouver ma meilleure prochaine étape",
-    secondary: "Créer une fiche de décision gratuite",
+    primary: "Choisir votre parcours",
   },
   trust: {
-    disclosureLine:
-      "Conseil fondé sur les besoins avec relations fournisseurs divulguées—les recommandations partent de vos exigences, pas d’un produit préféré.",
     partnersCta: "Voir l’accès aux fournisseurs et les divulgations",
     allianceLine:
       "Lorsqu’une livraison spécialisée est requise, ROALLA peut étendre le mandat via le réseau d’alliances Telarus—pendant que vous gardez ROALLA comme guide.",
@@ -271,14 +248,11 @@ const fr: TechnologyAdvisoryCopy = {
     restart: "Choisir une autre priorité",
     selectHint: "Choisissez une option pour continuer",
     selectedLabel: "Sélectionné",
-    reviewCta: "En parler avec ROALLA",
-    briefCta: "Créer une fiche de décision gratuite",
     readyTitle: "Je connais le domaine",
     readyBody: "Voyez les facteurs techniques, opérationnels et commerciaux que nous évaluons avant l’engagement.",
     categoryPrompt: "Sélectionnez un domaine technologique",
     compareLabel: "Nous comparons",
-    compareCta: "Créer une fiche de comparaison",
-    inquiryCta: "Discuter de",
+    communicationsLink: "Explorer les communications unifiées, les centres de contact et les employés IA",
     advisorNeeds: [
       { id: "growth", label: "Évoluer pour la croissance", title: "Aligner l’investissement technologique sur la prochaine étape de croissance", body: "Commencez par la capacité et le calendrier requis, puis déterminez s’il faut acheter, bâtir, connecter, regrouper ou améliorer.", questions: ["Quelle contrainte limite la croissance aujourd’hui?", "Qu’est-ce qui doit évoluer sans ajouter autant de coûts ou de complexité?", "Quel résultat mesurable justifierait l’investissement?"], output: "Une fiche de décision, les capacités cibles, les critères d’investissement et un chemin pratique vers la sélection ou la mise en œuvre." },
       { id: "cost", label: "Réduire les coûts et la dispersion", title: "Transformer des dépenses fragmentées en modèle d’exploitation délibéré", body: "Distinguez le coût évitable de la capacité nécessaire, exposez les dépendances et comparez le regroupement ou le remplacement selon la valeur totale.", questions: ["Où les licences, fournisseurs ou capacités se chevauchent-ils?", "Quels coûts sont contractuels, opérationnels ou cachés dans le travail manuel?", "Que peut-on changer sans risque de transition inacceptable?"], output: "Une vue des coûts et dépendances, des scénarios de regroupement, une comparaison commerciale normalisée et les priorités de transition." },
@@ -303,16 +277,8 @@ const fr: TechnologyAdvisoryCopy = {
       { title: "Feuille de route", body: "Responsabilité, séquence, dépendances, migration, intégration, changement, adoption et valeur réalisée." },
     ],
   },
-  midCta: {
-    eyebrow: "Prêt quand vous l’êtes",
-    title: "Apportez la pression—ou la liste.",
-    body: "Réservez une revue technologique ciblée, ou commencez par une fiche de décision gratuite à réutiliser dans la conversation.",
-    primary: "Réserver une revue technologique de direction",
-    secondary: "Créer une fiche de décision gratuite",
-  },
   credibility: {
-    eyebrow: "Conseil indépendant · Accès élargi aux fournisseurs", title: "Vos exigences guident le choix. Les relations fournisseurs restent visibles.",
-    body: "ROALLA est conseiller technologique Telarus dans le cadre d’une relation non exclusive, donnant accès à plus de 400 fournisseurs, ingénieurs des ventes et spécialistes. Ce réseau renforce la couverture du marché; il ne remplace pas une évaluation fondée sur les besoins.",
+    eyebrow: "Conseil indépendant · Accès élargi aux fournisseurs",
     principles: [
       { title: "Besoins d’abord", body: "Le résultat, les contraintes, les risques et la réalité d’exploitation définissent la liste." },
       { title: "Fondé sur les faits", body: "Les options suivent les mêmes critères d’adéquation, coût, conditions, soutien, risque et livraison." },
@@ -332,6 +298,7 @@ const fr: TechnologyAdvisoryCopy = {
     scope: "Portée, capacités technologiques et livrables de décision", delivery: "Évaluation, mise en œuvre et adoption", disclosure: "Accès aux fournisseurs, indépendance et rémunération",
   },
   finalCta: {
+    clarity: "Pas de grille tarifaire publique : commencez par une fiche de décision gratuite ou un entretien de 20 à 30 minutes.",
     eyebrow: "Conseil technologique", title: "Faites le prochain choix technologique avec confiance.",
     body: "Apportez la pression, l’occasion ou la liste. En une conversation ciblée, nous trouverons la prochaine étape la plus intelligente.",
     primary: "Réserver une revue technologique de direction", secondary: "Créer une fiche de décision gratuite",

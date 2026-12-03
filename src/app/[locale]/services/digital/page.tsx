@@ -1,10 +1,9 @@
 import React from 'react'
-import Script from 'next/script'
+import JsonLd from '@/components/JsonLd'
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
-import DigitalBuilds from '@/components/DigitalBuilds'
+import DigitalBuilds, { digitalServiceGroups } from '@/components/DigitalBuilds'
 import { buildPageMetadata } from '@/lib/page-metadata'
-import { serviceMiniFaqJsonLd } from '@/lib/service-faq-jsonld'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -27,44 +26,27 @@ export default async function DigitalBuildsPage() {
   const locale = await getLocale()
   const pageUrl = `https://www.roalla.com/${locale}/services/digital`
 
-  const faqJsonLd = serviceMiniFaqJsonLd((key) => tBuilds(key))
-
   const servicesJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Service',
-    serviceType: 'Website and Digital Product Development',
-    provider: {
-      '@type': 'Organization',
-      name: 'ROALLA Business Enablement Group',
-      url: 'https://www.roalla.com',
-    },
-    areaServed: 'Global',
+    '@type': 'CollectionPage',
+    inLanguage: locale,
+    name: tBuilds('title'),
+    description: tBuilds('subtitle'),
     url: pageUrl,
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: tBuilds('title'),
-      itemListElement: [tBuilds('s0Title'), tBuilds('s1Title'), tBuilds('s2Title')].map((name) => ({
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name,
-        },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: digitalServiceGroups.flatMap(group => [...group.services]).map(({ key, href }, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: tBuilds(`${key}Title`),
+        url: `https://www.roalla.com/${locale}${href}`,
       })),
     },
   }
 
   return (
     <div className="page-shell">
-      <Script
-        id="digital-builds-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
-      />
-      <Script
-        id="digital-builds-faq-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd data={servicesJsonLd} />
       <div className="h-1 bg-gradient-to-r from-transparent via-primary to-transparent" aria-hidden />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-28 pb-16">
         <DigitalBuilds />

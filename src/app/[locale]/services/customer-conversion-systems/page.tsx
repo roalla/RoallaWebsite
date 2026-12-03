@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import JsonLd from "@/components/JsonLd";
 import { ConversionReviewCta } from "@/components/conversion/ConversionReviewLinks";
+import { ConversionFollowUpMotion } from "@/components/motion/OperationalMotion";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { conversionEntry } from "@/lib/customer-conversion";
 import { breadcrumbJsonLd, servicePageJsonLd, webPageJsonLd } from "@/lib/structured-data";
@@ -22,26 +23,45 @@ const copy = {
     heroTitle: "Turn scattered contacts into a measurable customer conversion system.",
     heroBody:
       "ROALLA helps you capture every opportunity, organize contacts, follow up consistently, and understand what turns interest into revenue.",
+    estimateCta: "Estimate this review",
     secondaryCta: "View Digital Enablement",
     secondaryGrowthCta: "Back to Attract customers",
     frameworkEyebrow: "A practical operating model",
     frameworkTitle: "Connect the parts that make follow-up work.",
     frameworkBody:
       "Start with the systems and habits you already have. We connect the right pieces, add automation where it helps, and keep human conversation at the points that matter.",
-    stages: [
-      ["01", "Contact sources", "Website forms, referrals, calls, email, social media, events, and existing lists."],
-      ["02", "Simple CRM", "One dependable place for contact details, consent, status, notes, and next steps."],
-      ["03", "Campaign follow-up", "Helpful, timely messages that reflect where each contact is in the conversation."],
-      ["04", "Measure", "See response, meetings, pipeline movement, and the sources that create real opportunities."],
-      ["05", "Human conversation", "Keep people involved when judgment, trust, or a buying decision is required."],
-    ],
     dependenciesEyebrow: "What we need to begin",
     dependencies: ["Contact data", "Consent and permissions", "Approved content", "CRM and booking access", "Reporting access"],
     offerEyebrow: "Recommended first step",
     offerTitle: "Customer Conversion Review",
     offerBody:
       "A focused review of how contacts enter your business, how they are tracked, and where follow-up is being lost. You receive a practical starting point for CRM, campaigns, measurement, and next actions.",
-    offerItems: ["Current journey and contact-source map", "CRM and pipeline recommendation", "Follow-up and campaign pilot plan", "Measurement plan for response and conversion"],
+    includedLabel: "Included in this review",
+    offerItems: [
+      {
+        title: "Current journey and contact-source map",
+        what: "Where inquiries enter and where they stall.",
+        why: "Shows the first leak to fix.",
+      },
+      {
+        title: "CRM and pipeline recommendation",
+        what: "Practical fields, stages, ownership, and next actions (keep / connect / simplify).",
+        why: "Clarifies ownership before buying more tools.",
+      },
+      {
+        title: "Follow-up and campaign pilot plan",
+        what: "A small permission-based sequence sized to volume and consent.",
+        why: "A first measurable action, not a deck.",
+      },
+      {
+        title: "Measurement plan for response and conversion",
+        what: "Response, meetings, pipeline movement, and source quality.",
+        why: "Proves whether the pilot worked before larger spend.",
+      },
+    ],
+    notIncludedLabel: "Not included",
+    notIncludedBody:
+      "CRM setup and running a campaign pilot—those are separate next steps you can estimate after the review.",
     timeline: "Typical timeline: 1–2 weeks",
     packagesEyebrow: "Ways to engage",
     packages: [
@@ -63,26 +83,45 @@ const copy = {
     heroTitle: "Transformez vos contacts dispersés en système de conversion mesurable.",
     heroBody:
       "ROALLA vous aide à capter chaque occasion, organiser vos contacts, assurer les suivis et comprendre ce qui transforme l’intérêt en revenus.",
+    estimateCta: "Estimer cette revue",
     secondaryCta: "Voir l’accompagnement numérique",
     secondaryGrowthCta: "Retour à Attirer plus de clients",
     frameworkEyebrow: "Un modèle de fonctionnement pratique",
     frameworkTitle: "Reliez les éléments qui rendent le suivi efficace.",
     frameworkBody:
       "Commencez avec les outils et habitudes déjà en place. Nous relions les bons éléments, automatisons ce qui aide et gardons l’échange humain aux moments importants.",
-    stages: [
-      ["01", "Sources de contacts", "Formulaires, recommandations, appels, courriels, médias sociaux, événements et listes existantes."],
-      ["02", "CRM simple", "Un endroit fiable pour les coordonnées, consentements, statuts, notes et prochaines étapes."],
-      ["03", "Suivi de campagne", "Des messages utiles et opportuns selon l’étape de chaque contact."],
-      ["04", "Mesurer", "Suivez les réponses, les rencontres, les occasions et les sources qui créent des résultats."],
-      ["05", "Conversation humaine", "Gardez les personnes impliquées lorsque le jugement, la confiance ou la décision comptent."],
-    ],
     dependenciesEyebrow: "Ce qu’il faut pour commencer",
     dependencies: ["Données de contacts", "Consentements et permissions", "Contenu approuvé", "Accès CRM et réservation", "Accès aux rapports"],
     offerEyebrow: "Première étape recommandée",
     offerTitle: "Revue de conversion client",
     offerBody:
       "Une revue ciblée de l’arrivée des contacts, de leur suivi et des points où les occasions se perdent. Vous recevez un point de départ concret pour le CRM, les campagnes, les mesures et les prochaines actions.",
-    offerItems: ["Carte du parcours et des sources de contacts", "Recommandation CRM et pipeline", "Plan pilote de suivi et de campagne", "Plan de mesure des réponses et conversions"],
+    includedLabel: "Inclus dans cette revue",
+    offerItems: [
+      {
+        title: "Carte du parcours et des sources de contacts",
+        what: "Où les demandes entrent et où elles stagnent.",
+        why: "Montre la première fuite à corriger.",
+      },
+      {
+        title: "Recommandation CRM et pipeline",
+        what: "Champs, étapes, responsabilités et prochaines actions (garder / relier / simplifier).",
+        why: "Clarifie la responsabilité avant d’acheter plus d’outils.",
+      },
+      {
+        title: "Plan pilote de suivi et de campagne",
+        what: "Une petite séquence fondée sur le consentement, adaptée au volume.",
+        why: "Une première action mesurable, pas un document.",
+      },
+      {
+        title: "Plan de mesure des réponses et conversions",
+        what: "Réponses, rencontres, mouvement du pipeline et qualité des sources.",
+        why: "Prouve si le pilote a fonctionné avant un plus grand investissement.",
+      },
+    ],
+    notIncludedLabel: "Non inclus",
+    notIncludedBody:
+      "La mise en place du CRM et l’exécution d’un pilote de campagne—ce sont des prochaines étapes distinctes que vous pouvez estimer après la revue.",
     timeline: "Délai habituel : 1 à 2 semaines",
     packagesEyebrow: "Façons de travailler ensemble",
     packages: [
@@ -101,6 +140,8 @@ const ctaClass =
   "inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-300";
 const secondaryCtaClass =
   "inline-flex items-center rounded-full border border-white/30 px-6 py-3 text-sm font-bold text-white transition hover:border-white";
+const outlineCtaClass =
+  "inline-flex items-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-900 transition hover:border-slate-400";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -139,7 +180,10 @@ export default async function Page({ params, searchParams }: Props) {
       />
 
       <main>
-        <section className="relative overflow-hidden bg-slate-950 px-6 py-20 text-white sm:px-10 lg:px-16 lg:py-28">
+        <section
+          data-header-tone="dark"
+          className="relative overflow-hidden bg-slate-950 px-6 pb-20 pt-32 text-white sm:px-10 lg:px-16 lg:pb-28 lg:pt-36"
+        >
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(20,184,166,0.22),transparent_34%),radial-gradient(circle_at_10%_90%,rgba(245,183,77,0.14),transparent_30%)]" aria-hidden />
           <div className="relative mx-auto max-w-6xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-light">{c.eyebrow}</p>
@@ -150,7 +194,19 @@ export default async function Page({ params, searchParams }: Props) {
               <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">{c.heroBody}</p>
             </div>
             <div className="mt-9 flex flex-wrap gap-4">
-              <ConversionReviewCta placement="hero" className={ctaClass} />
+              <Link
+                href={{
+                  pathname: "/conversion-review-estimate",
+                  query: {
+                    entry: entry ?? "conversion-page",
+                    from_page: path,
+                  },
+                }}
+                className={ctaClass}
+              >
+                {c.estimateCta}
+              </Link>
+              <ConversionReviewCta placement="hero" className={secondaryCtaClass} />
               {fromGrowthPathway ? (
                 <Link
                   href={{ pathname: "/solutions/need/[groupId]", params: { groupId: "growth-visibility" } }}
@@ -171,15 +227,7 @@ export default async function Page({ params, searchParams }: Props) {
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-dark">{c.frameworkEyebrow}</p>
           <h2 className="mt-3 max-w-3xl text-3xl font-serif font-bold text-slate-950 sm:text-4xl">{c.frameworkTitle}</h2>
           <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600">{c.frameworkBody}</p>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {c.stages.map(([number, title, description]) => (
-              <article key={number} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <span className="text-xs font-bold text-primary-dark">{number}</span>
-                <h3 className="mt-3 text-lg font-serif font-bold text-slate-950">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
-              </article>
-            ))}
-          </div>
+          <ConversionFollowUpMotion locale={locale} />
         </section>
 
         <section className="bg-slate-50 px-6 py-12 sm:px-10 lg:px-16">
@@ -196,26 +244,50 @@ export default async function Page({ params, searchParams }: Props) {
         </section>
 
         <section id="conversion-review" className="mx-auto max-w-6xl px-6 py-16 sm:px-10 lg:px-16">
-          <div className="grid gap-8 rounded-3xl border border-primary/20 bg-primary/[0.05] p-7 lg:grid-cols-[1fr_0.8fr] lg:p-10">
+          <div className="grid gap-8 rounded-3xl border border-primary/20 bg-primary/[0.05] p-7 lg:grid-cols-[1fr_0.95fr] lg:p-10">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-dark">{c.offerEyebrow}</p>
               <h2 className="mt-3 text-3xl font-serif font-bold text-slate-950">{c.offerTitle}</h2>
               <p className="mt-4 max-w-2xl leading-7 text-slate-700">{c.offerBody}</p>
               <p className="mt-5 text-sm font-bold text-primary-dark">{c.timeline}</p>
-              <ConversionReviewCta placement="review" className={`${ctaClass} mt-6`} />
+              <p className="mt-4 text-sm leading-6 text-slate-600">
+                <span className="font-bold text-slate-900">{c.notIncludedLabel}: </span>
+                {c.notIncludedBody}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  href={{
+                    pathname: "/conversion-review-estimate",
+                    query: {
+                      entry: entry ?? "conversion-page",
+                      from_page: path,
+                    },
+                  }}
+                  className={ctaClass}
+                >
+                  {c.estimateCta}
+                </Link>
+                <ConversionReviewCta placement="review" className={outlineCtaClass} />
+              </div>
             </div>
-            <ul className="space-y-3 self-center">
-              {c.offerItems.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm leading-6 text-slate-700">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-dark">{c.includedLabel}</p>
+              <ul className="mt-4 space-y-4">
+                {c.offerItems.map((item) => (
+                  <li key={item.title} className="rounded-2xl border border-white/80 bg-white/80 p-4 shadow-sm">
+                    <p className="text-sm font-bold text-slate-950">{item.title}</p>
+                    <p className="mt-1 text-sm leading-6 text-slate-600">{item.what}</p>
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-[0.08em] text-primary-dark">
+                      {locale === "fr" ? "Pourquoi" : "Why"}: {item.why}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
-        <section className="bg-slate-950 px-6 py-16 text-white sm:px-10 lg:px-16">
+        <section data-header-tone="dark" className="bg-slate-950 px-6 py-16 text-white sm:px-10 lg:px-16">
           <div className="mx-auto max-w-6xl">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-light">{c.packagesEyebrow}</p>
             <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -233,7 +305,21 @@ export default async function Page({ params, searchParams }: Props) {
         <section className="mx-auto max-w-6xl px-6 py-16 text-center sm:px-10 lg:px-16">
           <h2 className="text-3xl font-serif font-bold text-slate-950 sm:text-4xl">{c.finalTitle}</h2>
           <p className="mx-auto mt-4 max-w-2xl leading-7 text-slate-600">{c.finalBody}</p>
-          <ConversionReviewCta placement="closing" className={`${ctaClass} mt-7`} />
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link
+              href={{
+                pathname: "/conversion-review-estimate",
+                query: {
+                  entry: entry ?? "conversion-page",
+                  from_page: path,
+                },
+              }}
+              className={ctaClass}
+            >
+              {c.estimateCta}
+            </Link>
+            <ConversionReviewCta placement="closing" className={outlineCtaClass} />
+          </div>
         </section>
       </main>
 

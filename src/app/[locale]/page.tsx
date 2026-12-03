@@ -472,9 +472,39 @@ export default async function Home({ params }: Props) {
 
       {/* Hero bottom trust strip */}
       <div className="border-t border-white/10 bg-slate-950 text-white">
+        <style>{`
+          @keyframes homeTrustPulse {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+          }
+          .home-trust-line {
+            display: block;
+            height: 2px;
+            min-width: 2.5rem;
+            flex: 1 1 2.5rem;
+            border-radius: 9999px;
+            background-color: #eab308;
+            background-image: linear-gradient(
+              90deg,
+              #b45309 0%,
+              #eab308 30%,
+              #fff3a0 50%,
+              #eab308 70%,
+              #b45309 100%
+            );
+            background-size: 220% 100%;
+            animation: homeTrustPulse 2.4s linear infinite;
+          }
+          .home-trust-line-reverse {
+            animation-direction: reverse;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .home-trust-line { animation: none; background-image: none; background-color: #eab308; }
+          }
+        `}</style>
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-4 px-6 py-4 sm:gap-6 sm:px-10 lg:px-12">
           <span className="home-trust-line" aria-hidden="true" />
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm font-medium text-slate-100 sm:shrink-0">
+          <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm font-medium text-slate-100">
             {c.trust.map((item, idx) => (
               <span key={item} className="inline-flex items-center gap-3">
                 {idx > 0 && (

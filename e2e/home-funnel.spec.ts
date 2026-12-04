@@ -1,12 +1,22 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Homepage funnel', () => {
-  test('hero starts with the desired outcome and primary CTAs', async ({ page }) => {
+  test('hero presents the corporate positioning and both journeys', async ({ page }) => {
     await page.goto('/en')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/Turn a business challenge/i)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/into a working solution/i)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Connecting business strategy, technology and execution.')
+    await expect(page.getByText('Enterprise experience. Independent perspective. Hands-on delivery.')).toBeVisible()
+    await page.getByRole('link', { name: 'Explore Our Capabilities' }).click()
+    await expect(page).toHaveURL(/#capabilities$/)
+    await expect(page.locator('#capabilities').getByRole('heading', { level: 3 })).toHaveText([
+      'Technology Advisory & Transformation',
+      'Technology Partnerships & Commercialization',
+      'Digital Engineering & Enablement',
+    ])
+    await page.getByRole('link', { name: 'Partner with ROALLA', exact: true }).click()
+    await expect(page).toHaveURL(/#technology-providers$/)
+    await expect(page.getByRole('link', { name: 'Discuss a partnership' })).toHaveAttribute('href', /\/en\/contact\?.*focus=technology/)
+    await expect(page.getByRole('link', { name: 'Explore business solutions' })).toHaveAttribute('href', '#lanes')
     await expect(page.getByRole('link', { name: /Tell us what needs to improve/i }).first()).toHaveAttribute('href', /quick=outcome/)
-    await expect(page.getByRole('link', { name: /See a customer example/i }).first()).toHaveAttribute('href', '#customer-example')
   })
 
   test('business outcomes appear before the customer example', async ({ page }) => {
@@ -31,6 +41,9 @@ test.describe('Homepage funnel', () => {
   test('new homepage positioning has French parity', async ({ page }) => {
     await page.goto('/fr')
 
+    await expect(page.getByRole('link', { name: 'Explorer nos expertises' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Partenariats technologiques et commercialisation' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Explorer les relations stratégiques' })).toHaveAttribute('href', '/fr/partners/strategic-relationships')
     await expect(page.getByRole('heading', { name: 'Attirer plus de clients' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Stabiliser et faire tourner les opérations' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Choisir la technologie en confiance' })).toBeVisible()

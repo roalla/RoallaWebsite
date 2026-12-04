@@ -251,8 +251,84 @@
     "improveLink": "Explorer l’optimisation gérée"
   },
   "home": {
-    "metadataTitle": "Sites Web, agents IA et accompagnement numérique | ROALLA",
-    "metadataDescription": "ROALLA conçoit des sites Web, des agents IA, l’automatisation et le SEO pour les organisations partout en Amérique du Nord. Livraison axée sur les résultats. Réponse en un jour ouvrable.",
+    "metadataTitle": "Conseil technologique, commercialisation et ingénierie | ROALLA",
+    "metadataDescription": "ROALLA aide les organisations à choisir, à développer, à intégrer et à commercialiser des technologies pour soutenir leur croissance, améliorer leur performance opérationnelle et renforcer leur résilience.",
+    "positioning": {
+      "hero": {
+        "eyebrow": "CONSEIL TECHNOLOGIQUE · PARTENARIATS · INGÉNIERIE",
+        "titleLine": "Relier la stratégie d’affaires,",
+        "titleHighlight": "la technologie et l’exécution.",
+        "subtitle": "ROALLA aide les organisations à choisir, à développer, à intégrer et à commercialiser des technologies pour soutenir leur croissance, améliorer leur performance opérationnelle et renforcer leur résilience.",
+        "credibility": "Expérience en entreprise. Regard indépendant. Mise en œuvre concrète.",
+        "primary": "Explorer nos expertises",
+        "secondary": "Devenir partenaire de ROALLA"
+      },
+      "journeysLabel": "Les façons de travailler avec ROALLA",
+      "business": {
+        "label": "Pour les entreprises",
+        "title": "Transformez votre entreprise avec la bonne technologie.",
+        "description": "Choisissez et mettez en œuvre des technologies qui favorisent la croissance, améliorent vos opérations et renforcent votre résilience.",
+        "explore": "Explorer les solutions d’affaires",
+        "contact": "Dites-nous ce qui doit s’améliorer"
+      },
+      "providers": {
+        "label": "Pour les fournisseurs de technologies",
+        "title": "Intégrez votre technologie aux environnements de vos clients.",
+        "description": "Avec ROALLA, ciblez des marchés, validez les cas d’usage, établissez des partenariats et intégrez votre solution.",
+        "contact": "Discuter d’un partenariat",
+        "explore": "Explorer les relations stratégiques"
+      },
+      "capabilitiesTitle": "Nos expertises",
+      "capabilitiesIntro": "ROALLA Business Enablement Group est un cabinet de conseil technologique, de commercialisation et d’ingénierie. Nous relions les décisions de la direction et la stratégie commerciale à l’architecture technique et à la mise en œuvre.",
+      "pillars": {
+        "advisory": {
+          "title": "Conseil technologique et transformation",
+          "description": "Aider les organisations à prendre de meilleures décisions technologiques et à moderniser leurs opérations.",
+          "items": {
+            "strategy": "Stratégie technologique d’entreprise",
+            "telecom": "Télécommunications et communications unifiées",
+            "contactCentres": "Centres de contact",
+            "cloud": "Infonuagique et infrastructure",
+            "security": "Cybersécurité",
+            "aiReadiness": "Préparation à l’IA et adoption",
+            "architecture": "Architecture d’entreprise",
+            "procurement": "Approvisionnement technologique",
+            "transformation": "Transformation d’entreprise",
+            "resilience": "Résilience opérationnelle"
+          }
+        },
+        "commercialization": {
+          "title": "Partenariats technologiques et commercialisation",
+          "description": "Aider les fournisseurs de technologies à cibler des marchés, à valider les cas d’usage, à établir des partenariats et à intégrer leurs solutions chez les clients.",
+          "items": {
+            "product": "Stratégie produit",
+            "markets": "Développement de marchés",
+            "enablement": "Soutien à la commercialisation",
+            "validation": "Validation technique",
+            "ecosystem": "Développement de l’écosystème",
+            "carriers": "Collaboration avec les opérateurs de télécommunications",
+            "proof": "Développement de preuves de concept",
+            "integration": "Intégration de solutions",
+            "goToMarket": "Accompagnement à la mise en marché"
+          }
+        },
+        "engineering": {
+          "title": "Ingénierie et accompagnement numériques",
+          "description": "Concevoir, développer et intégrer des technologies qui répondent à des problèmes d’affaires concrets.",
+          "items": {
+            "apps": "Applications sur mesure",
+            "saas": "Plateformes SaaS",
+            "portals": "Portails d’entreprise",
+            "websites": "Sites Web et expériences numériques",
+            "agents": "Agents et employés IA",
+            "automation": "Automatisation des flux de travail",
+            "api": "Intégrations d’API",
+            "search": "Référencement SEO, AEO et GEO",
+            "visibility": "Visibilité numérique"
+          }
+        }
+      }
+    },
     "hero": {
       "title": "Solutions technologiques",
       "eyebrow": "Conseil et livraison axés sur les résultats",

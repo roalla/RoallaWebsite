@@ -251,8 +251,84 @@
     "improveLink": "Explore managed optimization"
   },
   "home": {
-    "metadataTitle": "Websites, AI Agents & Digital Enablement | ROALLA",
-    "metadataDescription": "ROALLA builds websites, AI agents, automation, and SEO for organizations across North America. Outcome-led delivery. Reply in one business day.",
+    "metadataTitle": "Technology Advisory, Commercialization & Engineering | ROALLA",
+    "metadataDescription": "ROALLA helps organizations select, develop, integrate and commercialize technology to drive business growth, operational performance and resilience.",
+    "positioning": {
+      "hero": {
+        "eyebrow": "TECHNOLOGY ADVISORY · PARTNERSHIPS · ENGINEERING",
+        "titleLine": "Connecting business strategy,",
+        "titleHighlight": "technology and execution.",
+        "subtitle": "ROALLA helps organizations select, develop, integrate and commercialize technology to drive business growth, operational performance and resilience.",
+        "credibility": "Enterprise experience. Independent perspective. Hands-on delivery.",
+        "primary": "Explore Our Capabilities",
+        "secondary": "Partner with ROALLA"
+      },
+      "journeysLabel": "Ways to work with ROALLA",
+      "business": {
+        "label": "For Businesses",
+        "title": "Transform your business with the right technology.",
+        "description": "Get help choosing and implementing technology that supports growth, improves operations and strengthens resilience.",
+        "explore": "Explore business solutions",
+        "contact": "Tell us what needs to improve"
+      },
+      "providers": {
+        "label": "For Technology Providers",
+        "title": "Bring your technology into customer environments.",
+        "description": "Work with ROALLA to identify markets, validate use cases, build partnerships and integrate your solution.",
+        "contact": "Discuss a partnership",
+        "explore": "Explore strategic relationships"
+      },
+      "capabilitiesTitle": "Our Capabilities",
+      "capabilitiesIntro": "ROALLA Business Enablement Group is a technology advisory, commercialization and engineering consultancy. We connect executive decision-making and commercial strategy with technical architecture and hands-on implementation.",
+      "pillars": {
+        "advisory": {
+          "title": "Technology Advisory & Transformation",
+          "description": "Help organizations make better technology decisions and modernize their operations.",
+          "items": {
+            "strategy": "Enterprise technology strategy",
+            "telecom": "Telecommunications and unified communications",
+            "contactCentres": "Contact centres",
+            "cloud": "Cloud and infrastructure",
+            "security": "Cybersecurity",
+            "aiReadiness": "AI readiness and adoption",
+            "architecture": "Enterprise architecture",
+            "procurement": "Technology procurement",
+            "transformation": "Business transformation",
+            "resilience": "Operational resilience"
+          }
+        },
+        "commercialization": {
+          "title": "Technology Partnerships & Commercialization",
+          "description": "Help technology providers identify markets, validate use cases, establish partnerships and bring solutions into customer environments.",
+          "items": {
+            "product": "Product strategy",
+            "markets": "Market development",
+            "enablement": "Commercial enablement",
+            "validation": "Technical validation",
+            "ecosystem": "Ecosystem development",
+            "carriers": "Carrier and operator engagement",
+            "proof": "Proof-of-concept development",
+            "integration": "Solution integration",
+            "goToMarket": "Go-to-market support"
+          }
+        },
+        "engineering": {
+          "title": "Digital Engineering & Enablement",
+          "description": "Design, develop and integrate technology that solves real business problems.",
+          "items": {
+            "apps": "Custom applications",
+            "saas": "SaaS platforms",
+            "portals": "Enterprise portals",
+            "websites": "Websites and digital experiences",
+            "agents": "AI agents and AI employees",
+            "automation": "Workflow automation",
+            "api": "API integrations",
+            "search": "SEO, AEO and GEO",
+            "visibility": "Digital visibility"
+          }
+        }
+      }
+    },
     "hero": {
       "title": "Technology Solutions",
       "eyebrow": "Outcome-led advisory and delivery",

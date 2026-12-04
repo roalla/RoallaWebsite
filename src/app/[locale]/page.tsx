@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import HomeHero from "@/components/home/HomeHero";
+import HomePositioning from "@/components/home/HomePositioning";
 import TrackedOutcomeLink from "@/components/home/TrackedOutcomeLink";
 import JsonLd from "@/components/JsonLd";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -196,15 +197,7 @@ function ReviewIcon({
 
 const content = {
   en: {
-    heroEyebrow: "Business enablement for Canadian companies",
-    heroTitle: "Turn a business challenge",
-    heroHighlight: "into a working solution.",
-    heroSubtitle:
-      "ROALLA helps you identify what is getting in the way, choose a practical path, and put the right technology and changes into action. Start with customer growth, operations, or risk.",
-    primary: "Tell us what needs to improve",
-    secondary: "See a customer example",
     assessmentLink: "Prefer to explore on your own? Take the 5-minute assessment.",
-    proofLine: "About 3 minutes · No obligation · Reply within one business day",
     trust: ["30+ years of experience", "Needs-led guidance", "Implementation support"],
     outcomesTitle: "What would you like to improve?",
     outcomesIntro:
@@ -307,15 +300,7 @@ const content = {
     finalNote: "No obligation. A sentence or two is enough.",
   },
   fr: {
-    heroEyebrow: "Accompagnement d’affaires pour les entreprises canadiennes",
-    heroTitle: "Transformez un défi d’affaires",
-    heroHighlight: "en solution concrète.",
-    heroSubtitle:
-      "ROALLA vous aide à cerner ce qui vous freine, à choisir une approche pratique et à mettre en place la technologie et les changements nécessaires. Commencez par la croissance, les opérations ou les risques.",
-    primary: "Dites-nous ce qui doit s’améliorer",
-    secondary: "Voir un exemple client",
     assessmentLink: "Vous préférez explorer par vous-même? Faites l’évaluation de 5 minutes.",
-    proofLine: "Environ 3 minutes · Sans obligation · Réponse en un jour ouvrable",
     trust: ["Plus de 30 ans d’expérience", "Conseils axés sur vos besoins", "Soutien à la mise en œuvre"],
     outcomesTitle: "Qu’aimeriez-vous améliorer?",
     outcomesIntro:
@@ -448,23 +433,15 @@ export default async function Home({ params }: Props) {
 
       <HomeHero
         ctaOverrides={{
-          primaryLabel: c.primary,
-          primaryHref: {
-            pathname: "/contact",
-            query: {
-              intent: "unsure",
-              quick: "outcome",
-              from_page: "/",
-              conversion_source: "home_hero_outcome",
-            },
-          },
-          secondaryLabel: c.secondary,
-          secondaryHref: "#customer-example",
-          eyebrow: c.heroEyebrow,
-          titleLine: c.heroTitle,
-          titleHighlight: c.heroHighlight,
-          subtitle: c.heroSubtitle,
-          proofLine: c.proofLine,
+          primaryLabel: t("positioning.hero.primary"),
+          primaryHref: { pathname: "/", hash: "capabilities" },
+          secondaryLabel: t("positioning.hero.secondary"),
+          secondaryHref: "#technology-providers",
+          eyebrow: t("positioning.hero.eyebrow"),
+          titleLine: t("positioning.hero.titleLine"),
+          titleHighlight: t("positioning.hero.titleHighlight"),
+          subtitle: t("positioning.hero.subtitle"),
+          proofLine: t("positioning.hero.credibility"),
           tertiaryLabel: c.assessmentLink,
           tertiaryHref: "/assessment",
         }}
@@ -519,6 +496,8 @@ export default async function Home({ params }: Props) {
           <span className="home-trust-line home-trust-line-reverse" aria-hidden="true" />
         </div>
       </div>
+
+      <HomePositioning locale={locale} />
 
       {/* Outcome choices */}
       <section

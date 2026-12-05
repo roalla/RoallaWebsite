@@ -278,12 +278,24 @@
         "contact": "Discuss a partnership",
         "explore": "Explore strategic relationships"
       },
-      "capabilitiesTitle": "Our Capabilities",
-      "capabilitiesIntro": "ROALLA Business Enablement Group is a technology advisory, commercialization and engineering consultancy. We connect executive decision-making and commercial strategy with technical architecture and hands-on implementation.",
+      "capabilitiesEyebrow": "Our Capabilities",
+      "capabilitiesTitle": "From strategy to real-world results.",
+      "capabilitiesIntro": "Whether you need to choose technology, bring it to market or build something new, ROALLA connects the strategy with the execution.",
+      "exploreLabel": "Explore this capability",
+      "collapseLabel": "Close capability details",
+      "capabilitiesCtaTitle": "Not sure which capability fits your business?",
+      "capabilitiesCtaBody": "Start with the outcome you need. We will help identify a practical path.",
+      "capabilitiesCtaLink": "Tell us what you want to achieve.",
       "pillars": {
         "advisory": {
           "title": "Technology Advisory & Transformation",
-          "description": "Help organizations make better technology decisions and modernize their operations.",
+          "headline": "Choose the right technology.",
+          "description": "Make confident decisions, modernize operations and prepare your organization for what comes next.",
+          "categories": {
+            "decisions": "Make better technology decisions.",
+            "modernize": "Modernize your operations.",
+            "future": "Prepare for the future."
+          },
           "items": {
             "strategy": "Enterprise technology strategy",
             "telecom": "Telecommunications and unified communications",
@@ -299,7 +311,13 @@
         },
         "commercialization": {
           "title": "Technology Partnerships & Commercialization",
-          "description": "Help technology providers identify markets, validate use cases, establish partnerships and bring solutions into customer environments.",
+          "headline": "Bring technology to market.",
+          "description": "Clarify the market, build the right relationships and demonstrate value in real customer environments.",
+          "categories": {
+            "market": "Find the right market.",
+            "relationships": "Build commercial relationships.",
+            "prove": "Prove your technology works."
+          },
           "items": {
             "product": "Product strategy",
             "markets": "Market development",
@@ -314,7 +332,13 @@
         },
         "engineering": {
           "title": "Digital Engineering & Enablement",
-          "description": "Design, develop and integrate technology that solves real business problems.",
+          "headline": "Build technology that works for you.",
+          "description": "Create useful digital products, connect everyday work and strengthen how customers find and engage with you.",
+          "categories": {
+            "products": "Build digital products.",
+            "connect": "Automate and connect.",
+            "presence": "Grow your digital presence."
+          },
           "items": {
             "apps": "Custom applications",
             "saas": "SaaS platforms",

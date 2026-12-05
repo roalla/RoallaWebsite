@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import HomeHero from "@/components/home/HomeHero";
 import HomePositioning from "@/components/home/HomePositioning";
+import HomeCapabilities from "@/components/home/HomeCapabilities";
 import TrackedOutcomeLink from "@/components/home/TrackedOutcomeLink";
 import JsonLd from "@/components/JsonLd";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -532,6 +533,8 @@ export default async function Home({ params }: Props) {
           ))}
         </div>
       </section>
+
+      <HomeCapabilities locale={language} />
 
       {/* Customer example */}
       <section id="customer-example" className="scroll-mt-24 bg-white py-14 sm:py-20">

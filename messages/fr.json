@@ -278,12 +278,24 @@
         "contact": "Discuter d’un partenariat",
         "explore": "Explorer les relations stratégiques"
       },
-      "capabilitiesTitle": "Nos expertises",
-      "capabilitiesIntro": "ROALLA Business Enablement Group est un cabinet de conseil technologique, de commercialisation et d’ingénierie. Nous relions les décisions de la direction et la stratégie commerciale à l’architecture technique et à la mise en œuvre.",
+      "capabilitiesEyebrow": "Nos expertises",
+      "capabilitiesTitle": "De la stratégie aux résultats concrets.",
+      "capabilitiesIntro": "Que vous deviez choisir une technologie, la commercialiser ou bâtir quelque chose de nouveau, ROALLA relie la stratégie à l’exécution.",
+      "exploreLabel": "Explorer cette expertise",
+      "collapseLabel": "Fermer les détails de l’expertise",
+      "capabilitiesCtaTitle": "Vous ne savez pas quelle expertise convient à votre entreprise?",
+      "capabilitiesCtaBody": "Commencez par le résultat recherché. Nous vous aiderons à définir une voie pratique.",
+      "capabilitiesCtaLink": "Dites-nous ce que vous voulez accomplir.",
       "pillars": {
         "advisory": {
           "title": "Conseil technologique et transformation",
-          "description": "Aider les organisations à prendre de meilleures décisions technologiques et à moderniser leurs opérations.",
+          "headline": "Choisissez la bonne technologie.",
+          "description": "Prenez des décisions éclairées, modernisez vos opérations et préparez votre organisation pour la suite.",
+          "categories": {
+            "decisions": "Prenez de meilleures décisions technologiques.",
+            "modernize": "Modernisez vos opérations.",
+            "future": "Préparez l’avenir."
+          },
           "items": {
             "strategy": "Stratégie technologique d’entreprise",
             "telecom": "Télécommunications et communications unifiées",
@@ -299,7 +311,13 @@
         },
         "commercialization": {
           "title": "Partenariats technologiques et commercialisation",
-          "description": "Aider les fournisseurs de technologies à cibler des marchés, à valider les cas d’usage, à établir des partenariats et à intégrer leurs solutions chez les clients.",
+          "headline": "Commercialisez votre technologie.",
+          "description": "Ciblez le bon marché, bâtissez les bonnes relations et démontrez la valeur dans de vrais environnements clients.",
+          "categories": {
+            "market": "Trouvez le bon marché.",
+            "relationships": "Bâtissez des relations commerciales.",
+            "prove": "Prouvez que votre technologie fonctionne."
+          },
           "items": {
             "product": "Stratégie produit",
             "markets": "Développement de marchés",
@@ -314,7 +332,13 @@
         },
         "engineering": {
           "title": "Ingénierie et accompagnement numériques",
-          "description": "Concevoir, développer et intégrer des technologies qui répondent à des problèmes d’affaires concrets.",
+          "headline": "Bâtissez une technologie qui travaille pour vous.",
+          "description": "Créez des produits numériques utiles, connectez le travail quotidien et améliorez la façon dont vos clients vous trouvent et interagissent avec vous.",
+          "categories": {
+            "products": "Bâtissez des produits numériques.",
+            "connect": "Automatisez et connectez.",
+            "presence": "Développez votre présence numérique."
+          },
           "items": {
             "apps": "Applications sur mesure",
             "saas": "Plateformes SaaS",

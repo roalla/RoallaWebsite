@@ -7,10 +7,10 @@ test.describe('Homepage funnel', () => {
     await expect(page.getByText('Enterprise experience. Independent perspective. Hands-on delivery.')).toBeVisible()
     await page.getByRole('link', { name: 'Explore Our Capabilities' }).click()
     await expect(page).toHaveURL(/#capabilities$/)
-    await expect(page.locator('#capabilities').getByRole('heading', { level: 3 })).toHaveText([
-      'Technology Advisory & Transformation',
-      'Technology Partnerships & Commercialization',
-      'Digital Engineering & Enablement',
+    await expect(page.locator('#capabilities article').getByRole('heading', { level: 3 })).toHaveText([
+      'Choose the right technology.',
+      'Bring technology to market.',
+      'Build technology that works for you.',
     ])
     await page.getByRole('link', { name: 'Partner with ROALLA', exact: true }).click()
     await expect(page).toHaveURL(/#technology-providers$/)
@@ -28,6 +28,115 @@ test.describe('Homepage funnel', () => {
     expect(outcomesBox!.y).toBeLessThan(exampleBox!.y)
   })
 
+  test('homepage follows the progressive customer journey', async ({ page }) => {
+    await page.goto('/en')
+    const sectionIds = ['lanes', 'capabilities', 'customer-example', 'starting-points']
+    const positions = await Promise.all(sectionIds.map(async (id) => (await page.locator(`#${id}`).boundingBox())!.y))
+    expect(positions).toEqual([...positions].sort((a, b) => a - b))
+  })
+
+  test('capabilities disclose one pillar at a time and retain every destination', async ({ page }) => {
+    await page.goto('/en')
+    const capabilities = page.locator('#capabilities')
+    const capabilityCards = capabilities.locator('article')
+    const toggles = capabilities.getByRole('button', { name: 'Explore this capability' })
+
+    await expect(toggles).toHaveCount(3)
+    await expect(capabilities.getByText('Enterprise technology strategy')).toBeHidden()
+
+    await toggles.nth(0).focus()
+    await page.keyboard.press('Enter')
+    await expect(capabilities.getByText('Enterprise technology strategy')).toBeVisible()
+    await expect(capabilities.getByRole('link', { name: 'Enterprise technology strategy' })).toHaveAttribute('href', '/en/services/technology-advisory')
+
+    await capabilityCards.nth(1).getByRole('button').click()
+    await expect(capabilities.getByText('Enterprise technology strategy')).toBeHidden()
+    await expect(capabilities.getByText('Product strategy')).toBeVisible()
+    await expect(capabilities.getByRole('link', { name: 'Technical validation' })).toHaveAttribute('href', '/en/partners/evaluation-standard')
+
+    await capabilityCards.nth(2).getByRole('button').click()
+    await expect(capabilities.getByText('Product strategy')).toBeHidden()
+    await expect(capabilities.getByRole('link', { name: 'Custom applications' })).toHaveAttribute('href', '/en/services/digital-products')
+    await expect(capabilities.getByRole('link', { name: 'SEO, AEO and GEO' })).toHaveAttribute('href', '/en/services/search-ai-visibility')
+    await expect(capabilities.getByRole('link', { name: 'Tell us what you want to achieve.' })).toHaveAttribute('href', /\/en\/contact\?.*home_capabilities_unsure/)
+
+    const retainedDestinations = [
+      '/en/services/technology-advisory',
+      '/en/services/unified-communications-contact-centres-ai-employees',
+      '/en/services/security-risk-compliance',
+      '/en/services/ai-agents',
+      '/en/services/business-advisory',
+      '/en/services/digital-products',
+      '/en/partners/evaluation-standard',
+      '/en/partners',
+      '/en/services/automation',
+      '/en/services/digital',
+      '/en/services/search-ai-visibility',
+    ]
+    const capabilityHrefs = await capabilities.locator('a').evaluateAll((links) => links.map((link) => link.getAttribute('href')))
+    for (const destination of retainedDestinations) expect(capabilityHrefs).toContain(destination)
+  })
+
+  test('capability details are present in prerendered HTML', async ({ request }) => {
+    const response = await request.get('/en')
+    const html = await response.text()
+    expect(html).toContain('Enterprise technology strategy')
+    expect(html).toContain('Proof-of-concept development')
+    expect(html).toContain('SEO, AEO and GEO')
+  })
+
+  test('capability cards adapt across desktop, tablet and mobile', async ({ page }) => {
+    const cardPositions = async () => page.locator('#capabilities article').evaluateAll((cards) =>
+      cards.slice(0, 3).map((card) => {
+        const rect = card.getBoundingClientRect()
+        return { x: Math.round(rect.x), y: Math.round(rect.y) }
+      }),
+    )
+
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/en')
+    let positions = await cardPositions()
+    expect(new Set(positions.map(({ x }) => x)).size).toBe(3)
+    expect(new Set(positions.map(({ y }) => y)).size).toBe(1)
+
+    await page.setViewportSize({ width: 768, height: 900 })
+    positions = await cardPositions()
+    expect(positions[0].y).toBe(positions[1].y)
+    expect(positions[2].y).toBeGreaterThan(positions[0].y)
+
+    await page.setViewportSize({ width: 390, height: 844 })
+    positions = await cardPositions()
+    expect(new Set(positions.map(({ x }) => x)).size).toBe(1)
+    expect(positions[0].y).toBeLessThan(positions[1].y)
+    expect(positions[1].y).toBeLessThan(positions[2].y)
+  })
+
+  test('capability interactions emit analytics events', async ({ page }) => {
+    const events: { name: string; parameters: Record<string, string> }[] = []
+    await page.exposeFunction('captureCapabilityEvent', (name: string, parameters: Record<string, string>) => events.push({ name, parameters }))
+    await page.addInitScript(() => {
+      const analyticsWindow = window as typeof window & {
+        gtag?: (command: string, name: string, parameters: Record<string, string>) => void
+        captureCapabilityEvent: (name: string, parameters: Record<string, string>) => void
+      }
+      analyticsWindow.gtag = (command, name, parameters) => {
+        if (command === 'event') analyticsWindow.captureCapabilityEvent(name, parameters)
+      }
+    })
+
+    await page.goto('/en')
+    const capabilities = page.locator('#capabilities')
+    await capabilities.getByRole('button', { name: 'Explore this capability' }).first().click()
+    await capabilities.getByRole('link', { name: 'Enterprise technology strategy' }).click()
+
+    await expect.poll(() => events.some(({ name, parameters }) => name === 'home_capability_pillar_expand' && parameters.pillar === 'advisory')).toBe(true)
+    await expect.poll(() => events.some(({ name, parameters }) => name === 'home_capability_link_click' && parameters.capability === 'strategy')).toBe(true)
+
+    await page.goto('/en')
+    await page.locator('#capabilities').getByRole('link', { name: 'Tell us what you want to achieve.' }).click()
+    await expect.poll(() => events.some(({ name, parameters }) => name === 'home_capability_cta_click' && parameters.location === 'home_capabilities')).toBe(true)
+  })
+
   test('business outcomes and visibility positioning are present in English', async ({ page }) => {
     await page.goto('/en')
 
@@ -42,7 +151,8 @@ test.describe('Homepage funnel', () => {
     await page.goto('/fr')
 
     await expect(page.getByRole('link', { name: 'Explorer nos expertises' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Partenariats technologiques et commercialisation' })).toBeVisible()
+    await expect(page.getByText('Partenariats technologiques et commercialisation', { exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Commercialisez votre technologie.' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Explorer les relations stratégiques' })).toHaveAttribute('href', '/fr/partners/strategic-relationships')
     await expect(page.getByRole('heading', { name: 'Attirer plus de clients' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Stabiliser et faire tourner les opérations' })).toBeVisible()

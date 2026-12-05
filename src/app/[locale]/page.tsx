@@ -202,13 +202,13 @@ const content = {
     trust: ["30+ years of experience", "Needs-led guidance", "Implementation support"],
     outcomesTitle: "What would you like to improve?",
     outcomesIntro:
-      "Start with the business result. We will help define the service, system, and next step.",
+      "Start with a problem you recognize. We’ll help you figure out what to change first.",
     lanes: [
       {
         icon: "customers" as const,
         line1: "Attract more",
         line2: "customers",
-        body: "Help the right people find you, understand your offer, and take the next step.",
+        body: "“People find our website, but too few reach out.”",
         href: {
           pathname: "/solutions/need/[groupId]" as const,
           params: { groupId: "growth-visibility" },
@@ -218,7 +218,7 @@ const content = {
         icon: "operations" as const,
         line1: "Stabilize and",
         line2: "run operations",
-        body: "Reduce repetitive work and fragile handoffs, and protect continuity when people leave or knowledge is undocumented.",
+        body: "“Our team spends too much time on manual follow-up. We need a customer portal that connects to the tools we already use.”",
         href: {
           pathname: "/solutions/need/[groupId]" as const,
           params: { groupId: "automation-ai" },
@@ -228,14 +228,14 @@ const content = {
         icon: "technology" as const,
         line1: "Choose technology",
         line2: "with confidence",
-        body: "Compare options, plan implementation, and address security or continuity concerns.",
+        body: "“We need to replace our phone or contact centre system.”",
         href: "/services/technology-advisory" as const,
       },
       {
         icon: "security" as const,
         line1: "Reduce security",
         line2: "and compliance risk",
-        body: "Strengthen protection, continuity, and readiness for the obligations you face.",
+        body: "“A customer is asking how we protect their data, and we’re unsure what to show them.”",
         href: "/services/security-risk-compliance" as const,
       },
     ],
@@ -305,13 +305,13 @@ const content = {
     trust: ["Plus de 30 ans d’expérience", "Conseils axés sur vos besoins", "Soutien à la mise en œuvre"],
     outcomesTitle: "Qu’aimeriez-vous améliorer?",
     outcomesIntro:
-      "Commencez par le résultat d’affaires. Nous vous aiderons à définir le service, le système et la prochaine étape.",
+      "Partez d’un problème que vous reconnaissez. Nous vous aiderons à déterminer quoi changer en premier.",
     lanes: [
       {
         icon: "customers" as const,
         line1: "Attirer plus",
         line2: "de clients",
-        body: "Aidez les bonnes personnes à vous trouver, à comprendre votre offre et à passer à l’action.",
+        body: "« Les gens trouvent notre site, mais trop peu nous contactent. »",
         href: {
           pathname: "/solutions/need/[groupId]" as const,
           params: { groupId: "growth-visibility" },
@@ -321,7 +321,7 @@ const content = {
         icon: "operations" as const,
         line1: "Stabiliser et",
         line2: "faire tourner les opérations",
-        body: "Réduisez le travail répétitif et les transferts fragiles, et protégez la continuité lorsque des personnes partent ou que le savoir n’est pas documenté.",
+        body: "« Notre équipe passe trop de temps à faire les suivis à la main. Il nous faut un portail client qui s’intègre à nos outils actuels. »",
         href: {
           pathname: "/solutions/need/[groupId]" as const,
           params: { groupId: "automation-ai" },
@@ -331,14 +331,14 @@ const content = {
         icon: "technology" as const,
         line1: "Choisir la technologie",
         line2: "en confiance",
-        body: "Comparez les options, planifiez la mise en œuvre et répondez aux enjeux de sécurité et de continuité.",
+        body: "« Nous devons remplacer notre système téléphonique ou celui de notre centre de contact. »",
         href: "/services/technology-advisory" as const,
       },
       {
         icon: "security" as const,
         line1: "Réduire les risques",
         line2: "de sécurité et conformité",
-        body: "Renforcez la protection, la continuité et votre préparation aux obligations applicables.",
+        body: "« Un client nous demande comment nous protégeons ses données, et nous ne savons pas quoi lui présenter. »",
         href: "/services/security-risk-compliance" as const,
       },
     ],
@@ -435,7 +435,7 @@ export default async function Home({ params }: Props) {
       <HomeHero
         ctaOverrides={{
           primaryLabel: t("positioning.hero.primary"),
-          primaryHref: { pathname: "/", hash: "capabilities" },
+          primaryHref: { pathname: "/contact", query: { intent: "unsure", quick: "outcome", from_page: "/", conversion_source: "home_hero_outcome" } },
           secondaryLabel: t("positioning.hero.secondary"),
           secondaryHref: "#technology-providers",
           eyebrow: t("positioning.hero.eyebrow"),
@@ -532,6 +532,10 @@ export default async function Home({ params }: Props) {
             </TrackedOutcomeLink>
           ))}
         </div>
+        <a href="#capabilities" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded text-sm font-bold text-cyan-800 underline underline-offset-4 hover:text-cyan-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-800">
+          {t("positioning.capabilitiesJump")}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
       </section>
 
       <HomeCapabilities locale={language} />

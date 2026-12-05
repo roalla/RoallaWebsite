@@ -255,30 +255,31 @@
     "metadataDescription": "ROALLA aide les organisations à choisir, à développer, à intégrer et à commercialiser des technologies pour soutenir leur croissance, améliorer leur performance opérationnelle et renforcer leur résilience.",
     "positioning": {
       "hero": {
-        "eyebrow": "CONSEIL TECHNOLOGIQUE · PARTENARIATS · INGÉNIERIE",
-        "titleLine": "Relier la stratégie d’affaires,",
-        "titleHighlight": "la technologie et l’exécution.",
-        "subtitle": "ROALLA aide les organisations à choisir, à développer, à intégrer et à commercialiser des technologies pour soutenir leur croissance, améliorer leur performance opérationnelle et renforcer leur résilience.",
+        "eyebrow": "ROALLA",
+        "titleLine": "Choisissez la bonne technologie.",
+        "titleHighlight": "Mettez-la au service de votre entreprise.",
+        "subtitle": "ROALLA aide les entreprises à comparer leurs options technologiques, à moderniser leurs opérations et à créer ou à connecter les systèmes dont elles ont besoin.",
         "credibility": "Expérience en entreprise. Regard indépendant. Mise en œuvre concrète.",
-        "primary": "Explorer nos expertises",
-        "secondary": "Devenir partenaire de ROALLA"
+        "primary": "Dites-nous ce que vous souhaitez améliorer.",
+        "secondary": "Pour les fournisseurs de technologies"
       },
       "journeysLabel": "Les façons de travailler avec ROALLA",
       "business": {
         "label": "Pour les entreprises",
-        "title": "Transformez votre entreprise avec la bonne technologie.",
+        "title": "Obtenez de l’aide pour choisir, créer et connecter vos systèmes.",
         "description": "Choisissez et mettez en œuvre des technologies qui favorisent la croissance, améliorent vos opérations et renforcent votre résilience.",
         "explore": "Explorer les solutions d’affaires",
         "contact": "Dites-nous ce qui doit s’améliorer"
       },
       "providers": {
         "label": "Pour les fournisseurs de technologies",
-        "title": "Intégrez votre technologie aux environnements de vos clients.",
+        "title": "Validez votre solution et lancez-la sur le marché.",
         "description": "Avec ROALLA, ciblez des marchés, validez les cas d’usage, établissez des partenariats et intégrez votre solution.",
         "contact": "Discuter d’un partenariat",
         "explore": "Explorer les relations stratégiques"
       },
       "capabilitiesEyebrow": "Nos expertises",
+      "capabilitiesJump": "Explorer nos expertises",
       "capabilitiesTitle": "De la stratégie aux résultats concrets.",
       "capabilitiesIntro": "Que vous deviez choisir une technologie, la commercialiser ou bâtir quelque chose de nouveau, ROALLA relie la stratégie à l’exécution.",
       "exploreLabel": "Explorer cette expertise",

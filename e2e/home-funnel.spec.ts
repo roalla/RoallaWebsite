@@ -3,17 +3,20 @@ import { test, expect } from '@playwright/test'
 test.describe('Homepage funnel', () => {
   test('hero presents the corporate positioning and both journeys', async ({ page }) => {
     await page.goto('/en')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Connecting business strategy, technology and execution.')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Choose the right technology. Make it work for your business.')
+    await expect(page.getByText('ROALLA helps businesses compare technology options, modernize how they operate, and build or connect the systems they need.')).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Tell us what you want to improve.', exact: true })).toHaveAttribute('href', /\/en\/contact\?.*quick=outcome/)
     await expect(page.getByText('Enterprise experience. Independent perspective. Hands-on delivery.')).toBeVisible()
-    await page.getByRole('link', { name: 'Explore Our Capabilities' }).click()
+    await page.getByRole('link', { name: 'Explore our capabilities', exact: true }).click()
     await expect(page).toHaveURL(/#capabilities$/)
     await expect(page.locator('#capabilities article').getByRole('heading', { level: 3 })).toHaveText([
       'Choose the right technology.',
       'Bring technology to market.',
       'Build technology that works for you.',
     ])
-    await page.getByRole('link', { name: 'Partner with ROALLA', exact: true }).click()
+    await page.getByRole('link', { name: 'For technology providers', exact: true }).click()
     await expect(page).toHaveURL(/#technology-providers$/)
+    await expect(page.getByRole('heading', { name: 'Validate your solution and bring it to market.' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Discuss a partnership' })).toHaveAttribute('href', /\/en\/contact\?.*focus=technology/)
     await expect(page.getByRole('link', { name: 'Explore business solutions' })).toHaveAttribute('href', '#lanes')
     await expect(page.getByRole('link', { name: /Tell us what needs to improve/i }).first()).toHaveAttribute('href', /quick=outcome/)
@@ -144,12 +147,18 @@ test.describe('Homepage funnel', () => {
     await expect(page.getByRole('heading', { name: 'Stabilize and run operations' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Choose technology with confidence' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Reduce security and compliance risk' })).toBeVisible()
+    await expect(page.locator('#lanes').getByText(/replace our phone or contact centre system/)).toBeVisible()
+    await expect(page.locator('#lanes').getByText(/customer portal that connects to the tools we already use/)).toBeVisible()
     await expect(page.locator('#lanes').getByRole('heading', { level: 3 })).toHaveCount(4)
   })
 
   test('new homepage positioning has French parity', async ({ page }) => {
     await page.goto('/fr')
 
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Choisissez la bonne technologie. Mettez-la au service de votre entreprise.')
+    await expect(page.getByRole('link', { name: 'Dites-nous ce que vous souhaitez améliorer.', exact: true })).toHaveAttribute('href', /\/fr\/contact\?.*quick=outcome/)
+    await expect(page.getByRole('link', { name: 'Pour les fournisseurs de technologies', exact: true })).toHaveAttribute('href', '#technology-providers')
+    await expect(page.locator('#lanes').getByText(/portail client qui s’intègre à nos outils actuels/)).toBeVisible()
     await expect(page.getByRole('link', { name: 'Explorer nos expertises' })).toBeVisible()
     await expect(page.getByText('Partenariats technologiques et commercialisation', { exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Commercialisez votre technologie.' })).toBeVisible()
@@ -191,7 +200,7 @@ test.describe('Homepage funnel', () => {
     })
 
     await page.goto('/en')
-    await page.getByRole('link', { name: 'Tell us what needs to improve' }).first().click()
+    await page.getByRole('link', { name: 'Tell us what you want to improve.', exact: true }).click()
     await expect(page).toHaveURL(/quick=outcome/)
 
     await page.route('**/api/consultation-request', (route) => route.fulfill({ json: { success: true } }))

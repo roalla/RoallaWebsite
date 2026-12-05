@@ -255,30 +255,31 @@
     "metadataDescription": "ROALLA helps organizations select, develop, integrate and commercialize technology to drive business growth, operational performance and resilience.",
     "positioning": {
       "hero": {
-        "eyebrow": "TECHNOLOGY ADVISORY · PARTNERSHIPS · ENGINEERING",
-        "titleLine": "Connecting business strategy,",
-        "titleHighlight": "technology and execution.",
-        "subtitle": "ROALLA helps organizations select, develop, integrate and commercialize technology to drive business growth, operational performance and resilience.",
+        "eyebrow": "ROALLA",
+        "titleLine": "Choose the right technology.",
+        "titleHighlight": "Make it work for your business.",
+        "subtitle": "ROALLA helps businesses compare technology options, modernize how they operate, and build or connect the systems they need.",
         "credibility": "Enterprise experience. Independent perspective. Hands-on delivery.",
-        "primary": "Explore Our Capabilities",
-        "secondary": "Partner with ROALLA"
+        "primary": "Tell us what you want to improve.",
+        "secondary": "For technology providers"
       },
       "journeysLabel": "Ways to work with ROALLA",
       "business": {
         "label": "For Businesses",
-        "title": "Transform your business with the right technology.",
+        "title": "Get help choosing, building, and connecting your systems.",
         "description": "Get help choosing and implementing technology that supports growth, improves operations and strengthens resilience.",
         "explore": "Explore business solutions",
         "contact": "Tell us what needs to improve"
       },
       "providers": {
         "label": "For Technology Providers",
-        "title": "Bring your technology into customer environments.",
+        "title": "Validate your solution and bring it to market.",
         "description": "Work with ROALLA to identify markets, validate use cases, build partnerships and integrate your solution.",
         "contact": "Discuss a partnership",
         "explore": "Explore strategic relationships"
       },
       "capabilitiesEyebrow": "Our Capabilities",
+      "capabilitiesJump": "Explore our capabilities",
       "capabilitiesTitle": "From strategy to real-world results.",
       "capabilitiesIntro": "Whether you need to choose technology, bring it to market or build something new, ROALLA connects the strategy with the execution.",
       "exploreLabel": "Explore this capability",

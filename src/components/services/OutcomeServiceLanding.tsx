@@ -9,6 +9,8 @@ import type { ServiceActionServiceId } from "@/lib/service-action-tiles";
 import { attributedServiceTileHref } from "@/lib/service-action-tiles";
 import RouteCinematicHero, { type CinematicHeroVariant } from "@/components/hero/RouteCinematicHero";
 import { DigitalTransformationVisual } from "@/components/hero/RoallaHeroVisuals";
+import ServiceVisualTiles, { ServiceDetails } from "@/components/services/ServiceVisualTiles";
+import { serviceOutcomeTiles } from "@/lib/service-outcome-tiles";
 
 export type OutcomeServiceId =
   | "automation"
@@ -140,6 +142,9 @@ export default function OutcomeServiceLanding({
 }) {
   const lang: "en" | "fr" = locale === "fr" ? "fr" : "en";
   const isProduct = service === "digital-products";
+  const tiles = service && !isProduct ? serviceOutcomeTiles[service] : undefined;
+  const disclose = (title: string, children: React.ReactNode) =>
+    tiles ? <ServiceDetails title={title}>{children}</ServiceDetails> : children;
   const engagement = service && !isProduct ? serviceEngagement[service] : undefined;
   const primary = isProduct ? productDiscovery : engagement?.primary;
   const actionServiceId: ServiceActionServiceId | undefined =
@@ -263,9 +268,9 @@ export default function OutcomeServiceLanding({
           <p className="mt-5 text-lg text-slate-200 leading-relaxed">
             {content.description}
           </p>
-          <p className="mt-4 rounded-r-md border-l-2 border-primary-light bg-slate-950/55 py-2 pl-4 pr-3 text-sm font-medium text-primary-light backdrop-blur-sm">
+          {!tiles && <p className="mt-4 rounded-r-md border-l-2 border-primary-light bg-slate-950/55 py-2 pl-4 pr-3 text-sm font-medium text-primary-light backdrop-blur-sm">
             {content.outcome}
-          </p>
+          </p>}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             {primary && heroEvidenceHref ? (
               <Link
@@ -276,7 +281,7 @@ export default function OutcomeServiceLanding({
                 <ArrowRight className="ml-2 w-4 h-4" aria-hidden />
               </Link>
             ) : null}
-            {service !== "security" && <Link
+            {!tiles && service !== "security" && <Link
               href="/contact"
               className={`inline-flex min-h-[48px] items-center rounded-lg px-6 py-3 font-semibold shadow-lg shadow-black/30 transition-colors ${
                 primary
@@ -295,7 +300,31 @@ export default function OutcomeServiceLanding({
           ) : null}
         </div>
       </header>
-      <main className="max-w-6xl mx-auto">
+      <main className={tiles ? "mx-auto max-w-6xl space-y-4 pt-8 sm:pt-12" : "max-w-6xl mx-auto"}>
+        {tiles ? (
+          <section aria-labelledby="service-outcomes-title">
+            <h2 id="service-outcomes-title" className="mb-4 font-serif text-2xl font-bold sm:text-3xl">
+              {lang === "fr" ? "Ce que vous pouvez améliorer" : "What you can improve"}
+            </h2>
+            <ServiceVisualTiles tiles={tiles.map((tile) => {
+              const [title, summary] = tile[lang];
+              return {
+                title,
+                summary,
+                image: tile.image,
+                children: (
+                  <dl className="space-y-3">
+                    {tile.capabilities.map((index) => {
+                      const [name, description] = content.capabilities[index];
+                      return <div key={name}><dt className="font-semibold text-slate-950">{name}</dt><dd>{description}</dd></div>;
+                    })}
+                  </dl>
+                ),
+              };
+            })} />
+          </section>
+        ) : null}
+        {disclose(lang === "fr" ? "Choisir la revue et le service adaptés" : "Find the right review and service", <>
         {service === "managed-optimization" && (
           <section aria-labelledby="managed-fit-title" className="mt-8 grid gap-6 rounded-xl border border-slate-200 bg-slate-50 p-6 sm:grid-cols-2">
             <div>
@@ -383,6 +412,8 @@ export default function OutcomeServiceLanding({
             </div>
           </section>
         ) : null}
+        </>)}
+        {!tiles && (
         <section className="py-16 grid md:grid-cols-2 gap-5">
           {content.capabilities.map(([title, body]) => (
             <article
@@ -398,6 +429,8 @@ export default function OutcomeServiceLanding({
             </article>
           ))}
         </section>
+        )}
+        {disclose(lang === "fr" ? "Démarche, livrables et mesures" : "How the work is done and measured", <>
         <section className="border-t border-slate-200 pt-14">
           <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {content.process.map(([title, body], index) => (
@@ -450,7 +483,8 @@ export default function OutcomeServiceLanding({
             </ul>
           </div>
         </section>
-
+        </>)}
+        {disclose(lang === "fr" ? "Options de départ, forfaits et exemples" : "Starting options, packages and examples", <>
         <section className="rounded-2xl border border-brand-gold/50 bg-brand-gold/10 p-7 sm:p-9">
           <p className="text-xs font-bold uppercase tracking-[.16em] text-slate-700">
             {content.starter.eyebrow}
@@ -504,7 +538,8 @@ export default function OutcomeServiceLanding({
         </section>
 
         {!isProduct ? proof : null}
-
+        </>)}
+        {disclose(lang === "fr" ? "Questions et lectures complémentaires" : "Questions and further reading", <>
         {actionServiceId ? <ServiceTrends2027 serviceId={actionServiceId} locale={lang} /> : null}
 
         <section className="py-16">
@@ -518,7 +553,8 @@ export default function OutcomeServiceLanding({
             ))}
           </div>
         </section>
-
+        </>)}
+        {disclose(lang === "fr" ? "Autres façons de commencer" : "Other ways to get started", <>
         <section className="rounded-2xl border border-slate-200 bg-slate-50 p-7 sm:p-9">
           <h2 className="text-3xl font-serif font-bold text-slate-950">{content.finalTitle}</h2>
           <p className="mt-3 max-w-3xl text-slate-700">{content.finalBody}</p>
@@ -547,6 +583,15 @@ export default function OutcomeServiceLanding({
             ))}
           </div>
         </section>
+        </>)}
+        {tiles && primary && heroEvidenceHref && (
+          <aside className="rounded-2xl bg-slate-950 p-5 text-white sm:p-8">
+            <h2 className="font-serif text-2xl font-bold text-white">{content.finalTitle}</h2>
+            <Link href={heroEvidenceHref} className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-lg bg-brand-gold px-4 py-3 font-semibold text-slate-950 hover:bg-brand-gold-light">
+              {primary.label[lang]}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+            </Link>
+          </aside>
+        )}
         {isProduct ? journeyNav : null}
       </main>
     </div>

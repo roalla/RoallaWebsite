@@ -3,6 +3,31 @@ import { expect, test } from '@playwright/test'
 test.describe('Outcome-led service pages', () => {
   test.use({ viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' })
 
+  for (const locale of ['en', 'fr']) {
+    test(`digital services start with three expandable outcomes in ${locale}`, async ({ page }) => {
+      const destinations = {
+        digital: 'contact',
+        automation: 'automation-opportunity-review',
+        'ai-agents': 'ai-agent-readiness-review',
+        'managed-optimization': 'digital-asset-health-review',
+        'security-risk-compliance': 'contact',
+      }
+      for (const [service, destination] of Object.entries(destinations)) {
+        await page.goto(`/${locale}/services/${service}`)
+        const tiles = page.locator('details[name="service-outcomes"]')
+        await expect(tiles).toHaveCount(3)
+        await expect(page.locator('details[name="service-outcomes"][open]')).toHaveCount(0)
+        const hero = page.locator('header').filter({ has: page.locator('h1') })
+        await expect(hero.getByRole('link')).toHaveCount(1)
+        await expect(hero.getByRole('link')).toHaveAttribute('href', new RegExp(`^/${locale}/${destination}(?:\\?|$)`))
+        const tile = tiles.first()
+        await tile.locator('summary').press('Enter')
+        await expect(tile).toHaveAttribute('open', '')
+        expect(await page.locator('html').evaluate((html) => html.scrollWidth)).toBeLessThanOrEqual(360)
+      }
+    })
+  }
+
   test('event technology connects objectives, measurement, and inquiry', async ({ page }) => {
     await page.goto('/en/services/digital-events')
     await expect(page.getByRole('heading', { level: 1, name: 'Make every event work harder for your business.' })).toBeVisible()

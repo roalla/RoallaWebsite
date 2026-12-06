@@ -22,6 +22,7 @@ describe.each(['en', 'fr'] as const)('Security service journey (%s)', locale => 
     const heroLinks = within(container.querySelector('header')!).getAllByRole('link')
     expect(heroLinks).toHaveLength(1)
     expect(new URL((heroLinks[0] as HTMLAnchorElement).href).searchParams.get('offer')).toBe(copy.starter.name)
+    fireEvent.click(screen.getByText(locale === 'fr' ? 'Choisir la revue et le service adaptés' : 'Find the right review and service'))
     expect(within(screen.getByTestId('service-evidence-band')).getByRole('heading').textContent).toBe(copy.starter.name)
     const tiles = within(screen.getByTestId('service-action-tiles'))
     for (const tile of serviceActionBands.security.tiles) {
@@ -29,6 +30,7 @@ describe.each(['en', 'fr'] as const)('Security service journey (%s)', locale => 
       const link = tiles.getByRole('link', { name: tile.cta[locale] }) as HTMLAnchorElement
       expect(new URL(link.href).pathname).toBe(tile.href)
     }
+    fireEvent.click(screen.getByText(locale === 'fr' ? 'Options de départ, forfaits et exemples' : 'Starting options, packages and examples'))
     for (const item of copy.packages) {
       const link = screen.getByRole('link', { name: item.action!.label }) as HTMLAnchorElement
       expect(new URL(link.href).searchParams.get('goal')).toBe(item.name)

@@ -18,6 +18,7 @@ import ServiceTrends2027 from "@/components/services/ServiceTrends2027";
 import type { AgenticServiceCopy } from "@/lib/agentic-service-content";
 import { attributedServiceTileHref } from "@/lib/service-action-tiles";
 import RouteCinematicHero from "@/components/hero/RouteCinematicHero";
+import ServiceVisualTiles, { ServiceDetails } from "@/components/services/ServiceVisualTiles";
 
 const capabilityIcons = [Bot, Workflow, Network, UserCheck] as const;
 const layerIcons = [GitBranch, BrainCircuit, Library] as const;
@@ -43,7 +44,7 @@ export default function AgenticLanding({
   return (
     <div className="container mx-auto px-4 pb-16 pt-24 sm:px-6 lg:px-8 lg:pt-28">
       <header
-        className="relative overflow-hidden rounded-3xl border border-slate-700/80 bg-slate-950 px-7 py-12 text-white shadow-xl lg:px-12 lg:py-16"
+        className="relative overflow-hidden rounded-3xl border border-slate-700/80 bg-slate-950 px-5 py-8 text-white shadow-xl sm:px-7 sm:py-12 lg:px-12 lg:py-16"
         data-header-tone="dark"
       >
         <RouteCinematicHero variant="ai-agents" priority className="absolute inset-0" />
@@ -56,53 +57,34 @@ export default function AgenticLanding({
           <div className="max-w-4xl">
             <p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-300">{content.eyebrow}</p>
             <h1 className="mt-4 text-4xl font-serif font-bold leading-tight text-white md:text-6xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">{content.title}</h1>
-            <p className="mt-6 max-w-3xl text-xl font-medium leading-8 text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]">{content.lead}</p>
-            <p className="mt-4 max-w-3xl text-base leading-7 text-slate-200">{content.description}</p>
-            <p className="mt-5 max-w-3xl rounded-r-md border-l-2 border-brand-gold bg-slate-950/55 py-2 pl-4 pr-3 text-sm font-semibold leading-6 text-brand-gold backdrop-blur-sm">{content.outcome}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href={readinessHref}
-                className="inline-flex min-h-12 items-center rounded-lg bg-brand-gold px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-black/30 transition-colors hover:bg-brand-gold-light"
-              >
-                {readinessLabel}
-                <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-              </Link>
-              <Link
-                href={{ pathname: "/contact", query: { goal: "ROALLA Agentic" } }}
-                className="inline-flex min-h-12 items-center rounded-lg border border-white/35 bg-slate-950/45 px-6 py-3 font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10"
-              >
-                {content.cta}
-              </Link>
-              <Link
-                href="/services/automation"
-                className="inline-flex min-h-12 items-center rounded-lg border border-white/20 bg-transparent px-6 py-3 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/10"
-              >
-                {content.secondaryCta}
-              </Link>
-            </div>
+            <p className="mt-4 max-w-3xl text-base leading-7 text-slate-200">
+              {lang === "fr" ? "Confiez des tâches précises à un agent IA et gardez les approbations importantes entre les mains de votre équipe." : "Give an AI agent a defined task and keep important approvals with your team."}
+            </p>
+            <Link href={readinessHref} className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-lg bg-brand-gold px-4 py-3 font-semibold text-slate-950 hover:bg-brand-gold-light">
+              {readinessLabel}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+            </Link>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl">
+      <main className="mx-auto max-w-6xl space-y-4 pt-8 sm:pt-12">
+        <section aria-labelledby="agent-outcomes">
+          <h2 id="agent-outcomes" className="mb-4 font-serif text-2xl font-bold sm:text-3xl">
+            {lang === "fr" ? "Le travail qu’un agent peut soutenir" : "Where an AI agent can help"}
+          </h2>
+          <ServiceVisualTiles tiles={[
+            { title: lang === "fr" ? "Traitez les demandes plus vite" : "Respond to requests sooner", summary: lang === "fr" ? "Recueillez le contexte et facilitez les relais humains." : "Gather context and hand off to the right person.", image: "/images/executive-insights/contact-centre-ai.webp" },
+            { title: lang === "fr" ? "Faites avancer les dossiers" : "Keep cases moving", summary: lang === "fr" ? "Préparez les dossiers et résumez les changements." : "Prepare records and summarize what changed.", image: "/images/services/digital-outcome-operations.opt.webp" },
+            { title: lang === "fr" ? "Aidez les équipes à préparer leur travail" : "Help teams prepare their work", summary: lang === "fr" ? "Rassemblez des sources fiables et préparez des ébauches." : "Gather trusted sources and prepare drafts for review.", image: "/images/services/ai-agents-hero.opt.webp" },
+          ].map((tile, index) => ({
+            ...tile,
+            children: <dl className="space-y-3">{content.useCases.slice(index * 2, index * 2 + 2).map(({ title, description }) => (
+              <div key={title}><dt className="font-semibold text-slate-950">{title}</dt><dd>{description}</dd></div>
+            ))}</dl>,
+          }))} />
+        </section>
+        <ServiceDetails title={lang === "fr" ? "Revue de préparation et options de départ" : "Readiness review and starting options"}>
         <ServiceActionTiles serviceId="ai-agents" locale={lang} className="pt-10" />
-        <nav aria-label={content.journeyLabel} className="relative z-10 mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-lg sm:p-5">
-          <ol className="grid gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-            {content.journey.map((stage, index) => {
-              const current = stage.href === "/services/ai-agents";
-              return (
-                <li key={`${stage.label}-${index}`} className="relative">
-                  <Link href={stage.href as "/services/ai-agents"} aria-current={current ? "page" : undefined} className={`block h-full rounded-xl border p-3 transition-colors ${current ? "border-primary bg-primary/10" : "border-transparent hover:border-primary/30 hover:bg-slate-50"}`}>
-                    <span className="text-[10px] font-bold tracking-widest text-primary-dark">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="mt-1 block font-serif font-bold text-slate-950">{stage.label}</span>
-                    <span className="mt-1 block text-xs leading-5 text-slate-600">{stage.description}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
-
         <section
           aria-labelledby="agentic-evidence-title"
           data-testid="agentic-evidence-band"
@@ -131,7 +113,49 @@ export default function AgenticLanding({
             <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
           </Link>
         </section>
-
+        <section className="mt-5 rounded-3xl border border-brand-gold/50 bg-brand-gold/10 p-7 sm:p-9">
+          <p className="text-xs font-bold uppercase tracking-[.18em] text-slate-700">{content.starterEyebrow}</p>
+          <div className="mt-3 grid gap-8 lg:grid-cols-[1.05fr_.95fr]">
+            <div>
+              <h2 className="text-3xl font-serif font-bold text-slate-950">{content.starterTitle}</h2>
+              <p className="mt-4 leading-7 text-slate-700">{content.starterDescription}</p>
+              <p className="mt-4 text-sm font-semibold text-slate-800">{content.starterFit}</p>
+            </div>
+            <div>
+              <ul className="space-y-3">{content.starterIncludes.map((item) => <li key={item} className="flex gap-2 rounded-xl bg-white/80 p-3 text-sm text-slate-700"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />{item}</li>)}</ul>
+              <Link href={{ pathname: "/contact", query: { goal: content.starterTitle } }} className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-dark">{content.starterCta}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link>
+            </div>
+          </div>
+        </section>
+        </ServiceDetails>
+        <ServiceDetails title={lang === "fr" ? "Approbations humaines, garde-fous et déploiement" : "Human approvals, safeguards and rollout"}>
+        <section className="grid gap-8 rounded-3xl border border-primary/20 bg-primary/[.04] p-7 sm:p-9 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
+          <div>
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white shadow-sm"><ShieldCheck className="h-6 w-6 text-primary-dark" aria-hidden /></span>
+            <p className="mt-5 text-xs font-bold uppercase tracking-[.18em] text-primary-dark">{content.governanceEyebrow}</p>
+            <h2 className="mt-3 text-3xl font-serif font-bold text-slate-950">{content.governanceTitle}</h2>
+            <p className="mt-4 leading-7 text-slate-700">{content.governanceDescription}</p>
+            <Link href="/ai-policy" className="mt-5 inline-flex items-center text-sm font-bold text-primary-dark hover:underline">{locale === "fr" ? "Lire notre politique d’IA" : "Read our AI policy"}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {content.governance.map((item) => <li key={item} className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700 shadow-sm"><LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />{item}</li>)}
+          </ul>
+        </section>
+        <section className="py-16">
+          <p className="text-xs font-bold uppercase tracking-[.18em] text-primary-dark">{content.methodEyebrow}</p>
+          <h2 className="mt-3 text-3xl font-serif font-bold text-slate-950 md:text-4xl">{content.methodTitle}</h2>
+          <ol className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {content.method.map((step, index) => (
+              <li key={step.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">{index + 1}</span>
+                <h3 className="mt-4 font-serif text-lg font-bold text-slate-950">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        </ServiceDetails>
+        <ServiceDetails title={lang === "fr" ? "Capacités, plateforme et services connexes" : "Capabilities, platform and related services"}>
         <section className="py-16">
           <p className="text-xs font-bold uppercase tracking-[.18em] text-primary-dark">{content.capabilitiesEyebrow}</p>
           <h2 className="mt-3 max-w-3xl text-3xl font-serif font-bold text-slate-950 md:text-4xl">{content.capabilitiesTitle}</h2>
@@ -152,48 +176,6 @@ export default function AgenticLanding({
             })}
           </div>
         </section>
-
-        <section className="rounded-3xl bg-slate-950 px-6 py-10 text-white sm:px-8 lg:px-10">
-          <p className="text-xs font-bold uppercase tracking-[.18em] text-cyan-300">{content.useCasesEyebrow}</p>
-          <h2 className="mt-3 text-3xl font-serif font-bold text-white md:text-4xl">{content.useCasesTitle}</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {content.useCases.map((useCase, index) => (
-              <article key={useCase.title} className="rounded-2xl border border-white/10 bg-white/[.06] p-5">
-                <span className="text-xs font-bold text-brand-gold">{String(index + 1).padStart(2, "0")}</span>
-                <h3 className="mt-2 text-lg font-serif font-bold text-white">{useCase.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-300">{useCase.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="py-16">
-          <p className="text-xs font-bold uppercase tracking-[.18em] text-primary-dark">{content.methodEyebrow}</p>
-          <h2 className="mt-3 text-3xl font-serif font-bold text-slate-950 md:text-4xl">{content.methodTitle}</h2>
-          <ol className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {content.method.map((step, index) => (
-              <li key={step.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">{index + 1}</span>
-                <h3 className="mt-4 font-serif text-lg font-bold text-slate-950">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{step.description}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="grid gap-8 rounded-3xl border border-primary/20 bg-primary/[.04] p-7 sm:p-9 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
-          <div>
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white shadow-sm"><ShieldCheck className="h-6 w-6 text-primary-dark" aria-hidden /></span>
-            <p className="mt-5 text-xs font-bold uppercase tracking-[.18em] text-primary-dark">{content.governanceEyebrow}</p>
-            <h2 className="mt-3 text-3xl font-serif font-bold text-slate-950">{content.governanceTitle}</h2>
-            <p className="mt-4 leading-7 text-slate-700">{content.governanceDescription}</p>
-            <Link href="/ai-policy" className="mt-5 inline-flex items-center text-sm font-bold text-primary-dark hover:underline">{locale === "fr" ? "Lire notre politique d’IA" : "Read our AI policy"}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link>
-          </div>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {content.governance.map((item) => <li key={item} className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700 shadow-sm"><LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />{item}</li>)}
-          </ul>
-        </section>
-
         <section className="py-16">
           <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-[.18em] text-primary-dark">{content.platformEyebrow}</p>
@@ -207,22 +189,26 @@ export default function AgenticLanding({
             })}
           </div>
         </section>
-
-        <section className="rounded-3xl border border-brand-gold/50 bg-brand-gold/10 p-7 sm:p-9">
-          <p className="text-xs font-bold uppercase tracking-[.18em] text-slate-700">{content.starterEyebrow}</p>
-          <div className="mt-3 grid gap-8 lg:grid-cols-[1.05fr_.95fr]">
-            <div>
-              <h2 className="text-3xl font-serif font-bold text-slate-950">{content.starterTitle}</h2>
-              <p className="mt-4 leading-7 text-slate-700">{content.starterDescription}</p>
-              <p className="mt-4 text-sm font-semibold text-slate-800">{content.starterFit}</p>
-            </div>
-            <div>
-              <ul className="space-y-3">{content.starterIncludes.map((item) => <li key={item} className="flex gap-2 rounded-xl bg-white/80 p-3 text-sm text-slate-700"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />{item}</li>)}</ul>
-              <Link href={{ pathname: "/contact", query: { goal: content.starterTitle } }} className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-dark">{content.starterCta}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link>
-            </div>
-          </div>
-        </section>
-
+        <nav aria-label={content.journeyLabel} className="relative z-10 mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-lg sm:p-5">
+          <ol className="grid gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+            {content.journey.map((stage, index) => {
+              const current = stage.href === "/services/ai-agents";
+              return (
+                <li key={`${stage.label}-${index}`} className="relative">
+                  <Link href={stage.href as "/services/ai-agents"} aria-current={current ? "page" : undefined} className={`block h-full rounded-xl border p-3 transition-colors ${current ? "border-primary bg-primary/10" : "border-transparent hover:border-primary/30 hover:bg-slate-50"}`}>
+                    <span className="text-[10px] font-bold tracking-widest text-primary-dark">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="mt-1 block font-serif font-bold text-slate-950">{stage.label}</span>
+                    <span className="mt-1 block text-xs leading-5 text-slate-600">{stage.description}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+          <Link href="/services/automation" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary-dark underline">{content.secondaryCta}</Link>
+          <Link href={{ pathname: "/contact", query: { goal: "ROALLA Agentic" } }} className="mt-4 block font-semibold text-primary-dark underline">{content.cta}</Link>
+        </ServiceDetails>
+        <ServiceDetails title={lang === "fr" ? "Questions et lectures complémentaires" : "Questions and further reading"}>
         <ServiceTrends2027 serviceId="ai-agents" locale={lang} />
 
         <section className="py-16">
@@ -231,11 +217,11 @@ export default function AgenticLanding({
             {content.faqs.map(({ question, answer }) => <details key={question} className="py-4"><summary className="cursor-pointer font-semibold text-slate-950">{question}</summary><p className="mt-3 max-w-4xl text-sm leading-6 text-slate-700">{answer}</p></details>)}
           </div>
         </section>
-
-        <section className="rounded-3xl bg-slate-950 p-8 text-white sm:p-10" data-header-tone="dark">
+        </ServiceDetails>
+        <section className="rounded-3xl bg-slate-950 p-5 text-white sm:p-10" data-header-tone="dark">
           <h2 className="max-w-3xl text-3xl font-serif font-bold text-white">{content.finalTitle}</h2>
           <p className="mt-4 max-w-3xl leading-7 text-slate-300">{content.finalDescription}</p>
-          <Link href={{ pathname: "/contact", query: { goal: "ROALLA Agentic" } }} className="mt-7 inline-flex min-h-12 items-center rounded-lg bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-dark">{content.cta}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link>
+          <Link href={readinessHref} className="mt-7 inline-flex min-h-12 items-center rounded-lg bg-brand-gold px-6 py-3 font-semibold text-slate-950 hover:bg-brand-gold-light">{readinessLabel}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link>
         </section>
       </main>
     </div>

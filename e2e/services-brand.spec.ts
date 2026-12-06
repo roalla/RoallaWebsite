@@ -99,16 +99,20 @@ test.describe("Services brand journey", () => {
       );
       expect(schema?.mainEntity.itemListElement).toHaveLength(8);
       expect(schema?.inLanguage).toBe(locale);
-      await expect(hub.locator("ol a").filter({ hasText: locale === "en" ? "regular rhythm" : "rythme régulier" })).toHaveAttribute("href", `/${locale}/services/managed-optimization`);
-      const primary = hub.getByRole("navigation", { name: locale === "en" ? "Build or connect" : "Créer ou relier" });
-      const secondary = hub.getByRole("navigation", { name: locale === "en" ? "More digital services" : "Autres services numériques" });
-      for (const [nav, paths] of [
-        [primary, ["website-design", "services/digital-products", "services/automation", "services/ai-agents"]],
-        [secondary, ["services/search-ai-visibility", "services/digital-events", "services/customer-conversion-systems?entry=digital-enablement", "services/managed-optimization"]],
-      ] as const) {
-        await expect(nav.getByRole("link")).toHaveCount(paths.length);
-        for (const path of paths) await expect(nav.locator(`a[href="/${locale}/${path}"]`)).toBeVisible();
+      const groups = [
+        ["website-design", "services/digital-products", "services/digital-events"],
+        ["services/automation", "services/ai-agents"],
+        ["services/search-ai-visibility", "services/customer-conversion-systems?entry=digital-enablement", "services/managed-optimization"],
+      ];
+      const tiles = hub.locator('details[name="service-outcomes"]');
+      await expect(tiles).toHaveCount(groups.length);
+      for (const [index, paths] of groups.entries()) {
+        const tile = tiles.nth(index);
+        await tile.locator("summary").click();
+        for (const path of paths) await expect(tile.locator(`a[href="/${locale}/${path}"]`)).toBeVisible();
       }
+      await hub.getByText(locale === "en" ? "Buy, build, connect or improve?" : "Acheter, créer, connecter ou améliorer?", { exact: true }).click();
+      await expect(hub.locator("ol a").filter({ hasText: locale === "en" ? "regular rhythm" : "rythme régulier" })).toHaveAttribute("href", `/${locale}/services/managed-optimization`);
     });
   }
 

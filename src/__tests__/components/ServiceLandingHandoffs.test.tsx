@@ -50,10 +50,12 @@ describe.each(['en', 'fr'] as const)('service handoffs in %s', (locale) => {
   it('routes specialist needs from the managed optimization fit block', () => {
     const content = serviceLandingContent[locale]['managed-optimization']
     render(<OutcomeServiceLanding locale={locale} service="managed-optimization" content={content} />)
+    fireEvent.click(screen.getByText(locale === 'fr' ? 'Choisir la revue et le service adaptés' : 'Find the right review and service'))
     const fit = screen.getByRole('region', { name: locale === 'en' ? /use this when/i : /choisissez ce service/i })
     expect(within(fit).getAllByRole<HTMLAnchorElement>('link').map((link) => link.pathname)).toEqual([
       '/services/search-ai-visibility', '/services/digital-products', '/services/automation', '/services/security-risk-compliance',
     ])
+    fireEvent.click(screen.getByText(locale === 'fr' ? 'Options de départ, forfaits et exemples' : 'Starting options, packages and examples'))
     for (const tier of content.packages) expect(screen.getByRole('heading', { name: tier.name })).toBeTruthy()
   })
 })

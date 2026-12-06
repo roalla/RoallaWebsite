@@ -60,7 +60,9 @@ test.describe("Service pages", () => {
     await expect(
       page.getByRole("link", { name: /View Digital Portfolio/i }).first(),
     ).toBeVisible();
-    await expect(page.locator("#digital-builds").getByRole("link", { name: /^AI agents/i })).toHaveAttribute("href", "/en/services/ai-agents");
+    const hub = page.locator("#digital-builds");
+    await hub.locator("summary").filter({ hasText: "Connect and automate" }).click();
+    await expect(hub.getByRole("link", { name: /^AI agents/i })).toHaveAttribute("href", "/en/services/ai-agents");
   });
 
   test("contact path uses slim light form", async ({ page }) => {

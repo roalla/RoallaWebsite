@@ -23,6 +23,19 @@ export const visibilityContent = {
     problemTitle: "Visibility breaks when the signals do not work together",
     problemBody:
       "A technically healthy site can still be unclear. Strong content can still be difficult to crawl. Traffic can still fail to convert. ROALLA reviews the complete path from discovery and interpretation to trust and action.",
+    outcomesTitle: "Visibility should create a better path to qualified demand",
+    outcomesIntro: "The work is organized around six business outcomes—not a checklist of acronyms or rankings in isolation.",
+    outcomes: [
+      ["Be discovered", "Help the right audiences find useful pages through search, local discovery, referrals and AI-assisted research."],
+      ["Attract qualified demand", "Align topics and pages with real customer questions, service areas and buying intent."],
+      ["Build trust", "Make expertise, evidence, authorship, policies and business information clear and consistent."],
+      ["Support conversion", "Give each priority page a useful next step and remove accessibility, performance and comprehension friction."],
+      ["Measure contribution", "Connect discovery, engagement and conversion events to a baseline and agreed business indicators."],
+      ["Keep improving", "Review changing customer language, platform signals, content gaps and conversion evidence over time."],
+    ],
+    buyerJourneyTitle: "Connect discovery to the decision—not just to a visit",
+    buyerJourneyIntro: "A useful visibility system helps a potential customer move from an initial question to an informed action while giving the business evidence about where the journey is working.",
+    buyerJourney: ["Customer need", "Search or AI-assisted discovery", "Clear and credible answer", "Relevant service or product path", "Inquiry or other conversion", "Measurement and improvement"],
     includesTitle: "What digital visibility includes",
     includesIntro:
       "We coordinate technical, content, local, accessibility, performance, and measurement work so improvements reinforce one another.",
@@ -210,6 +223,19 @@ export const visibilityContent = {
       "La visibilité se dégrade lorsque les signaux ne travaillent pas ensemble",
     problemBody:
       "Un site techniquement sain peut rester imprécis. Un bon contenu peut être difficile à explorer. Le trafic peut ne pas convertir. ROALLA examine tout le parcours, de la découverte et l’interprétation jusqu’à la confiance et l’action.",
+    outcomesTitle: "La visibilité doit créer un meilleur chemin vers une demande qualifiée",
+    outcomesIntro: "Le travail s’organise autour de six résultats d’affaires, pas d’une liste d’acronymes ou de classements isolés.",
+    outcomes: [
+      ["Être découvert", "Aider les bons publics à trouver des pages utiles par la recherche, le local, les références et la recherche assistée par IA."],
+      ["Attirer une demande qualifiée", "Aligner sujets et pages sur les vraies questions, les zones de service et l’intention d’achat."],
+      ["Bâtir la confiance", "Rendre expertise, preuves, auteurs, politiques et information d’entreprise clairs et cohérents."],
+      ["Soutenir la conversion", "Donner à chaque page prioritaire une prochaine étape utile et réduire les frictions d’accès, de performance et de compréhension."],
+      ["Mesurer la contribution", "Relier découverte, engagement et conversions à une référence et à des indicateurs convenus."],
+      ["Améliorer en continu", "Réexaminer le langage client, les signaux des plateformes, les lacunes de contenu et les preuves de conversion."],
+    ],
+    buyerJourneyTitle: "Reliez la découverte à la décision, pas seulement à une visite",
+    buyerJourneyIntro: "Un système de visibilité utile aide un client potentiel à passer d’une question à une action éclairée tout en donnant à l’entreprise des preuves sur le fonctionnement du parcours.",
+    buyerJourney: ["Besoin du client", "Recherche ou découverte assistée par IA", "Réponse claire et crédible", "Parcours service ou produit pertinent", "Demande ou autre conversion", "Mesure et amélioration"],
     includesTitle: "Ce que comprend la visibilité numérique",
     includesIntro:
       "Nous coordonnons le travail technique, le contenu, la présence locale, l’accessibilité, la performance et la mesure pour que chaque amélioration renforce les autres.",

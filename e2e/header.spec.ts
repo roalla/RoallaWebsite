@@ -112,7 +112,7 @@ test.describe("Header", () => {
 
     await page.goto("/en/services/digital-events");
     await expect(
-      page.getByRole("heading", { name: "Digital Events", level: 1 }),
+      page.getByRole("heading", { name: "Make every event work harder for your business.", level: 1 }),
     ).toBeVisible();
 
     await page.goto("/en/services/portfolio");

@@ -7,9 +7,7 @@ import { trackAnalyticsEvent } from '@/lib/analytics'
 import { attributedServiceTileHref } from '@/lib/service-action-tiles'
 
 export default function VisibilityCtas({
-  primaryLabel,
   assessmentLabel,
-  estimateLabel,
   source,
 }: {
   primaryLabel: string
@@ -22,16 +20,6 @@ export default function VisibilityCtas({
     'search-ai-visibility',
     `cta-${source}`,
   )
-  const estimateHref = {
-    pathname: '/visibility-improvement-estimate' as const,
-    query: {
-      campaign: 'services-search-ai-visibility',
-      conversion_source: `visibility_service_${source}`,
-      entry_page: '/services/search-ai-visibility',
-      signal: 'visibility-estimate',
-    },
-  }
-
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
       <Link
@@ -46,33 +34,6 @@ export default function VisibilityCtas({
       >
         {assessmentLabel}
         <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-      </Link>
-      <Link
-        href={estimateHref}
-        onClick={() =>
-          trackAnalyticsEvent('visibility_estimate_click', {
-            placement: source,
-            tool: 'visibility-improvement-estimate',
-          })
-        }
-        className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-brand-gold/70 bg-brand-gold/10 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-gold/20"
-      >
-        {estimateLabel}
-        <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-      </Link>
-      <Link
-        href={{
-          pathname: '/contact',
-          query: { intent: 'visibility', source: `visibility-${source}` },
-        }}
-        onClick={() =>
-          trackAnalyticsEvent('visibility_service_inquiry', {
-            placement: source,
-          })
-        }
-        className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-white/30 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-      >
-        {primaryLabel}
       </Link>
     </div>
   )

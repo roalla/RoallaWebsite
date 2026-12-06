@@ -161,6 +161,32 @@ export default async function SearchAiVisibilityPage({
             </p>
           </section>
 
+          <section className="pb-16" aria-labelledby="visibility-outcomes-title">
+            <h2 id="visibility-outcomes-title" className="text-3xl font-serif font-bold text-slate-900">{content.outcomesTitle}</h2>
+            <p className="mt-3 max-w-3xl text-slate-700">{content.outcomesIntro}</p>
+            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {content.outcomes.map(([title, body]) => (
+                <article key={title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                  <h3 className="font-serif text-xl font-bold text-slate-950">{title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-slate-700">{body}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="mb-16 rounded-2xl bg-slate-950 p-7 text-white lg:p-10" aria-labelledby="visibility-journey-title">
+            <h2 id="visibility-journey-title" className="service-dark-heading text-3xl font-serif font-bold">{content.buyerJourneyTitle}</h2>
+            <p className="mt-3 max-w-3xl leading-7 text-slate-300">{content.buyerJourneyIntro}</p>
+            <ol className="mt-8 grid gap-3 md:grid-cols-3 lg:grid-cols-6">
+              {content.buyerJourney.map((step, index) => (
+                <li key={step} className="rounded-xl border border-white/15 bg-white/[0.06] p-4">
+                  <span className="text-xs font-bold text-primary-light">{String(index + 1).padStart(2, "0")}</span>
+                  <p className="mt-2 text-sm font-semibold">{step}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
           <section className="pb-16">
             <h2 className="text-3xl font-serif font-bold text-slate-900">
               {content.includesTitle}

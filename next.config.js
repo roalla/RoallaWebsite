@@ -311,6 +311,46 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/services/event-technology",
+        destination: "/en/services/digital-events",
+        permanent: true,
+      },
+      {
+        source: "/services/event-technology-enablement",
+        destination: "/en/services/digital-events",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|fr)/services/event-technology",
+        destination: "/:locale/services/digital-events",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|fr)/services/event-technology-enablement",
+        destination: "/:locale/services/digital-events",
+        permanent: true,
+      },
+      {
+        source: "/services/search-visibility",
+        destination: "/en/services/search-ai-visibility",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|fr)/services/search-visibility",
+        destination: "/:locale/services/search-ai-visibility",
+        permanent: true,
+      },
+      {
+        source: "/services/communications",
+        destination: "/en/services/unified-communications-contact-centres-ai-employees",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|fr)/services/communications",
+        destination: "/:locale/services/unified-communications-contact-centres-ai-employees",
+        permanent: true,
+      },
+      {
         source: "/programs/business-enablement",
         destination: "/en/services/business-advisory",
         permanent: true,

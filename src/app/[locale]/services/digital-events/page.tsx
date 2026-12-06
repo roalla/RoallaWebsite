@@ -1,10 +1,9 @@
 import React from 'react'
 import Script from 'next/script'
 import type { Metadata } from 'next'
-import { getLocale, getTranslations } from 'next-intl/server'
-import DigitalEvents from '@/components/DigitalEvents'
+import { getLocale } from 'next-intl/server'
+import EventTechnologyLanding from '@/components/EventTechnologyLanding'
 import { buildPageMetadata } from '@/lib/page-metadata'
-import { serviceMiniFaqJsonLd } from '@/lib/service-faq-jsonld'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -12,27 +11,43 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  const t = await getTranslations({ locale, namespace: 'digitalEvents' })
+  const fr = locale === 'fr'
 
   return buildPageMetadata({
     locale,
     path: '/services/digital-events',
-    title: t('metadataTitle'),
-    description: t('metadataDescription'),
+    title: fr ? 'Technologie et activation événementielles | ROALLA' : 'Event Technology & Enablement | ROALLA',
+    description: fr
+      ? 'Reliez affichage, QR, collecte, PDV, suivi et analytique pour améliorer l’engagement, les ventes et le rendement de vos événements.'
+      : 'Connect displays, QR journeys, lead capture, POS, follow-up and analytics to improve event engagement, sales and measurable return.',
   })
 }
 
 export default async function DigitalEventsPage() {
-  const tEvents = await getTranslations('digitalEvents')
   const locale = await getLocale()
+  const fr = locale === 'fr'
   const pageUrl = `https://www.roalla.com/${locale}/services/digital-events`
 
-  const faqJsonLd = serviceMiniFaqJsonLd((key) => tEvents(key))
+  const faqs = fr
+    ? [
+        ['Faut-il un logiciel sur mesure?', 'Habituellement non. ROALLA commence par l’objectif et les systèmes existants.'],
+        ['Comment mesure-t-on le succès?', 'Le plan de mesure part des objectifs et documente les limites du suivi.'],
+        ['Et si Internet est instable?', 'Nous évaluons la dépendance et définissons des solutions de relève fiables.'],
+      ]
+    : [
+        ['Do we need custom software?', 'Usually not. ROALLA starts with the objective and existing systems.'],
+        ['How is success measured?', 'The measurement plan starts with objectives and documents tracking limitations.'],
+        ['What if venue internet is unreliable?', 'We assess the dependency and define reliable fallback options.'],
+      ]
+  const faqJsonLd = {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqs.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+  }
 
   const servicesJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    serviceType: tEvents('serviceType'),
+    serviceType: fr ? 'Technologie et activation événementielles' : 'Event Technology & Enablement',
     provider: {
       '@type': 'Organization',
       name: 'ROALLA Business Enablement Group',
@@ -42,19 +57,18 @@ export default async function DigitalEventsPage() {
     url: pageUrl,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: tEvents('title'),
-      itemListElement: ([0, 1, 2] as const).map((i) => ({
+      name: fr ? 'Capacités technologiques événementielles' : 'Event technology capabilities',
+      itemListElement: (fr
+        ? ['Engagement des visiteurs', 'Collecte de prospects', 'Commandes et paiements', 'Analytique événementielle']
+        : ['Visitor engagement', 'Lead capture', 'Orders and payments', 'Event analytics']).map((name) => ({
         '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: tEvents(`topic${i}Title`),
-        },
+        itemOffered: { '@type': 'Service', name },
       })),
     },
   }
 
   return (
-    <div className="page-shell">
+    <div>
       <Script
         id="digital-events-jsonld"
         type="application/ld+json"
@@ -65,10 +79,7 @@ export default async function DigitalEventsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <div className="h-1 bg-gradient-to-r from-transparent via-primary to-transparent" aria-hidden />
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-28 pb-16">
-        <DigitalEvents />
-      </div>
+      <EventTechnologyLanding locale={locale} />
     </div>
   )
 }

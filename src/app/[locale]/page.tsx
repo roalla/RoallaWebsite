@@ -1,3 +1,4 @@
+import AskRoalla from "@/components/ask-roalla/AskRoalla";
 import React from "react";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
@@ -425,6 +426,8 @@ export default async function Home({ params }: Props) {
 
   return (
     <div className="page-shell bg-slate-50 pb-24 font-sans lg:pb-0">
+      <AskRoalla language={language} placement="home"
+        gatewayEnabled={Boolean(process.env.ASK_ROALLA_GATEWAY_TOKEN && process.env.ASK_ROALLA_GATEWAY_MODEL)} />
       <JsonLd
         data={[
           webPageJsonLd(locale, "", t("metadataTitle"), t("metadataDescription")),

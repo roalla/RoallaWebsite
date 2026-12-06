@@ -1,4 +1,9 @@
 export type AnalyticsEventName =
+  | "ask_roalla_opened"
+  | "ask_roalla_demo_started"
+  | "ask_roalla_demo_completed"
+  | "ask_roalla_resource_clicked"
+  | "ask_roalla_contact_clicked"
   | "visibility_assessment_click"
   | "visibility_estimate_click"
   | "visibility_service_inquiry"

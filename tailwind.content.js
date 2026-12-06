@@ -18,6 +18,7 @@ const homeContent = [
   './src/components/digital/BrowserFrame.tsx',
   './src/components/conversion/**/*.{js,ts,jsx,tsx}',
   './src/components/home/**/*.{js,ts,jsx,tsx}',
+  './src/components/ask-roalla/**/*.{js,ts,jsx,tsx}',
   './src/components/motion/**/*.{js,ts,jsx,tsx}',
 ]
 

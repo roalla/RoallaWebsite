@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import { ArrowRight, Check, BookOpen } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
+import ServiceVisualTiles, { ServiceDetails } from '@/components/services/ServiceVisualTiles'
+import { industryIntroductions, industryOutcomes } from '@/lib/industry-outcomes'
 import Reveal from '@/components/motion/Reveal'
 import AiEmployeeIndustryDetail from '@/components/AiEmployeeIndustryDetail'
 import { trackAnalyticsEvent } from '@/lib/analytics'
@@ -92,17 +94,17 @@ function serviceHref(hub: IndustryHub, key: IndustryHubServiceKey) {
   }
 }
 
-function popularLeadKey(hub: IndustryHub): IndustryHubServiceKey {
+function startHereHref(hub: IndustryHub) {
   switch (hub.startHere.target) {
     case 'ai-employee':
     case 'fit-brief':
-      return 'aiEmployee'
+      return fitBriefHref(hub, 'industry_hub_start_here')
     case 'security':
-      return 'security'
+      return '/services/security-risk-compliance' as const
     case 'communications':
-      return hub.leadServices.includes('ucaas') ? 'ucaas' : hub.leadServices[0]
+      return ucPathwayHref(hub, 'ucaas', 'industry_hub_start_here')
     case 'assessment':
-      return hub.leadServices.includes('security') ? 'security' : hub.leadServices[0]
+      return '/assessment' as const
   }
 }
 
@@ -188,22 +190,22 @@ export default function IndustryHubPage({
   }
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
     const fromHash = readPathFromHash(window.location.hash)
-    const allowed = fromHash && hub.leadServices.includes(fromHash) ? fromHash : null
+    const allowed = fromHash
     setSelectedPath(allowed)
     if (allowed) {
       window.requestAnimationFrame(() => {
         detailRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' })
       })
     }
-  }, [hub.id, hub.leadServices])
+  }, [hub.id])
 
   useEffect(() => {
     const onHashChange = () => {
       const fromHash = readPathFromHash(window.location.hash)
-      if (fromHash && hub.leadServices.includes(fromHash)) {
-        setSelectedPath(fromHash)
+      setSelectedPath(fromHash)
+      if (fromHash) {
         window.requestAnimationFrame(() => {
           detailRef.current?.scrollIntoView({
             behavior: reduceMotion ? 'auto' : 'smooth',
@@ -214,17 +216,18 @@ export default function IndustryHubPage({
     }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
-  }, [hub.leadServices, reduceMotion])
+  }, [reduceMotion])
 
   const selectedBlock = selectedPath ? hub.services[selectedPath] : null
   const showAiDetail = selectedPath === 'aiEmployee' && Boolean(aiIndustry)
-  const popularKey = popularLeadKey(hub)
+  const outcomes = industryOutcomes[hub.id]
+  const startHref = startHereHref(hub)
 
   return (
     <div className="page-shell bg-white">
       <section
         data-header-tone="dark"
-        className="relative isolate overflow-hidden bg-slate-950 px-4 pb-16 pt-28 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-32"
+        className="relative isolate overflow-hidden bg-slate-950 px-4 pb-8 pt-24 text-white sm:px-6 lg:px-8 lg:pb-14 lg:pt-32"
       >
         <div className="absolute inset-0 -z-10" aria-hidden>
           <Image
@@ -234,7 +237,7 @@ export default function IndustryHubPage({
             priority
             unoptimized
             sizes="100vw"
-            className="object-cover object-center opacity-55"
+            className="industry-hero-photo object-cover object-center opacity-55"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/88 to-slate-950/55" />
           <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-transparent to-slate-950/75" />
@@ -242,171 +245,50 @@ export default function IndustryHubPage({
         </div>
         <div className="relative mx-auto max-w-7xl">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-light">{hub.hero.eyebrow}</p>
-          <h1 className="mt-4 max-w-3xl font-serif text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 max-w-3xl font-serif text-3xl font-bold text-white sm:text-5xl lg:text-6xl">
             {hub.label}
           </h1>
-          <p className="mt-5 max-w-2xl text-xl font-medium leading-8 text-white/95 sm:text-2xl">{hub.hero.title}</p>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-200">{hub.hero.lead}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <p className="mt-3 max-w-2xl text-lg text-slate-100 sm:text-xl">{industryIntroductions[hub.id][french ? 1 : 0]}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
             <Link
               href={{ pathname: '/contact', query: contactQuery }}
               onClick={() =>
                 trackAnalyticsEvent('industry_hub_cta', { industry: hub.id, slot: 'hero_primary' })
               }
-              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-bold text-white transition hover:bg-primary-dark"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-gold px-4 py-3 text-sm font-bold text-slate-950 hover:bg-brand-gold-light"
             >
               {hub.hero.primaryCta}
             </Link>
-            <button
-              type="button"
-              onClick={() => {
-                trackAnalyticsEvent('industry_hub_cta', { industry: hub.id, slot: 'hero_secondary' })
-                selectPath('aiEmployee')
-              }}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10"
-            >
-              {hub.hero.secondaryCta}
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </button>
+            <a href="#industry-outcomes" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">
+              {french ? 'Voir les options' : 'Explore outcomes'}<ArrowRight className="h-4 w-4" aria-hidden />
+            </a>
           </div>
         </div>
       </section>
 
-      {supportsIndustryTechnologyCategoryVisual(hub.id) ? (
-        <IndustryTechnologyCategoryVisual locale={language} industry={hub.id} />
-      ) : null}
-
-      <section className="border-b border-slate-200 bg-slate-50 px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <h2 className="max-w-3xl font-serif text-3xl font-bold text-slate-950 sm:text-4xl">
-              {hub.pressuresTitle}
-            </h2>
-          </Reveal>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-            {hub.pressures.map((item) => (
-              <Reveal key={item} as="li" className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4">
-                <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
-                <span className="text-sm leading-6 text-slate-700">{item}</span>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="border-b border-slate-200 bg-slate-50 px-4 py-14 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <h2 className="font-serif text-3xl font-bold text-slate-950 sm:text-4xl">{hub.ui.leadTilesTitle}</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
-              {french
-                ? 'Choisissez un parcours pour voir les détails adaptés à ce secteur.'
-                : 'Choose a path to see details tailored to this industry.'}
-            </p>
-          </Reveal>
-          <div
-            role="listbox"
-            aria-label={hub.ui.leadTilesTitle}
-            className="mt-8 grid gap-6 sm:grid-cols-2"
-          >
-            {hub.leadServices.map((key) => {
-              const block = hub.services[key]
-              const selected = key === selectedPath
-              const isPopular = key === popularKey
-              return (
-                <Reveal key={key}>
-                  <button
-                    type="button"
-                    role="option"
-                    aria-selected={selected}
-                    onClick={() => selectPath(key)}
-                    className={[
-                      'group/tile flex h-full w-full flex-col overflow-hidden rounded-xl border text-left transition',
-                      selected
-                        ? 'border-slate-900 ring-2 ring-slate-900'
-                        : 'border-slate-200 bg-white hover:border-primary/50 hover:shadow-sm',
-                    ].join(' ')}
-                  >
-                    <span className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-slate-100">
-                      <Image
-                        src={INDUSTRY_SERVICE_TILE_IMAGES[key]}
-                        alt=""
-                        fill
-                        loading="lazy"
-                        unoptimized
-                        decoding="async"
-                        sizes="(max-width: 640px) 100vw, 50vw"
-                        className="object-cover transition duration-300 group-hover/tile:scale-[1.03]"
-                      />
-                      {isPopular ? (
-                        <span className="absolute right-2 top-2 rounded-full bg-slate-950/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-gold">
-                          {hub.ui.popularLabel}
-                        </span>
-                      ) : null}
-                    </span>
-                    <span className={`flex flex-1 flex-col px-4 py-4 ${selected ? 'bg-slate-900' : 'bg-white'}`}>
-                      <span
-                        className={`text-xs font-bold uppercase tracking-[0.14em] ${selected ? 'text-brand-gold' : 'text-primary-dark'}`}
-                      >
-                        {block.eyebrow}
-                      </span>
-                      <span
-                        className={`mt-2 font-serif text-xl font-bold ${selected ? 'text-white' : 'text-slate-950'}`}
-                      >
-                        {block.title}
-                      </span>
-                      {isPopular ? (
-                        <span
-                          className={`mt-2 text-sm leading-6 ${selected ? 'text-slate-300' : 'text-slate-600'}`}
-                        >
-                          {hub.startHere.lead}
-                        </span>
-                      ) : null}
-                      <span
-                        className={`mt-3 inline-flex items-center gap-2 text-sm font-bold ${selected ? 'text-brand-gold' : 'text-primary-dark'}`}
-                      >
-                        {french ? 'Voir les détails' : 'View details'}
-                        <ArrowRight className="h-4 w-4 transition group-hover/tile:translate-x-0.5" aria-hidden />
-                      </span>
-                    </span>
-                  </button>
-                </Reveal>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-slate-200 bg-white px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-            <div>
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
-                <BookOpen className="h-4 w-4" aria-hidden />
-                {hub.ui.proofEyebrow}
-              </p>
-              <h3 className="mt-2 font-serif text-xl font-bold text-slate-950">{hub.proof.label}</h3>
-            </div>
-            <Link
-              href={proofHref(hub)}
-              onClick={() =>
-                trackAnalyticsEvent('industry_hub_cta', {
-                  industry: hub.id,
-                  slot: 'proof',
-                  kind: hub.proof.proof.kind,
-                })
-              }
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-primary-dark underline-offset-4 hover:underline"
-            >
-              {french ? 'Lire la suite' : 'Read more'}
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
+      <div className="mx-auto max-w-7xl space-y-4 px-4 py-8 sm:space-y-6 sm:px-6 lg:px-8">
+        <section id="industry-outcomes" aria-labelledby="industry-outcomes-title" className="scroll-mt-24">
+          <h2 id="industry-outcomes-title" className="mb-4 font-serif text-2xl font-bold text-slate-950 sm:text-3xl">
+            {french ? 'Ce que vous pouvez améliorer' : 'What you can improve'}
+          </h2>
+          <ServiceVisualTiles tiles={outcomes.map(([key, en, fr, exampleEn, exampleFr]) => ({
+            title: french ? fr : en,
+            summary: french ? exampleFr : exampleEn,
+            image: INDUSTRY_SERVICE_TILE_IMAGES[key],
+            children: (
+              <div>
+                <ul className="list-disc space-y-2 pl-5">
+                  {hub.services[key].points.map((point) => <li key={point}>{point}</li>)}
+                </ul>
+                <button type="button" data-industry-path={key} onClick={() => selectPath(key)} className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-primary-dark underline underline-offset-4">
+                  {french ? 'Voir comment ça fonctionne' : 'See how it works'}<ArrowRight className="h-4 w-4" aria-hidden />
+                </button>
+              </div>
+            ),
+          }))} />
+        </section>
       {selectedPath && selectedBlock ? (
-        <section className="bg-white px-4 py-16 sm:px-6 lg:px-8">
+        <section aria-label={french ? 'Service sélectionné' : 'Selected service'} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-6 sm:p-8">
           {showAiDetail && aiIndustry ? (
             <AiEmployeeIndustryDetail
               industry={aiIndustry}
@@ -483,36 +365,66 @@ export default function IndustryHubPage({
         </section>
       ) : null}
 
-      <section className="border-y border-slate-200 bg-white px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <h2 className="font-serif text-3xl font-bold text-slate-950 sm:text-4xl">{hub.ui.relatedTitle}</h2>
-            <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">{hub.ui.relatedLead}</p>
-          </Reveal>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {hub.relatedServices.map((key) => {
-              const block = hub.services[key]
-              return (
-                <Reveal key={key} className="flex h-full flex-col border-t border-slate-200 pt-5">
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary-dark">{block.eyebrow}</p>
-                  <h3 className="mt-2 font-serif text-xl font-bold text-slate-950">{block.title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">{block.lead}</p>
-                  <Link
-                    href={serviceHref(hub, key)}
-                    onClick={() => trackService(key)}
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary-dark underline-offset-4 hover:underline"
-                  >
-                    {block.ctaLabel}
-                    <ArrowRight className="h-4 w-4" aria-hidden />
-                  </Link>
-                </Reveal>
-              )
-            })}
+        <ServiceDetails title={french ? 'Autres services et outils' : 'More services and tools'}>
+          <div className="space-y-4">
+            <div className="rounded-xl bg-slate-50 p-4">
+              <h3 className="font-semibold text-slate-950">{hub.startHere.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-700">{hub.startHere.lead}</p>
+              <Link href={startHref} className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-primary-dark underline underline-offset-4"
+                onClick={() => trackAnalyticsEvent('industry_hub_cta', { industry: hub.id, slot: 'start_here' })}>
+                {hub.startHere.ctaLabel}<ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {SERVICE_KEYS.map((key) => (
+                <li key={key}>
+                  <button type="button" onClick={() => selectPath(key)} className="inline-flex min-h-11 items-center gap-2 text-left font-semibold text-primary-dark underline underline-offset-4">
+                    {hub.services[key].eyebrow}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
+        </ServiceDetails>
+        <ServiceDetails title={french ? 'Contexte du secteur et schéma technologique' : 'Industry context and technology overview'}>
+          <p className="max-w-3xl text-sm leading-6 text-slate-700">{hub.hero.lead}</p>
+          <h3 className="mt-4 font-semibold text-slate-950">{hub.pressuresTitle}</h3>
+          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-slate-700">
+            {hub.pressures.map((pressure) => <li key={pressure}>{pressure}</li>)}
+          </ul>
+          {supportsIndustryTechnologyCategoryVisual(hub.id) && <IndustryTechnologyCategoryVisual locale={language} industry={hub.id} />}
+        </ServiceDetails>
+      </div>
+
+      <section className="border-y border-slate-200 bg-white px-4 py-5 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+            <div>
+              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
+                <BookOpen className="h-4 w-4" aria-hidden />
+                {hub.ui.proofEyebrow}
+              </p>
+              <h3 className="mt-2 font-serif text-xl font-bold text-slate-950">{hub.proof.label}</h3>
+            </div>
+            <Link
+              href={proofHref(hub)}
+              onClick={() =>
+                trackAnalyticsEvent('industry_hub_cta', {
+                  industry: hub.id,
+                  slot: 'proof',
+                  kind: hub.proof.proof.kind,
+                })
+              }
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-primary-dark underline-offset-4 hover:underline"
+            >
+              {french ? 'Lire la suite' : 'Read more'}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </Reveal>
         </div>
       </section>
 
-      <section className="relative isolate overflow-hidden bg-slate-950 px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-20">
+      <section className="relative isolate overflow-hidden bg-slate-950 px-4 py-8 text-white sm:px-6 lg:px-8 lg:py-12">
         <div className="absolute inset-0 -z-10" aria-hidden>
           <div className="absolute -right-16 top-8 h-64 w-64 rounded-full bg-primary/20 blur-3xl" />
           <div className="absolute -left-12 bottom-0 h-48 w-48 rounded-full bg-cyan-400/10 blur-3xl" />
@@ -527,7 +439,7 @@ export default function IndustryHubPage({
                 onClick={() =>
                   trackAnalyticsEvent('industry_hub_cta', { industry: hub.id, slot: 'closer_primary' })
                 }
-                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-bold text-white transition hover:bg-primary-dark"
+                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-gold px-4 py-3 text-sm font-bold text-slate-950 hover:bg-brand-gold-light"
               >
                 {hub.closer.primaryCta}
               </Link>

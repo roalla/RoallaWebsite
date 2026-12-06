@@ -61,7 +61,7 @@ export const visibilityContent = {
       [
         "Chatbots and crawlers",
         "Page fetches",
-        "A chatbot can only repeat pages it can fetch. Search crawlers, retrieval crawlers, and training crawlers are not customers. This site has no public chatbot. Inquiries use the contact form.",
+        "Search, retrieval and training crawlers read pages for different purposes. Ask ROALLA guides visitors to selected site resources, and service inquiries are submitted through the contact form.",
       ],
     ],
     lanes: [
@@ -261,7 +261,7 @@ export const visibilityContent = {
       [
         "Agents et robots",
         "Récupération des pages",
-        "Un agent conversationnel ne peut répéter que les pages qu’il peut récupérer. Les robots de recherche, de récupération et d’entraînement ne sont pas des clients. Ce site n’a pas d’agent public. Les demandes passent par le formulaire de contact.",
+        "Les robots de recherche, de récupération et d’entraînement consultent les pages à différentes fins. Le guide ROALLA oriente les visiteurs vers des ressources choisies, et les demandes de service passent par le formulaire de contact.",
       ],
     ],
     lanes: [

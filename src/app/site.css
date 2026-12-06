@@ -9,6 +9,15 @@
 
 @layer components {
   @media (prefers-reduced-motion: no-preference) {
+    @keyframes industry-photo-settle {
+      from { transform: scale(1.06); }
+      to { transform: scale(1); }
+    }
+
+    .industry-hero-photo {
+      animation: industry-photo-settle 1.4s ease-out;
+    }
+
     @keyframes partner-hero-settle {
       from { transform: scale(1.08); }
       to { transform: scale(1); }

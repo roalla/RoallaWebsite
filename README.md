@@ -87,6 +87,12 @@ The site can be deployed to any platform that supports Next.js:
 
 Only **RESEND_API_KEY** is required at runtime (for the contact form). No database is needed.
 
+### Ask ROALLA pilot
+
+The homepage and AI Employee page include a bilingual voice-and-text guide. The built-in paths use approved ROALLA responses. The fictional service-call demo stays in the browser. Voice input uses the visitor's browser permission and speech service, and visitors review the transcript before sending it.
+
+For optional AI matching of questions outside the built-in paths, configure `ASK_ROALLA_GATEWAY_TOKEN` and `ASK_ROALLA_GATEWAY_MODEL` before building and at runtime. Use a dedicated, quota-limited ROALLA AI Gateway credential approved for public-site routing. Keep the token server-side. The gateway classifies the request into a fixed set of ROALLA resources, and the page displays approved copy. With either variable absent, the guide uses its built-in paths and offers topic buttons when it cannot match a question.
+
 ## Project Structure
 
 ```
@@ -142,4 +148,4 @@ colors: {
 
 ## License
 
-This project is private and proprietary to Roalla Business Enablement Group. 
+This project is private and proprietary to Roalla Business Enablement Group.

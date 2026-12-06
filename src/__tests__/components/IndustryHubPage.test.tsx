@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen, act } from '@testing-library/react'
+import { render, screen, act, within } from '@testing-library/react'
 import IndustryHubPage from '@/components/industries/IndustryHubPage'
 import IndustryIndexPage from '@/components/industries/IndustryIndexPage'
 import { aiEmployeeContent } from '@/lib/ai-employee-content'
@@ -57,9 +57,19 @@ async function flushAnimationFrame() {
   })
 }
 
+function openServiceTools() {
+  screen.getByText('More services and tools', { exact: true }).closest('details')!.open = true
+}
+
+function chooseService(name: string) {
+  openServiceTools()
+  screen.getByRole('button', { name, exact: true }).click()
+}
+
 describe('Industry hub contrast and imagery', () => {
   beforeEach(() => {
     window.history.pushState({}, '', '/en/industries/legal')
+    window.scrollTo = jest.fn()
     Element.prototype.scrollIntoView = jest.fn()
   })
 
@@ -123,6 +133,7 @@ describe('Industry hub contrast and imagery', () => {
       const hub = getIndustryHub('en', industry)!
       const { container } = render(<IndustryHubPage locale="en" hub={hub} />)
 
+      screen.getByText('Industry context and technology overview').closest('details')!.open = true
       const title = screen.getByRole('heading', { name: heading })
       const section = title.closest('section')!
       const sources = Array.from(section.querySelectorAll('picture source'))
@@ -141,50 +152,35 @@ describe('Industry hub contrast and imagery', () => {
     expect(container.querySelector('[data-industry-category-visual]')).not.toBeInTheDocument()
   })
 
-  it('renders lead service tiles with opt.webp assets', () => {
+  it('shows three compact outcome tiles and keeps tools available on demand', () => {
     const hub = getIndustryHub('en', 'it-msp')!
     const { container } = render(<IndustryHubPage locale="en" hub={hub} />)
-
-    expect(screen.getByRole('heading', { name: hub.ui.leadTilesTitle })).toBeInTheDocument()
-    const tiles = Array.from(container.querySelectorAll('img')).filter((img) => {
-      const src = img.getAttribute('src') || ''
-      return src.includes('/images/insights/library/') && src.endsWith('.opt.webp')
-    })
-    expect(tiles.length).toBe(hub.leadServices.length)
-  })
-
-  it('folds start-here into the popular priority tile and removes the Start here section', () => {
-    const hub = getIndustryHub('en', 'it-msp')!
-    render(<IndustryHubPage locale="en" hub={hub} />)
-
-    expect(screen.queryByRole('heading', { name: hub.startHere.title })).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: hub.startHere.ctaLabel })).not.toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: hub.startHere.ctaLabel })).not.toBeInTheDocument()
-
-    expect(screen.getByText(hub.ui.popularLabel)).toBeInTheDocument()
-    expect(screen.getByText(hub.startHere.lead)).toBeInTheDocument()
-    expect(screen.getByText(hub.ui.proofEyebrow)).toBeInTheDocument()
+    const tiles = [...container.querySelectorAll<HTMLDetailsElement>('details[name="service-outcomes"]')]
+    expect(tiles).toHaveLength(3)
+    expect(tiles.every((tile) => !tile.open)).toBe(true)
+    expect(tiles.every((tile) => tile.querySelector('img')?.getAttribute('src')?.endsWith('.opt.webp'))).toBe(true)
+    expect(screen.getByText('Get tickets to the right technician')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: hub.proof.label })).toBeInTheDocument()
+    expect(screen.getByText('More services and tools', { exact: true }).closest('details')?.open).toBe(false)
+
+    openServiceTools()
+    expect(screen.getByRole('link', { name: hub.startHere.ctaLabel })).toHaveAttribute('href', expect.stringContaining('/tools/ai-employee-fit-brief'))
   })
 
-  it('puts Popular and start-here lead on the AI tile for fit-brief industries', () => {
-    const hub = getIndustryHub('en', 'legal')!
+  it('keeps the manufacturing security starting point available', () => {
+    const hub = getIndustryHub('en', 'manufacturing')!
     render(<IndustryHubPage locale="en" hub={hub} />)
-
-    expect(hub.startHere.target).toBe('fit-brief')
-    const aiOption = screen.getByRole('option', { name: new RegExp(hub.services.aiEmployee.title, 'i') })
-    expect(aiOption).toHaveTextContent(hub.ui.popularLabel)
-    expect(aiOption).toHaveTextContent(hub.startHere.lead)
+    expect(screen.getByText('Protect production uptime')).toBeInTheDocument()
+    openServiceTools()
+    expect(screen.getByRole('link', { name: hub.startHere.ctaLabel })).toHaveAttribute('href', '/services/security-risk-compliance')
   })
 
-  it('hides path detail until a priority tile is selected', () => {
+  it('hides path detail until a visitor selects a service', () => {
     const hub = getIndustryHub('en', 'legal')!
     const aiIndustry = aiEmployeeContent.en.industries.find((item) => item.id === 'legal')!
     render(<IndustryHubPage locale="en" hub={hub} />)
-
     expect(screen.queryByText(aiIndustry.positioning)).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: /Strongest place to begin/i })).not.toBeInTheDocument()
-    expect(screen.getByRole('listbox', { name: hub.ui.leadTilesTitle })).toBeInTheDocument()
   })
 
   it('shows landing-style AI detail and Fit Brief conversion after selecting AI Employee', async () => {
@@ -195,7 +191,7 @@ describe('Industry hub contrast and imagery', () => {
     render(<IndustryHubPage locale="en" hub={hub} />)
 
     await act(async () => {
-      screen.getByRole('option', { name: new RegExp(hub.services.aiEmployee.title, 'i') }).click()
+      chooseService(hub.services.aiEmployee.eyebrow)
     })
     await flushAnimationFrame()
 
@@ -241,11 +237,11 @@ describe('Industry hub contrast and imagery', () => {
     render(<IndustryHubPage locale="en" hub={hub} />)
 
     await act(async () => {
-      screen.getByRole('option', { name: new RegExp(hub.services.ucaas.title, 'i') }).click()
+      chooseService(hub.services.ucaas.eyebrow)
     })
     await flushAnimationFrame()
 
-    const ucaasCta = screen.getByRole('link', { name: hub.services.ucaas.ctaLabel })
+    const ucaasCta = within(screen.getByRole('region', { name: 'Selected service' })).getByRole('link', { name: hub.services.ucaas.ctaLabel })
     expect(ucaasCta.getAttribute('href')).toContain(
       '/services/unified-communications-contact-centres-ai-employees',
     )
@@ -253,6 +249,7 @@ describe('Industry hub contrast and imagery', () => {
     expect(ucaasCta.getAttribute('href')).toContain('focus=ucaas')
     expect(ucaasCta.getAttribute('href')).toContain('signal=unified-communications')
 
+    await act(async () => { chooseService(hub.services.ccaas.eyebrow) })
     const ccaasRelated = screen.getByRole('link', { name: hub.services.ccaas.ctaLabel })
     expect(ccaasRelated.getAttribute('href')).toContain(
       '/services/unified-communications-contact-centres-ai-employees',
@@ -261,7 +258,7 @@ describe('Industry hub contrast and imagery', () => {
     expect(ccaasRelated.getAttribute('href')).toContain('industry=veterinary')
   })
 
-  it('uses communications-popular UCaaS path for transportation hubs', async () => {
+  it('uses communications path for transportation hubs', async () => {
     const hub = getIndustryHub('en', 'transportation-logistics')!
     render(<IndustryHubPage locale="en" hub={hub} />)
 
@@ -269,11 +266,11 @@ describe('Industry hub contrast and imagery', () => {
     expect(hub.services.ucaas.eyebrow).toMatch(/Unified communications/i)
 
     await act(async () => {
-      screen.getByRole('option', { name: new RegExp(hub.services.ucaas.title, 'i') }).click()
+      chooseService(hub.services.ucaas.eyebrow)
     })
     await flushAnimationFrame()
 
-    const cta = screen.getByRole('link', { name: hub.services.ucaas.ctaLabel })
+    const cta = within(screen.getByRole('region', { name: 'Selected service' })).getByRole('link', { name: hub.services.ucaas.ctaLabel })
     expect(cta.getAttribute('href')).toContain(
       '/services/unified-communications-contact-centres-ai-employees',
     )
@@ -287,7 +284,7 @@ describe('Industry hub contrast and imagery', () => {
     render(<IndustryHubPage locale="en" hub={hub} />)
 
     await act(async () => {
-      screen.getByRole('option', { name: new RegExp(hub.services[otherKey].title, 'i') }).click()
+      chooseService(hub.services[otherKey].eyebrow)
     })
     await flushAnimationFrame()
 
@@ -295,35 +292,14 @@ describe('Industry hub contrast and imagery', () => {
     expect(screen.queryByText(aiIndustry.positioning)).not.toBeInTheDocument()
   })
 
-  it('lets hero secondary select the AI path on-page', async () => {
-    const hub = getIndustryHub('en', 'legal')!
-    const aiIndustry = aiEmployeeContent.en.industries.find((item) => item.id === 'legal')!
+  it('preserves direct service hashes, including services outside the featured outcomes', async () => {
+    window.history.replaceState({}, '', '/en/industries/trades-field#path=aiEmployee')
+    const hub = getIndustryHub('en', 'trades-field')!
+    const aiIndustry = aiEmployeeContent.en.industries.find((item) => item.id === 'trades-field')!
     render(<IndustryHubPage locale="en" hub={hub} />)
-
-    await act(async () => {
-      screen.getByRole('button', { name: hub.hero.secondaryCta }).click()
-    })
     await flushAnimationFrame()
-
     expect(screen.getByText(aiIndustry.positioning)).toBeInTheDocument()
     expect(window.location.hash).toBe('#path=aiEmployee')
-  })
-
-  it('lets trades-field select AI from the popular priority tile', async () => {
-    const hub = getIndustryHub('en', 'trades-field')!
-    render(<IndustryHubPage locale="en" hub={hub} />)
-
-    expect(hub.startHere.target).toBe('ai-employee')
-    await act(async () => {
-      screen.getByRole('option', { name: new RegExp(hub.services.aiEmployee.title, 'i') }).click()
-    })
-    await flushAnimationFrame()
-
-    expect(window.location.hash).toBe('#path=aiEmployee')
-    expect(screen.getByRole('option', { name: new RegExp(hub.services.aiEmployee.title, 'i') })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    )
   })
 
   it('keeps industries index hero heading white and uses opt tiles', () => {

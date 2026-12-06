@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import AiEmployeeLanding from '@/components/AiEmployeeLanding'
-import AskRoalla from '@/components/ask-roalla/AskRoalla'
 import JsonLd from '@/components/JsonLd'
 import { aiEmployeeContent } from '@/lib/ai-employee-content'
 import { buildPageMetadata } from '@/lib/page-metadata'
@@ -61,8 +60,6 @@ export default async function AiEmployeePage({ params }: Props) {
         ]}
       />
       <AiEmployeeLanding locale={language} content={content} />
-      <AskRoalla language={language} placement="ai-employee"
-        gatewayEnabled={Boolean(process.env.ASK_ROALLA_GATEWAY_TOKEN && process.env.ASK_ROALLA_GATEWAY_MODEL)} />
     </>
   )
 }

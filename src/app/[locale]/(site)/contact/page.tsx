@@ -292,6 +292,7 @@ function ScheduleContent() {
               initialIntent={initialIntent}
               initialFocus={initialFocus}
               initialGoal={initialGoal}
+              askRoallaHandoffId={searchParams.get('conversion_source') === 'ask_roalla' ? searchParams.get('handoff') : null}
               initialReference={referenceId}
               initialReferenceLabel={referenceLabel}
               initialReferenceImage={referenceImage}

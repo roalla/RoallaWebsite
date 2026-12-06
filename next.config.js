@@ -447,12 +447,18 @@ const nextConfig = {
           },
         ],
       },
-      ...["/:locale(en|fr)", "/:locale(en|fr)/ai-employee"].map((source) => ({
-        source,
+      {
+        source: "/:locale(en|fr)/:path*",
         headers: [
           { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=()" },
         ],
-      })),
+      },
+      {
+        source: "/:locale(en|fr)/:section(hub|auth|private|delivery)/:path*",
+        headers: [
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
     ];
   },
   images: {

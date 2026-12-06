@@ -58,7 +58,7 @@ export function isGuideRoute(value: unknown): value is GuideRoute {
 export function classifyGuideQuestion(question: string): GuideRoute | 'clarify-calls' | null {
   const text = question.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   if (/\b(what (?:do|does) (?:you|roalla) do|about roalla|browsing|que fait roalla|qui etes-vous|decouvrir roalla)\b/.test(text)) return 'overview'
-  if (/\b(missed calls?|miss calls?|appels? manque?s?|rater des appels)\b/.test(text)) return 'clarify-calls'
+  if (/\b(miss(?:ed|ing)? calls?|appels? manque?s?|rater des appels)\b/.test(text)) return 'clarify-calls'
   if (/\b(ai (?:employee|agent)|employee ai|employe ia|agent ia|virtual receptionist)\b/.test(text)) return 'ai'
   if (/\b(automation|automat\w*|follow.up|relance\w*|repetiti\w*|workflow|handoff)\b/.test(text)) return 'automation'
   if (/\b(phones?|calls?|calling|callbacks?|voicemail|telephonie|appels?|rappel\w*|contact cent\w+)\b/.test(text)) return 'calls'

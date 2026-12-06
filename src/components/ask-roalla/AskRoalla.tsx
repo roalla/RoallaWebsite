@@ -6,9 +6,14 @@ import { ArrowRight, Mic, MicOff, Volume2, VolumeX, X } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { trackAnalyticsEvent } from '@/lib/analytics'
 import {
-  classifyGuideQuestion, demoSteps, guideInputLimit, guideRoutes, isGuideRoute,
+  demoSteps, guideInputLimit, guideRoutes, isGuideRoute,
   type GuideLanguage, type GuideRoute,
 } from '@/lib/ask-roalla'
+import {
+  demoPriority, emptyGuideContext, guideResponse,
+  isGuideSource, matchGuideTurn, type GuideSourceId,
+} from '@/lib/ask-roalla-knowledge'
+import { guideSummaryLimit, storeGuideHandoff } from '@/lib/ask-roalla-handoff'
 import useGuideVoice from './useGuideVoice'
 
 const copy = {
@@ -32,7 +37,14 @@ const copy = {
     demoIntro: 'Play the caller using fictional details or the sample replies. This exercise stays here.',
     useSample: 'Use sample reply', summary: 'Sample dispatcher handoff',
     demoComplete: 'Here’s what the dispatcher would receive. No service request has been sent.',
-    nextAction: 'Next action', review: 'Dispatcher reviews the request and confirms availability.',
+    nextAction: 'Next action', urgentSample: 'Use urgent sample',
+    urgency: {
+      urgent: 'Flag for prompt dispatcher review because water is still flowing. The dispatcher confirms availability.',
+      routine: 'Queue a routine visit because the water has stopped. The dispatcher confirms availability.',
+      review: 'Ask whether water is still flowing before deciding how to queue the request.',
+    },
+    goalLabel: 'Goal', constraintLabel: 'Constraint', openInquiry: 'Continue to inquiry',
+    industryLead: 'Industry context', resetGuide: 'Start over',
     restart: 'Restart demo', you: 'You', promptCalls: 'Answering calls', promptAutomation: 'Following up',
     starters: ['What does ROALLA do?', 'We miss calls', 'Explore an AI Employee'],
   },
@@ -56,7 +68,14 @@ const copy = {
     demoIntro: 'Jouez le rôle de la personne qui appelle avec des détails fictifs ou les réponses suggérées. L’exercice reste ici.',
     useSample: 'Utiliser la réponse suggérée', summary: 'Exemple de transfert à la répartition',
     demoComplete: 'Voici ce que recevrait la répartition. Aucune demande de service n’a été envoyée.',
-    nextAction: 'Prochaine action', review: 'La répartition examine la demande et confirme la disponibilité.',
+    nextAction: 'Prochaine action', urgentSample: 'Utiliser un exemple urgent',
+    urgency: {
+      urgent: 'Signaler la demande à la répartition pour un examen rapide, car l’eau coule encore. La disponibilité reste à confirmer.',
+      routine: 'Prévoir une visite standard, car l’eau ne coule plus. La disponibilité reste à confirmer.',
+      review: 'Vérifier si l’eau coule toujours avant de décider comment traiter la demande.',
+    },
+    goalLabel: 'Objectif', constraintLabel: 'Contrainte', openInquiry: 'Ouvrir le formulaire',
+    industryLead: 'Contexte sectoriel', resetGuide: 'Recommencer',
     restart: 'Recommencer la démonstration', you: 'Vous', promptCalls: 'Répondre aux appels', promptAutomation: 'Faire le suivi',
     starters: ['Que fait ROALLA?', 'Nous avons des appels manqués', 'Explorer un employé IA'],
   },
@@ -67,12 +86,14 @@ type Mode = 'guide' | 'demo'
 const pill = 'min-h-11 rounded-full border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 hover:border-primary hover:bg-slate-50'
 const control = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-900 hover:bg-slate-50 disabled:opacity-50'
 
-export default function AskRoalla({ language, placement, gatewayEnabled }: {
+export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
   language: GuideLanguage
-  placement: 'home' | 'ai-employee'
+  pagePath: string
   gatewayEnabled: boolean
 }) {
   const c = copy[language]
+  const placement = pagePath === '/' ? 'home' : pagePath === '/ai-employee' ? 'ai-employee' : 'site'
+  const analytics = { placement, page_path: pagePath, language }
   const steps = demoSteps[language]
   const dialog = useRef<HTMLDialogElement>(null)
   const launcher = useRef<HTMLButtonElement>(null)
@@ -80,6 +101,7 @@ export default function AskRoalla({ language, placement, gatewayEnabled }: {
   const latest = useRef<HTMLDivElement>(null)
   const pendingRequest = useRef<AbortController | null>(null)
   const spokenReplies = useRef(false)
+  const context = useRef(emptyGuideContext)
   const voice = useGuideVoice(language === 'fr' ? 'fr-CA' : 'en-CA')
   const [open, setOpen] = useState(false)
   const [mode, setMode] = useState<Mode>('guide')
@@ -87,23 +109,29 @@ export default function AskRoalla({ language, placement, gatewayEnabled }: {
   const [draft, setDraft] = useState('')
   const [answers, setAnswers] = useState<string[]>([])
   const [recommended, setRecommended] = useState<GuideRoute | null>(null)
+  const [sourceId, setSourceId] = useState<GuideSourceId | null>(null)
   const [clarifying, setClarifying] = useState(false)
   const [busy, setBusy] = useState(false)
   const [voiceStatus, setVoiceStatus] = useState('')
-  const [handoff, setHandoff] = useState(false)
+  const [handoff, setHandoff] = useState<{ id: string; text: string } | null>(null)
   const [showStarters, setShowStarters] = useState(true)
 
   const step = mode === 'demo' ? steps[answers.length] : undefined
   const complete = mode === 'demo' && answers.length === steps.length
+  const priority = demoPriority(answers[2] ?? '')
+  const resource = mode === 'guide' ? guideResponse(sourceId, recommended, language) : null
   const lastReply = [...messages].reverse().find((entry) => entry.role === 'guide')?.text ?? ''
-  const goal = mode === 'demo' ? c.demoGoal : recommended
-    ? `${c.generalGoal} ${guideRoutes[recommended][language][0]}.`
+  const goal = mode === 'demo' ? c.demoGoal : context.current.route
+    ? `${c.generalGoal} ${guideRoutes[context.current.route][language][0]}.`
     : c.generalGoal
 
   useEffect(() => {
     if (open) latest.current?.scrollIntoView({ block: 'nearest' })
   }, [messages, open])
   useEffect(() => () => pendingRequest.current?.abort(), [])
+  useEffect(() => {
+    dialog.current?.close()
+  }, [pagePath])
 
   function sendReply(text: string) {
     setMessages((current) => [...current, { role: 'guide' as const, text }].slice(-16))
@@ -119,15 +147,16 @@ export default function AskRoalla({ language, placement, gatewayEnabled }: {
     setDraft('')
     setVoiceStatus('')
     setAnswers([])
-    setRecommended(null)
+    setRecommended(next === 'guide' ? context.current.route : null)
+    setSourceId(next === 'guide' ? context.current.source : null)
     setClarifying(false)
-    setHandoff(false)
+    setHandoff(null)
     setShowStarters(true)
     setMode(next)
     const text = next === 'demo' ? steps[0].question : c.intro
     setMessages([{ role: 'guide', text }])
     if (spokenReplies.current) voice.speak(text)
-    if (next === 'demo') trackAnalyticsEvent('ask_roalla_demo_started', { placement, language })
+    if (next === 'demo') trackAnalyticsEvent('ask_roalla_demo_started', analytics)
   }
 
   function closePanel() {
@@ -149,20 +178,25 @@ export default function AskRoalla({ language, placement, gatewayEnabled }: {
     voice.stopSpeaking()
     setDraft('')
     setVoiceStatus('')
-    setHandoff(false)
+    setHandoff(null)
     setMessages((current) => [...current, { role: 'visitor' as const, text: question }].slice(-16))
 
     if (mode === 'demo') {
       const next = [...answers, question]
       setAnswers(next)
-      sendReply(steps[next.length]?.question ?? c.demoComplete)
-      if (next.length === steps.length) trackAnalyticsEvent('ask_roalla_demo_completed', { placement, language })
+      const nextStep = steps[next.length]
+      const currentPriority = demoPriority(next[2] ?? '')
+      sendReply(nextStep?.question ?? `${c.demoComplete} ${c.urgency[currentPriority]}`)
+      if (!nextStep) trackAnalyticsEvent('ask_roalla_demo_completed', { ...analytics, priority: currentPriority })
       return
     }
 
     setShowStarters(false)
     setRecommended(null)
-    const match = selected ?? classifyGuideQuestion(question)
+    setSourceId(null)
+    const turn = matchGuideTurn(question, context.current)
+    const match = selected ?? turn.route
+    context.current = turn.context
     if (match === 'clarify-calls') {
       setClarifying(true)
       sendReply(c.clarify)
@@ -170,17 +204,22 @@ export default function AskRoalla({ language, placement, gatewayEnabled }: {
     }
     setClarifying(false)
     let route = match
-    if (!route && gatewayEnabled) {
+    let source = selected ? null : turn.source
+    let assisted = false
+    if (!source && !route && gatewayEnabled) {
       const controller = new AbortController()
       pendingRequest.current = controller
       setBusy(true)
       try {
         const response = await fetch('/api/ask-roalla', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question }), signal: controller.signal,
+          body: JSON.stringify({ question, route: context.current.route, source: context.current.source, industry: context.current.industry }),
+          signal: controller.signal,
         })
         const result = response.ok ? await response.json() : null
         if (isGuideRoute(result?.route)) route = result.route
+        if (isGuideSource(result?.source)) source = result.source
+        assisted = Boolean(route || source)
       } catch {
         // The guide still offers curated choices when matching is unavailable.
       }
@@ -188,13 +227,33 @@ export default function AskRoalla({ language, placement, gatewayEnabled }: {
       pendingRequest.current = null
       setBusy(false)
     }
-    if (route) {
+    const response = guideResponse(source, route, language)
+    if (response) {
+      context.current = { ...context.current, route: route ?? context.current.route, source }
       setRecommended(route)
-      sendReply(guideRoutes[route][language][1])
+      setSourceId(source)
+      const industry = context.current.industry
+      const sector = industry && route && !source ? guideResponse(industry, null, language) : null
+      sendReply(sector ? `${response.text}\n\n${c.industryLead}. ${sector.text}` : response.text)
+      trackAnalyticsEvent('ask_roalla_recommendation', { ...analytics, route: route ?? '', source: source ?? '', assisted })
     } else {
       setShowStarters(true)
       sendReply(c.unknown)
+      trackAnalyticsEvent('ask_roalla_unresolved', analytics)
     }
+  }
+
+  function toggleHandoff() {
+    if (handoff) {
+      setHandoff(null)
+      return
+    }
+    const { goal: visitorGoal, constraint } = context.current
+    const details = mode === 'demo' ? goal : [
+      visitorGoal ? `${c.goalLabel}: ${visitorGoal}` : goal,
+      constraint && constraint !== visitorGoal ? `${c.constraintLabel}: ${constraint}` : '',
+    ].filter(Boolean).join('\n')
+    setHandoff({ id: globalThis.crypto?.randomUUID?.() ?? '', text: details.slice(0, guideSummaryLimit) })
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -223,7 +282,7 @@ export default function AskRoalla({ language, placement, gatewayEnabled }: {
         onClick={() => {
           dialog.current?.showModal()
           setOpen(true)
-          trackAnalyticsEvent('ask_roalla_opened', { placement, language })
+          trackAnalyticsEvent('ask_roalla_opened', analytics)
         }}
         className="fixed bottom-24 right-4 z-30 flex min-h-12 items-center gap-2 rounded-full border border-white/20 bg-slate-950 py-1.5 pl-1.5 pr-4 text-sm font-bold text-white shadow-lg transition-colors hover:bg-slate-800 sm:right-6 xl:bottom-6">
         <Image src="/ask-roalla-avatar.webp" alt="" width={34} height={34} className="rounded-full object-cover" />
@@ -259,7 +318,7 @@ export default function AskRoalla({ language, placement, gatewayEnabled }: {
               {mode === 'demo' && <p className="text-xs leading-5 text-slate-700">{c.demoIntro}</p>}
               <div role="log" aria-label={c.title} className="max-h-[28dvh] space-y-2 overflow-y-auto text-sm leading-6">
                 {messages.map(({ role, text }, index) => (
-                  <p key={index} className={`break-words rounded-xl px-3 py-2 ${role === 'guide' ? 'mr-4 bg-slate-100' : 'ml-4 bg-primary/10'}`}>
+                  <p key={index} className={`whitespace-pre-line break-words rounded-xl px-3 py-2 ${role === 'guide' ? 'mr-4 bg-slate-100' : 'ml-4 bg-primary/10'}`}>
                     <span className="sr-only">{role === 'guide' ? c.title : c.you}: </span>{text}
                   </p>
                 ))}
@@ -277,20 +336,26 @@ export default function AskRoalla({ language, placement, gatewayEnabled }: {
                   {c.starters.map((prompt) => <button key={prompt} type="button" className={pill} onClick={() => void send(prompt)}>{prompt}</button>)}
                 </div>
               )}
-              {recommended && (
-                <Link href={guideRoutes[recommended].href}
-                  onClick={() => trackAnalyticsEvent('ask_roalla_resource_clicked', { placement, language, route: recommended })}
+              {resource && (
+                <Link href={resource.href}
+                  onClick={() => {
+                    trackAnalyticsEvent('ask_roalla_resource_clicked', { ...analytics, route: recommended ?? '', source: sourceId ?? '' })
+                    dialog.current?.close()
+                  }}
                   className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary-dark underline underline-offset-4">
-                  {guideRoutes[recommended][language][0]}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                  {resource.sourceLabel}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
                 </Link>
               )}
               {step && <button type="button" className={pill} onClick={() => void send(step.sample)}>{c.useSample}</button>}
+              {step && answers.length === 2 && (
+                <button type="button" className={pill} onClick={() => void send(language === 'fr' ? 'L’eau coule toujours.' : 'Water is still flowing.')}>{c.urgentSample}</button>
+              )}
               {complete && (
                 <section className="rounded-xl border border-primary/30 bg-primary/5 p-3">
                   <h3 className="font-bold">{c.summary}</h3>
                   <dl className="mt-2 space-y-2 break-words text-sm">
                     {steps.map(({ field }, i) => <div key={field}><dt className="font-semibold">{field}</dt><dd>{answers[i]}</dd></div>)}
-                    <div><dt className="font-semibold">{c.nextAction}</dt><dd>{c.review}</dd></div>
+                    <div><dt className="font-semibold">{c.nextAction}</dt><dd>{c.urgency[priority]}</dd></div>
                   </dl>
                   <button type="button" className="mt-2 min-h-11 text-sm font-semibold text-primary-dark underline" onClick={() => switchMode('demo')}>{c.restart}</button>
                 </section>
@@ -317,20 +382,32 @@ export default function AskRoalla({ language, placement, gatewayEnabled }: {
                   {voice.speaking ? <VolumeX className="h-4 w-4" aria-hidden /> : <Volume2 className="h-4 w-4" aria-hidden />}
                   {voice.speaking ? c.stopSpeaking : c.listen}
                 </button>}
-                <button type="button" aria-expanded={handoff} className={control} onClick={() => setHandoff((current) => !current)}>{c.contact}</button>
+                <button type="button" aria-expanded={Boolean(handoff)} className={control} onClick={toggleHandoff}>{c.contact}</button>
+                {mode === 'guide' && messages.length > 1 && <button type="button" className={control} onClick={() => {
+                  context.current = emptyGuideContext
+                  switchMode('guide')
+                }}>{c.resetGuide}</button>}
               </div>
               {(voice.listening || voiceStatus) && <p role="status" className="text-sm text-slate-700">{voice.listening ? c.listening : voiceStatus}</p>}
               {handoff && <div className="rounded-xl bg-slate-100 p-3 text-sm">
-                <p className="font-semibold">{c.handoff}</p><p className="mt-1">{goal}</p>
+                <label className="block font-semibold">{c.handoff}
+                  <textarea rows={3} maxLength={guideSummaryLimit} value={handoff.text}
+                    onChange={(event) => setHandoff({ ...handoff, text: event.target.value })}
+                    className="mt-1 block w-full rounded-lg border border-slate-400 px-3 py-2 text-base font-normal" />
+                </label>
                 <p className="mt-1 text-xs text-slate-700">{c.handoffNote}</p>
-                <Link href={{ pathname: '/contact', query: { goal, intent: 'unsure', quick: 'outcome', from_page: placement === 'home' ? '/' : '/ai-employee', conversion_source: 'ask_roalla', campaign: 'ask-roalla' } }}
-                  onClick={() => trackAnalyticsEvent('ask_roalla_contact_clicked', { placement, language, mode })}
-                  className="mt-2 inline-flex min-h-11 items-center font-bold text-primary-dark underline">{c.contact}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link>
+                <Link href={{ pathname: '/contact', query: { goal, handoff: handoff.id, intent: 'unsure', quick: 'outcome', from_page: pagePath, conversion_source: 'ask_roalla', campaign: 'ask-roalla' } }}
+                  onClick={() => {
+                    storeGuideHandoff(handoff.id, handoff.text)
+                    trackAnalyticsEvent('ask_roalla_contact_clicked', { ...analytics, mode })
+                    dialog.current?.close()
+                  }}
+                  className="mt-2 inline-flex min-h-11 items-center font-bold text-primary-dark underline">{c.openInquiry}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link>
               </div>}
               <p className="text-xs leading-5 text-slate-600">
                 {mode === 'guide' && <>{c.privacy} {gatewayEnabled && c.gatewayPrivacy}{' '}</>}
                 {voice.canListen ? c.voicePrivacy : c.voiceUnavailable}{' '}
-                <Link href="/privacy" className="font-semibold underline">{language === 'fr' ? 'Confidentialité' : 'Privacy'}</Link>
+                <Link href="/privacy" onClick={() => dialog.current?.close()} className="font-semibold underline">{language === 'fr' ? 'Confidentialité' : 'Privacy'}</Link>
               </p>
             </div>
           </>

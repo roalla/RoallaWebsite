@@ -153,7 +153,10 @@ export default async function RootLayout({
         <GoogleAnalytics />
         <Providers>
           <NextIntlClientProvider messages={messages}>
-            <ConditionalLayout featuredInsightSlugs={featuredInsightSlugs}>{children}</ConditionalLayout>
+            <ConditionalLayout featuredInsightSlugs={featuredInsightSlugs}
+              askRoallaGatewayEnabled={Boolean(process.env.ASK_ROALLA_GATEWAY_TOKEN && process.env.ASK_ROALLA_GATEWAY_MODEL)}>
+              {children}
+            </ConditionalLayout>
           </NextIntlClientProvider>
         </Providers>
       </body>

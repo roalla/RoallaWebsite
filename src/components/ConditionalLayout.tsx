@@ -1,18 +1,24 @@
 'use client'
 
-import { usePathname } from '@/i18n/navigation'
+import { usePathname } from 'next/navigation'
+import { useLocale } from 'next-intl'
 import type { InsightSlug } from '@/lib/insights'
+import AskRoalla from './ask-roalla/AskRoalla'
 import Header from './Header'
 import Footer from './Footer'
 
 export default function ConditionalLayout({
   children,
   featuredInsightSlugs,
+  askRoallaGatewayEnabled,
 }: {
   children: React.ReactNode
   featuredInsightSlugs?: readonly InsightSlug[]
+  askRoallaGatewayEnabled: boolean
 }) {
-  const pathname = usePathname()
+  const pathname = usePathname()?.replace(/^\/(?:en|fr)(?=\/|$)/, '') || '/'
+  const language = useLocale() === 'fr' ? 'fr' : 'en'
+  const showGuide = !/^\/(?:hub|auth|private|delivery)(?:\/|$)/.test(pathname)
   const isHub = pathname?.startsWith('/hub')
   const isAuthCallback = pathname?.startsWith('/auth/callback')
 
@@ -25,6 +31,7 @@ export default function ConditionalLayout({
       <Header featuredInsightSlugs={featuredInsightSlugs} />
       <main id="main-content" tabIndex={-1} className="min-w-0 overflow-x-clip bg-white">{children}</main>
       <Footer />
+      {showGuide && <AskRoalla key={language} language={language} pagePath={pathname} gatewayEnabled={askRoallaGatewayEnabled} />}
     </>
   )
 }

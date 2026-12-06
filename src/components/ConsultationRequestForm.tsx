@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { takeGuideHandoff } from "@/lib/ask-roalla-handoff";
 import {
   CONVERSION_GOAL_HANDOFF_KEY,
   CONVERSION_OFFER,
@@ -168,6 +169,7 @@ type ConsultationRequestFormProps = {
   initialIntent?: ConsultationIntent | null;
   initialFocus?: ConsultingFocus | null;
   initialGoal?: string | null;
+  askRoallaHandoffId?: string | null;
   initialReference?: string | null;
   initialReferenceLabel?: string | null;
   initialReferenceImage?: string | null;
@@ -367,6 +369,7 @@ export default function ConsultationRequestForm({
   initialIntent = null,
   initialFocus = null,
   initialGoal = null,
+  askRoallaHandoffId = null,
   initialReference = null,
   initialReferenceLabel = null,
   initialReferenceImage = null,
@@ -461,6 +464,16 @@ export default function ConsultationRequestForm({
     currentSiteUrl: initialWebsiteUrl ?? "",
     ...skippedStep2Defaults,
   });
+
+  useEffect(() => {
+    if (!askRoallaHandoffId) return;
+    const goal = takeGuideHandoff(askRoallaHandoffId);
+    if (goal === null) return;
+    setQuickMode(true);
+    setDigitalLightMode(false);
+    setSourcePage(initialSourcePage ?? "");
+    setForm((current) => ({ ...current, goal, intent: "unsure" }));
+  }, [askRoallaHandoffId, initialSourcePage]);
 
   const trackInquiryStart = () => {
     if (inquiryStarted.current) return;
@@ -808,6 +821,9 @@ export default function ConsultationRequestForm({
         trackAnalyticsEvent("visibility_review_submitted", {
           source: initialSourcePage ?? undefined,
         });
+      }
+      if (new URLSearchParams((sourcePage || initialSourcePage || "").split("?")[1]).get("conversion_source") === "ask_roalla") {
+        trackAnalyticsEvent("ask_roalla_inquiry_submitted", { locale });
       }
       toast.success(t("successMessage"));
     } catch {

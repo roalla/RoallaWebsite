@@ -87,11 +87,15 @@ The site can be deployed to any platform that supports Next.js:
 
 Only **RESEND_API_KEY** is required at runtime (for the contact form). No database is needed.
 
-### Ask ROALLA pilot
+### Ask ROALLA
 
-The homepage and AI Employee page include a bilingual voice-and-text guide. The built-in paths use approved ROALLA responses. The fictional service-call demo stays in the browser. Voice input uses the visitor's browser permission and speech service, and visitors review the transcript before sending it.
+Public pages share a bilingual voice and text guide. Visitors can continue a conversation as they navigate in the same language. The guide links answers to approved service and policy pages. Update the reviewed answers and their French equivalents in `src/lib/ask-roalla-knowledge.ts` when those pages change.
 
-For optional AI matching of questions outside the built-in paths, configure `ASK_ROALLA_GATEWAY_TOKEN` and `ASK_ROALLA_GATEWAY_MODEL` before building and at runtime. Use a dedicated, quota-limited ROALLA AI Gateway credential approved for public-site routing. Keep the token server-side. The gateway classifies the request into a fixed set of ROALLA resources, and the page displays approved copy. With either variable absent, the guide uses its built-in paths and offers topic buttons when it cannot match a question.
+The fictional service-call demo stays in the browser. Voice input uses the visitor's browser permission and speech service, and visitors review the transcript before sending it. The contact form receives the summary a visitor reviews and can edit. That summary is passed through temporary storage in the same browser tab.
+
+For optional AI matching, configure `ASK_ROALLA_GATEWAY_TOKEN` and `ASK_ROALLA_GATEWAY_MODEL` before building and at runtime. Use a dedicated, quota-limited ROALLA AI Gateway credential approved for public-site routing. Keep the token server-side. For unmatched questions, the gateway receives the latest question and approved topic identifiers. The page displays reviewed copy for the source or service selected by the gateway. The built-in answers and topic buttons also work without gateway credentials.
+
+Analytics events record guide opens, recommendations, unresolved turns, resource clicks, demo outcomes and inquiry submissions. The guide's event payloads use page, language and approved topic identifiers.
 
 ## Project Structure
 

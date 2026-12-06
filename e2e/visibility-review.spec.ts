@@ -13,6 +13,7 @@ test.describe("Website and AI visibility funnel", () => {
     await expect(
       page.getByRole("link", { name: "Run the free website & AI review" }).first(),
     ).toHaveAttribute("href", /\/en\/website-ai-visibility-review(?:\?|$)/);
+    await page.getByText("Options, tools and services", { exact: true }).click();
     await expect(
       page.getByRole("heading", {
         name: "Make an application or SaaS product understandable before asking people to adopt it",
@@ -30,6 +31,7 @@ test.describe("Website and AI visibility funnel", () => {
     await expect(
       page.getByRole("link", { name: "Lancer l’évaluation Web et IA gratuite" }).first(),
     ).toHaveAttribute("href", /\/fr\/website-ai-visibility-review(?:\?|$)/);
+    await page.getByText("Options, outils et services", { exact: true }).click();
     await expect(
       page.getByRole("heading", {
         name: "Rendez une application ou un produit SaaS compréhensible avant de demander son adoption",

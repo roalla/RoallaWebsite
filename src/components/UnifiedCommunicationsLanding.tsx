@@ -1,18 +1,11 @@
 'use client'
 
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import Image from 'next/image'
-import {
-  ArrowRight,
-  Bot,
-  Check,
-  MessagesSquare,
-  Network,
-  PhoneCall,
-  UsersRound,
-} from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import Reveal from '@/components/motion/Reveal'
+import ServiceVisualTiles, { ServiceDetails } from '@/components/services/ServiceVisualTiles'
 import UnifiedCommunicationsLogoStrip from '@/components/UnifiedCommunicationsLogoStrip'
 import { trackAnalyticsEvent } from '@/lib/analytics'
 import type { CommunicationsSituation } from '@/lib/communications-value-brief'
@@ -26,14 +19,6 @@ const briefSituation: Record<ChallengeId, CommunicationsSituation> = {
   capacity: 'current-cloud-unsure',
   ai: 'current-cloud-unsure',
 }
-
-const challengeIcons = {
-  missed: PhoneCall,
-  fragmented: MessagesSquare,
-  legacy: Network,
-  capacity: UsersRound,
-  ai: Bot,
-} as const
 
 const copy = {
   en: {
@@ -168,7 +153,6 @@ export default function UnifiedCommunicationsLanding({ locale }: { locale: strin
   const language = locale === 'fr' ? 'fr' : 'en'
   const c = copy[language]
   const [challengeId, setChallengeId] = useState<ChallengeId>('missed')
-  const recommendationRef = useRef<HTMLDivElement>(null)
   const challenge = c.challenges[challengeId]
   const challengeEntries = useMemo(
     () => (Object.entries(c.challenges) as [ChallengeId, (typeof c.challenges)[ChallengeId]][]),
@@ -177,12 +161,6 @@ export default function UnifiedCommunicationsLanding({ locale }: { locale: strin
 
   const chooseChallenge = (id: ChallengeId) => {
     setChallengeId(id)
-    if (window.matchMedia('(max-width: 1023px)').matches) {
-      requestAnimationFrame(() => recommendationRef.current?.scrollIntoView({
-        block: 'start',
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-      }))
-    }
     trackAnalyticsEvent('technology_category_selected', { category: `unified-comms-${id}` })
   }
 
@@ -212,24 +190,23 @@ export default function UnifiedCommunicationsLanding({ locale }: { locale: strin
   return (
     <div className="page-shell bg-white">
       <main>
-        <section data-header-tone="dark" className="relative isolate overflow-hidden bg-slate-950 px-4 pb-20 pt-32 text-white sm:px-6 lg:px-8 lg:pb-24 lg:pt-40">
+        <section data-header-tone="dark" className="relative isolate overflow-hidden bg-slate-950 px-4 pb-8 pt-24 sm:pb-14 sm:pt-32 text-white sm:px-6 lg:px-8 lg:pb-24 lg:pt-40">
           <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_78%_20%,rgba(0,180,197,0.28),transparent_34%),radial-gradient(circle_at_18%_88%,rgba(242,193,78,0.18),transparent_30%)]" aria-hidden />
           <div className="absolute inset-0 -z-10 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:48px_48px]" aria-hidden />
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.15fr_.85fr] lg:items-end">
             <Reveal when="mount">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">{c.eyebrow}</p>
               <h1 className="mt-5 max-w-4xl font-serif text-4xl font-bold leading-[1.04] text-white sm:text-5xl lg:text-6xl">{c.title}</h1>
-              <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200">{c.lead}</p>
+              <p className="mt-4 max-w-3xl text-base leading-7 text-slate-200">{language === 'fr' ? 'Aidez vos clients à joindre la bonne personne et votre équipe à résoudre leurs demandes.' : 'Help customers reach the right person and give your team the context to resolve requests.'}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="#challenge-selector" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-gold px-6 py-3 font-bold text-slate-950 hover:bg-brand-gold-light">
                   {c.primary}<ArrowRight className="ml-2 h-4 w-4" aria-hidden />
                 </a>
-                <Link href={contactHref} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/30 bg-white/10 px-6 py-3 font-bold text-white hover:bg-white/15">{c.secondary}</Link>
               </div>
             </Reveal>
             <Reveal when="mount" delayMs={100} className="overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-2xl shadow-black/30">
               <figure>
-                <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                <div className="relative aspect-[5/2] lg:aspect-[16/10] overflow-hidden bg-slate-900">
                   <Image
                     src="/images/services/unified-communications-contact-centre-hero.webp"
                     alt={c.heroImageAlt}
@@ -239,49 +216,13 @@ export default function UnifiedCommunicationsLanding({ locale }: { locale: strin
                     sizes="(max-width: 1023px) 100vw, 42vw"
                     className="object-cover object-center"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/5 to-transparent" aria-hidden />
-                  <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                    <p className="max-w-lg font-serif text-xl font-bold leading-tight text-white sm:text-2xl">
-                      {c.heroVisualTitle}
-                    </p>
-                  </figcaption>
-                </div>
-                <div className="flex flex-wrap gap-2 border-t border-white/10 p-4">
-                  {c.capabilityChips.map((chip) => (
-                    <span key={chip} className="rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-bold text-slate-100">
-                      {chip}
-                    </span>
-                  ))}
                 </div>
               </figure>
             </Reveal>
           </div>
-          <Reveal when="mount" delayMs={160} className="mx-auto mt-10 grid max-w-6xl gap-3 border-t border-white/15 pt-6 sm:grid-cols-3">
-            {c.proof.map((item) => (
-              <div key={item} className="flex items-center gap-3 text-sm font-semibold text-slate-200">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-300/10 text-cyan-300">
-                  <Check className="h-4 w-4" aria-hidden />
-                </span>
-                {item}
-              </div>
-            ))}
-          </Reveal>
         </section>
 
-        <UnifiedCommunicationsLogoStrip eyebrow={c.logoStripEyebrow} listLabel={c.logoStripLabel}>
-          <p className="mt-4 text-center text-sm leading-6 text-slate-600">
-            {c.allianceLine}{' '}
-            <Link
-              href={{ pathname: '/partners/strategic-relationships', hash: 'alliance-network' }}
-              className="inline-flex shrink-0 items-center text-sm font-semibold text-primary-dark hover:underline"
-            >
-              {c.allianceCta}
-              <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-            </Link>
-          </p>
-        </UnifiedCommunicationsLogoStrip>
-
-        <section id="challenge-selector" className="scroll-mt-24 border-b border-slate-200 bg-slate-50 py-20">
+        <section id="challenge-selector" className="scroll-mt-24 border-b border-slate-200 bg-slate-50 py-8 sm:py-12">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Reveal className="max-w-3xl">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-dark">{c.selectorEyebrow}</p>
@@ -289,20 +230,17 @@ export default function UnifiedCommunicationsLanding({ locale }: { locale: strin
               <p className="mt-4 text-base leading-7 text-slate-600">{c.selectorLead}</p>
             </Reveal>
             <div className="mt-10 grid gap-6 lg:grid-cols-[.82fr_1.18fr]">
-              <div role="listbox" aria-label={c.challengeLabel} className="space-y-2">
-                {challengeEntries.map(([id, item]) => {
-                  const Icon = challengeIcons[id]
-                  const selected = id === challengeId
-                  return (
-                    <button key={id} type="button" role="option" aria-selected={selected} onClick={() => chooseChallenge(id)} className={`flex min-h-16 w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition ${selected ? 'border-slate-950 bg-slate-950 text-white ring-2 ring-slate-950' : 'border-slate-200 bg-white text-slate-800 hover:border-primary/50'}`}>
-                      <Icon className={`h-5 w-5 shrink-0 ${selected ? 'text-brand-gold' : 'text-primary-dark'}`} aria-hidden />
-                      <span className="flex-1 text-sm font-semibold leading-5">{item.label}</span>
-                      {selected ? <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300">{c.selected}</span> : null}
-                    </button>
-                  )
-                })}
-              </div>
-              <div ref={recommendationRef} aria-live="polite" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+              <label className="block text-sm font-semibold text-slate-950">
+                {c.challengeLabel}
+                <select
+                  value={challengeId}
+                  onChange={(event) => chooseChallenge(event.target.value as ChallengeId)}
+                  className="mt-2 block min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  {challengeEntries.map(([id, item]) => <option key={id} value={id}>{item.label}</option>)}
+                </select>
+              </label>
+              <div aria-live="polite" className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8">
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-dark">{c.recommendation}</p>
                 <h3 className="mt-3 font-serif text-2xl font-bold text-slate-950 sm:text-3xl">{challenge.title}</h3>
                 <p className="mt-4 text-base leading-7 text-slate-700">{challenge.body}</p>
@@ -319,43 +257,65 @@ export default function UnifiedCommunicationsLanding({ locale }: { locale: strin
           </div>
         </section>
 
-        <section className="bg-white py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl"><h2 className="font-serif text-3xl font-bold text-slate-950 sm:text-4xl">{c.outcomesTitle}</h2><p className="mt-4 leading-7 text-slate-700">{c.outcomesLead}</p></div>
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-              {c.outcomes.map(([title, body]) => <article key={title} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><h3 className="font-serif text-lg font-bold text-slate-950">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{body}</p></article>)}
-            </div>
+        <section className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+          <div>
+            <h2 className="mb-4 font-serif text-2xl font-bold text-slate-950 sm:text-3xl">
+              {language === 'fr' ? 'Améliorez les échanges avec vos clients' : 'Make every customer contact count'}
+            </h2>
+            <ServiceVisualTiles tiles={[
+              { title: language === 'fr' ? 'Soyez plus facile à joindre' : 'Be easier to reach', summary: language === 'fr' ? 'Appels, messages et réponses plus rapides.' : 'Calls, messaging and faster response.', image: '/images/services/unified-communications-contact-centre-hero.webp', entries: c.outcomes.slice(0, 3) },
+              { title: language === 'fr' ? 'Résolvez plus de demandes' : 'Resolve more requests', summary: language === 'fr' ? 'Contexte partagé et relais humains.' : 'Shared context and human handoffs.', image: '/images/executive-insights/contact-centre-ai.webp', entries: c.outcomes.slice(3, 5) },
+              { title: language === 'fr' ? 'Protégez la continuité' : 'Keep service reliable', summary: language === 'fr' ? 'Continuité, coûts et mesure du service.' : 'Continuity, cost and service measurement.', image: '/images/services/digital-outcome-operations.opt.webp', entries: c.outcomes.slice(5) },
+            ].map(({ entries, ...tile }) => ({
+              ...tile,
+              children: <ul className="space-y-3">{entries.map(([title, body]) => (
+                <li key={title}><strong className="block text-slate-950">{title}</strong>{body}</li>
+              ))}</ul>,
+            }))} />
           </div>
-        </section>
-
-        <section className="bg-slate-950 py-20 text-white">
+          <div className="space-y-3">
+              <ServiceDetails title={c.modelTitle}>
+        <section className="bg-slate-950 py-4 text-white">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <h2 className="service-dark-heading font-serif text-3xl font-bold sm:text-4xl">{c.journeyTitle}</h2><p className="mt-4 max-w-3xl leading-7 text-slate-300">{c.journeyLead}</p>
             <ol className="mt-9 grid gap-3 md:grid-cols-3 lg:grid-cols-6">{c.journey.map((step, index) => <li key={step} className="rounded-xl border border-white/15 bg-white/[.06] p-4"><span className="text-xs font-bold text-cyan-300">{String(index + 1).padStart(2, '0')}</span><p className="mt-2 text-sm font-semibold leading-5">{step}</p></li>)}</ol>
           </div>
         </section>
 
-        <section className="bg-white py-20">
+        <section className="bg-white py-4">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"><h2 className="font-serif text-3xl font-bold text-slate-950">{c.modelTitle}</h2><ol className="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-4">{c.model.map(([title, body], index) => <li key={title} className="rounded-xl border border-slate-200 bg-slate-50 p-5"><span className="text-xs font-bold text-primary-dark">{String(index + 1).padStart(2, '0')}</span><h3 className="mt-2 font-serif text-lg font-bold text-slate-950">{title}</h3><p className="mt-3 text-sm leading-6 text-slate-600">{body}</p></li>)}</ol></div>
         </section>
-
-        <section className="border-y border-slate-200 bg-slate-50 py-20">
+              </ServiceDetails>
+              <ServiceDetails title={c.measuresTitle}>
+        <section className="border-y border-slate-200 bg-slate-50 py-4">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"><h2 className="font-serif text-3xl font-bold text-slate-950">{c.measuresTitle}</h2><p className="mt-4 max-w-3xl leading-7 text-slate-700">{c.measuresLead}</p><div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{c.measures.map(([title, body]) => <article key={title} className="rounded-xl border border-slate-200 bg-white p-5"><h3 className="font-bold text-slate-950">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{body}</p></article>)}</div></div>
         </section>
-
-        <section className="bg-white py-20">
+              </ServiceDetails>
+              <ServiceDetails title={language === 'fr' ? 'Partenaires, préparation et questions' : 'Partners, planning and FAQs'}>
+        <UnifiedCommunicationsLogoStrip eyebrow={c.logoStripEyebrow} listLabel={c.logoStripLabel}>
+          <p className="mt-4 text-center text-sm leading-6 text-slate-600">
+            {c.allianceLine}{' '}
+            <Link
+              href={{ pathname: '/partners/strategic-relationships', hash: 'alliance-network' }}
+              className="inline-flex shrink-0 items-center text-sm font-semibold text-primary-dark hover:underline"
+            >
+              {c.allianceCta}
+              <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
+            </Link>
+          </p>
+        </UnifiedCommunicationsLogoStrip>
+        <section className="bg-white py-6">
           <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <div><h2 className="font-serif text-3xl font-bold text-slate-950">{c.considerationsTitle}</h2><div className="mt-7 space-y-3">{c.considerations.map(([title, body]) => <details key={title} className="rounded-xl border border-slate-200 p-4"><summary className="cursor-pointer font-bold text-slate-950">{title}</summary><p className="mt-2 text-sm leading-6 text-slate-600">{body}</p></details>)}</div></div>
             <div><h2 className="font-serif text-3xl font-bold text-slate-950">{c.faqTitle}</h2><div className="mt-7 divide-y divide-slate-200 border-y border-slate-200">{c.faqs.map(([question, answer]) => <details key={question} className="py-4"><summary className="cursor-pointer font-semibold text-slate-950">{question}</summary><p className="mt-3 text-sm leading-6 text-slate-700">{answer}</p></details>)}</div></div>
           </div>
         </section>
-
-        <section className="bg-white pb-20">
-          <aside className="mx-auto max-w-6xl rounded-2xl bg-slate-950 px-7 py-12 text-white sm:px-10 lg:px-12"><h2 className="service-dark-heading font-serif text-3xl font-bold">{c.finalTitle}</h2><p className="mt-4 max-w-3xl text-slate-300">{c.finalBody}</p><Link href={contactHref} className="mt-7 inline-flex min-h-12 items-center rounded-lg bg-brand-gold px-6 py-3 font-bold text-slate-950 hover:bg-brand-gold-light">{c.finalCta}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link><p className="mt-3 text-xs text-slate-400">{c.finalNote}</p></aside>
-        </section>
-
         <section className="bg-white py-5">
           <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8"><h2 className="font-serif text-2xl font-bold text-slate-950">{c.relatedTitle}</h2><div className="flex flex-col gap-3 sm:flex-row"><Link href="/services/technology-advisory" className="inline-flex min-h-11 items-center font-bold text-primary-dark hover:underline">{c.techLink}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link><Link href="/ai-employee" className="inline-flex min-h-11 items-center font-bold text-primary-dark hover:underline">{c.aiLink}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link></div></div>
+        </section>
+              </ServiceDetails>
+          </div>
+          <aside className="mx-auto max-w-6xl rounded-2xl bg-slate-950 px-5 py-7 sm:px-7 sm:py-10 text-white sm:px-10 lg:px-12"><h2 className="service-dark-heading font-serif text-3xl font-bold">{c.finalTitle}</h2><p className="mt-4 max-w-3xl text-slate-300">{c.finalBody}</p><Link href={contactHref} className="mt-7 inline-flex min-h-12 items-center rounded-lg bg-brand-gold px-6 py-3 font-bold text-slate-950 hover:bg-brand-gold-light">{c.finalCta}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link><p className="mt-3 text-xs text-slate-400">{c.finalNote}</p></aside>
         </section>
       </main>
     </div>

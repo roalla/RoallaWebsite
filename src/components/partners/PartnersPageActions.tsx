@@ -23,7 +23,15 @@ export default function PartnersPageActions({ pagePath, pageTitle }: Props) {
         type="button"
         onClick={() => {
           trackAnalyticsEvent('partners_hero_cta', { path: pagePath, slot: 'print' })
-          window.print()
+          const closed = pagePath === '/partners'
+            ? []
+            : Array.from(document.querySelectorAll<HTMLDetailsElement>('main details:not([open]):not([name])'))
+          closed.forEach((section) => { section.open = true })
+          try {
+            window.print()
+          } finally {
+            closed.forEach((section) => { section.open = false })
+          }
         }}
         className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 transition hover:border-slate-300"
       >

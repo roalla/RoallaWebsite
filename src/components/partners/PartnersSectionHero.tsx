@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { ArrowRight } from 'lucide-react'
+import { ArrowDown, ArrowRight } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import Reveal from '@/components/motion/Reveal'
 import PartnersBrandLockup from '@/components/partners/PartnersBrandLockup'
@@ -33,6 +33,7 @@ type Props = {
   tone?: 'dark' | 'slate'
   primaryCta: PartnersHeroCta
   secondaryCta?: PartnersHeroCta
+  jumpLink?: { href: `#${string}`; label: string }
   pagePath: string
 }
 
@@ -45,6 +46,7 @@ export default async function PartnersSectionHero({
   tone = 'dark',
   primaryCta,
   secondaryCta,
+  jumpLink,
   pagePath,
 }: Props) {
   const tCommon = await getTranslations('common')
@@ -56,8 +58,8 @@ export default async function PartnersSectionHero({
       data-header-tone="dark"
       className={
         isSlate
-          ? 'relative isolate overflow-hidden bg-[#12151a] px-4 pb-14 pt-28 text-white sm:px-6 lg:px-8 lg:pb-16 lg:pt-32'
-          : 'relative isolate overflow-hidden bg-[#090b0e] px-4 pb-14 pt-28 text-white sm:px-6 lg:px-8 lg:pb-16 lg:pt-32'
+          ? 'relative isolate overflow-hidden bg-[#12151a] px-4 pb-8 pt-24 text-white sm:px-6 lg:px-8 lg:pb-14 lg:pt-32'
+          : 'relative isolate overflow-hidden bg-[#090b0e] px-4 pb-8 pt-24 text-white sm:px-6 lg:px-8 lg:pb-14 lg:pt-32'
       }
     >
       <Image
@@ -70,8 +72,8 @@ export default async function PartnersSectionHero({
         sizes="100vw"
         className={
           isSlate
-            ? 'partners-hero-media -z-30 object-cover object-center opacity-30'
-            : 'partners-hero-media -z-30 object-cover object-center opacity-40'
+            ? 'partners-hero-media -z-30 object-cover object-right opacity-60'
+            : 'partners-hero-media -z-30 object-cover object-right opacity-75'
         }
       />
       <div
@@ -89,24 +91,29 @@ export default async function PartnersSectionHero({
           <PartnersBrandLockup
             companyName={tCommon('companyName')}
             label={t('brandAdvisorLabel')}
-            size="lg"
+            size="sm"
             tone="dark"
           />
-          <p className="mt-6 text-xs font-bold uppercase tracking-[0.22em] text-primary-light">{eyebrow}</p>
-          <h1 className="mt-4 font-serif text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">
+          <p className="mt-4 text-xs font-bold uppercase tracking-[0.16em] text-primary-light">{eyebrow}</p>
+          <h1 className="mt-2 font-serif text-3xl font-extrabold leading-tight text-white sm:text-5xl">
             {title}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">{description}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <p className="mt-3 max-w-xl text-base leading-7 text-slate-200 sm:text-lg">{description}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
             <PartnersTrackLink
               href={primaryCta.href}
               event="partners_hero_cta"
               eventParams={{ path: pagePath, slot: 'primary' }}
-              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-6 text-sm font-semibold text-slate-950 transition-colors hover:bg-primary-light"
+              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-gold px-4 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-brand-gold-light"
             >
               {primaryCta.label}
-              <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
+              <ArrowRight className="h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden />
             </PartnersTrackLink>
+            {jumpLink && (
+              <a href={jumpLink.href} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">
+                {jumpLink.label}<ArrowDown className="h-4 w-4" aria-hidden />
+              </a>
+            )}
             {secondaryCta ? (
               <PartnersTrackLink
                 href={secondaryCta.href}

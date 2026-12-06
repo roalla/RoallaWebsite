@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import Breadcrumb from '@/components/Breadcrumb'
 import JsonLd from '@/components/JsonLd'
-import StickyMobileCTA from '@/components/StickyMobileCTA'
+import PartnersHighlights from '@/components/partners/PartnersHighlights'
+import { ServiceDetails } from '@/components/services/ServiceVisualTiles'
 import PartnersClosingCta from '@/components/partners/PartnersClosingCta'
 import PartnersHubContinue from '@/components/partners/PartnersHubContinue'
 import PartnersPageActions from '@/components/partners/PartnersPageActions'
@@ -11,7 +12,6 @@ import PartnersProofVignette from '@/components/partners/PartnersProofVignette'
 import PartnersRelationshipModel from '@/components/partners/PartnersRelationshipModel'
 import PartnersSectionHero from '@/components/partners/PartnersSectionHero'
 import PartnersSectionNav from '@/components/partners/PartnersSectionNav'
-import PartnersSoftPrompt from '@/components/partners/PartnersSoftPrompt'
 import PartnersTelarusSection from '@/components/partners/PartnersTelarusSection'
 import { buildPageMetadata } from '@/lib/page-metadata'
 import { breadcrumbJsonLd, webPageJsonLd } from '@/lib/structured-data'
@@ -41,7 +41,6 @@ export default async function StrategicRelationshipsPage({ params }: Props) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'partnersPlatforms' })
   const tBreadcrumb = await getTranslations('breadcrumb')
-  const tCommon = await getTranslations('common')
 
   return (
     <div className="page-shell">
@@ -60,58 +59,38 @@ export default async function StrategicRelationshipsPage({ params }: Props) {
         pagePath={path}
         eyebrow={t('strategicRelationshipsTitle')}
         title={t('strategicHeroTitle')}
-        description={t('strategicHeroDescription')}
+        description={locale === 'fr'
+          ? 'Explorez plus de fournisseurs grâce à Telarus et mobilisez le réseau d’alliances au besoin. Vous conservez la décision d’achat.'
+          : 'Explore more suppliers through Telarus and bring in Alliance Network specialists when needed. You retain the purchasing decision.'}
         imageSrc={ogImage}
         primaryCta={{
           label: t('strategicPrimaryCta'),
           href: { pathname: '/contact', query: { intent: 'consulting', focus: 'technology' } },
         }}
-        secondaryCta={{
-          label: t('strategicSecondaryCta'),
-          href: '/tools/technology-decision-brief',
-        }}
       />
 
       <PartnersSectionNav current={path} />
 
-      <div className="container mx-auto px-4 pt-6 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <Breadcrumb
-            items={[
-              { label: tBreadcrumb('home'), href: '/' },
-              { label: t('breadcrumbTitle'), href: '/partners' },
-              { label: t('strategicRelationshipsTitle') },
-            ]}
-          />
-          <PartnersPageActions pagePath={path} pageTitle={t('strategicRelationshipsTitle')} />
-        </div>
-        <div className="mt-6">
-          <PartnersHubContinue />
-        </div>
-      </div>
-
-      <div className="container mx-auto px-4 pb-12 sm:px-6 lg:px-8 lg:pb-16">
-        <section className="mb-10 max-w-3xl" aria-labelledby="strategic-lead-heading">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-dark">{t('strategicLeadEyebrow')}</p>
-          <h2 id="strategic-lead-heading" className="mt-2 font-serif text-2xl font-bold text-slate-950 sm:text-3xl">
-            {t('strategicLeadTitle')}
-          </h2>
-          <p className="mt-3 text-base leading-7 text-slate-600">{t('strategicLeadBody')}</p>
-        </section>
-        <PartnersRelationshipModel />
+      <div className="container mx-auto space-y-4 px-4 pb-10 pt-5 sm:space-y-6 sm:px-6 lg:px-8">
+        <Breadcrumb
+          items={[
+            { label: tBreadcrumb('home'), href: '/' },
+            { label: t('breadcrumbTitle'), href: '/partners' },
+            { label: t('strategicRelationshipsTitle') },
+          ]}
+        />
+        <PartnersHighlights page="strategic-relationships" locale={locale} />
         <PartnersTelarusSection />
-        <div className="mt-10">
-          <PartnersProcurementMatrix telarusOnly />
-        </div>
-        <PartnersProofVignette imageSrc={ogImage} pagePath={path} />
+        <ServiceDetails title={locale === 'fr' ? 'Rôles, responsabilités et exemple' : 'Roles, responsibilities and example'}>
+          <PartnersRelationshipModel />
+          <PartnersProofVignette imageSrc={ogImage} pagePath={path} />
+        </ServiceDetails>
+        <PartnersProcurementMatrix telarusOnly />
+        <ServiceDetails title={locale === 'fr' ? 'Partager, imprimer ou poursuivre' : 'Share, print or explore further'}>
+          <PartnersPageActions pagePath={path} pageTitle={t('strategicRelationshipsTitle')} />
+          <div className="mt-4"><PartnersHubContinue /></div>
+        </ServiceDetails>
       </div>
-
-      <PartnersSoftPrompt
-        title={t('softPromptTitle')}
-        body={t('softPromptBody')}
-        ctaLabel={t('softPromptCta')}
-        dismissLabel={t('softPromptDismiss')}
-      />
 
       <PartnersClosingCta
         pagePath={path}
@@ -125,16 +104,6 @@ export default async function StrategicRelationshipsPage({ params }: Props) {
           label: t('strategicSecondaryCta'),
           href: '/tools/technology-decision-brief',
         }}
-      />
-
-      <StickyMobileCTA
-        label={t('strategicPrimaryCta')}
-        sublabel={tCommon('ctaSubtext')}
-        intent="consulting"
-        focus="technology"
-        brandMark
-        analyticsEvent="partners_sticky_cta"
-        analyticsParams={{ path }}
       />
     </div>
   )

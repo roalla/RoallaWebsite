@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import PartnersTelarusSection from '@/components/partners/PartnersTelarusSection'
 
 jest.mock('next-intl/server', () => ({
@@ -78,6 +78,7 @@ describe('PartnersTelarusSection', () => {
     expect(screen.getByText('allianceProof1')).toBeInTheDocument()
     expect(screen.getByText('allianceProof2')).toBeInTheDocument()
     expect(screen.getByText('allianceServicesLabel')).toBeInTheDocument()
+    fireEvent.click(screen.getByText('allianceServicesLabel'))
     expect(screen.getByText('allianceCategory5')).toBeInTheDocument()
     expect(screen.getByText('allianceCategory8')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'allianceCategory5' })).toHaveAttribute(

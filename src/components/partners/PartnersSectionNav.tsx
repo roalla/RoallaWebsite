@@ -46,7 +46,7 @@ export default function PartnersSectionNav({ current }: Props) {
   return (
     <nav
       aria-label={t('sectionNavLabel')}
-      className="sticky top-16 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/75 lg:top-[4.25rem]"
+      className={`relative z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/75 lg:sticky lg:top-[4.25rem] ${current === '/partners' ? 'sticky top-16' : ''}`}
     >
       <div className="container mx-auto flex gap-1 overflow-x-auto px-4 py-2.5 sm:px-6 lg:px-8">
         <Link

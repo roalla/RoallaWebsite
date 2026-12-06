@@ -375,7 +375,7 @@ export default function PartnersDirectoryExplorer({
                 <div
                   id={item.key}
                   className={[
-                    'group grid gap-5 border-l-4 py-7 pl-4 transition hover:-translate-y-0.5 hover:bg-slate-50/80 sm:grid-cols-[11rem_1fr] sm:items-start sm:gap-8 sm:pl-5 lg:py-8',
+                    'group grid scroll-mt-28 gap-2 border-l-4 py-4 pl-3 motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 hover:bg-slate-50/80 sm:grid-cols-[11rem_1fr] sm:items-start sm:gap-8 sm:pl-5 lg:py-8',
                     accent,
                     isHighlighted ? 'partners-vendor-highlight' : '',
                   ]
@@ -384,7 +384,7 @@ export default function PartnersDirectoryExplorer({
                 >
                   <div
                     className={[
-                      'flex h-16 w-full max-w-[11rem] items-center justify-center rounded-xl px-3 ring-1 transition group-hover:ring-primary/35',
+                      'flex h-11 w-full max-w-[8rem] sm:h-16 sm:max-w-[11rem] items-center justify-center rounded-xl px-3 ring-1 transition group-hover:ring-primary/35',
                       tile,
                     ].join(' ')}
                   >
@@ -427,46 +427,10 @@ export default function PartnersDirectoryExplorer({
                       </ul>
                     ) : null}
 
-                    <div className="mt-4 space-y-2">
-                      <p className="text-sm leading-6 text-slate-600">
+                      <p className="mt-3 text-sm leading-6 text-slate-600">
                         <span className="font-semibold text-slate-800">{businessNeedLabel}:</span>{' '}
                         {item.need}
                       </p>
-                      <p className="text-sm leading-6 text-slate-700">
-                        <span className="font-semibold text-slate-900">{fitLabel}:</span> {item.fit}
-                      </p>
-                    </div>
-
-                    <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-                      {item.externalCta ? (
-                        <a
-                          href={item.externalCta.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() =>
-                            trackAnalyticsEvent('partners_directory_external', { partner: item.key })
-                          }
-                          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-white transition hover:bg-primary-dark"
-                        >
-                          {item.externalCta.label}
-                          <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-                        </a>
-                      ) : null}
-                      <Link
-                        href={partnersBriefHref({
-                          portfolio: primary as EcosystemPortfolioTag | null,
-                        })}
-                        onClick={() =>
-                          trackAnalyticsEvent('partners_directory_compare', {
-                            partner: item.key,
-                            portfolio: primary ?? 'none',
-                          })
-                        }
-                        className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-800 underline-offset-4 hover:underline"
-                      >
-                        {compareCtaLabel}
-                      </Link>
-                    </div>
 
                     <details className="group/details mt-4 rounded-xl border border-slate-200 bg-slate-50/80 open:bg-white">
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-slate-900 marker:content-none [&::-webkit-details-marker]:hidden">
@@ -477,7 +441,7 @@ export default function PartnersDirectoryExplorer({
                           </span>
                         </span>
                         <span
-                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition group-open/details:rotate-45"
+                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 motion-safe:transition-transform group-open/details:rotate-45"
                           aria-hidden
                         >
                           +
@@ -485,6 +449,39 @@ export default function PartnersDirectoryExplorer({
                       </summary>
                       <div className="space-y-3 border-t border-slate-200 px-4 py-4">
                         <p className="text-sm leading-6 text-slate-600">{item.description}</p>
+                        <p className="text-sm leading-6 text-slate-700">
+                          <span className="font-semibold text-slate-900">{fitLabel}:</span> {item.fit}
+                        </p>
+                        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+                          {item.externalCta ? (
+                            <a
+                              href={item.externalCta.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() =>
+                                trackAnalyticsEvent('partners_directory_external', { partner: item.key })
+                              }
+                              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-white transition hover:bg-primary-dark"
+                            >
+                              {item.externalCta.label}
+                              <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
+                            </a>
+                          ) : null}
+                          <Link
+                            href={partnersBriefHref({
+                              portfolio: primary as EcosystemPortfolioTag | null,
+                            })}
+                            onClick={() =>
+                              trackAnalyticsEvent('partners_directory_compare', {
+                                partner: item.key,
+                                portfolio: primary ?? 'none',
+                              })
+                            }
+                            className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-800 underline-offset-4 hover:underline"
+                          >
+                            {compareCtaLabel}
+                          </Link>
+                        </div>
                         <dl className="grid gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600 sm:grid-cols-2">
                           <div>
                             <dt className="font-semibold text-slate-800">{accessLabels[item.accessType]}</dt>

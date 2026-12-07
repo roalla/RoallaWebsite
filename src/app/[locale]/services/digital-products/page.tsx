@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import OutcomeServiceLanding from "@/components/services/OutcomeServiceLanding";
+import SecurityGovernanceFramework from "@/components/services/SecurityGovernanceFramework";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { serviceLandingContent } from "@/lib/service-landing-content";
 import { breadcrumbJsonLd, servicePageJsonLd, webPageJsonLd } from "@/lib/structured-data";
@@ -42,6 +43,7 @@ export default async function Page({ params }: Props) {
         ]}
       />
       <OutcomeServiceLanding locale={locale} content={c} service="digital-products" />
+      <SecurityGovernanceFramework locale={locale} service="digital-products" />
     </div>
   );
 }

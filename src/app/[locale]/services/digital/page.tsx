@@ -3,6 +3,7 @@ import JsonLd from '@/components/JsonLd'
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import DigitalBuilds, { digitalServiceGroups } from '@/components/DigitalBuilds'
+import SecurityGovernanceFramework from '@/components/services/SecurityGovernanceFramework'
 import { buildPageMetadata } from '@/lib/page-metadata'
 
 type Props = {
@@ -51,6 +52,7 @@ export default async function DigitalBuildsPage() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-28 pb-16">
         <DigitalBuilds />
       </div>
+      <SecurityGovernanceFramework locale={locale} service="digital" />
     </div>
   )
 }

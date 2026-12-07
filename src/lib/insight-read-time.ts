@@ -29,6 +29,9 @@ type InsightTranslator = {
 }
 
 export function formatInsightReadTime(t: InsightTranslator, slug: InsightSlug): string {
+  if (slug === 'saas-ai-business-technology-risk') {
+    return t('minRead', { count: 8 })
+  }
   if (slug === 'unified-communications-contact-centre-outlook-2027') {
     return t('minRead', { count: 15 })
   }

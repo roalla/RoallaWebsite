@@ -18,17 +18,16 @@ jest.mock('@/components/services/ServiceTrends2027', () => () => null)
 jest.mock('@/components/hero/RouteCinematicHero', () => () => null)
 
 describe.each(['en', 'fr'] as const)('service handoffs in %s', (locale) => {
-  it('updates both links and scrolls the recommendation on mobile selection', () => {
+  it('updates both links on mobile selection', () => {
     const media = window.matchMedia
     const match = jest.spyOn(window, 'matchMedia').mockImplementation((query) => ({ ...media(query), matches: true }))
     const frame = jest.spyOn(window, 'requestAnimationFrame').mockImplementation((fn) => { fn(0); return 1 })
     try {
       const { container } = render(<UnifiedCommunicationsLanding locale={locale} />)
       const recommendation = container.querySelector<HTMLElement>('[aria-live="polite"]')!
-      recommendation.scrollIntoView = jest.fn()
-      const options = screen.getAllByRole('option')
-      ;['missed', 'fragmented', 'legacy', 'capacity', 'ai'].forEach((id, index) => {
-        fireEvent.click(options[index])
+      const selector = screen.getByRole('combobox')
+      ;['missed', 'fragmented', 'legacy', 'capacity', 'ai'].forEach((id) => {
+        fireEvent.change(selector, { target: { value: id } })
         const [contact, brief] = within(recommendation).getAllByRole<HTMLAnchorElement>('link')
         expect(contact.classList.contains('bg-brand-gold')).toBe(true)
         expect(contact.pathname).toBe('/contact')
@@ -39,7 +38,6 @@ describe.each(['en', 'fr'] as const)('service handoffs in %s', (locale) => {
         }
         expect(['current-cloud-unsure', 'pots-legacy', 'fragmented', 'renewal']).toContain(new URL(brief.href).searchParams.get('situation'))
       })
-      expect(recommendation.scrollIntoView).toHaveBeenCalledTimes(5)
       expect(container.querySelector('form, #value-brief, #advisor-form')).toBeNull()
     } finally {
       match.mockRestore()

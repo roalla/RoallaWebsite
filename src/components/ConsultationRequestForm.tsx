@@ -1230,6 +1230,7 @@ export default function ConsultationRequestForm({
                       <button
                         key={option.value}
                         type="button"
+                        aria-pressed={selected}
                         onClick={() => {
                           update({
                             intent: option.value,

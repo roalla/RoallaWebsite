@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import OutcomeServiceLanding from "@/components/services/OutcomeServiceLanding";
+import SecurityGovernanceFramework from "@/components/services/SecurityGovernanceFramework";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { securityServiceContent } from "@/lib/security-service-content";
 import { breadcrumbJsonLd, servicePageJsonLd, webPageJsonLd } from "@/lib/structured-data";
@@ -39,6 +40,7 @@ export default async function SecurityRiskCompliancePage({ params }: Props) {
         ]),
       ]} />
       <OutcomeServiceLanding locale={language} content={content} service="security" />
+      <SecurityGovernanceFramework locale={language} service="security" />
     </div>
   );
 }

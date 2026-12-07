@@ -3,6 +3,7 @@ import JsonLd from '@/components/JsonLd'
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import TechnologyAdvisory from '@/components/TechnologyAdvisory'
+import SecurityGovernanceFramework from '@/components/services/SecurityGovernanceFramework'
 import { buildPageMetadata } from '@/lib/page-metadata'
 import { serviceMiniFaqJsonLd, TECHNOLOGY_PAGE_FAQ_KEYS } from '@/lib/service-faq-jsonld'
 
@@ -68,6 +69,7 @@ export default async function TechnologyAdvisoryPage() {
       <JsonLd data={servicesJsonLd} />
       <JsonLd data={faqJsonLd} />
       <TechnologyAdvisory />
+      <SecurityGovernanceFramework locale={locale} service="technology" />
     </div>
   )
 }

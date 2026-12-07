@@ -1,6 +1,7 @@
 import { OG_IMAGE } from '@/lib/site'
 
 export const INSIGHT_SLUGS = [
+  "saas-ai-business-technology-risk",
   "canada-bill-c8-critical-cyber-systems-readiness",
   "unified-communications-contact-centre-outlook-2027",
   "web-development-digital-experience-outlook-2027",
@@ -140,6 +141,7 @@ export const INSIGHT_GROUPS: Record<InsightGroup, readonly InsightSlug[]> = {
 
 /** Advisory articles whose subject is technology, security, data, or solution sourcing. */
 export const ADVISORY_TECHNOLOGY_SLUGS = [
+  "saas-ai-business-technology-risk",
   "canada-bill-c8-critical-cyber-systems-readiness",
   "unified-communications-contact-centre-outlook-2027",
   "five-rules-before-team-uses-ai",
@@ -197,6 +199,7 @@ export function isInsightSlug(value: string): value is InsightSlug {
 
 /** Optional per-article social preview images (defaults to site OG image). */
 export const INSIGHT_OG_IMAGES: Partial<Record<InsightSlug, string>> = {
+  "saas-ai-business-technology-risk": "/images/insights/library/software-subscription-stack-audit.opt.webp",
   "canada-bill-c8-critical-cyber-systems-readiness": "/images/executive-insights/cybersecurity.webp",
   "unified-communications-contact-centre-outlook-2027": "/images/insights/ucaas-ccaas-outlook-2027/og.webp",
   "web-development-digital-experience-outlook-2027": "/images/insights/web-development-outlook-2027/og.webp",
@@ -316,6 +319,7 @@ export function insightFromEngagement(slug: InsightSlug): boolean {
 }
 
 export const INSIGHT_PUBLISHED_DATES: Record<InsightSlug, string> = {
+  "saas-ai-business-technology-risk": "2026-12-07",
   "canada-bill-c8-critical-cyber-systems-readiness": "2026-11-13",
   "unified-communications-contact-centre-outlook-2027": "2026-10-15",
   "web-development-digital-experience-outlook-2027": "2026-10-15",

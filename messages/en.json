@@ -2502,6 +2502,16 @@
     "viewCaseStudy": "Read case study"
   },
   "insights": {
+    "saas-ai-business-technology-risk": {
+      "metadataTitle": "SaaS, AI and Business Technology Risk | ROALLA",
+      "metadataDescription": "Research-based guidance for managing identity, data, integrations, suppliers, AI governance and continuity across connected business technology.",
+      "socialTitle": "The Business Risks Behind SaaS, Connected Systems and AI",
+      "socialDescription": "A practical, vendor-neutral guide to governing the identities, information, suppliers and operational dependencies behind digital growth.",
+      "title": "The Business Risks Behind SaaS, Connected Systems and AI",
+      "summary": "How leaders can gain the benefits of connected technology while protecting customers, information, investments and operations.",
+      "category": "Technology Risk & Resilience",
+      "datePublished": "2026-12-07"
+    },
     "metadataTitle": "SEO, AI & Business Insights | ROALLA",
     "metadataDescription": "Practical guides on SEO, AI visibility, SMB digitization, fractional leadership, and digital enablement from ROALLA in Burlington, Ontario.",
     "indexTitle": "Insights",

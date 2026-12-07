@@ -1,0 +1,44 @@
+import { expect, test } from '@playwright/test'
+
+const routes = [
+  '/services/business-technology-risk',
+  '/insights/saas-ai-business-technology-risk',
+  '/partners/evaluation-standard',
+  '/services/technology-advisory',
+] as const
+
+for (const locale of ['en', 'fr'] as const) {
+  test.describe(`security, governance and resilience (${locale})`, () => {
+    for (const route of routes) {
+      test(`${route} renders with a usable semantic structure`, async ({ page }) => {
+        const response = await page.goto(`/${locale}${route}`)
+        expect(response?.ok()).toBeTruthy()
+        await expect(page.locator('html')).toHaveAttribute('lang', locale)
+        await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+        await expect(page.locator('main')).toHaveCount(1)
+        await expect(page.locator('a[href=""], a[href="#"]')).toHaveCount(0)
+      })
+    }
+
+    test('assessment routes into the security inquiry with context', async ({ page }) => {
+      await page.goto(`/${locale}/services/business-technology-risk`)
+      const inquiry = page.locator('a[href*="/contact"][href*="intent=security"]').first()
+      await expect(inquiry).toBeVisible()
+      await inquiry.click()
+      await expect(page).toHaveURL(/\/contact\?.*intent=security/)
+      await expect(page.getByRole('heading', { level: 1, name: locale === 'fr' ? /décrivez le résultat recherché/i : /describe the outcome you need/i })).toBeVisible()
+    })
+
+    test('framework and research links resolve', async ({ page }) => {
+      await page.goto(`/${locale}/services/technology-advisory`)
+      const framework = page.getByRole('heading', { name: locale === 'fr' ? /sécurité, gouvernance et résilience/i : /security, governance and resilience/i })
+      await expect(framework).toBeVisible()
+      const links = page.locator('a[href*="business-technology-risk"], a[href*="saas-ai-business-technology-risk"]')
+      await expect(links).toHaveCount(2)
+      for (const href of await links.evaluateAll((anchors) => anchors.map((anchor) => (anchor as HTMLAnchorElement).href))) {
+        const response = await page.request.get(href)
+        expect(response.ok(), href).toBeTruthy()
+      }
+    })
+  })
+}

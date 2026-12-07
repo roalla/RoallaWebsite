@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import OutcomeServiceLanding from "@/components/services/OutcomeServiceLanding";
+import SecurityGovernanceFramework from "@/components/services/SecurityGovernanceFramework";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { serviceLandingContent } from "@/lib/service-landing-content";
 import { breadcrumbJsonLd, servicePageJsonLd, webPageJsonLd } from "@/lib/structured-data";
@@ -45,6 +46,7 @@ export default async function Page({ params }: Props) {
         heroImage="/images/services/automation-hero.opt.webp"
         service="automation"
       />
+      <SecurityGovernanceFramework locale={locale} service="automation" />
     </div>
   );
 }

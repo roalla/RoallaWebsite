@@ -3,6 +3,7 @@ import PartnersBrandLockup from '@/components/partners/PartnersBrandLockup'
 import PartnersEnterpriseArtifacts from '@/components/partners/PartnersEnterpriseArtifacts'
 import PartnersEvaluationChecklist from '@/components/partners/PartnersEvaluationChecklist'
 import PartnersEvaluationFlow from '@/components/partners/PartnersEvaluationFlow'
+import PartnersRiskEvidence from '@/components/partners/PartnersRiskEvidence'
 
 const standardKeys = [
   'standard1',
@@ -43,6 +44,7 @@ export default async function PartnersEvaluationSection() {
         secondaryCtaLabel={t('evaluationSecondaryCta')}
         compensationLinkLabel={t('evaluationCompensationLink')}
       />
+      <PartnersRiskEvidence locale={locale} />
       <PartnersEnterpriseArtifacts locale={locale} criteria={criteria} />
     </>
   )

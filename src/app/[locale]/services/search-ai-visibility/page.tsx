@@ -6,6 +6,7 @@ import ServiceVisualTiles, { ServiceDetails } from "@/components/services/Servic
 import JsonLd from "@/components/JsonLd";
 import ServiceActionTiles from "@/components/services/ServiceActionTiles";
 import ServiceTrends2027 from "@/components/services/ServiceTrends2027";
+import SecurityGovernanceFramework from "@/components/services/SecurityGovernanceFramework";
 import VisibilityCtas from "@/components/visibility/VisibilityCtas";
 import { Link } from "@/i18n/navigation";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -367,6 +368,7 @@ export default async function SearchAiVisibilityPage({
           </aside>
         </div>
       </div>
+      <SecurityGovernanceFramework locale={locale} service="visibility" />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import Script from 'next/script'
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import Services from '@/components/Services'
+import SecurityGovernanceFramework from '@/components/services/SecurityGovernanceFramework'
 import { buildPageMetadata } from '@/lib/page-metadata'
 import { serviceMiniFaqJsonLd } from '@/lib/service-faq-jsonld'
 
@@ -74,6 +75,7 @@ export default async function BusinessAdvisoryPage() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-28 pb-16">
         <Services />
       </div>
+      <SecurityGovernanceFramework locale={locale} service="business" />
     </div>
   )
 }

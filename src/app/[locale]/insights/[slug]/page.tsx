@@ -12,6 +12,7 @@ import WebsiteBuilderLimitationsArticle from '@/components/insights/WebsiteBuild
 import WebDevelopmentOutlook2027 from '@/components/insights/WebDevelopmentOutlook2027'
 import UnifiedCommunicationsOutlook2027 from '@/components/insights/UnifiedCommunicationsOutlook2027'
 import BillC8CyberReadinessArticle from '@/components/insights/BillC8CyberReadinessArticle'
+import SaasAiBusinessTechnologyRiskArticle from '@/components/insights/SaasAiBusinessTechnologyRiskArticle'
 import JsonLd from '@/components/JsonLd'
 import type { EnrichedInsightSlug } from '@/lib/enriched-insights'
 import { INSIGHT_OG_IMAGES, INSIGHT_SLUGS, isInsightSlug } from '@/lib/insights'
@@ -52,7 +53,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const isWebDevelopmentOutlook2027 = slug === 'web-development-digital-experience-outlook-2027'
   const isUnifiedCommunicationsOutlook2027 = slug === 'unified-communications-contact-centre-outlook-2027'
   const isBillC8CyberReadiness = slug === 'canada-bill-c8-critical-cyber-systems-readiness'
-  const hasSocialCopy = isWebsiteBuilderArticle || isFreeWebsiteBuilderTradeoffsArticle || isContrastTextSizeArticle || isNetworkingRoiArticle || isGeoSeoAeoBotsArticle || isWebDevelopmentOutlook2027 || isUnifiedCommunicationsOutlook2027 || isBillC8CyberReadiness
+  const isSaasAiBusinessTechnologyRisk = slug === 'saas-ai-business-technology-risk'
+  const hasSocialCopy = isWebsiteBuilderArticle || isFreeWebsiteBuilderTradeoffsArticle || isContrastTextSizeArticle || isNetworkingRoiArticle || isGeoSeoAeoBotsArticle || isWebDevelopmentOutlook2027 || isUnifiedCommunicationsOutlook2027 || isBillC8CyberReadiness || isSaasAiBusinessTechnologyRisk
 
   return buildArticlePageMetadata({
     locale,
@@ -86,7 +88,8 @@ export default async function InsightArticlePage({ params }: Props) {
   const isWebDevelopmentOutlook2027 = slug === 'web-development-digital-experience-outlook-2027'
   const isUnifiedCommunicationsOutlook2027 = slug === 'unified-communications-contact-centre-outlook-2027'
   const isBillC8CyberReadiness = slug === 'canada-bill-c8-critical-cyber-systems-readiness'
-  const isLongFormArticle = isWebsiteBuilderArticle || isFreeWebsiteBuilderTradeoffsArticle || isContrastTextSizeArticle || isNetworkingRoiArticle || isGeoSeoAeoBotsArticle || isWebDevelopmentOutlook2027 || isUnifiedCommunicationsOutlook2027 || isBillC8CyberReadiness
+  const isSaasAiBusinessTechnologyRisk = slug === 'saas-ai-business-technology-risk'
+  const isLongFormArticle = isWebsiteBuilderArticle || isFreeWebsiteBuilderTradeoffsArticle || isContrastTextSizeArticle || isNetworkingRoiArticle || isGeoSeoAeoBotsArticle || isWebDevelopmentOutlook2027 || isUnifiedCommunicationsOutlook2027 || isBillC8CyberReadiness || isSaasAiBusinessTechnologyRisk
 
   return (
     <div className="page-shell">
@@ -119,7 +122,15 @@ export default async function InsightArticlePage({ params }: Props) {
               ]}
             />
           </div>
-          {isBillC8CyberReadiness ? (
+          {isSaasAiBusinessTechnologyRisk ? (
+            <SaasAiBusinessTechnologyRiskArticle
+              locale={locale}
+              title={title}
+              summary={t(`${slug}.summary`)}
+              readTime={readTime}
+              category={t(`${slug}.category`)}
+            />
+          ) : isBillC8CyberReadiness ? (
             <BillC8CyberReadinessArticle
               locale={locale}
               title={title}

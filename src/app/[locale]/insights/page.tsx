@@ -32,6 +32,7 @@ function insightCategory(
     || slug === 'web-development-digital-experience-outlook-2027'
     || slug === 'unified-communications-contact-centre-outlook-2027'
     || slug === 'canada-bill-c8-critical-cyber-systems-readiness'
+    || slug === 'saas-ai-business-technology-risk'
   ) {
     return t(`${slug}.category`)
   }
@@ -67,6 +68,7 @@ export default async function InsightsIndexPage({ params }: Props) {
   ]
 
   const orderedSlugs: { slug: InsightSlug; group: InsightBrowserArea }[] = [
+    { slug: 'saas-ai-business-technology-risk', group: 'technology' },
     { slug: 'unified-communications-contact-centre-outlook-2027', group: 'technology' },
     ...INSIGHT_GROUPS.digital.map((slug) => ({ slug, group: 'digital' as const })),
     ...INSIGHT_GROUPS.advisory.map((slug) => ({ slug, group: insightBrowserArea(slug) })),

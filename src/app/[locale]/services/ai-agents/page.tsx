@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AgenticLanding from "@/components/AgenticLanding";
+import SecurityGovernanceFramework from "@/components/services/SecurityGovernanceFramework";
 import JsonLd from "@/components/JsonLd";
 import { agenticServiceContent } from "@/lib/agentic-service-content";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -37,6 +38,7 @@ export default async function AiAgentsPage({ params }: Props) {
         ]),
       ]} />
       <AgenticLanding locale={locale} content={content} />
+      <SecurityGovernanceFramework locale={locale} service="agentic" />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import JsonLd from '@/components/JsonLd'
 import UnifiedCommunicationsLanding from '@/components/UnifiedCommunicationsLanding'
+import SecurityGovernanceFramework from '@/components/services/SecurityGovernanceFramework'
 import { buildPageMetadata } from '@/lib/page-metadata'
 import { breadcrumbJsonLd, servicePageJsonLd, webPageJsonLd } from '@/lib/structured-data'
 
@@ -55,6 +56,7 @@ export default async function Page({ params }: Props) {
         ]),
       ]} />
       <UnifiedCommunicationsLanding locale={language} />
+      <SecurityGovernanceFramework locale={language} service="communications" />
     </>
   )
 }

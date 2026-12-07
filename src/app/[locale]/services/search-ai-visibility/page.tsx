@@ -107,14 +107,13 @@ export default async function SearchAiVisibilityPage({
               </h1>
               <p className="mt-5 text-lg text-slate-200 leading-relaxed">
                 {locale === "fr"
-                  ? "Aidez les bons clients à vous trouver, à comprendre votre offre et à passer à l’action."
-                  : "Help the right customers find you, understand your offer and take the next step."}
+                  ? "ROALLA améliore le référencement et la visibilité dans les réponses IA pour aider les bons clients à trouver votre offre et à passer à l’action."
+                  : "ROALLA improves SEO and AI search visibility so the right customers can find your offer, understand it and take the next step."}
               </p>
               <div className="mt-8">
                 <VisibilityCtas
                   primaryLabel={content.primaryCta}
                   assessmentLabel={content.assessmentCta}
-                  estimateLabel={content.estimateCta}
                   source="hero"
                 />
               </div>
@@ -138,6 +137,16 @@ export default async function SearchAiVisibilityPage({
               ))}</ul>,
             }))} />
           </section>
+          <ServiceDetails title={locale === "fr" ? "Exemple de notre propre audit de visibilité" : "Example from our own visibility audit"}>
+            <p className="max-w-3xl text-sm leading-6 text-slate-700">
+              {locale === "fr"
+                ? "En décembre 2026, nous avons relevé deux liens d’articles brisés dans notre guide destiné aux assistants IA et une FAQ qui contredisait la présence de notre guide sur le site. Nous avons corrigé les liens et harmonisé les descriptions. Pour évaluer la suite, nous suivons les impressions et les clics dans Search Console, les demandes dans Analytics et les pages citées pour des questions d’acheteurs définies."
+                : "In December 2026, our audit found two broken article links in our guide for AI assistants and a FAQ that incorrectly said we had no public chatbot. We corrected the links and aligned the descriptions. To evaluate progress, we use Search Console impressions and clicks, Analytics inquiries and the pages cited for a defined set of buyer questions."}
+            </p>
+            <Link href={{ pathname: "/insights/[slug]", params: { slug: "search-and-ai-visibility" } }} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
+              {locale === "fr" ? "Comprendre la visibilité dans la recherche et les réponses IA" : "Learn how search and AI visibility work"}
+            </Link>
+          </ServiceDetails>
           <div className="space-y-3">
           <ServiceDetails title={locale === "fr" ? "Comment nous travaillons et mesurons les progrès" : "How the work is done and measured"}>
           <section className="mb-6 rounded-2xl bg-slate-950 p-7 text-white lg:p-10" aria-labelledby="visibility-journey-title">
@@ -352,7 +361,6 @@ export default async function SearchAiVisibilityPage({
               <VisibilityCtas
                 primaryLabel={content.primaryCta}
                 assessmentLabel={content.assessmentCta}
-                estimateLabel={content.estimateCta}
                 source="final"
               />
             </div>

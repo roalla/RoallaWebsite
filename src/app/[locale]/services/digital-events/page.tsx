@@ -1,5 +1,5 @@
 import React from 'react'
-import Script from 'next/script'
+import JsonLd from '@/components/JsonLd'
 import type { Metadata } from 'next'
 import { getLocale } from 'next-intl/server'
 import EventTechnologyLanding from '@/components/EventTechnologyLanding'
@@ -69,16 +69,8 @@ export default async function DigitalEventsPage() {
 
   return (
     <div>
-      <Script
-        id="digital-events-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
-      />
-      <Script
-        id="digital-events-faq-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd data={servicesJsonLd} />
+      <JsonLd data={faqJsonLd} />
       <EventTechnologyLanding locale={locale} />
     </div>
   )

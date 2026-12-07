@@ -1,3 +1,7 @@
+import { textMatchesPhrases } from './ask-roalla-phrases'
+import { seedAskRoallaRoutePhrases } from './ask-roalla-seed'
+import type { AskRoallaRoutePhraseRecord } from './ask-roalla-types'
+
 export const guideRoutes = {
   overview: {
     href: '/assessment',
@@ -55,18 +59,22 @@ export function isGuideRoute(value: unknown): value is GuideRoute {
   return typeof value === 'string' && Object.prototype.hasOwnProperty.call(guideRoutes, value)
 }
 
-export function classifyGuideQuestion(question: string): GuideRoute | 'clarify-calls' | null {
-  const text = question.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-  if (/\b(what (?:do|does) (?:you|roalla) do|about roalla|browsing|que fait roalla|qui etes-vous|decouvrir roalla)\b/.test(text)) return 'overview'
-  if (/\b(miss(?:ed|ing)? calls?|appels? manque?s?|rater des appels)\b/.test(text)) return 'clarify-calls'
-  if (/\b(ai (?:employee|agent)|employee ai|employe ia|agent ia|virtual receptionist)\b/.test(text)) return 'ai'
-  if (/\b(automation|automat\w*|follow.up|relance\w*|repetiti\w*|workflow|handoff)\b/.test(text)) return 'automation'
-  if (/\b(phones?|calls?|calling|callbacks?|voicemail|telephonie|appels?|rappel\w*|contact cent\w+)\b/.test(text)) return 'calls'
-  if (/\b(website|seo|visibility|site web|visibilite|referencement|google)\b/.test(text)) return 'visibility'
-  if (/\b(partnership|partner\w*|fournisseur\w*|commercialiser)\b/.test(text)) return 'partners'
-  if (/\b(security|cyber\w*|compliance|securite|conformite)\b/.test(text)) return 'security'
-  if (/\b(events?|booth|trade show|evenements?|kiosques?)\b/.test(text)) return 'events'
-  if (/\b(platform\w*|vendor\w*|advisory|compare\w*|moderniz\w*|conseil|technologie)\b/.test(text)) return 'advisory'
+const clarifyCallsPhrases = [
+  'missed calls', 'missing calls', 'miss calls', 'appels manques', 'appels manqués',
+  'appel manque', 'appel manqué', 'rater des appels',
+]
+
+export function classifyGuideQuestion(
+  question: string,
+  routePhrases: AskRoallaRoutePhraseRecord[] = seedAskRoallaRoutePhrases,
+): GuideRoute | 'clarify-calls' | null {
+  if (textMatchesPhrases(question, clarifyCallsPhrases)) return 'clarify-calls'
+
+  const ordered = [...routePhrases].sort((a, b) => a.sortOrder - b.sortOrder || a.routeId.localeCompare(b.routeId))
+  for (const entry of ordered) {
+    if (!isGuideRoute(entry.routeId)) continue
+    if (textMatchesPhrases(question, entry.phrases)) return entry.routeId
+  }
   return null
 }
 

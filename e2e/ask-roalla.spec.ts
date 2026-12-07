@@ -43,6 +43,19 @@ test('French service page gives a localized, source-backed answer', async ({ pag
   await expect(guide.getByRole('link', { name: 'Comment ROALLA est rémunérée' })).toHaveAttribute('href', '/fr/partners/compensation')
 })
 
+test('voice services and UCaaS map to the communications source', async ({ page }) => {
+  await page.goto('/en')
+  await page.getByRole('button', { name: 'Ask ROALLA', exact: true }).click()
+  const guide = page.getByRole('dialog', { name: 'Ask ROALLA' })
+  await guide.getByRole('textbox', { name: 'Your message' }).fill('How do voice services relate to UCaaS?')
+  await guide.getByRole('button', { name: 'Send message' }).click()
+  await expect(guide.getByRole('link', { name: 'Voice services and UCaaS' })).toHaveAttribute(
+    'href',
+    '/en/services/unified-communications-contact-centres-ai-employees',
+  )
+  await expect(guide.getByText('one capability inside unified communications', { exact: false })).toBeVisible()
+})
+
 test('sign-in completion keeps the guide and microphone disabled', async ({ page }) => {
   const response = await page.goto('/en/auth/callback?error=access_denied')
   expect(response?.headers()['permissions-policy']).toContain('microphone=()')

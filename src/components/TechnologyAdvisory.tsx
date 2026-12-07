@@ -219,6 +219,18 @@ const TechnologyAdvisory = () => {
               {copy.trust.allianceCta}
             </Link>
           </p>
+          <ul className="mt-2 flex flex-wrap gap-x-5 text-sm font-semibold text-primary-dark">
+            <li>
+              <Link href="/partners/evaluation-standard" className="inline-flex min-h-11 items-center underline underline-offset-4">
+                {locale === 'fr' ? 'Consulter les critères d’évaluation des fournisseurs' : 'See how we evaluate technology vendors'}
+              </Link>
+            </li>
+            <li>
+              <Link href={briefHref} className="inline-flex min-h-11 items-center underline underline-offset-4">
+                {locale === 'fr' ? 'Préparer une fiche de décision technologique' : 'Build a technology decision brief'}
+              </Link>
+            </li>
+          </ul>
         </div>
       </aside>
 

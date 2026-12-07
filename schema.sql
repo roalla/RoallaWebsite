@@ -158,3 +158,48 @@ CREATE TABLE IF NOT EXISTS header_insight_selection (
   slug TEXT NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Ask ROALLA reviewed knowledge (admin-edited; visitors only see published rows)
+CREATE TABLE IF NOT EXISTS ask_roalla_sources (
+  id TEXT PRIMARY KEY,
+  title_en TEXT NOT NULL DEFAULT '',
+  title_fr TEXT NOT NULL DEFAULT '',
+  answer_en TEXT NOT NULL DEFAULT '',
+  answer_fr TEXT NOT NULL DEFAULT '',
+  href JSONB NOT NULL DEFAULT '""'::jsonb,
+  route TEXT,
+  phrases TEXT[] NOT NULL DEFAULT '{}',
+  is_industry BOOLEAN NOT NULL DEFAULT FALSE,
+  status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'published')),
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  updated_by TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS ask_roalla_sources_status_idx ON ask_roalla_sources(status);
+CREATE INDEX IF NOT EXISTS ask_roalla_sources_sort_idx ON ask_roalla_sources(sort_order ASC, id ASC);
+
+CREATE TABLE IF NOT EXISTS ask_roalla_route_phrases (
+  route_id TEXT PRIMARY KEY,
+  phrases TEXT[] NOT NULL DEFAULT '{}',
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  updated_by TEXT NOT NULL DEFAULT '',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS ask_roalla_route_phrases_sort_idx ON ask_roalla_route_phrases(sort_order ASC);
+
+CREATE TABLE IF NOT EXISTS ask_roalla_unresolved (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  question TEXT NOT NULL,
+  language TEXT NOT NULL DEFAULT 'en',
+  page_path TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'drafted', 'dismissed', 'published')),
+  source_id TEXT REFERENCES ask_roalla_sources(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS ask_roalla_unresolved_status_idx ON ask_roalla_unresolved(status, created_at DESC);
+CREATE INDEX IF NOT EXISTS ask_roalla_unresolved_question_idx ON ask_roalla_unresolved(question);

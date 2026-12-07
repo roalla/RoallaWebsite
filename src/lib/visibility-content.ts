@@ -1,6 +1,6 @@
 export const visibilityContent = {
   en: {
-    metadataTitle: "SEO, AEO & AI Search Visibility | ROALLA",
+    metadataTitle: "SEO & AI Search Visibility Services | ROALLA",
     metadataDescription:
       "SEO, answer-engine, and AI-search visibility for Canadian businesses. Technical health, content clarity, accessibility, and conversion. No ranking guarantees.",
     breadcrumb: "SEO & AI Visibility",
@@ -9,9 +9,8 @@ export const visibilityContent = {
       "Help more people—and intelligent systems—find and understand your business.",
     subtitle:
       "Improve search visibility, AI readability, technical health, content clarity, accessibility, and conversion through one coordinated optimization service.",
-    primaryCta: "Request a Visibility Assessment",
+    primaryCta: "Discuss SEO and AI visibility",
     assessmentCta: "Run the free website & AI review",
-    estimateCta: "Estimate visibility work",
     proofTitle: "A practical visibility foundation",
     proofSubtitle:
       "Built around clarity, access, trust, and measurable improvement.",
@@ -199,7 +198,7 @@ export const visibilityContent = {
       "Start with the free website and AI review, or request a visibility evaluation when you want a guided next step.",
   },
   fr: {
-    metadataTitle: "SEO, AEO et visibilité recherche IA | ROALLA",
+    metadataTitle: "Services SEO et visibilité dans les réponses IA | ROALLA",
     metadataDescription:
       "SEO, réponses directes et visibilité dans la recherche IA pour les entreprises canadiennes. Santé technique, clarté, accessibilité et conversion. Aucune garantie de classement.",
     breadcrumb: "SEO et visibilité IA",
@@ -208,9 +207,8 @@ export const visibilityContent = {
       "Aidez plus de personnes—et de systèmes intelligents—à trouver et comprendre votre entreprise.",
     subtitle:
       "Améliorez la visibilité dans la recherche, la lisibilité par l’IA, la santé technique, la clarté du contenu, l’accessibilité et la conversion dans un service coordonné.",
-    primaryCta: "Demander une évaluation de visibilité",
+    primaryCta: "Discuter du référencement et de la visibilité IA",
     assessmentCta: "Lancer l’évaluation Web et IA gratuite",
-    estimateCta: "Estimer le travail de visibilité",
     proofTitle: "Une fondation de visibilité pratique",
     proofSubtitle:
       "Axée sur la clarté, l’accès, la confiance et l’amélioration mesurable.",

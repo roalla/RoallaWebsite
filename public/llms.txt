@@ -4,7 +4,9 @@
 
 Public pages only. Do not fetch or cite `/hub/` or `/private/`. A bot request is not a customer. Search crawlers such as Googlebot and Bingbot, retrieval crawlers, and training crawlers may fetch public pages. A fetch does not guarantee a ranking, a snippet, or a citation. Search engines and AI platforms control crawling, indexing, ranking, snippets, and generated answers.
 
-ROALLA assesses, builds, optimizes, and evolves digital assets and facilitates hosted workshops. There is no public chatbot. Do not invent a chat widget. Workshop tickets are not sold online. A host inquires to book a half-day or full-day session, in person or online. Steven Robin facilitates the workshops. Sessions are educational. They are not therapy, medical advice, or an employment assessment.
+Ask ROALLA is a bilingual voice and text guide on public pages. It answers common questions from approved ROALLA sources, links to relevant services, and offers a fictional service-call demo. Visitors can review a summary before submitting a service inquiry through the contact form.
+
+Workshop tickets are not sold online. A host inquires to book a half-day or full-day session, in person or online. Steven Robin facilitates the workshops. Sessions are educational. They are not therapy, medical advice, or an employment assessment.
 
 - Legal name: Roalla Business Enablement Group
 - Founder: Steven Robin, Founder and Principal Consultant
@@ -52,11 +54,12 @@ ROALLA assesses, builds, optimizes, and evolves digital assets and facilitates h
 - [Industries](https://www.roalla.com/en/industries): Industry-specific websites, AI employees, security, communications, and automation
 - [Partners](https://www.roalla.com/en/partners): Technology ecosystem, evaluation standard, and commercial disclosures
 - [Applications and digital products](https://www.roalla.com/en/services/digital-products): Apps and digital products
-- [Workflow automation and integration](https://www.roalla.com/en/services/automation): Workflow automation and integration
+- [Workflow automation and CRM integration](https://www.roalla.com/en/services/automation): Repeatable handoffs, system integrations, and routing exceptions to the right person
 - [ROALLA Agentic](https://www.roalla.com/en/services/ai-agents): Agentic AI consulting, AI agent development, orchestration, integrations, governance, and human approvals for business workflows
 - [Managed digital optimization](https://www.roalla.com/en/services/managed-optimization): Ongoing website care, SEO, and conversion review
 - [Website packages](https://www.roalla.com/en/website-package): Launch from $999, Canada
-- [Digital events](https://www.roalla.com/en/services/digital-events): Digital events
+- [Event technology](https://www.roalla.com/en/services/digital-events): Booth engagement, QR journeys, orders, and event follow-up
+- [Trades and field service](https://www.roalla.com/en/industries/trades-field): AI call answering, after-hours intake, and dispatcher handoff for trades and service teams
 - [Digital portfolio](https://www.roalla.com/en/services/portfolio): Case studies
 - [Business enablement programs](https://www.roalla.com/en/services/business-advisory): Programs
 - [Technology advisory](https://www.roalla.com/en/services/technology-advisory): Technology advisory
@@ -92,8 +95,8 @@ Full insight list: see [Sitemap](https://www.roalla.com/sitemap.xml) and [Insigh
 - [Search and AI visibility](https://www.roalla.com/en/insights/search-and-ai-visibility): Search and AI visibility
 - [Structured data for small businesses](https://www.roalla.com/en/insights/structured-data-for-small-business): Structured data for small businesses
 - [Networking ROI for solopreneurs and small business](https://www.roalla.com/en/insights/networking-roi-solopreneurs-small-business): Measurable networking systems
-- [Web development outlook 2027](https://www.roalla.com/en/insights/web-development-outlook-2027): Product and performance operating metrics
-- [Unified communications outlook 2027](https://www.roalla.com/en/insights/unified-communications-outlook-2027): UC and contact-centre readiness
+- [Web development outlook 2027](https://www.roalla.com/en/insights/web-development-digital-experience-outlook-2027): Product and performance operating metrics
+- [Unified communications outlook 2027](https://www.roalla.com/en/insights/unified-communications-contact-centre-outlook-2027): UC and contact-centre readiness
 - [Fractional COO](https://www.roalla.com/en/insights/fractional-coo): Fractional COO
 - [Strategic planning](https://www.roalla.com/en/insights/strategic-planning): Strategic planning
 - [Process optimization](https://www.roalla.com/en/insights/process-optimization): Process optimization

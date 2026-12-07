@@ -11,7 +11,7 @@ type Outcome = readonly [
 export const industryIntroductions = {
   'it-msp': ['Make your service desk easier to run and support.', 'Simplifiez l’exploitation et le soutien de votre centre de services.'],
   'recruiting-staffing': ['Keep hiring conversations moving and give recruiters more time for people.', 'Faites avancer les échanges de recrutement et libérez du temps pour les relations.'],
-  'trades-field': ['Keep calls, quotes and jobs moving while your crews work.', 'Faites avancer les appels, les soumissions et les travaux pendant les interventions.'],
+  'trades-field': ['An AI receptionist for plumbing, HVAC and other trades can answer after-hours calls, collect job details and pass requests to dispatch while crews are on site.', 'Un réceptionniste IA peut répondre aux appels hors des heures, recueillir les détails du travail et transférer les demandes à la répartition pour les équipes de plomberie, de chauffage et d’autres métiers.'],
   'transportation-logistics': ['Connect dispatch and customer service from pickup to delivery.', 'Reliez la répartition et le service client du ramassage à la livraison.'],
   warehouses: ['Keep warehouse teams, carriers and customers working from the same information.', 'Donnez aux équipes d’entrepôt, aux transporteurs et aux clients la même information.'],
   'care-practices': ['Make the front desk easier to reach and reduce the administrative load.', 'Facilitez l’accès à la réception et allégez le travail administratif.'],

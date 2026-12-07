@@ -97,6 +97,9 @@ export default function EventTechnologyLanding({ locale }: { locale: string }) {
       <div className="space-y-3">
         <ServiceDetails title={c.journeyTitle} id="connected-event-journey" className="scroll-mt-24">
           <p className="text-sm leading-6 text-slate-700">{c.journeyLead}</p>
+          <Link href={{ pathname: '/services/portfolio/[slug]', params: { slug: 'boothlio' } }} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
+            {locale === 'fr' ? 'Découvrez Boothlio, un exemple d’engagement et de suivi en salon' : 'See Boothlio, an example of trade show engagement and follow-up'}
+          </Link>
           <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm">{c.journey.map((step) => <li key={step}>{step}</li>)}</ol>
           <dl className="mt-5 grid gap-4 sm:grid-cols-3">{c.phases.map(([title, body]) => (
             <div key={title}><dt className="font-semibold">{title}</dt><dd className="mt-1 text-sm text-slate-700">{body}</dd></div>

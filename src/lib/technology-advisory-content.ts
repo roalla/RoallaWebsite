@@ -64,7 +64,7 @@ const en: TechnologyAdvisoryCopy = {
   hero: {
     eyebrow: "Technology advisory & solution sourcing",
     title: "Choose technology with confidence.",
-    body: "ROALLA helps leaders cut through vendor noise, expose the real tradeoffs, and move from business case to implementation with confidence.",
+    body: "ROALLA helps you define requirements, compare technology vendors and choose cloud, security, communications or connectivity solutions. We can support the decision through implementation.",
     proof: "Needs-led advice · 400+ supplier network · Delivery support",
     lensTitle: "Before you buy, know",
     questions: ["What creates value", "What introduces risk", "What it takes to deliver"],
@@ -223,7 +223,7 @@ const fr: TechnologyAdvisoryCopy = {
   hero: {
     eyebrow: "Conseil technologique et recherche de solutions",
     title: "Choisir la technologie en confiance.",
-    body: "ROALLA aide les dirigeants à dépasser le bruit des fournisseurs, voir les vrais compromis et passer de l’analyse de rentabilité à la mise en œuvre avec confiance.",
+    body: "ROALLA vous aide à définir vos besoins, à comparer les fournisseurs et à choisir une solution d’infonuagique, de sécurité, de communications ou de connectivité. Nous pouvons vous accompagner jusqu’à la mise en œuvre.",
     proof: "Conseil fondé sur les besoins · Réseau de 400+ fournisseurs · Soutien à la livraison",
     lensTitle: "Avant d’acheter, sachez",
     questions: ["Ce qui crée la valeur", "Ce qui introduit le risque", "Ce qu’exige la livraison"],

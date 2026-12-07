@@ -1,5 +1,5 @@
 import React from 'react'
-import Script from 'next/script'
+import JsonLd from '@/components/JsonLd'
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import TechnologyAdvisory from '@/components/TechnologyAdvisory'
@@ -65,16 +65,8 @@ export default async function TechnologyAdvisoryPage() {
 
   return (
     <div className="page-shell bg-white">
-      <Script
-        id="services-technology-advisory-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
-      />
-      <Script
-        id="services-technology-advisory-faq-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd data={servicesJsonLd} />
+      <JsonLd data={faqJsonLd} />
       <TechnologyAdvisory />
     </div>
   )

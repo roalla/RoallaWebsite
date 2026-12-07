@@ -89,11 +89,15 @@ Only **RESEND_API_KEY** is required at runtime (for the contact form). No databa
 
 ### Ask ROALLA
 
-Public pages share a bilingual voice and text guide. Visitors can continue a conversation as they navigate in the same language. The guide links answers to approved service and policy pages. Update the reviewed answers and their French equivalents in `src/lib/ask-roalla-knowledge.ts` when those pages change.
+Public pages share a bilingual voice and text guide. Visitors can continue a conversation as they navigate in the same language. The guide links answers to approved service and policy pages.
+
+Admins improve the guide in Hub at `/hub/ask-roalla` (SSO, admin role only). That workspace edits reviewed bilingual sources and match phrases, reviews unresolved visitor questions, previews matching, and can request AI draft suggestions. Published answers still come only from human-reviewed copy. When Postgres is configured, knowledge is stored in `ask_roalla_*` tables and seeded from the bundled catalog in `src/lib/ask-roalla-seed.ts`. Without a database, the site falls back to that bundled catalog.
+
+Unresolved questions may be stored without visitor identity (question text, language, page path) so admins can close knowledge gaps. Disable that with `ASK_ROALLA_MISS_LOGGING=false`.
 
 The fictional service-call demo stays in the browser. Voice input uses the visitor's browser permission and speech service, and visitors review the transcript before sending it. The contact form receives the summary a visitor reviews and can edit. That summary is passed through temporary storage in the same browser tab.
 
-For optional AI matching, configure `ASK_ROALLA_GATEWAY_TOKEN` and `ASK_ROALLA_GATEWAY_MODEL` before building and at runtime. Use a dedicated, quota-limited ROALLA AI Gateway credential approved for public-site routing. Keep the token server-side. For unmatched questions, the gateway receives the latest question and approved topic identifiers. The page displays reviewed copy for the source or service selected by the gateway. The built-in answers and topic buttons also work without gateway credentials.
+For optional AI matching and admin draft assist, configure `ASK_ROALLA_GATEWAY_TOKEN` and `ASK_ROALLA_GATEWAY_MODEL` before building and at runtime. Use a dedicated, quota-limited ROALLA AI Gateway credential approved for public-site routing. Keep the token server-side. For unmatched questions, the gateway receives the latest question and approved topic identifiers. The page displays reviewed copy for the source or service selected by the gateway. The built-in answers and topic buttons also work without gateway credentials.
 
 Analytics events record guide opens, recommendations, unresolved turns, resource clicks, demo outcomes and inquiry submissions. The guide's event payloads use page, language and approved topic identifiers.
 
@@ -143,6 +147,13 @@ colors: {
 - Modify services in `Services.tsx`
 - Update contact information in `Contact.tsx`
 - Customize assessment questions in `InteractiveAssessment.tsx`
+
+### Search and AI visibility measurement
+
+- In Search Console, keep a 90-day baseline for the priority service pages. Review non-brand impressions, clicks and queries for English and French landing pages, with Canada as a separate segment.
+- Use Keyword Planner to validate Canadian demand. Compare which landing pages appear for each query in Search Console before merging or renaming public routes.
+- Compare organic visits with GA4 inquiry submissions. Review both the number and relevance of inquiries, and use GA4 event `visibility_service_inquiry` for clicks to the paid-service inquiry.
+- Keep a repeatable English and French buyer-question set for AI search. Record the date, tool, whether ROALLA appears, the URL cited and any factual errors. Review the public `robots.txt` after CDN changes and verify crawler access separately from training preferences.
 
 ## Contact Information
 

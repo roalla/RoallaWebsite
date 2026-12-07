@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Image from 'next/image'
 import { ArrowRight, Mic, MicOff, Volume2, VolumeX, X } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
+import { Link, type AppHref } from '@/i18n/navigation'
 import { trackAnalyticsEvent } from '@/lib/analytics'
 import {
   demoSteps, guideInputLimit, guideRoutes, isGuideRoute,
@@ -13,6 +13,8 @@ import {
   demoPriority, emptyGuideContext, guideResponse,
   isGuideSource, matchGuideTurn, type GuideSourceId,
 } from '@/lib/ask-roalla-knowledge'
+import { seedAskRoallaPublished } from '@/lib/ask-roalla-seed'
+import type { AskRoallaPublishedKnowledge } from '@/lib/ask-roalla-types'
 import { guideSummaryLimit, storeGuideHandoff } from '@/lib/ask-roalla-handoff'
 import useGuideVoice from './useGuideVoice'
 
@@ -27,7 +29,7 @@ const copy = {
     voiceUnavailable: 'Microphone input is unavailable in this browser. You can still type.',
     voicePrivacy: 'Your browser may send audio to its speech service. Review the transcript before sending.',
     privacy: 'Use general business details. Leave out names, account numbers, and confidential information.',
-    gatewayPrivacy: 'Unmatched questions may be processed by our AI service for routing.',
+    gatewayPrivacy: 'Unmatched questions may be processed by our AI service for routing and stored without your identity to improve reviewed answers.',
     clarify: 'Which is the bigger issue for your team: answering calls or following up after them?',
     unknown: 'I couldn’t confidently match that to a ROALLA service. Choose a topic below or talk to our team.',
     thinking: 'Checking the best starting point…',
@@ -58,7 +60,7 @@ const copy = {
     voiceUnavailable: 'Le microphone est indisponible dans ce navigateur. Vous pouvez saisir votre réponse.',
     voicePrivacy: 'Votre navigateur peut transmettre l’audio à son service vocal. Vérifiez la transcription avant l’envoi.',
     privacy: 'Décrivez vos besoins en termes généraux, sans noms, numéros de compte ni renseignements confidentiels.',
-    gatewayPrivacy: 'Notre service IA peut traiter les questions non reconnues pour vous orienter.',
+    gatewayPrivacy: 'Notre service IA peut traiter les questions non reconnues pour vous orienter et les conserver sans votre identité afin d’améliorer les réponses révisées.',
     clarify: 'Quel est votre principal problème : répondre aux appels ou en assurer le suivi?',
     unknown: 'Je n’ai pas trouvé de service correspondant avec certitude. Choisissez un sujet ci-dessous ou parlez à notre équipe.',
     thinking: 'Recherche du meilleur point de départ…',
@@ -97,11 +99,13 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
   const steps = demoSteps[language]
   const dialog = useRef<HTMLDialogElement>(null)
   const launcher = useRef<HTMLButtonElement>(null)
+  const returnFocus = useRef<HTMLElement | null>(null)
   const input = useRef<HTMLInputElement>(null)
   const latest = useRef<HTMLDivElement>(null)
   const pendingRequest = useRef<AbortController | null>(null)
   const spokenReplies = useRef(false)
   const context = useRef(emptyGuideContext)
+  const knowledge = useRef<AskRoallaPublishedKnowledge>(seedAskRoallaPublished)
   const voice = useGuideVoice(language === 'fr' ? 'fr-CA' : 'en-CA')
   const [open, setOpen] = useState(false)
   const [mode, setMode] = useState<Mode>('guide')
@@ -119,7 +123,7 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
   const step = mode === 'demo' ? steps[answers.length] : undefined
   const complete = mode === 'demo' && answers.length === steps.length
   const priority = demoPriority(answers[2] ?? '')
-  const resource = mode === 'guide' ? guideResponse(sourceId, recommended, language) : null
+  const resource = mode === 'guide' ? guideResponse(sourceId, recommended, language, knowledge.current) : null
   const lastReply = [...messages].reverse().find((entry) => entry.role === 'guide')?.text ?? ''
   const goal = mode === 'demo' ? c.demoGoal : context.current.route
     ? `${c.generalGoal} ${guideRoutes[context.current.route][language][0]}.`
@@ -132,6 +136,22 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
   useEffect(() => {
     dialog.current?.close()
   }, [pagePath])
+  useEffect(() => {
+    const controller = new AbortController()
+    void fetch('/api/ask-roalla/knowledge', { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload) => {
+        if (!payload?.sources || !Array.isArray(payload.sources)) return
+        knowledge.current = {
+          sources: payload.sources,
+          routePhrases: Array.isArray(payload.routePhrases) ? payload.routePhrases : seedAskRoallaPublished.routePhrases,
+        }
+      })
+      .catch(() => {
+        // Bundled seed knowledge remains available offline.
+      })
+    return () => controller.abort()
+  }, [])
 
   function sendReply(text: string) {
     setMessages((current) => [...current, { role: 'guide' as const, text }].slice(-16))
@@ -168,8 +188,29 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
     setOpen(false)
     setBusy(false)
     setVoiceStatus('')
-    launcher.current?.focus()
+    const previousFocus = returnFocus.current
+    returnFocus.current = null
+    if (previousFocus?.isConnected) previousFocus.focus()
+    else launcher.current?.focus()
   }
+
+  function openPanel() {
+    if (!dialog.current || dialog.current.open) return
+    returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    dialog.current.showModal()
+    setOpen(true)
+    trackAnalyticsEvent('ask_roalla_opened', analytics)
+  }
+
+  useEffect(() => {
+    function openDemo() {
+      openPanel()
+      if (mode !== 'demo') switchMode('demo')
+    }
+
+    window.addEventListener('ask-roalla:open-demo', openDemo)
+    return () => window.removeEventListener('ask-roalla:open-demo', openDemo)
+  })
 
   async function send(text: string, selected?: GuideRoute) {
     const question = text.trim().slice(0, guideInputLimit)
@@ -194,7 +235,8 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
     setShowStarters(false)
     setRecommended(null)
     setSourceId(null)
-    const turn = matchGuideTurn(question, context.current)
+    const catalog = knowledge.current
+    const turn = matchGuideTurn(question, context.current, catalog)
     const match = selected ?? turn.route
     context.current = turn.context
     if (match === 'clarify-calls') {
@@ -218,7 +260,7 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
         })
         const result = response.ok ? await response.json() : null
         if (isGuideRoute(result?.route)) route = result.route
-        if (isGuideSource(result?.source)) source = result.source
+        if (isGuideSource(result?.source, catalog.sources)) source = result.source
         assisted = Boolean(route || source)
       } catch {
         // The guide still offers curated choices when matching is unavailable.
@@ -227,19 +269,26 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
       pendingRequest.current = null
       setBusy(false)
     }
-    const response = guideResponse(source, route, language)
+    const response = guideResponse(source, route, language, catalog)
     if (response) {
       context.current = { ...context.current, route: route ?? context.current.route, source }
       setRecommended(route)
       setSourceId(source)
       const industry = context.current.industry
-      const sector = industry && route && !source ? guideResponse(industry, null, language) : null
+      const sector = industry && route && !source ? guideResponse(industry, null, language, catalog) : null
       sendReply(sector ? `${response.text}\n\n${c.industryLead}. ${sector.text}` : response.text)
       trackAnalyticsEvent('ask_roalla_recommendation', { ...analytics, route: route ?? '', source: source ?? '', assisted })
     } else {
       setShowStarters(true)
       sendReply(c.unknown)
       trackAnalyticsEvent('ask_roalla_unresolved', analytics)
+      void fetch('/api/ask-roalla/miss', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, language, pagePath }),
+      }).catch(() => {
+        // Miss logging is best-effort and must not block the visitor.
+      })
     }
   }
 
@@ -279,11 +328,7 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
   return (
     <>
       <button ref={launcher} type="button" aria-haspopup="dialog" aria-label={c.title}
-        onClick={() => {
-          dialog.current?.showModal()
-          setOpen(true)
-          trackAnalyticsEvent('ask_roalla_opened', analytics)
-        }}
+        onClick={openPanel}
         className="fixed bottom-24 right-4 z-30 flex min-h-12 items-center gap-2 rounded-full border border-white/20 bg-slate-950 py-1.5 pl-1.5 pr-4 text-sm font-bold text-white shadow-lg transition-colors hover:bg-slate-800 sm:right-6 xl:bottom-6">
         <Image src="/ask-roalla-avatar.webp" alt="" width={34} height={34} className="rounded-full object-cover" />
         {c.title}
@@ -337,7 +382,7 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
                 </div>
               )}
               {resource && (
-                <Link href={resource.href}
+                <Link href={resource.href as AppHref}
                   onClick={() => {
                     trackAnalyticsEvent('ask_roalla_resource_clicked', { ...analytics, route: recommended ?? '', source: sourceId ?? '' })
                     dialog.current?.close()

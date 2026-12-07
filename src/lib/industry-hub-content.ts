@@ -566,9 +566,9 @@ const EN_1: HubDataMap = {
   },
   'trades-field': {
     blurb: 'Missed calls, scattered jobs, and the paperwork after the truck leaves.',
-    metaTitle: 'Technology for Trades & Field Service Businesses | Roalla',
+    metaTitle: 'AI Receptionist & Technology for Trades | ROALLA',
     metaDescription:
-      'AI call answering, secure job data, mobile business phones, contact center routing, cloud tools, automation, local visibility, and websites for trades and field service.',
+      'Explore AI call answering, after-hours dispatch and workflow automation for plumbing, HVAC and other field service teams.',
     heroTitle: 'Stop losing jobs to the call you could not answer',
     heroLead:
       'When the crew is on a roof or under a sink, the phone still rings, and the next contractor is one Google search away. Roalla keeps your intake, dispatch, and follow-up running while your team works.',
@@ -799,9 +799,9 @@ const FR_1: HubDataMap = {
   },
   'trades-field': {
     blurb: 'Appels manqués, chantiers éparpillés et la paperasse après le départ du camion.',
-    metaTitle: 'Technologie pour les métiers et services sur le terrain | Roalla',
+    metaTitle: 'Réceptionniste IA et technologie pour les métiers | ROALLA',
     metaDescription:
-      'Réponse IA aux appels, données de chantier sécurisées, téléphonie d’affaires mobile, centre de contact, outils infonuagiques, automatisation, visibilité locale et sites web pour les métiers et services sur le terrain.',
+      'Découvrez la réponse aux appels par IA, la répartition hors des heures et l’automatisation pour la plomberie, le chauffage et les équipes terrain.',
     heroTitle: 'Cessez de perdre des contrats à cause de l’appel auquel vous n’avez pas pu répondre',
     heroLead:
       'Quand l’équipe est sur un toit ou sous un évier, le téléphone sonne quand même, et le prochain entrepreneur n’est qu’à une recherche de distance. Roalla garde votre accueil, votre répartition et vos suivis en marche pendant que votre équipe travaille.',

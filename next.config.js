@@ -341,6 +341,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/:locale(en|fr)/insights/web-development-outlook-2027",
+        destination: "/:locale/insights/web-development-digital-experience-outlook-2027",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|fr)/insights/unified-communications-outlook-2027",
+        destination: "/:locale/insights/unified-communications-contact-centre-outlook-2027",
+        permanent: true,
+      },
+      {
         source: "/services/communications",
         destination: "/en/services/unified-communications-contact-centres-ai-employees",
         permanent: true,

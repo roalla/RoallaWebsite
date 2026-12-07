@@ -1,4 +1,5 @@
 import {
+  boolean,
   integer,
   jsonb,
   pgTable,
@@ -127,6 +128,42 @@ export const partners = pgTable('partners', {
 export const headerInsightSelection = pgTable('header_insight_selection', {
   position: integer('position').primaryKey(),
   slug: text('slug').notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+export const askRoallaSources = pgTable('ask_roalla_sources', {
+  id: text('id').primaryKey(),
+  titleEn: text('title_en').notNull().default(''),
+  titleFr: text('title_fr').notNull().default(''),
+  answerEn: text('answer_en').notNull().default(''),
+  answerFr: text('answer_fr').notNull().default(''),
+  href: jsonb('href').notNull().default('""'),
+  route: text('route'),
+  phrases: text('phrases').array().notNull().default([]),
+  isIndustry: boolean('is_industry').notNull().default(false),
+  status: text('status').notNull().default('draft'),
+  sortOrder: integer('sort_order').notNull().default(0),
+  updatedBy: text('updated_by').notNull().default(''),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+export const askRoallaRoutePhrases = pgTable('ask_roalla_route_phrases', {
+  routeId: text('route_id').primaryKey(),
+  phrases: text('phrases').array().notNull().default([]),
+  sortOrder: integer('sort_order').notNull().default(0),
+  updatedBy: text('updated_by').notNull().default(''),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
+export const askRoallaUnresolved = pgTable('ask_roalla_unresolved', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  question: text('question').notNull(),
+  language: text('language').notNull().default('en'),
+  pagePath: text('page_path').notNull().default(''),
+  status: text('status').notNull().default('new'),
+  sourceId: text('source_id'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
 

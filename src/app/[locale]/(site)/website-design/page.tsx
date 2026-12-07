@@ -1,5 +1,5 @@
 import React from 'react'
-import Script from 'next/script'
+import JsonLd from '@/components/JsonLd'
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import WebsiteDesignLanding from '@/components/WebsiteDesignLanding'
@@ -51,16 +51,8 @@ export default async function WebsiteDesignPage() {
 
   return (
     <div className="page-shell bg-white">
-      <Script
-        id="website-design-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
-      />
-      <Script
-        id="website-design-faq-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd data={servicesJsonLd} />
+      <JsonLd data={faqJsonLd} />
       <WebsiteDesignLanding />
     </div>
   )

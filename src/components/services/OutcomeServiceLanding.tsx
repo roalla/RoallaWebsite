@@ -300,7 +300,22 @@ export default function OutcomeServiceLanding({
           ) : null}
         </div>
       </header>
-      <main className={tiles ? "mx-auto max-w-6xl space-y-4 pt-8 sm:pt-12" : "max-w-6xl mx-auto"}>
+      <div className={tiles ? "mx-auto max-w-6xl space-y-4 pt-8 sm:pt-12" : "max-w-6xl mx-auto"}>
+        {service === "automation" && (
+          <ServiceDetails title={lang === "fr" ? "Exemple de flux du formulaire au suivi CRM" : "Example workflow from inquiry to CRM follow-up"}>
+            <p className="max-w-3xl text-sm leading-6 text-slate-700">
+              {lang === "fr"
+                ? "Une demande en ligne crée ou met à jour la fiche CRM et attribue une tâche de suivi. Si des renseignements manquent ou qu’une fiche semble en double, une personne vérifie la demande. On peut mesurer le délai avant le premier suivi et les dossiers qui exigent une ressaisie."
+                : "A website inquiry creates or updates the CRM record and assigns a follow-up task. An incomplete request or possible duplicate goes to a person for review. Measure time to first follow-up and how often staff still need to re-enter details."}
+            </p>
+            <p className="mt-3 text-sm text-slate-700">
+              {lang === "fr" ? "Pour un flux qui exige d’interpréter le contexte et d’agir dans des outils autorisés, découvrez le " : "For workflows that need to interpret context and act across approved tools, explore "}
+              <Link href="/services/ai-agents" className="font-semibold text-primary-dark underline underline-offset-4">
+                {lang === "fr" ? "conseil en IA agentique" : "agentic AI consulting"}
+              </Link>.
+            </p>
+          </ServiceDetails>
+        )}
         {tiles ? (
           <section aria-labelledby="service-outcomes-title">
             <h2 id="service-outcomes-title" className="mb-4 font-serif text-2xl font-bold sm:text-3xl">
@@ -593,7 +608,7 @@ export default function OutcomeServiceLanding({
           </aside>
         )}
         {isProduct ? journeyNav : null}
-      </main>
+      </div>
     </div>
   );
 }

@@ -159,6 +159,7 @@ export default function IndustryHubPage({
     }),
     [french, hub.hero.title, hub.id, hub.label],
   )
+  const isTrades = hub.id === 'trades-field'
   const aiFitHref = useMemo(
     () => fitBriefAbsoluteHref(language, hub, 'industry_hub_path_detail'),
     [hub, language],
@@ -257,7 +258,7 @@ export default function IndustryHubPage({
               }
               className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-gold px-4 py-3 text-sm font-bold text-slate-950 hover:bg-brand-gold-light"
             >
-              {hub.hero.primaryCta}
+              {isTrades ? (french ? 'Discuter de la couverture des appels' : 'Discuss after-hours call coverage') : hub.hero.primaryCta}
             </Link>
             <a href="#industry-outcomes" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">
               {french ? 'Voir les options' : 'Explore outcomes'}<ArrowRight className="h-4 w-4" aria-hidden />
@@ -267,6 +268,20 @@ export default function IndustryHubPage({
       </section>
 
       <div className="mx-auto max-w-7xl space-y-4 px-4 py-8 sm:space-y-6 sm:px-6 lg:px-8">
+        {isTrades && (
+          <ServiceDetails title={french ? 'Comment un appel devient une demande prête pour la répartition' : 'How an after-hours call reaches dispatch'}>
+            <p className="max-w-3xl text-sm leading-6 text-slate-700">
+              {french
+                ? 'Dans la simulation, un robinet fuit. Le guide recueille la zone de service et vérifie si l’eau coule toujours. Si oui, il signale la demande à la répartition. Si l’eau est coupée, la demande passe dans la file des visites courantes. La répartition confirme la disponibilité.'
+                : 'In the demo, a caller reports a leak. The guide collects the service area and checks whether water is still flowing. An active leak is flagged for dispatcher review, while a stopped leak enters the routine queue. The dispatcher confirms availability.'}
+            </p>
+            <button type="button" aria-haspopup="dialog" className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-primary-dark underline underline-offset-4"
+              onClick={() => window.dispatchEvent(new Event('ask-roalla:open-demo'))}>
+              {french ? 'Simuler un appel avec Demandez à ROALLA' : 'Try the trades call demo with Ask ROALLA'}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </button>
+          </ServiceDetails>
+        )}
         <section id="industry-outcomes" aria-labelledby="industry-outcomes-title" className="scroll-mt-24">
           <h2 id="industry-outcomes-title" className="mb-4 font-serif text-2xl font-bold text-slate-950 sm:text-3xl">
             {french ? 'Ce que vous pouvez améliorer' : 'What you can improve'}

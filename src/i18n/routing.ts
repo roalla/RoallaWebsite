@@ -111,6 +111,7 @@ export const routing = defineRouting({
     "/hub/partners/[id]": "/hub/partners/[id]",
     "/hub/tools": "/hub/tools",
     "/hub/insights": "/hub/insights",
+    "/hub/ask-roalla": "/hub/ask-roalla",
     "/auth/callback": "/auth/callback",
   },
 });

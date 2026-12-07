@@ -73,7 +73,7 @@ export type AiEmployeeCopy = {
 
 export const aiEmployeeContent: Record<'en' | 'fr', AiEmployeeCopy> = {
   en: {
-    metadataTitle: 'AI Employee by Industry | ROALLA',
+    metadataTitle: 'AI Employee for Customer Intake & Support | ROALLA',
     metadataDescription:
       'An AI Employee that answers requests, resolves routine work, and hands off with full context—across IT, recruiting and staff augmentation, trades, logistics, warehouses, manufacturing, care practices, legal, accounting, real estate, veterinary, insurance, immigration, home care, and public service desks.',
     brandName: 'ROALLA',
@@ -1822,7 +1822,7 @@ export const aiEmployeeContent: Record<'en' | 'fr', AiEmployeeCopy> = {
     ],
   },
   fr: {
-    metadataTitle: 'Employé IA par industrie | ROALLA',
+    metadataTitle: 'Employé IA pour l’accueil et le service client | ROALLA',
     metadataDescription:
       'Un employé IA qui répond aux demandes, résout le travail courant et transfère avec tout le contexte—pour les TI, le recrutement et le placement de personnel, les métiers, la logistique, les entrepôts, la fabrication, les cliniques de soins, le juridique, la comptabilité, l’immobilier, la médecine vétérinaire, l’assurance, l’immigration, les soins à domicile et les services publics.',
     brandName: 'ROALLA',

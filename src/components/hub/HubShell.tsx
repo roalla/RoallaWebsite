@@ -6,6 +6,7 @@ import { Link, usePathname } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
 import {
   BookOpen,
+  Bot,
   ClipboardList,
   ExternalLink,
   LogOut,
@@ -29,6 +30,7 @@ type NavHref =
   | '/hub/lessons'
   | '/hub/recommendations'
   | '/hub/insights'
+  | '/hub/ask-roalla'
 
 type NavItem = {
   href: NavHref
@@ -56,6 +58,7 @@ const NAV_GROUPS: NavGroup[] = [
       { href: '/hub/lessons', labelKey: 'navLessons', icon: Lightbulb, module: 'lessons' },
       { href: '/hub/recommendations', labelKey: 'navRecommendations', icon: ClipboardList, module: 'recommendations' },
       { href: '/hub/insights', labelKey: 'navHeaderInsights', icon: PanelTop, module: 'headerInsights' },
+      { href: '/hub/ask-roalla', labelKey: 'navAskRoalla', icon: Bot, module: 'askRoalla' },
     ],
   },
   {

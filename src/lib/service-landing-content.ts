@@ -109,10 +109,10 @@ export const serviceLandingContent: Record<
         "Customer portals, operational platforms, and workflow systems for Canadian organizations—built to create revenue, customer value, or operational capability.",
     },
     automation: {
-      eyebrow: "Automate",
+      eyebrow: "Workflow automation consulting",
       title: "Make information move without manual handoffs.",
       description:
-        "ROALLA connects CRM, email, forms, documents, reporting, and internal systems to reduce duplicate entry, delays, and fragile workarounds.",
+        "ROALLA automates repeatable workflows and connects your CRM, forms, email and internal systems so teams can follow up without copying information between tools.",
       outcome:
         "Automation is designed around ownership, exceptions, maintainability, and the operating result—not just the happy path.",
       capabilities: [
@@ -196,7 +196,7 @@ export const serviceLandingContent: Record<
       finalTitle: "Find the first workflow worth improving.",
       finalBody: "Use the free calculator for a planning estimate, then let ROALLA validate the process, risks, and practical next step.",
       cta: "Review an automation opportunity",
-      metadataTitle: "Workflow Automation & CRM Integration | ROALLA",
+      metadataTitle: "Workflow Automation Consulting & CRM Integration | ROALLA",
       metadataDescription:
         "Connect CRM, email, forms, and internal systems. Automate handoffs for Canadian teams with maintainable integrations and a named owner for exceptions.",
     },
@@ -388,10 +388,10 @@ export const serviceLandingContent: Record<
         "Portails clients, plateformes opérationnelles et systèmes de flux pour les organisations canadiennes—conçus pour les revenus, la valeur client ou les opérations.",
     },
     automation: {
-      eyebrow: "Automatiser",
+      eyebrow: "Conseil en automatisation des processus",
       title: "Faites circuler l’information sans transferts manuels.",
       description:
-        "ROALLA relie CRM, courriel, formulaires, documents, rapports et systèmes internes pour réduire la double saisie, les délais et les contournements fragiles.",
+        "ROALLA automatise les processus répétitifs et relie votre CRM, vos formulaires, vos courriels et vos systèmes internes pour faciliter le suivi et réduire la double saisie.",
       outcome:
         "L’automatisation est conçue autour des responsabilités, exceptions, maintenance et résultats opérationnels—pas seulement du scénario idéal.",
       capabilities: [
@@ -473,7 +473,7 @@ export const serviceLandingContent: Record<
       finalTitle: "Trouvez le premier flux qui mérite une amélioration.",
       finalBody: "Utilisez le calculateur gratuit, puis laissez ROALLA valider le processus, les risques et la prochaine étape pratique.",
       cta: "Examiner une possibilité d’automatisation",
-      metadataTitle: "Automatisation des flux et intégration CRM | ROALLA",
+      metadataTitle: "Automatisation des processus et intégration CRM | ROALLA",
       metadataDescription:
         "Reliez CRM, courriel, formulaires et systèmes internes. Automatisez les transferts pour les équipes canadiennes, avec un responsable des exceptions.",
     },

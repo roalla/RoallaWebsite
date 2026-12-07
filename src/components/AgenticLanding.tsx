@@ -58,7 +58,7 @@ export default function AgenticLanding({
             <p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-300">{content.eyebrow}</p>
             <h1 className="mt-4 text-4xl font-serif font-bold leading-tight text-white md:text-6xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">{content.title}</h1>
             <p className="mt-4 max-w-3xl text-base leading-7 text-slate-200">
-              {lang === "fr" ? "Confiez des tâches précises à un agent IA et gardez les approbations importantes entre les mains de votre équipe." : "Give an AI agent a defined task and keep important approvals with your team."}
+              {lang === "fr" ? "ROALLA offre du conseil en IA agentique et développe des agents IA pour les entreprises canadiennes. Confiez-leur des tâches précises dans des outils autorisés et laissez les approbations importantes à votre équipe." : "ROALLA provides agentic AI consulting and AI agent development for Canadian businesses. Give an agent a defined task across approved tools and keep important approvals with your team."}
             </p>
             <Link href={readinessHref} className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-lg bg-brand-gold px-4 py-3 font-semibold text-slate-950 hover:bg-brand-gold-light">
               {readinessLabel}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
@@ -67,7 +67,20 @@ export default function AgenticLanding({
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl space-y-4 pt-8 sm:pt-12">
+      <div className="mx-auto max-w-6xl space-y-4 pt-8 sm:pt-12">
+        <ServiceDetails title={lang === "fr" ? "Exemple de flux avec approbation humaine" : "Example workflow with human approval"}>
+          <p className="max-w-3xl text-sm leading-6 text-slate-700">
+            {lang === "fr"
+              ? "Un agent peut lire une demande, vérifier les règles de service approuvées et préparer une mise à jour du dossier. L’équipe approuve l’envoi d’un message au client ou tout autre changement important. On mesure le délai de traitement, les exceptions et les corrections."
+              : "An agent can read a request, check approved service rules and draft a record update. The team approves customer messages and other consequential changes. Track handling time, exceptions and corrections."}
+          </p>
+          <p className="mt-3 text-sm text-slate-700">
+            {lang === "fr" ? "Pour la réponse aux appels et la collecte initiale, voyez plutôt " : "For call answering and frontline intake, explore the "}
+            <Link href="/ai-employee" className="font-semibold text-primary-dark underline underline-offset-4">
+              {lang === "fr" ? "l’Employé IA" : "AI Employee for customer intake"}
+            </Link>.
+          </p>
+        </ServiceDetails>
         <section aria-labelledby="agent-outcomes">
           <h2 id="agent-outcomes" className="mb-4 font-serif text-2xl font-bold sm:text-3xl">
             {lang === "fr" ? "Le travail qu’un agent peut soutenir" : "Where an AI agent can help"}
@@ -223,7 +236,7 @@ export default function AgenticLanding({
           <p className="mt-4 max-w-3xl leading-7 text-slate-300">{content.finalDescription}</p>
           <Link href={readinessHref} className="mt-7 inline-flex min-h-12 items-center rounded-lg bg-brand-gold px-6 py-3 font-semibold text-slate-950 hover:bg-brand-gold-light">{readinessLabel}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

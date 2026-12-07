@@ -19,7 +19,7 @@ type Props = { params: Promise<{ locale: string }> };
 
 const pages = {
   en: {
-    metadataTitle: "Website & AI Visibility Review | ROALLA",
+    metadataTitle: "Free Website & AI Visibility Check | ROALLA",
     metadataDescription: "Get a free website and AI visibility snapshot, then request a practical expert review of what to improve first.",
     eyebrow: "Website & AI Visibility Review",
     title: "Can customers—and AI assistants—find, understand, and trust your business?",
@@ -76,7 +76,7 @@ const pages = {
     finalButton: "Review my website",
   },
   fr: {
-    metadataTitle: "Évaluation de la visibilité Web et IA | ROALLA",
+    metadataTitle: "Vérification gratuite de la visibilité Web et IA | ROALLA",
     metadataDescription: "Obtenez un aperçu gratuit de la visibilité Web et IA, puis demandez une analyse pratique des améliorations prioritaires.",
     eyebrow: "Évaluation de la visibilité Web et IA",
     title: "Les clients et les assistants IA peuvent-ils trouver, comprendre et juger votre entreprise fiable?",
@@ -236,6 +236,12 @@ export default async function WebsiteAiVisibilityReviewPage({ params }: Props) {
         <section id="start-review" className="bg-primary py-16 text-white">
           <div className="container mx-auto flex max-w-6xl flex-col gap-7 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8"><div><h2 className="font-serif text-3xl font-bold text-white sm:text-4xl">{page.finalTitle}</h2><p className="mt-3 max-w-3xl text-primary-lighter">{page.finalBody}</p></div><a href="#top" className="inline-flex min-h-[50px] shrink-0 items-center justify-center rounded-xl bg-brand-gold px-7 py-3 font-bold text-slate-950 hover:bg-brand-gold-light">{page.finalButton}<ArrowRight className="ml-2 h-5 w-5" aria-hidden /></a></div>
         </section>
+        <p className="container mx-auto px-4 py-5 text-center text-sm text-slate-700">
+          {locale === "fr" ? "Vous voulez mettre en œuvre les améliorations? " : "Ready to act on what you find? "}
+          <Link href="/services/search-ai-visibility" className="font-semibold text-primary-dark underline underline-offset-4">
+            {locale === "fr" ? "Voir les services SEO et visibilité IA" : "Explore SEO and AI visibility services"}
+          </Link>
+        </p>
       </div>
     </div>
   );

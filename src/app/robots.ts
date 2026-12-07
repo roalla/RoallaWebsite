@@ -1,26 +1,30 @@
 import { MetadataRoute } from 'next'
 
-const privatePaths = ['/private/', '/hub/', '/en/hub/', '/fr/hub/', '/en/private/', '/fr/private/']
+const privatePaths = ['/private/', '/hub/', '/auth/', '/delivery/', '/en/hub/', '/fr/hub/', '/en/private/', '/fr/private/', '/en/auth/', '/fr/auth/', '/en/delivery/', '/fr/delivery/']
 
-const aiAgents = [
-  'GPTBot',
+const searchAgents = [
   'ChatGPT-User',
   'OAI-SearchBot',
-  'Google-Extended',
-  'GoogleOther',
-  'anthropic-ai',
-  'ClaudeBot',
   'Claude-SearchBot',
   'Claude-User',
   'PerplexityBot',
   'Perplexity-User',
+  'YouBot',
+  'DuckAssistBot',
+]
+
+// Keep the application's directives consistent with Cloudflare's live managed rules.
+const restrictedAgents = [
+  'GPTBot',
+  'Google-Extended',
+  'GoogleOther',
+  'anthropic-ai',
+  'ClaudeBot',
   'Applebot-Extended',
   'Amazonbot',
   'meta-externalagent',
   'cohere-ai',
-  'YouBot',
-  'DuckAssistBot',
-] as const
+]
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -30,11 +34,8 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: privatePaths,
       },
-      ...aiAgents.map((userAgent) => ({
-        userAgent,
-        allow: '/',
-        disallow: privatePaths,
-      })),
+      ...searchAgents.map((userAgent) => ({ userAgent, allow: '/', disallow: privatePaths })),
+      ...restrictedAgents.map((userAgent) => ({ userAgent, disallow: '/' })),
     ],
     sitemap: 'https://www.roalla.com/sitemap.xml',
     host: 'https://www.roalla.com',

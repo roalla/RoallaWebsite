@@ -135,6 +135,7 @@ export default async function RootLayout({
         />
         <style dangerouslySetInnerHTML={{ __html: globalCss }} />
         <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: trustedTypesBootstrap }} />
+        <GoogleAnalytics host={requestHeaders.get('host')} pathname={requestHeaders.get('x-pathname')} nonce={nonce} />
         <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
         <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
         <link rel="icon" href="/favicon.ico?v=4" sizes="any" />
@@ -150,7 +151,6 @@ export default async function RootLayout({
         <meta httpEquiv="X-XSS-Protection" content="1; mode=block" />
       </head>
       <body className="antialiased">
-        <GoogleAnalytics />
         <Providers>
           <NextIntlClientProvider messages={messages}>
             <ConditionalLayout featuredInsightSlugs={featuredInsightSlugs}

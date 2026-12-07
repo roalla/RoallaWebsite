@@ -615,7 +615,7 @@ const Header = ({
       | "helpReduceRiskDesc";
     href:
       | "/services/technology-advisory"
-      | "/services/security-risk-compliance"
+      | "/services/business-technology-risk"
       | {
           pathname: "/solutions/need/[groupId]";
           params: { groupId: string };
@@ -649,7 +649,7 @@ const Header = ({
     {
       nameKey: "helpReduceRisk",
       descKey: "helpReduceRiskDesc",
-      href: "/services/security-risk-compliance",
+      href: "/services/business-technology-risk",
       icon: ShieldCheck,
     },
   ];
@@ -737,6 +737,7 @@ const Header = ({
     pathname === "/services/search-ai-visibility" ||
     pathname === "/services/managed-optimization" ||
     pathname === "/services/security-risk-compliance" ||
+    pathname === "/services/business-technology-risk" ||
     pathname === "/services/digital-events" ||
     pathname === "/services/portfolio" ||
     pathname === "/services/business-advisory" ||

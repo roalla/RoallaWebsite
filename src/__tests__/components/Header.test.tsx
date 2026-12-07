@@ -154,7 +154,7 @@ describe('Header', () => {
     expect(screen.getByRole('menuitem', { name: /helpGetFound/i })).toHaveAttribute('href', '/solutions/need/growth-visibility')
     expect(screen.getByRole('menuitem', { name: /helpUseAi/i })).toHaveAttribute('href', '/solutions/need/automation-ai')
     expect(screen.getByRole('menuitem', { name: /helpChooseTechnology/i })).toHaveAttribute('href', '/services/technology-advisory')
-    expect(screen.getByRole('menuitem', { name: /helpReduceRisk/i })).toHaveAttribute('href', '/services/security-risk-compliance')
+    expect(screen.getByRole('menuitem', { name: /helpReduceRisk/i })).toHaveAttribute('href', '/services/business-technology-risk')
     expect(screen.queryByRole('menuitem', { name: /helpBuildDigital/i })).not.toBeInTheDocument()
     expect(screen.queryByRole('menuitem', { name: /helpPlanExecution/i })).not.toBeInTheDocument()
   })
@@ -302,7 +302,7 @@ describe('Header', () => {
     expect(within(panel!).getByRole('link', { name: /helpGetFound/i })).toHaveAttribute('href', '/solutions/need/growth-visibility')
     expect(within(panel!).getByRole('link', { name: /helpUseAi/i })).toHaveAttribute('href', '/solutions/need/automation-ai')
     expect(within(panel!).getByRole('link', { name: /helpChooseTechnology/i })).toHaveAttribute('href', '/services/technology-advisory')
-    expect(within(panel!).getByRole('link', { name: /helpReduceRisk/i })).toHaveAttribute('href', '/services/security-risk-compliance')
+    expect(within(panel!).getByRole('link', { name: /helpReduceRisk/i })).toHaveAttribute('href', '/services/business-technology-risk')
     expect(within(panel!).getByRole('link', { name: /browseOutcomes/i })).toHaveAttribute('href', '/solutions')
     expect(within(panel!).getByText('helpGroupAutomation')).toBeInTheDocument()
     expect(within(panel!).getByRole('link', { name: /businessEnablement/i })).toHaveAttribute(

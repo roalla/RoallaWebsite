@@ -47,20 +47,34 @@ export default function DigitalFamily() {
 
       <section aria-labelledby="difference-title" className="border-b border-slate-200 bg-slate-50">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:px-6 md:grid-cols-2 lg:px-8">
-          <div className="rounded-2xl border border-brand-gold/30 bg-white p-6 shadow-sm">
+          <a
+            href="#products"
+            className="group rounded-2xl border border-brand-gold/30 bg-white p-6 shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold-dark"
+          >
             <div className="flex items-center gap-3 text-brand-gold-dark">
               <Boxes className="h-5 w-5" aria-hidden />
               <h2 id="difference-title" className="font-serif text-xl font-bold text-slate-950">{t('familyTitle')}</h2>
             </div>
             <p className="mt-3 leading-7 text-slate-600">{t('familyDescription')}</p>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <span className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-950 underline decoration-brand-gold decoration-2 underline-offset-4 group-hover:text-brand-gold-dark">
+              {t('exploreProducts')}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+            </span>
+          </a>
+          <Link
+            href="/services/portfolio"
+            className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold-dark"
+          >
             <div className="flex items-center gap-3 text-slate-700">
               <BriefcaseBusiness className="h-5 w-5" aria-hidden />
               <h2 className="font-serif text-xl font-bold text-slate-950">{t('portfolioTitle')}</h2>
             </div>
             <p className="mt-3 leading-7 text-slate-600">{t('portfolioDescription')}</p>
-          </div>
+            <span className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-950 underline decoration-brand-gold decoration-2 underline-offset-4 group-hover:text-brand-gold-dark">
+              {t('viewPortfolio')}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+            </span>
+          </Link>
         </div>
       </section>
 

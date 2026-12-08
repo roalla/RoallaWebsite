@@ -19,10 +19,10 @@ export default function ConditionalLayout({
   const pathname = usePathname()?.replace(/^\/(?:en|fr)(?=\/|$)/, '') || '/'
   const language = useLocale() === 'fr' ? 'fr' : 'en'
   const showGuide = !/^\/(?:hub|auth|private|delivery)(?:\/|$)/.test(pathname)
-  const isHub = pathname?.startsWith('/hub')
+  const isOperatorTool = pathname?.startsWith('/hub') || pathname?.startsWith('/delivery')
   const isAuthCallback = pathname?.startsWith('/auth/callback')
 
-  if (isHub || isAuthCallback) {
+  if (isOperatorTool || isAuthCallback) {
     return <>{children}</>
   }
 

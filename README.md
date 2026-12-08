@@ -91,7 +91,7 @@ Only **RESEND_API_KEY** is required at runtime (for the contact form). No databa
 
 Public pages share a bilingual voice and text guide. Visitors can continue a conversation as they navigate in the same language. The guide links answers to approved service and policy pages.
 
-Admins improve the guide in Hub at `/hub/ask-roalla` (SSO, admin role only). That workspace edits reviewed bilingual sources and match phrases, reviews unresolved visitor questions, previews matching, and can request AI draft suggestions. Published answers still come only from human-reviewed copy. When Postgres is configured, knowledge is stored in `ask_roalla_*` tables and seeded from the bundled catalog in `src/lib/ask-roalla-seed.ts`. Without a database, the site falls back to that bundled catalog.
+Admins improve the guide at `/delivery/ask-roalla` (SSO, admin role only). Launch it from SSO Home with a tile pointing at `https://www.roalla.com/en/delivery/ask-roalla` (client `roalla`); unsigned visits bootstrap through app-sso like other delivery tools. The old `/hub/ask-roalla` path redirects there. That workspace edits reviewed bilingual sources and match phrases, reviews unresolved visitor questions, previews matching, and can request AI draft suggestions. Published answers still come only from human-reviewed copy. When Postgres is configured, knowledge is stored in `ask_roalla_*` tables and seeded from the bundled catalog in `src/lib/ask-roalla-seed.ts`. Without a database, the site falls back to that bundled catalog.
 
 Unresolved questions may be stored without visitor identity (question text, language, page path) so admins can close knowledge gaps. Disable that with `ASK_ROALLA_MISS_LOGGING=false`.
 

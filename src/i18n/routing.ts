@@ -113,6 +113,8 @@ export const routing = defineRouting({
     "/hub/tools": "/hub/tools",
     "/hub/insights": "/hub/insights",
     "/hub/ask-roalla": "/hub/ask-roalla",
+    "/delivery/ask-roalla": "/delivery/ask-roalla",
+    "/delivery/toolkit-release": "/delivery/toolkit-release",
     "/auth/callback": "/auth/callback",
   },
 });

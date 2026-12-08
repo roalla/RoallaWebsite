@@ -207,6 +207,7 @@
     "managedOptimization": "Optimisation gérée",
     "contact": "Contact",
     "about": "À propos",
+    "digitalFamily": "Famille numérique ROALLA",
     "companyLabel": "Entreprise",
     "contactLabel": "Contact",
     "sendMessage": "Envoyer un message",
@@ -2206,6 +2207,80 @@
     "i2Desc": "Un guide pratique pour créer et exécuter des stratégies d'affaires efficaces.",
     "minRead": "{count} min de lecture",
     "requestAccessLink": "Demander l'accès aux téléchargements, liens et outils"
+  },
+  "digitalFamily": {
+    "metadataTitle": "Famille numérique ROALLA | Produits détenus et développés par ROALLA",
+    "metadataDescription": "Découvrez les sept produits détenus et développés par ROALLA : services sur le terrain, accompagnement de présentation, entraînement sportif, opérations IdO, travail juridique, planification de cours et préparation à la conformité.",
+    "home": "Accueil",
+    "eyebrow": "Détenus et développés par ROALLA",
+    "title": "La famille numérique ROALLA",
+    "intro": "Sept produits ciblés, chacun conçu autour d'un résultat opérationnel concret. Il s'agit de notre famille de produits, et non de la liste de tous les sites ou applications réalisés pour des clients.",
+    "exploreProducts": "Explorer les produits",
+    "viewPortfolio": "Voir notre portfolio de réalisations",
+    "familyTitle": "Famille numérique",
+    "familyDescription": "Des produits détenus et développés par ROALLA. Chacun possède son propre public, sa propre expérience et sa propre destination.",
+    "portfolioTitle": "Portfolio numérique",
+    "portfolioDescription": "Une sélection de réalisations livrées par ROALLA, notamment des sites clients, des plateformes et des expériences produit. Consultez le portfolio pour voir des exemples de livraison.",
+    "productsEyebrow": "Sept produits conçus avec précision",
+    "productsTitle": "Des produits qui ont un rôle à jouer",
+    "productsIntro": "Ouvrez un produit pour consulter son expérience actuelle, ses détails et ses conditions sur son site officiel.",
+    "visitProduct": "Visiter le produit",
+    "visitProductAria": "Visiter {name} à {domain} (s'ouvre dans un nouvel onglet)",
+    "newTab": "S'ouvre dans un nouvel onglet",
+    "servicesTitle": "Vous souhaitez créer ou améliorer votre propre solution?",
+    "servicesIntro": "La même approche axée sur les résultats qui guide notre famille de produits façonne aussi les services de produits numériques, d'automatisation et de conception Web de ROALLA.",
+    "services": {
+      "digitalProducts": "Produits numériques et applications",
+      "automation": "Intégrations et automatisation",
+      "websites": "Conception de sites Web"
+    },
+    "ctaTitle": "Apportez-nous le résultat visé, pas une liste de technologies.",
+    "ctaDescription": "Dites-nous ce qui doit mieux fonctionner. Nous vous aiderons à définir la bonne voie, qu'il s'agisse d'un produit, d'un flux de travail, d'un site Web ou d'un système connecté.",
+    "ctaLabel": "Démarrer une conversation",
+    "products": {
+      "roaflow": {
+        "category": "Opérations de services sur le terrain",
+        "outcome": "Faire avancer le travail du devis à l'approbation finale.",
+        "description": "Gérez les devis, les travaux récurrents, les horaires des équipes, les preuves d'inspection, la facturation et les outils connectés dans un même flux opérationnel.",
+        "imageAlt": "Carte de marque du produit de services sur le terrain RoaFlow"
+      },
+      "pitch-hotshot": {
+        "category": "Accompagnement de présentation",
+        "outcome": "Répéter une présentation plus claire et plus assurée.",
+        "description": "Répétez des présentations aux investisseurs et des argumentaires de vente avec une évaluation de la prestation par IA et un rapport structuré de préparation.",
+        "imageAlt": "Interface d'accompagnement de présentation Pitch Hotshot"
+      },
+      "hockey-gaze": {
+        "category": "Entraînement sportif",
+        "outcome": "Entraîner des lectures et des décisions plus rapides sur la glace.",
+        "description": "Travaillez la vision au hockey selon la position : suivi, anticipation, conscience du jeu, vitesse de décision et exercices représentatifs.",
+        "imageAlt": "Site d'entraînement de la vision au hockey Hockey Gaze"
+      },
+      "my360vision": {
+        "category": "Opérations IdO et télématiques",
+        "outcome": "Réunir la surveillance des actifs connectés dans une seule vue.",
+        "description": "Gérez les appareils IdO et la télématique avec des flux propres au secteur pour la surveillance, les alertes et les données opérationnelles sur les actifs connectés.",
+        "imageAlt": "Plateforme IdO et télématique multisectorielle My360Vision"
+      },
+      "legemio": {
+        "category": "Opérations juridiques",
+        "outcome": "Organiser le travail juridique autour de flux cohérents.",
+        "description": "Un espace de travail juridique intelligent pour les dossiers, la revue de contrats selon des guides, la facturation du cabinet et les communications clients.",
+        "imageAlt": "Carte de marque de l'espace de travail juridique intelligent Legemio"
+      },
+      "4theblueprint": {
+        "category": "Planification de cours et de certifications",
+        "outcome": "Planifier la formation certifiante avant de commencer la production.",
+        "description": "Structurez les compétences, scénarimages, scripts et grilles d'évaluation grâce à un flux guidé de planification autonome d'une certification.",
+        "imageAlt": "Interface de planification de certification 4 The Blueprint"
+      },
+      "grcstatus": {
+        "category": "Préparation à la conformité",
+        "outcome": "Comprendre l'état de la préparation à la conformité.",
+        "description": "Explorez un aperçu de la préparation à SOC 2, HIPAA et NIST CSF, avec des parcours additionnels pour la résilience des installations et les pratiques MSP.",
+        "imageAlt": "Site d'aperçu de la préparation à la conformité GRCStatus"
+      }
+    }
   },
   "digitalCreations": {
     "metadataTitle": "Portfolio numérique | ROALLA",

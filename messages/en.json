@@ -207,6 +207,7 @@
     "managedOptimization": "Managed Optimization",
     "contact": "Contact",
     "about": "About",
+    "digitalFamily": "ROALLA Digital Family",
     "companyLabel": "Company",
     "contactLabel": "Contact",
     "sendMessage": "Send a message",
@@ -2206,6 +2207,80 @@
     "i2Desc": "A practical guide to creating and executing effective business strategies.",
     "minRead": "{count} min read",
     "requestAccessLink": "Request access to downloads, links & tools"
+  },
+  "digitalFamily": {
+    "metadataTitle": "ROALLA Digital Family | Products owned and developed by ROALLA",
+    "metadataDescription": "Meet the seven products owned and developed by ROALLA, spanning field service, presentation coaching, sports training, IoT operations, legal work, course planning, and compliance readiness.",
+    "home": "Home",
+    "eyebrow": "Owned and developed by ROALLA",
+    "title": "The ROALLA Digital Family",
+    "intro": "Seven focused products, each built around a real operational outcome. This is our product family—not a list of every website or application delivered through client work.",
+    "exploreProducts": "Explore the products",
+    "viewPortfolio": "View our delivery portfolio",
+    "familyTitle": "Digital Family",
+    "familyDescription": "Products owned and developed by ROALLA. Each has its own audience, product experience, and destination.",
+    "portfolioTitle": "Digital Portfolio",
+    "portfolioDescription": "Selected examples of work ROALLA has delivered, including client websites, platforms, and product experiences. Visit the portfolio when you want to see delivery examples.",
+    "productsEyebrow": "Seven purpose-built products",
+    "productsTitle": "Products with a job to do",
+    "productsIntro": "Open any product to see its current experience, details, and terms on its official website.",
+    "visitProduct": "Visit product",
+    "visitProductAria": "Visit {name} at {domain} (opens in a new tab)",
+    "newTab": "Opens in a new tab",
+    "servicesTitle": "Want to build or improve something of your own?",
+    "servicesIntro": "The same outcome-first thinking behind our product family also shapes ROALLA's digital product, automation, and website services.",
+    "services": {
+      "digitalProducts": "Digital products and applications",
+      "automation": "Integrations and automation",
+      "websites": "Website design"
+    },
+    "ctaTitle": "Bring us the outcome, not a technology shopping list.",
+    "ctaDescription": "Tell us what needs to work better. We will help frame the right path, whether that means a product, workflow, website, or connected system.",
+    "ctaLabel": "Start a conversation",
+    "products": {
+      "roaflow": {
+        "category": "Field service operations",
+        "outcome": "Move work from quote to final sign-off.",
+        "description": "Manage field service quoting, recurring work, crew scheduling, inspection proof, invoicing, and connected tools in one operational flow.",
+        "imageAlt": "RoaFlow field service product brand card"
+      },
+      "pitch-hotshot": {
+        "category": "Presentation coaching",
+        "outcome": "Practise a clearer, more confident pitch.",
+        "description": "Rehearse investor pitches and sales talks with AI-scored delivery feedback and a structured readiness report.",
+        "imageAlt": "Pitch Hotshot pitch coaching product interface"
+      },
+      "hockey-gaze": {
+        "category": "Sports training",
+        "outcome": "Train faster reads and choices on the ice.",
+        "description": "Practise hockey vision through position-aware work on tracking, anticipation, awareness, decision speed, and representative drills.",
+        "imageAlt": "Hockey Gaze hockey vision training website"
+      },
+      "my360vision": {
+        "category": "IoT and telematics operations",
+        "outcome": "Bring connected asset monitoring into one view.",
+        "description": "Manage IoT devices and telematics with industry-specific workflows for monitoring, alerts, and operational insight across connected assets.",
+        "imageAlt": "My360Vision multi-industry IoT and telematics platform"
+      },
+      "legemio": {
+        "category": "Legal operations",
+        "outcome": "Organize legal work around consistent workflows.",
+        "description": "An intelligent legal workspace for matter workflow, contract playbook review, firm billing, and client communications.",
+        "imageAlt": "Legemio intelligent legal workspace brand card"
+      },
+      "4theblueprint": {
+        "category": "Course and certification planning",
+        "outcome": "Plan certification learning before production begins.",
+        "description": "Structure competencies, storyboards, scripts, and rubrics through a guided workflow for DIY certification planning.",
+        "imageAlt": "4 The Blueprint course certification planning interface"
+      },
+      "grcstatus": {
+        "category": "Compliance readiness",
+        "outcome": "Understand where compliance preparation stands.",
+        "description": "Explore a readiness snapshot for SOC 2, HIPAA, and NIST CSF, with additional paths for facility resilience and MSP practices.",
+        "imageAlt": "GRCStatus compliance readiness snapshot website"
+      }
+    }
   },
   "digitalCreations": {
     "metadataTitle": "Digital Portfolio | ROALLA",

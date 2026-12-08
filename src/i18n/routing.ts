@@ -81,6 +81,7 @@ export const routing = defineRouting({
     "/pci-dss-readiness-estimate": "/pci-dss-readiness-estimate",
     "/continuity-recovery-review": "/continuity-recovery-review",
     "/about": "/about",
+    "/digital-family": "/digital-family",
     "/partners": "/partners",
     "/partners/strategic-relationships": "/partners/strategic-relationships",
     "/partners/technology-providers": "/partners/technology-providers",

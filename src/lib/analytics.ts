@@ -107,7 +107,8 @@ export type AnalyticsEventName =
   | "ai_employee_fit_brief_soft_capture"
   | "learning_adoption_brief_started"
   | "learning_adoption_brief_complete"
-  | "learning_adoption_brief_soft_capture";
+  | "learning_adoption_brief_soft_capture"
+  | "digital_family_product_click";
 
 export function trackAnalyticsEvent(
   eventName: AnalyticsEventName,

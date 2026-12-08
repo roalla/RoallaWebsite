@@ -11,6 +11,7 @@ const FOOTER_ATMOSPHERE_SRC = '/images/Hero/roalla-hero-homepage-desktop-2.webp'
 
 const companyLinks = [
   { nameKey: 'about' as const, href: '/about' as const },
+  { nameKey: 'digitalFamily' as const, href: '/digital-family' as const },
   { nameKey: 'insights' as const, href: '/insights' as const },
   { nameKey: 'partners' as const, href: '/partners' as const },
   { nameKey: 'contact' as const, href: '/contact' as const },

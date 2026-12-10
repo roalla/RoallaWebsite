@@ -339,7 +339,9 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
         setVoiceStatus(c.transcribed)
         input.current?.focus()
       }
-    }, (code) => setVoiceStatus(c.micErrors[code] ?? c.micError))
+    }, (code, detail) => setVoiceStatus(
+      code === 'unknown' ? `${c.micErrors.unknown} (code: ${detail})` : c.micErrors[code],
+    ))
   }
 
   return (

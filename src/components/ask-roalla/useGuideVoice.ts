@@ -47,6 +47,13 @@ function toErrorCode(code?: string): VoiceErrorCode {
   return 'unknown'
 }
 
+function languageFallbacks(language: string): string[] {
+  const base = language.slice(0, 2).toLowerCase()
+  const regionFallback = base === 'fr' ? 'fr-FR' : base === 'en' ? 'en-US' : null
+  const candidates = [language, regionFallback, base, ''].filter((v): v is string => v !== null)
+  return Array.from(new Set(candidates))
+}
+
 export default function useGuideVoice(language: string) {
   const recognition = useRef<Recognition | null>(null)
   const utterance = useRef<SpeechSynthesisUtterance | null>(null)
@@ -92,51 +99,74 @@ export default function useGuideVoice(language: string) {
 
   function listen(
     onResult: (text: string, isFinal: boolean) => void,
-    onError: (code: VoiceErrorCode) => void,
+    onError: (code: VoiceErrorCode, detail: string) => void,
   ) {
     const Recognizer = getRecognition()
     if (!Recognizer || recognition.current) return
     stopSpeaking()
-    try {
-      const active = new Recognizer()
-      recognition.current = active
-      active.lang = language
-      active.interimResults = true
-      active.onresult = (event) => {
-        if (recognition.current !== active) return
-        let transcript = ''
-        let isFinal = true
-        for (let i = 0; i < event.results.length; i++) {
-          const item = event.results[i]
-          const chunk = item?.[0]?.transcript
-          if (chunk) transcript += chunk
-          if (item?.isFinal === false) isFinal = false
+
+    const candidates = languageFallbacks(language)
+
+    const startWith = (index: number) => {
+      try {
+        const active = new Recognizer()
+        recognition.current = active
+        const lang = candidates[index] ?? ''
+        if (lang) active.lang = lang
+        active.interimResults = true
+        active.onresult = (event) => {
+          if (recognition.current !== active) return
+          let transcript = ''
+          let isFinal = true
+          for (let i = 0; i < event.results.length; i++) {
+            const item = event.results[i]
+            const chunk = item?.[0]?.transcript
+            if (chunk) transcript += chunk
+            if (item?.isFinal === false) isFinal = false
+          }
+          const trimmed = transcript.trim()
+          if (trimmed) onResult(trimmed, isFinal)
         }
-        const trimmed = transcript.trim()
-        if (trimmed) onResult(trimmed, isFinal)
-      }
-      active.onerror = (event) => {
-        if (recognition.current !== active) return
-        if (event?.error === 'aborted') {
+        active.onerror = (event) => {
+          if (recognition.current !== active) return
+          if (event?.error === 'aborted') {
+            recognition.current = null
+            setListening(false)
+            return
+          }
+          if (event?.error === 'language-not-supported' && index + 1 < candidates.length) {
+            recognition.current = null
+            active.abort()
+            startWith(index + 1)
+            return
+          }
+          const reported = event?.error ?? 'unknown'
+          console.warn('[Ask ROALLA voice] recognition error:', reported)
+          stopListening()
+          onError(toErrorCode(reported), reported)
+        }
+        active.onend = () => {
+          if (recognition.current !== active) return
           recognition.current = null
           setListening(false)
+        }
+        active.start()
+        setListening(true)
+      } catch (error) {
+        if (index + 1 < candidates.length) {
+          recognition.current = null
+          startWith(index + 1)
           return
         }
-        stopListening()
-        onError(toErrorCode(event?.error))
-      }
-      active.onend = () => {
-        if (recognition.current !== active) return
+        const name = (error as { name?: string } | null)?.name ?? 'unknown'
+        console.warn('[Ask ROALLA voice] could not start recognition:', name, error)
         recognition.current = null
         setListening(false)
+        onError(name === 'NotAllowedError' ? 'not-allowed' : 'unknown', name)
       }
-      active.start()
-      setListening(true)
-    } catch {
-      recognition.current = null
-      setListening(false)
-      onError('unknown')
     }
+
+    startWith(0)
   }
 
   function speak(text: string) {

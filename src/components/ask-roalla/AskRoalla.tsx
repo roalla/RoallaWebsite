@@ -16,7 +16,7 @@ import {
 import { seedAskRoallaPublished } from '@/lib/ask-roalla-seed'
 import type { AskRoallaPublishedKnowledge } from '@/lib/ask-roalla-types'
 import { guideSummaryLimit, storeGuideHandoff } from '@/lib/ask-roalla-handoff'
-import useGuideVoice from './useGuideVoice'
+import useGuideVoice, { type VoiceErrorCode } from './useGuideVoice'
 
 const copy = {
   en: {
@@ -26,6 +26,14 @@ const copy = {
     voice: 'Speak', stopListening: 'Stop listening', listen: 'Play latest reply', stopSpeaking: 'Stop reply',
     listening: 'Listening…', transcribed: 'Check your transcript, then send it.',
     micError: 'The microphone could not be used. You can still type your reply.',
+    micErrors: {
+      'not-allowed': 'Microphone permission was blocked. Allow microphone access in your browser settings, or type your reply.',
+      'service-not-allowed': 'Speech recognition is blocked by this browser. You can still type your reply.',
+      'no-speech': 'No speech was detected. Click Speak and try again, or type your reply.',
+      'audio-capture': 'No microphone was found. Check your audio input device, or type your reply.',
+      network: 'The browser speech service could not be reached. Check your connection or try Chrome/Edge, or type your reply.',
+      unknown: 'The microphone could not be used. You can still type your reply.',
+    } satisfies Record<VoiceErrorCode, string>,
     voiceUnavailable: 'Microphone input is unavailable in this browser. You can still type.',
     voicePrivacy: 'Your browser may send audio to its speech service. Review the transcript before sending.',
     privacy: 'Use general business details. Leave out names, account numbers, and confidential information.',
@@ -57,6 +65,14 @@ const copy = {
     voice: 'Parler', stopListening: 'Arrêter l’écoute', listen: 'Écouter la dernière réponse', stopSpeaking: 'Arrêter la réponse',
     listening: 'À l’écoute…', transcribed: 'Vérifiez la transcription, puis envoyez-la.',
     micError: 'Le microphone n’a pas pu être utilisé. Vous pouvez saisir votre réponse.',
+    micErrors: {
+      'not-allowed': 'L’accès au microphone a été bloqué. Autorisez le microphone dans votre navigateur ou saisissez votre réponse.',
+      'service-not-allowed': 'La reconnaissance vocale est bloquée par ce navigateur. Vous pouvez saisir votre réponse.',
+      'no-speech': 'Aucune voix n’a été détectée. Cliquez sur Parler et réessayez, ou saisissez votre réponse.',
+      'audio-capture': 'Aucun microphone n’a été détecté. Vérifiez votre périphérique audio ou saisissez votre réponse.',
+      network: 'Le service vocal du navigateur est inaccessible. Vérifiez votre connexion ou saisissez votre réponse.',
+      unknown: 'Le microphone n’a pas pu être utilisé. Vous pouvez saisir votre réponse.',
+    } satisfies Record<VoiceErrorCode, string>,
     voiceUnavailable: 'Le microphone est indisponible dans ce navigateur. Vous pouvez saisir votre réponse.',
     voicePrivacy: 'Votre navigateur peut transmettre l’audio à son service vocal. Vérifiez la transcription avant l’envoi.',
     privacy: 'Décrivez vos besoins en termes généraux, sans noms, numéros de compte ni renseignements confidentiels.',
@@ -312,17 +328,18 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
 
   function useMicrophone() {
     if (voice.listening) {
-      voice.stopListening()
-      setVoiceStatus('')
+      voice.finishListening()
       return
     }
     setVoiceStatus('')
-    voice.listen((text) => {
+    voice.listen((text, isFinal) => {
       spokenReplies.current = true
       setDraft(text.slice(0, guideInputLimit))
-      setVoiceStatus(c.transcribed)
-      input.current?.focus()
-    }, () => setVoiceStatus(c.micError))
+      if (isFinal) {
+        setVoiceStatus(c.transcribed)
+        input.current?.focus()
+      }
+    }, (code) => setVoiceStatus(c.micErrors[code] ?? c.micError))
   }
 
   return (

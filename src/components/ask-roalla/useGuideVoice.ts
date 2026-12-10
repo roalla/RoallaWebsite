@@ -2,12 +2,26 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+export type VoiceErrorCode =
+  | 'not-allowed'
+  | 'service-not-allowed'
+  | 'no-speech'
+  | 'audio-capture'
+  | 'network'
+  | 'unknown'
+
+interface RecognitionResultEvent {
+  results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal?: boolean }>
+}
+
 interface Recognition {
   lang: string
-  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
-  onerror: (() => void) | null
+  interimResults?: boolean
+  onresult: ((event: RecognitionResultEvent) => void) | null
+  onerror: ((event?: { error?: string }) => void) | null
   onend: (() => void) | null
   start: () => void
+  stop?: () => void
   abort: () => void
 }
 type RecognitionConstructor = new () => Recognition
@@ -18,6 +32,19 @@ const getRecognition = () => {
     webkitSpeechRecognition?: RecognitionConstructor
   }
   return browser.SpeechRecognition ?? browser.webkitSpeechRecognition
+}
+
+function toErrorCode(code?: string): VoiceErrorCode {
+  if (
+    code === 'not-allowed' ||
+    code === 'service-not-allowed' ||
+    code === 'no-speech' ||
+    code === 'audio-capture' ||
+    code === 'network'
+  ) {
+    return code
+  }
+  return 'unknown'
 }
 
 export default function useGuideVoice(language: string) {
@@ -52,7 +79,21 @@ export default function useGuideVoice(language: string) {
     setListening(false)
   }
 
-  function listen(onResult: (text: string) => void, onError: () => void) {
+  function finishListening() {
+    const active = recognition.current
+    if (!active) return
+    if (typeof active.stop === 'function') {
+      active.stop()
+      setListening(false)
+    } else {
+      stopListening()
+    }
+  }
+
+  function listen(
+    onResult: (text: string, isFinal: boolean) => void,
+    onError: (code: VoiceErrorCode) => void,
+  ) {
     const Recognizer = getRecognition()
     if (!Recognizer || recognition.current) return
     stopSpeaking()
@@ -60,15 +101,29 @@ export default function useGuideVoice(language: string) {
       const active = new Recognizer()
       recognition.current = active
       active.lang = language
+      active.interimResults = true
       active.onresult = (event) => {
-        const text = event.results[0]?.[0]?.transcript
-        if (recognition.current === active && text) onResult(text)
-      }
-      active.onerror = () => {
-        if (recognition.current === active) {
-          stopListening()
-          onError()
+        if (recognition.current !== active) return
+        let transcript = ''
+        let isFinal = true
+        for (let i = 0; i < event.results.length; i++) {
+          const item = event.results[i]
+          const chunk = item?.[0]?.transcript
+          if (chunk) transcript += chunk
+          if (item?.isFinal === false) isFinal = false
         }
+        const trimmed = transcript.trim()
+        if (trimmed) onResult(trimmed, isFinal)
+      }
+      active.onerror = (event) => {
+        if (recognition.current !== active) return
+        if (event?.error === 'aborted') {
+          recognition.current = null
+          setListening(false)
+          return
+        }
+        stopListening()
+        onError(toErrorCode(event?.error))
       }
       active.onend = () => {
         if (recognition.current !== active) return
@@ -80,7 +135,7 @@ export default function useGuideVoice(language: string) {
     } catch {
       recognition.current = null
       setListening(false)
-      onError()
+      onError('unknown')
     }
   }
 
@@ -104,5 +159,15 @@ export default function useGuideVoice(language: string) {
     window.speechSynthesis.speak(response)
   }
 
-  return { canListen, canSpeak, listening, speaking, listen, speak, stopListening, stopSpeaking }
+  return {
+    canListen,
+    canSpeak,
+    listening,
+    speaking,
+    listen,
+    speak,
+    stopListening,
+    finishListening,
+    stopSpeaking,
+  }
 }

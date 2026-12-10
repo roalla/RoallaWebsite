@@ -148,6 +148,7 @@ function headerStartsOverDark(pathname: string): boolean {
     pathname === "/about" ||
     pathname === "/partners" ||
     pathname.startsWith("/partners/") ||
+    pathname === "/services/business-technology-risk" ||
     pathname === "/services/customer-conversion-systems" ||
     campaignReviewIds.some((id) => pathname === `/${id}`)
   );

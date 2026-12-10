@@ -477,6 +477,12 @@ describe('Header', () => {
     expect(header).toHaveAttribute('data-header-over-dark', 'true')
   })
 
+  it('starts over dark on the business technology risk page', () => {
+    mockPathname.mockReturnValue('/services/business-technology-risk')
+    render(<Header />)
+    expect(screen.getByRole('banner')).toHaveAttribute('data-header-over-dark', 'true')
+  })
+
   it('does not start over dark on light routes when no dark-tone targets exist', async () => {
     mockPathname.mockReturnValue('/contact')
     render(<Header />)

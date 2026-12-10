@@ -22,6 +22,8 @@ for (const locale of ['en', 'fr'] as const) {
 
     test('assessment routes into the security inquiry with context', async ({ page }) => {
       await page.goto(`/${locale}/services/business-technology-risk`)
+      await expect(page.locator('main section').first()).toHaveAttribute('data-header-tone', 'dark')
+      await expect(page.getByRole('banner')).toHaveAttribute('data-header-over-dark', 'true')
       const inquiry = page.locator('a[href*="/contact"][href*="intent=security"]').first()
       await expect(inquiry).toBeVisible()
       await inquiry.click()

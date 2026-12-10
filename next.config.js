@@ -5,6 +5,9 @@ const withNextIntl = require("next-intl/plugin")("./src/i18n/request.ts");
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  // Terser instead of SWC: SWC cannot parse the minified ONNX Runtime bundle used by
+  // the on-device voice fallback. Terser handles it, and the rest of the site is unaffected.
+  swcMinify: false,
   // Pins client assets / Server Action IDs to one deploy. Reduces
   // "Failed to find Server Action" when a tab outlives a rolling cutover.
   // Set NEXT_DEPLOYMENT_ID (or GIT_SHA) at image build time.
@@ -496,6 +499,9 @@ const nextConfig = {
           __dirname,
           "src/lib/empty-module.js",
         ),
+        // The on-device voice fallback runs on the CPU (WebAssembly), so it uses the
+        // smaller ONNX Runtime build without WebGPU. The WebGPU bundle breaks Next's minifier.
+        "onnxruntime-web/webgpu$": "onnxruntime-web/wasm",
       };
     }
 
@@ -527,6 +533,10 @@ const nextConfig = {
   reactStrictMode: true,
   experimental: {
     optimizePackageImports: ["lucide-react"],
+    // The on-device voice fallback loads this package only in the browser. Keeping
+    // it out of the server bundle stops the Node build (which needs native ONNX
+    // runtime files) from being compiled during server rendering.
+    serverComponentsExternalPackages: ["@huggingface/transformers"],
     instrumentationHook: true,
     outputFileTracingIncludes: {
       "/api/executive-guides/download": ["./private/executive-guides/**/*"],

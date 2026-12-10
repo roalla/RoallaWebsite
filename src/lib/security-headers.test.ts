@@ -31,6 +31,19 @@ describe('buildContentSecurityPolicy', () => {
     )
   })
 
+  it('allows WebAssembly for the on-device speech engine without allowing eval', () => {
+    const scripts = scriptSrc(buildContentSecurityPolicy(NONCE))
+    expect(scripts).toContain("'wasm-unsafe-eval'")
+    expect(scripts).not.toContain("'unsafe-eval'")
+  })
+
+  it('allows the speech model download hosts in connect-src only', () => {
+    const policy = buildContentSecurityPolicy(NONCE)
+    const connect = policy.split('; ').find((part) => part.startsWith('connect-src '))
+    expect(connect).toContain('https://huggingface.co')
+    expect(connect).toContain('https://*.hf.co')
+  })
+
   it('rejects a nonce that could break the header', () => {
     expect(() => buildContentSecurityPolicy("bad nonce")).toThrow('Invalid CSP nonce')
   })

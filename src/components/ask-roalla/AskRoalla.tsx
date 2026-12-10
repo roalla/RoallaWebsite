@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Image from 'next/image'
@@ -16,7 +16,9 @@ import {
 import { seedAskRoallaPublished } from '@/lib/ask-roalla-seed'
 import type { AskRoallaPublishedKnowledge } from '@/lib/ask-roalla-types'
 import { guideSummaryLimit, storeGuideHandoff } from '@/lib/ask-roalla-handoff'
+import type { OnDeviceLanguage } from '@/lib/ask-roalla-on-device-voice'
 import useGuideVoice, { type VoiceErrorCode } from './useGuideVoice'
+import useOnDeviceVoice from './useOnDeviceVoice'
 
 const copy = {
   en: {
@@ -32,8 +34,13 @@ const copy = {
       'no-speech': 'No speech was detected. Click Speak and try again, or type your reply.',
       'audio-capture': 'No microphone was found. Check your audio input device, or type your reply.',
       network: 'The browser speech service could not be reached. Check your connection or try Chrome/Edge, or type your reply.',
+      'model-unavailable': 'The on-device speech model could not load. Check your connection, or type your reply.',
       unknown: 'The microphone could not be used. You can still type your reply.',
     } satisfies Record<VoiceErrorCode, string>,
+    onDeviceVoice: 'Speak on this device',
+    onDeviceNote: 'Free on-device voice: it uses your system default microphone, and audio is transcribed in this browser without a speech service. The first use downloads a speech model of about 80 MB.',
+    modelLoading: (percent: number | null) => percent === null ? 'Preparing the on-device speech model…' : `Downloading the on-device speech model… ${percent}%`,
+    transcribing: 'Transcribing on this device…',
     voiceUnavailable: 'Microphone input is unavailable in this browser. You can still type.',
     voicePrivacy: 'Your browser may send audio to its speech service. Review the transcript before sending.',
     privacy: 'Use general business details. Leave out names, account numbers, and confidential information.',
@@ -71,8 +78,13 @@ const copy = {
       'no-speech': 'Aucune voix n’a été détectée. Cliquez sur Parler et réessayez, ou saisissez votre réponse.',
       'audio-capture': 'Aucun microphone n’a été détecté. Vérifiez votre périphérique audio ou saisissez votre réponse.',
       network: 'Le service vocal du navigateur est inaccessible. Vérifiez votre connexion ou saisissez votre réponse.',
+      'model-unavailable': 'Le modèle vocal local n’a pas pu se charger. Vérifiez votre connexion ou saisissez votre réponse.',
       unknown: 'Le microphone n’a pas pu être utilisé. Vous pouvez saisir votre réponse.',
     } satisfies Record<VoiceErrorCode, string>,
+    onDeviceVoice: 'Parler sur cet appareil',
+    onDeviceNote: 'Voix locale gratuite : elle utilise le microphone par défaut de votre système, et l’audio est transcrit dans ce navigateur sans service vocal. La première utilisation télécharge un modèle vocal d’environ 80 Mo.',
+    modelLoading: (percent: number | null) => percent === null ? 'Préparation du modèle vocal local…' : `Téléchargement du modèle vocal local… ${percent} %`,
+    transcribing: 'Transcription sur cet appareil…',
     voiceUnavailable: 'Le microphone est indisponible dans ce navigateur. Vous pouvez saisir votre réponse.',
     voicePrivacy: 'Votre navigateur peut transmettre l’audio à son service vocal. Vérifiez la transcription avant l’envoi.',
     privacy: 'Décrivez vos besoins en termes généraux, sans noms, numéros de compte ni renseignements confidentiels.',
@@ -123,7 +135,11 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
   const context = useRef(emptyGuideContext)
   const knowledge = useRef<AskRoallaPublishedKnowledge>(seedAskRoallaPublished)
   const voice = useGuideVoice(language === 'fr' ? 'fr-CA' : 'en-CA')
+  const onDeviceLanguage: OnDeviceLanguage = language === 'fr' ? 'fr' : 'en'
+  const onDevice = useOnDeviceVoice(onDeviceLanguage)
   const [open, setOpen] = useState(false)
+  // Set after browser speech recognition fails, so the free on-device option is offered.
+  const [voiceFallback, setVoiceFallback] = useState(false)
   const [mode, setMode] = useState<Mode>('guide')
   const [messages, setMessages] = useState<Message[]>([{ role: 'guide', text: c.intro }])
   const [draft, setDraft] = useState('')
@@ -178,6 +194,7 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
     pendingRequest.current?.abort()
     pendingRequest.current = null
     voice.stopListening()
+    onDevice.cancel()
     voice.stopSpeaking()
     setBusy(false)
     setDraft('')
@@ -199,6 +216,7 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
     pendingRequest.current?.abort()
     pendingRequest.current = null
     voice.stopListening()
+    onDevice.cancel()
     voice.stopSpeaking()
     spokenReplies.current = false
     setOpen(false)
@@ -232,6 +250,7 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
     const question = text.trim().slice(0, guideInputLimit)
     if (!question || busy || complete) return
     voice.stopListening()
+    onDevice.cancel()
     voice.stopSpeaking()
     setDraft('')
     setVoiceStatus('')
@@ -339,10 +358,38 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
         setVoiceStatus(c.transcribed)
         input.current?.focus()
       }
+    }, (code, detail) => {
+      setVoiceFallback(true)
+      setVoiceStatus(code === 'unknown' ? `${c.micErrors.unknown} (code: ${detail})` : c.micErrors[code])
+    })
+  }
+
+  function useOnDeviceMicrophone() {
+    if (onDevice.phase === 'recording') {
+      onDevice.stop()
+      return
+    }
+    if (onDevice.phase !== 'idle') return
+    voice.stopListening()
+    voice.stopSpeaking()
+    setVoiceStatus('')
+    spokenReplies.current = true
+    void onDevice.start((text) => {
+      setDraft(text.slice(0, guideInputLimit))
+      setVoiceStatus(c.transcribed)
+      input.current?.focus()
     }, (code, detail) => setVoiceStatus(
       code === 'unknown' ? `${c.micErrors.unknown} (code: ${detail})` : c.micErrors[code],
     ))
   }
+
+  // The free on-device option appears when browser speech is missing or has failed.
+  const showOnDevice = onDevice.supported && !complete && (!voice.canListen || voiceFallback)
+  const onDeviceStatus = onDevice.phase === 'recording'
+    ? c.listening
+    : onDevice.phase === 'transcribing'
+      ? (onDevice.modelPercent !== null && onDevice.modelPercent < 100 ? c.modelLoading(onDevice.modelPercent) : c.transcribing)
+      : ''
 
   return (
     <>
@@ -439,6 +486,11 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
                   {voice.listening ? <MicOff className="h-4 w-4" aria-hidden /> : <Mic className="h-4 w-4" aria-hidden />}
                   {voice.listening ? c.stopListening : c.voice}
                 </button>}
+                {showOnDevice && <button type="button" className={control} onClick={useOnDeviceMicrophone}
+                  disabled={busy || onDevice.phase === 'transcribing'}>
+                  {onDevice.phase === 'recording' ? <MicOff className="h-4 w-4" aria-hidden /> : <Mic className="h-4 w-4" aria-hidden />}
+                  {onDevice.phase === 'recording' ? c.stopListening : c.onDeviceVoice}
+                </button>}
                 {voice.canSpeak && <button type="button" className={control} onClick={() => {
                   if (voice.speaking) { spokenReplies.current = false; voice.stopSpeaking() }
                   else voice.speak(lastReply)
@@ -452,7 +504,7 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
                   switchMode('guide')
                 }}>{c.resetGuide}</button>}
               </div>
-              {(voice.listening || voiceStatus) && <p role="status" className="text-sm text-slate-700">{voice.listening ? c.listening : voiceStatus}</p>}
+              {(voice.listening || onDeviceStatus || voiceStatus) && <p role="status" className="text-sm text-slate-700">{voice.listening ? c.listening : onDeviceStatus || voiceStatus}</p>}
               {handoff && <div className="rounded-xl bg-slate-100 p-3 text-sm">
                 <label className="block font-semibold">{c.handoff}
                   <textarea rows={3} maxLength={guideSummaryLimit} value={handoff.text}
@@ -470,7 +522,8 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
               </div>}
               <p className="text-xs leading-5 text-slate-600">
                 {mode === 'guide' && <>{c.privacy} {gatewayEnabled && c.gatewayPrivacy}{' '}</>}
-                {voice.canListen ? c.voicePrivacy : c.voiceUnavailable}{' '}
+                {voice.canListen || onDevice.supported ? c.voicePrivacy : c.voiceUnavailable}{' '}
+                {showOnDevice && <>{c.onDeviceNote}{' '}</>}
                 <Link href="/privacy" onClick={() => dialog.current?.close()} className="font-semibold underline">{language === 'fr' ? 'Confidentialité' : 'Privacy'}</Link>
               </p>
             </div>

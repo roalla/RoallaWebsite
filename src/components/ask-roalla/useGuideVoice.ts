@@ -8,6 +8,7 @@ export type VoiceErrorCode =
   | 'no-speech'
   | 'audio-capture'
   | 'network'
+  | 'model-unavailable'
   | 'unknown'
 
 interface RecognitionResultEvent {

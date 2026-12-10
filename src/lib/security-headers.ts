@@ -40,11 +40,14 @@ export function buildContentSecurityPolicy(nonce: string, options: CspOptions = 
     throw new Error('Invalid CSP nonce')
   }
 
+  // 'wasm-unsafe-eval' lets the on-device speech engine compile its WebAssembly
+  // runtime. It does not allow JavaScript eval.
   const scriptSrc = [
     'script-src',
     `'nonce-${nonce}'`,
     "'strict-dynamic'",
     "'self'",
+    "'wasm-unsafe-eval'",
     options.development ? "'unsafe-eval'" : '',
   ]
     .filter(Boolean)
@@ -63,6 +66,11 @@ export function buildContentSecurityPolicy(nonce: string, options: CspOptions = 
     'https://*.analytics.google.com',
     'https://www.googletagmanager.com',
     'https://stats.g.doubleclick.net',
+    // On-device speech model files (downloaded once, then cached by the browser).
+    'https://huggingface.co',
+    'https://*.huggingface.co',
+    'https://*.hf.co',
+    'https://*.xethub.hf.co',
   ]
     .filter(Boolean)
     .join(' ')

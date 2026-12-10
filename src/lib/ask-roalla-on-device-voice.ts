@@ -101,7 +101,37 @@ export function cleanTranscript(text: string): string {
     .trim()
 }
 
-async function openDefaultMicrophone(): Promise<MediaStream> {
+export type AudioInputDevice = {
+  deviceId: string
+  label: string
+}
+
+export async function listAudioInputs(): Promise<AudioInputDevice[]> {
+  if (typeof navigator === 'undefined' || !navigator.mediaDevices?.enumerateDevices) return []
+  try {
+    const devices = await navigator.mediaDevices.enumerateDevices()
+    return devices
+      .filter((d) => d.kind === 'audioinput' && d.deviceId)
+      .map((d, index) => ({
+        deviceId: d.deviceId,
+        label: d.label || `Microphone ${index + 1}`,
+      }))
+  } catch {
+    return []
+  }
+}
+
+async function openMicrophone(deviceId?: string): Promise<MediaStream> {
+  if (deviceId) {
+    try {
+      return await navigator.mediaDevices.getUserMedia({
+        audio: { deviceId: { exact: deviceId } },
+      })
+    } catch (error) {
+      const name = (error as { name?: string } | null)?.name
+      if (name !== 'OverconstrainedError' && name !== 'NotFoundError') throw error
+    }
+  }
   try {
     // 'default' asks for the system default input instead of the browser's own pick.
     return await navigator.mediaDevices.getUserMedia({
@@ -127,10 +157,13 @@ export type OnDeviceRecording = {
  * Starts recording from the system default microphone. The recording stops itself
  * after ON_DEVICE_MAX_SECONDS and calls onMaxLength so the caller can transcribe it.
  */
-export async function startOnDeviceRecording(onMaxLength?: () => void): Promise<OnDeviceRecording> {
+export async function startOnDeviceRecording(
+  onMaxLength?: () => void,
+  deviceId?: string,
+): Promise<OnDeviceRecording> {
   let stream: MediaStream
   try {
-    stream = await openDefaultMicrophone()
+    stream = await openMicrophone(deviceId)
   } catch (error) {
     const name = (error as { name?: string } | null)?.name
     if (name === 'NotAllowedError' || name === 'SecurityError') throw new OnDeviceVoiceError('not-allowed', error)

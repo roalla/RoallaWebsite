@@ -38,6 +38,8 @@ const copy = {
       unknown: 'The microphone could not be used. You can still type your reply.',
     } satisfies Record<VoiceErrorCode, string>,
     onDeviceVoice: 'Speak on this device',
+    micLabel: 'Microphone',
+    micDefault: 'System default',
     onDeviceNote: 'Free on-device voice: it uses your system default microphone, and audio is transcribed in this browser without a speech service. The first use downloads a speech model of about 80 MB.',
     modelLoading: (percent: number | null) => percent === null ? 'Preparing the on-device speech model…' : `Downloading the on-device speech model… ${percent}%`,
     transcribing: 'Transcribing on this device…',
@@ -82,6 +84,8 @@ const copy = {
       unknown: 'Le microphone n’a pas pu être utilisé. Vous pouvez saisir votre réponse.',
     } satisfies Record<VoiceErrorCode, string>,
     onDeviceVoice: 'Parler sur cet appareil',
+    micLabel: 'Microphone',
+    micDefault: 'Par défaut du système',
     onDeviceNote: 'Voix locale gratuite : elle utilise le microphone par défaut de votre système, et l’audio est transcrit dans ce navigateur sans service vocal. La première utilisation télécharge un modèle vocal d’environ 80 Mo.',
     modelLoading: (percent: number | null) => percent === null ? 'Préparation du modèle vocal local…' : `Téléchargement du modèle vocal local… ${percent} %`,
     transcribing: 'Transcription sur cet appareil…',
@@ -503,6 +507,22 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
                   switchMode('guide')
                 }}>{c.resetGuide}</button>}
               </div>
+              {showOnDevice && onDevice.devices.length > 1 && (
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                  <span>{c.micLabel}</span>
+                  <select
+                    value={onDevice.selectedDeviceId}
+                    onChange={(event) => onDevice.selectDevice(event.target.value)}
+                    disabled={onDevice.phase !== 'idle'}
+                    className="min-h-9 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2 text-xs font-normal text-slate-900"
+                  >
+                    <option value="">{c.micDefault}</option>
+                    {onDevice.devices.map((device) => (
+                      <option key={device.deviceId} value={device.deviceId}>{device.label}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
               {(voice.listening || onDeviceStatus || voiceStatus) && <p role="status" className="text-sm text-slate-700">{voice.listening ? c.listening : onDeviceStatus || voiceStatus}</p>}
               {handoff && <div className="rounded-xl bg-slate-100 p-3 text-sm">
                 <label className="block font-semibold">{c.handoff}

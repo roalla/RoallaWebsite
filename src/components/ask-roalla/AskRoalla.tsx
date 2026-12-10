@@ -138,8 +138,6 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
   const onDeviceLanguage: OnDeviceLanguage = language === 'fr' ? 'fr' : 'en'
   const onDevice = useOnDeviceVoice(onDeviceLanguage)
   const [open, setOpen] = useState(false)
-  // Set after browser speech recognition fails, so the free on-device option is offered.
-  const [voiceFallback, setVoiceFallback] = useState(false)
   const [mode, setMode] = useState<Mode>('guide')
   const [messages, setMessages] = useState<Message[]>([{ role: 'guide', text: c.intro }])
   const [draft, setDraft] = useState('')
@@ -359,7 +357,6 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
         input.current?.focus()
       }
     }, (code, detail) => {
-      setVoiceFallback(true)
       setVoiceStatus(code === 'unknown' ? `${c.micErrors.unknown} (code: ${detail})` : c.micErrors[code])
     })
   }
@@ -383,8 +380,10 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
     ))
   }
 
-  // The free on-device option appears when browser speech is missing or has failed.
-  const showOnDevice = onDevice.supported && !complete && (!voice.canListen || voiceFallback)
+  // Prefer free on-device speech when supported so we always use the system default
+  // microphone and work across browsers; fall back to Web Speech otherwise.
+  const useOnDevice = onDevice.supported
+  const showOnDevice = useOnDevice && !complete
   const onDeviceStatus = onDevice.phase === 'recording'
     ? c.listening
     : onDevice.phase === 'transcribing'
@@ -404,7 +403,7 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
         {open && (
           <>
             <header className="flex items-center gap-3 bg-slate-950 px-4 py-3 text-white">
-              <span className={`rounded-full ring-2 ring-primary-light/60 ${voice.speaking || voice.listening ? 'motion-safe:animate-pulse' : ''}`}>
+              <span className={`rounded-full ring-2 ring-primary-light/60 ${voice.speaking || voice.listening || onDevice.phase === 'recording' ? 'motion-safe:animate-pulse' : ''}`}>
                 <Image src="/ask-roalla-avatar.webp" alt="" width={58} height={58} className="rounded-full object-cover" />
               </span>
               <div className="min-w-0 flex-1">
@@ -482,14 +481,14 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
                 </form>
               )}
               <div className="flex flex-wrap gap-2">
-                {!complete && voice.canListen && <button type="button" className={control} onClick={useMicrophone} disabled={busy}>
-                  {voice.listening ? <MicOff className="h-4 w-4" aria-hidden /> : <Mic className="h-4 w-4" aria-hidden />}
-                  {voice.listening ? c.stopListening : c.voice}
-                </button>}
                 {showOnDevice && <button type="button" className={control} onClick={useOnDeviceMicrophone}
                   disabled={busy || onDevice.phase === 'transcribing'}>
                   {onDevice.phase === 'recording' ? <MicOff className="h-4 w-4" aria-hidden /> : <Mic className="h-4 w-4" aria-hidden />}
-                  {onDevice.phase === 'recording' ? c.stopListening : c.onDeviceVoice}
+                  {onDevice.phase === 'recording' ? c.stopListening : c.voice}
+                </button>}
+                {!complete && !useOnDevice && voice.canListen && <button type="button" className={control} onClick={useMicrophone} disabled={busy}>
+                  {voice.listening ? <MicOff className="h-4 w-4" aria-hidden /> : <Mic className="h-4 w-4" aria-hidden />}
+                  {voice.listening ? c.stopListening : c.voice}
                 </button>}
                 {voice.canSpeak && <button type="button" className={control} onClick={() => {
                   if (voice.speaking) { spokenReplies.current = false; voice.stopSpeaking() }

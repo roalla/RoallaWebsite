@@ -55,6 +55,39 @@ function languageFallbacks(language: string): string[] {
   return Array.from(new Set(candidates))
 }
 
+const FEMALE_VOICE_NAMES =
+  /\b(clara|aria|jenny|ava|emma|sonia|libby|natasha|zira|samantha|victoria|karen|moira|tessa|fiona|susan|hazel|linda|heather|sylvie|denise|brigitte|am[eé]lie|audrey|marie|julie|hortense|caroline|l[eé]a|celine|c[eé]line|female|woman)\b/i
+
+const MALE_VOICE_NAMES =
+  /\b(david|mark|george|liam|guy|ryan|andrew|brian|christopher|eric|roger|steffan|richard|james|daniel|alex|fred|antoine|jean|henri|paul|thomas|claude|alain|male|man)\b/i
+
+const NATURAL_VOICE_HINT = /\b(natural|neural|online|enhanced|premium|google)\b/i
+
+export function pickPreferredVoice(
+  voices: readonly SpeechSynthesisVoice[],
+  language: string,
+): SpeechSynthesisVoice | null {
+  const target = language.toLowerCase()
+  const base = target.slice(0, 2)
+  const matching = voices.filter((v) => v.lang.toLowerCase().startsWith(base))
+  if (matching.length === 0) return null
+
+  const score = (voice: SpeechSynthesisVoice): number => {
+    const lang = voice.lang.toLowerCase()
+    const name = voice.name
+    let points = 0
+    if (lang === target) points += 20
+    if (NATURAL_VOICE_HINT.test(name)) points += 30
+    if (FEMALE_VOICE_NAMES.test(name)) points += 40
+    if (MALE_VOICE_NAMES.test(name)) points -= 50
+    // Chrome's "Google US English" and "Google français" are female even without a first name.
+    if (/^google\b/i.test(name) && !MALE_VOICE_NAMES.test(name)) points += 25
+    return points
+  }
+
+  return [...matching].sort((a, b) => score(b) - score(a))[0] ?? null
+}
+
 export default function useGuideVoice(language: string) {
   const recognition = useRef<Recognition | null>(null)
   const utterance = useRef<SpeechSynthesisUtterance | null>(null)
@@ -65,7 +98,12 @@ export default function useGuideVoice(language: string) {
 
   useEffect(() => {
     setCanListen(Boolean(getRecognition()))
-    setCanSpeak('speechSynthesis' in window)
+    const hasSpeech = 'speechSynthesis' in window
+    setCanSpeak(hasSpeech)
+    if (hasSpeech) {
+      // Trigger voice list loading early so Natural/female voices are ready on first reply.
+      window.speechSynthesis.getVoices()
+    }
     return () => {
       recognition.current?.abort()
       if (utterance.current) window.speechSynthesis.cancel()
@@ -177,9 +215,7 @@ export default function useGuideVoice(language: string) {
     const response = new SpeechSynthesisUtterance(text)
     response.lang = language
     const voices = window.speechSynthesis.getVoices()
-    response.voice = voices.find((item) => item.lang === language) ??
-      voices.find((item) => item.lang.toLowerCase().startsWith(language.slice(0, 2).toLowerCase())) ??
-      null
+    response.voice = pickPreferredVoice(voices, language)
     response.onend = response.onerror = () => {
       if (utterance.current !== response) return
       utterance.current = null

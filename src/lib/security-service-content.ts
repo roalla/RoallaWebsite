@@ -96,6 +96,7 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
     cta: "Discuss security and compliance",
     resources: [
       { label: "Explore the security outcome", href: "/solutions/security" },
+      { label: "Start with a small-business security and privacy checkup", href: "/services/small-business-security-privacy-checkup" },
       { label: "Explore Canadian digital sovereignty", href: "/services/canadian-digital-sovereignty" },
       { label: "Explore post-quantum readiness", href: "/services/post-quantum-readiness" },
       { label: "Review a critical technology supplier", href: "/services/critical-technology-supplier-review" },
@@ -182,6 +183,7 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
     cta: "Discuter sécurité et conformité",
     resources: [
       { label: "Explorer le résultat sécurité", href: "/solutions/security" },
+      { label: "Faire un bilan de sécurité et de confidentialité pour petite entreprise", href: "/services/small-business-security-privacy-checkup" },
       { label: "Explorer la souveraineté numérique canadienne", href: "/services/canadian-digital-sovereignty" },
       { label: "Explorer la préparation postquantique", href: "/services/post-quantum-readiness" },
       { label: "Évaluer un fournisseur technologique critique", href: "/services/critical-technology-supplier-review" },

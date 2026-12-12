@@ -25,6 +25,7 @@ const paths = [
   "/services/business-technology-risk",
   "/services/post-quantum-readiness",
   "/services/critical-technology-supplier-review",
+  "/services/small-business-security-privacy-checkup",
   "/services/digital-events",
   "/services/portfolio",
   "/services/portfolio/websites",

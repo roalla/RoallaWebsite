@@ -152,6 +152,12 @@ export default function EnrichedInsightArticle({ slug, locale, title, summary, r
               <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
             </Link>
           ) : null}
+          {slug === 'small-business-cybersecurity-priorities' ? (
+            <Link href="/services/small-business-security-privacy-checkup" className="inline-flex min-h-[48px] items-center justify-center rounded-lg border-2 border-primary bg-white px-6 py-3 text-sm font-semibold text-primary-dark transition-colors hover:bg-primary/5">
+              {french ? 'Commencer par un bilan pour petite entreprise' : 'Start with a small-business checkup'}
+              <ArrowRight className="ml-2 h-4 w-4 shrink-0" aria-hidden />
+            </Link>
+          ) : null}
           <Link href={serviceHref} className="inline-flex min-h-[48px] items-center justify-center rounded-lg border-2 border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-primary hover:text-primary-dark">
             {serviceLabel}
           </Link>

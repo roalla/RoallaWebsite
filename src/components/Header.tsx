@@ -152,6 +152,7 @@ function headerStartsOverDark(pathname: string): boolean {
     pathname === "/services/canadian-digital-sovereignty" ||
     pathname === "/services/post-quantum-readiness" ||
     pathname === "/services/critical-technology-supplier-review" ||
+    pathname === "/services/small-business-security-privacy-checkup" ||
     pathname === "/services/customer-conversion-systems" ||
     campaignReviewIds.some((id) => pathname === `/${id}`)
   );
@@ -748,6 +749,7 @@ const Header = ({
     pathname === "/services/canadian-digital-sovereignty" ||
     pathname === "/services/post-quantum-readiness" ||
     pathname === "/services/critical-technology-supplier-review" ||
+    pathname === "/services/small-business-security-privacy-checkup" ||
     pathname === "/services/digital-events" ||
     pathname === "/services/portfolio" ||
     pathname === "/services/business-advisory" ||

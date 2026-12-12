@@ -20,6 +20,9 @@ const COPY = {
     supplierTitle: 'Critical Technology Supplier Review',
     supplierBody: 'Before you sign or renew, check one provider’s evidence on data access, recovery, exit options, and planned security upgrades.',
     supplierCta: 'Review a supplier before renewal',
+    checkupTitle: 'Small Business Security & Privacy Checkup',
+    checkupBody: 'Could you get back to work if you lost access to email or shared files tomorrow? Check your accounts, backups, and how you handle customer information, then get three clear priorities.',
+    checkupCta: 'Start with a small-business checkup',
     steps: [
       ['Discover', 'Confirm business objectives, critical processes, systems, information and suppliers.', FileSearch],
       ['Assess', 'Review exposure across the six ROALLA framework domains using available evidence.', ClipboardCheck],
@@ -62,6 +65,9 @@ const COPY = {
     supplierTitle: 'Revue des fournisseurs technologiques critiques',
     supplierBody: 'Avant de signer ou de renouveler, vérifiez les preuves d’un fournisseur concernant l’accès aux données, la reprise, les options de sortie et les mises à niveau de sécurité prévues.',
     supplierCta: 'Évaluer un fournisseur avant le renouvellement',
+    checkupTitle: 'Bilan de sécurité et de confidentialité pour petites entreprises',
+    checkupBody: 'Pourriez-vous reprendre vos activités si vous perdiez l’accès à vos courriels ou à vos fichiers partagés demain? Faites le point sur vos comptes, vos sauvegardes et le traitement des renseignements clients, puis établissez trois priorités.',
+    checkupCta: 'Commencer par un bilan pour petite entreprise',
     steps: [
       ['Découvrir', 'Confirmer les objectifs, processus critiques, systèmes, informations et fournisseurs.', FileSearch],
       ['Évaluer', 'Examiner l’exposition dans les six domaines ROALLA à partir des preuves disponibles.', ClipboardCheck],
@@ -101,7 +107,18 @@ export default function BusinessTechnologyRiskLanding({ locale }: { locale: stri
         <div className="rounded-3xl border border-white/15 bg-white/[.06] p-7"><p className="text-xs font-bold uppercase tracking-[.16em] text-brand-gold">ROALLA</p><h2 className="mt-3 font-serif text-3xl font-bold text-white">{c.outcomeTitle}</h2><p className="mt-4 leading-7 text-slate-300">{c.outcomeBody}</p></div>
       </div>
     </section>
-    <div className="container mx-auto grid max-w-7xl gap-5 px-4 pt-10 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
+    <section aria-labelledby="risk-small-business-title" className="container mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+      <div className="flex flex-col gap-5 rounded-2xl border border-primary/25 bg-cyan-50/60 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="max-w-3xl">
+          <h2 id="risk-small-business-title" className="font-serif text-2xl font-bold text-slate-950">{c.checkupTitle}</h2>
+          <p className="mt-2 leading-7 text-slate-700">{c.checkupBody}</p>
+        </div>
+        <Link href="/services/small-business-security-privacy-checkup" className="inline-flex min-h-12 shrink-0 items-center gap-2 self-start rounded-lg bg-primary-dark px-5 py-3 text-sm font-bold text-white hover:bg-primary-darker lg:self-auto">
+          {c.checkupCta}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+        </Link>
+      </div>
+    </section>
+    <div className="container mx-auto grid max-w-7xl gap-5 px-4 pt-5 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
       {([
         ['/services/canadian-digital-sovereignty', 'risk-sovereignty-title', c.sovereigntyTitle, c.sovereigntyBody, c.sovereigntyCta],
         ['/services/post-quantum-readiness', 'risk-post-quantum-title', c.postQuantumTitle, c.postQuantumBody, c.postQuantumCta],

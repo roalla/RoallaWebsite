@@ -131,6 +131,29 @@ for (const locale of ['en', 'fr'] as const) {
       await expect(page.getByRole('main').getByRole('listitem').filter({ hasText: privacyLaw })).toBeVisible()
     })
 
+    test('small-business checkup is easy to find and opens a localized inquiry', async ({ page }) => {
+      const path = '/services/small-business-security-privacy-checkup'
+      const destination = `/${locale}${path}`
+      const label = locale === 'fr' ? 'Commencer par un bilan pour petite entreprise' : 'Start with a small-business checkup'
+      const request = locale === 'fr' ? 'Demander un bilan pour petite entreprise' : 'Request a small-business checkup'
+      const main = page.getByRole('main')
+
+      await page.goto(`/${locale}/insights/small-business-cybersecurity-priorities`)
+      await expect(main.getByRole('link', { name: label, exact: true })).toHaveAttribute('href', destination)
+      await page.goto(`/${locale}/services/business-technology-risk`)
+      await main.getByRole('link', { name: label, exact: true }).click()
+      await expect(page).toHaveURL(destination)
+      await expect(main.getByRole('heading', { level: 1 })).toHaveCSS('color', 'rgb(255, 255, 255)')
+      await expect(page.getByRole('banner')).toHaveAttribute('data-header-over-dark', 'true')
+      await main.getByRole('link', { name: request, exact: true }).first().click()
+      await expect(page).toHaveURL((url) =>
+        url.pathname === `/${locale}/contact` &&
+        url.searchParams.get('intent') === 'security' &&
+        url.searchParams.get('from_page') === path &&
+        Boolean(url.searchParams.get('goal')),
+      )
+    })
+
     test('assessment routes into the security inquiry with context', async ({ page }) => {
       await page.goto(`/${locale}/services/business-technology-risk`)
       await expect(page.locator('main section').first()).toHaveAttribute('data-header-tone', 'dark')

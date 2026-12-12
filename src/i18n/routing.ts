@@ -23,6 +23,7 @@ export const routing = defineRouting({
     "/services/canadian-digital-sovereignty": "/services/canadian-digital-sovereignty",
     "/services/post-quantum-readiness": "/services/post-quantum-readiness",
     "/services/critical-technology-supplier-review": "/services/critical-technology-supplier-review",
+    "/services/small-business-security-privacy-checkup": "/services/small-business-security-privacy-checkup",
     "/services/business-technology-risk": "/services/business-technology-risk",
     "/services/digital-events": "/services/digital-events",
     "/services/workshops": "/services/workshops",

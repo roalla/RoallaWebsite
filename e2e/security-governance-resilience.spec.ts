@@ -116,6 +116,21 @@ for (const locale of ['en', 'fr'] as const) {
       )
     })
 
+    test('the privacy and risk menu leads to the localized assessment scope', async ({ page }) => {
+      await page.goto(`/${locale}`)
+      const menuName = locale === 'fr' ? 'Comment nous aidons' : 'How We Help'
+      const outcome = locale === 'fr' ? 'Protéger vos données et gérer les risques' : 'Protect your data and manage risk'
+      const group = locale === 'fr' ? 'Sécurité, protection de la vie privée et conformité' : 'Security, privacy & compliance'
+      const privacyLaw = locale === 'fr' ? 'LPRPDE' : 'PIPEDA'
+
+      await page.getByRole('button', { name: menuName, exact: true }).press('Enter')
+      const menu = page.getByRole('menu', { name: menuName })
+      await expect(menu.getByText(group, { exact: true })).toBeVisible()
+      await menu.getByRole('menuitem', { name: new RegExp(outcome) }).click()
+      await expect(page).toHaveURL(`/${locale}/services/business-technology-risk`)
+      await expect(page.getByRole('main').getByRole('listitem').filter({ hasText: privacyLaw })).toBeVisible()
+    })
+
     test('assessment routes into the security inquiry with context', async ({ page }) => {
       await page.goto(`/${locale}/services/business-technology-risk`)
       await expect(page.locator('main section').first()).toHaveAttribute('data-header-tone', 'dark')

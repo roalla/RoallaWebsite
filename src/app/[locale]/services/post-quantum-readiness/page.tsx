@@ -144,6 +144,9 @@ export default async function PostQuantumReadinessPage({ params }: Props) {
             <Link href="/services/canadian-digital-sovereignty" className="inline-flex min-h-11 items-center font-semibold text-primary-dark underline underline-offset-4">
               {c.related}
             </Link>
+            <Link href="/services/critical-technology-supplier-review" className="inline-flex min-h-11 items-center font-semibold text-primary-dark underline underline-offset-4">
+              {language === 'fr' ? 'Évaluer un fournisseur avant le renouvellement' : 'Review a supplier before renewal'}
+            </Link>
           </div>
         </section>
       </div>

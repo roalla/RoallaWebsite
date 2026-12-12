@@ -17,6 +17,9 @@ const COPY = {
     postQuantumTitle: 'Post-Quantum Readiness',
     postQuantumBody: 'If sensitive information needs to stay confidential for years, identify which systems rely on public-key cryptography and plan for supplier upgrades before your next renewal.',
     postQuantumCta: 'Explore Post-Quantum Readiness',
+    supplierTitle: 'Critical Technology Supplier Review',
+    supplierBody: 'Before you sign or renew, check one provider’s evidence on data access, recovery, exit options, and planned security upgrades.',
+    supplierCta: 'Review a supplier before renewal',
     steps: [
       ['Discover', 'Confirm business objectives, critical processes, systems, information and suppliers.', FileSearch],
       ['Assess', 'Review exposure across the six ROALLA framework domains using available evidence.', ClipboardCheck],
@@ -47,6 +50,9 @@ const COPY = {
     postQuantumTitle: 'Préparation postquantique',
     postQuantumBody: 'Si des renseignements sensibles doivent rester confidentiels pendant des années, repérez les systèmes qui utilisent la cryptographie à clé publique et planifiez les mises à niveau avec vos fournisseurs avant le prochain renouvellement.',
     postQuantumCta: 'Explorer la préparation postquantique',
+    supplierTitle: 'Revue des fournisseurs technologiques critiques',
+    supplierBody: 'Avant de signer ou de renouveler, vérifiez les preuves d’un fournisseur concernant l’accès aux données, la reprise, les options de sortie et les mises à niveau de sécurité prévues.',
+    supplierCta: 'Évaluer un fournisseur avant le renouvellement',
     steps: [
       ['Découvrir', 'Confirmer les objectifs, processus critiques, systèmes, informations et fournisseurs.', FileSearch],
       ['Évaluer', 'Examiner l’exposition dans les six domaines ROALLA à partir des preuves disponibles.', ClipboardCheck],
@@ -77,10 +83,11 @@ export default function BusinessTechnologyRiskLanding({ locale }: { locale: stri
         <div className="rounded-3xl border border-white/15 bg-white/[.06] p-7"><p className="text-xs font-bold uppercase tracking-[.16em] text-brand-gold">ROALLA</p><h2 className="mt-3 font-serif text-3xl font-bold text-white">{c.outcomeTitle}</h2><p className="mt-4 leading-7 text-slate-300">{c.outcomeBody}</p></div>
       </div>
     </section>
-    <div className="container mx-auto grid max-w-7xl gap-5 px-4 pt-10 sm:px-6 md:grid-cols-2 lg:px-8">
+    <div className="container mx-auto grid max-w-7xl gap-5 px-4 pt-10 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
       {([
         ['/services/canadian-digital-sovereignty', 'risk-sovereignty-title', c.sovereigntyTitle, c.sovereigntyBody, c.sovereigntyCta],
         ['/services/post-quantum-readiness', 'risk-post-quantum-title', c.postQuantumTitle, c.postQuantumBody, c.postQuantumCta],
+        ['/services/critical-technology-supplier-review', 'risk-critical-supplier-title', c.supplierTitle, c.supplierBody, c.supplierCta],
       ] as const).map(([href, id, title, body, label]) => (
         <section key={href} aria-labelledby={id} className="flex flex-col gap-5 rounded-2xl border border-primary/20 bg-slate-50 p-6 sm:p-8">
           <div className="flex-1">

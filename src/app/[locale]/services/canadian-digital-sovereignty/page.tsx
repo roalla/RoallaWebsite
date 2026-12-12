@@ -91,7 +91,16 @@ export default async function CanadianDigitalSovereigntyPage({ params }: Props) 
           <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-card"><h2 className="font-serif text-2xl font-bold text-slate-950">{c.deliverablesTitle}</h2><ul className="mt-6 space-y-4">{c.deliverables.map((item) => <li key={item} className="flex gap-3 text-slate-700"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />{item}</li>)}</ul></div>
         </section>
 
-        <section><h2 className="font-serif text-3xl font-bold text-slate-950">{c.insightsTitle}</h2><div className="mt-6 grid gap-4 md:grid-cols-3">{c.insights.map((item) => <Link key={item.href} href={{ pathname: '/insights/[slug]', params: { slug: item.href.split('/').pop()! } }} className="group rounded-xl border border-slate-200 bg-white p-5 font-semibold leading-6 text-slate-900 shadow-sm hover:border-primary/40 hover:shadow-card">{item.label}<ArrowRight className="mt-4 h-4 w-4 text-primary transition-transform group-hover:translate-x-1" aria-hidden /></Link>)}</div></section>
+        <section>
+          <h2 className="font-serif text-3xl font-bold text-slate-950">{c.insightsTitle}</h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {c.insights.map((item) => <Link key={item.href} href={{ pathname: '/insights/[slug]', params: { slug: item.href.split('/').pop()! } }} className="group rounded-xl border border-slate-200 bg-white p-5 font-semibold leading-6 text-slate-900 shadow-sm hover:border-primary/40 hover:shadow-card">{item.label}<ArrowRight className="mt-4 h-4 w-4 text-primary transition-transform group-hover:translate-x-1" aria-hidden /></Link>)}
+            <Link href="/services/critical-technology-supplier-review" className="group rounded-xl border border-primary/20 bg-white p-5 font-semibold leading-6 text-slate-900 shadow-sm hover:border-primary/40 hover:shadow-card">
+              {language === 'fr' ? 'Évaluer un fournisseur avant le renouvellement' : 'Review a supplier before renewal'}
+              <ArrowRight className="mt-4 h-4 w-4 text-primary transition-transform group-hover:translate-x-1" aria-hidden />
+            </Link>
+          </div>
+        </section>
       </main>
 
       <section className="bg-primary px-4 py-14 text-white sm:px-6 lg:px-8"><div className="mx-auto flex max-w-6xl flex-col gap-6 lg:flex-row lg:items-center lg:justify-between"><div className="max-w-3xl"><h2 className="font-serif text-3xl font-bold">{c.finalTitle}</h2><p className="mt-3 leading-7 text-cyan-50">{c.finalBody}</p></div><Link href={{ pathname: '/contact', query: { intent: 'consulting', focus: 'technology', need: 'digital-sovereignty', from_page: path } }} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-bold text-primary-dark hover:bg-cyan-50">{c.finalCta}<ArrowRight className="h-4 w-4" aria-hidden /></Link></div></section>

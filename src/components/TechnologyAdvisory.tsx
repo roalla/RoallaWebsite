@@ -421,6 +421,14 @@ const TechnologyAdvisory = () => {
                       {locale === 'fr' ? 'Explorer la préparation postquantique' : 'Explore post-quantum readiness'}
                     </Link>
                   )}
+                  {selectedCategory.id === 'cloud-infrastructure' && (
+                    <Link
+                      href="/services/critical-technology-supplier-review"
+                      className="mt-4 inline-flex text-sm font-semibold text-primary-dark underline underline-offset-4"
+                    >
+                      {locale === 'fr' ? 'Évaluer un fournisseur avant le renouvellement' : 'Review a supplier before renewal'}
+                    </Link>
+                  )}
                 </div>}
               </div>
             </article>

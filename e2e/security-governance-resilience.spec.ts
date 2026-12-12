@@ -78,6 +78,44 @@ for (const locale of ['en', 'fr'] as const) {
       }
     })
 
+    test('critical technology supplier review connects the companion advisories and the renewal inquiry', async ({ page }) => {
+      const destination = `/${locale}/services/critical-technology-supplier-review`
+      const title = locale === 'fr' ? 'Revue des fournisseurs technologiques critiques' : 'Critical Technology Supplier Review'
+      const label = locale === 'fr' ? 'Évaluer un fournisseur avant le renouvellement' : 'Review a supplier before renewal'
+      const main = page.locator('#main-content')
+      const companionServices = ['canadian-digital-sovereignty', 'post-quantum-readiness']
+      for (const service of companionServices) {
+        await page.goto(`/${locale}/services/${service}`)
+        await expect(main.getByRole('link', { name: label, exact: true })).toHaveAttribute('href', destination)
+      }
+      await page.goto(`/${locale}/services/security-risk-compliance`)
+      const resources = locale === 'fr' ? 'Autres façons de commencer' : 'Other ways to get started'
+      await page.locator('summary').filter({ hasText: resources }).click()
+      await expect(main.locator(`a[href="${destination}"]`)).toBeVisible()
+
+      await page.goto(`/${locale}/services/technology-advisory`)
+      const cloud = locale === 'fr' ? 'Infonuagique et infrastructure' : 'Cloud & infrastructure'
+      await page.getByRole('button', { name: cloud, exact: true }).click()
+      await expect(main.getByRole('link', { name: label, exact: true })).toHaveAttribute('href', destination)
+
+      await page.goto(`/${locale}/services/business-technology-risk`)
+      const cardLink = main.getByRole('region', { name: title, exact: true }).getByRole('link', { name: label })
+      await cardLink.click()
+      await expect(page).toHaveURL(destination)
+      await expect(main.getByRole('heading', { level: 1 })).toHaveCSS('color', 'rgb(255, 255, 255)')
+      await expect(page.getByRole('banner')).toHaveAttribute('data-header-over-dark', 'true')
+      for (const service of companionServices) {
+        await expect(main.locator(`a[href="/${locale}/services/${service}"]`)).toBeVisible()
+      }
+      await main.getByRole('link', { name: label, exact: true }).first().click()
+      await expect(page).toHaveURL((url) =>
+        url.pathname === `/${locale}/contact` &&
+        url.searchParams.get('intent') === 'security' &&
+        url.searchParams.get('from_page') === '/services/critical-technology-supplier-review' &&
+        Boolean(url.searchParams.get('goal')),
+      )
+    })
+
     test('assessment routes into the security inquiry with context', async ({ page }) => {
       await page.goto(`/${locale}/services/business-technology-risk`)
       await expect(page.locator('main section').first()).toHaveAttribute('data-header-tone', 'dark')

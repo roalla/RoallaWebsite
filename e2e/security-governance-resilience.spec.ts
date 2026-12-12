@@ -20,6 +20,21 @@ for (const locale of ['en', 'fr'] as const) {
       })
     }
 
+    test('sovereignty hero has a readable title and an adaptive header', async ({ page }) => {
+      await page.goto(`/${locale}/services/canadian-digital-sovereignty`)
+      const title = page.getByRole('heading', { level: 1 })
+      const header = page.getByRole('banner')
+      await expect(title).toHaveCSS('color', 'rgb(255, 255, 255)')
+      await expect(header).toHaveAttribute('data-header-over-dark', 'true')
+
+      await title.locator('xpath=ancestor::section').evaluate((hero) => {
+        window.scrollTo({ top: hero.getBoundingClientRect().bottom + window.scrollY + 8, behavior: 'instant' })
+      })
+      await expect(header).toHaveAttribute('data-header-over-dark', 'false')
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+      await expect(header).toHaveAttribute('data-header-over-dark', 'true')
+    })
+
     test('assessment routes into the security inquiry with context', async ({ page }) => {
       await page.goto(`/${locale}/services/business-technology-risk`)
       await expect(page.locator('main section').first()).toHaveAttribute('data-header-tone', 'dark')

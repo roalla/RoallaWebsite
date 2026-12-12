@@ -149,6 +149,7 @@ function headerStartsOverDark(pathname: string): boolean {
     pathname === "/partners" ||
     pathname.startsWith("/partners/") ||
     pathname === "/services/business-technology-risk" ||
+    pathname === "/services/canadian-digital-sovereignty" ||
     pathname === "/services/customer-conversion-systems" ||
     campaignReviewIds.some((id) => pathname === `/${id}`)
   );
@@ -692,6 +693,7 @@ const Header = ({
       headingKey: "helpGroupSecurity" as const,
       links: [
         { nameKey: "helpSecurityServices" as const, href: "/services/security-risk-compliance" as const },
+        { nameKey: "helpDigitalSovereignty" as const, href: "/services/canadian-digital-sovereignty" as const },
       ],
     },
   ];
@@ -739,6 +741,7 @@ const Header = ({
     pathname === "/services/managed-optimization" ||
     pathname === "/services/security-risk-compliance" ||
     pathname === "/services/business-technology-risk" ||
+    pathname === "/services/canadian-digital-sovereignty" ||
     pathname === "/services/digital-events" ||
     pathname === "/services/portfolio" ||
     pathname === "/services/business-advisory" ||

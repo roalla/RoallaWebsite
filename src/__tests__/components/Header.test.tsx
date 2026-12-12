@@ -243,7 +243,7 @@ describe('Header', () => {
       'href',
       '/assessment',
     )
-    expect(within(menu).getAllByRole('menuitem')).toHaveLength(20)
+    expect(within(menu).getAllByRole('menuitem')).toHaveLength(21)
   })
 
   it('groups explore capabilities under the four homepage outcomes', () => {
@@ -278,11 +278,12 @@ describe('Header', () => {
       [/helpManagedOptimization/i, '/services/managed-optimization'],
       [/technologyAdvisory/i, '/services/technology-advisory'],
       [/helpSecurityServices/i, '/services/security-risk-compliance'],
+      [/helpDigitalSovereignty/i, '/services/canadian-digital-sovereignty'],
     ]
     expectedLinks.forEach(([name, href]) => {
       expect(within(capabilities).getByRole('menuitem', { name })).toHaveAttribute('href', href)
     })
-    expect(within(capabilities).getAllByRole('menuitem')).toHaveLength(14)
+    expect(within(capabilities).getAllByRole('menuitem')).toHaveLength(expectedLinks.length)
     expect(within(menu).queryByRole('menuitem', { name: /helpDevelopTeam/i })).not.toBeInTheDocument()
     expect(within(menu).getByRole('menuitem', { name: /browseOutcomesCta/i })).toHaveAttribute('href', '/solutions')
     expect(within(menu).getByRole('menuitem', { name: /Explore Your Options/i })).toHaveAttribute('href', '/assessment')
@@ -303,6 +304,10 @@ describe('Header', () => {
     expect(within(panel!).getByRole('link', { name: /helpUseAi/i })).toHaveAttribute('href', '/solutions/need/automation-ai')
     expect(within(panel!).getByRole('link', { name: /helpChooseTechnology/i })).toHaveAttribute('href', '/services/technology-advisory')
     expect(within(panel!).getByRole('link', { name: /helpReduceRisk/i })).toHaveAttribute('href', '/services/business-technology-risk')
+    expect(within(panel!).getByRole('link', { name: 'helpDigitalSovereignty' })).toHaveAttribute(
+      'href',
+      '/services/canadian-digital-sovereignty',
+    )
     expect(within(panel!).getByRole('link', { name: /browseOutcomes/i })).toHaveAttribute('href', '/solutions')
     expect(within(panel!).getByText('helpGroupAutomation')).toBeInTheDocument()
     expect(within(panel!).getByRole('link', { name: /businessEnablement/i })).toHaveAttribute(

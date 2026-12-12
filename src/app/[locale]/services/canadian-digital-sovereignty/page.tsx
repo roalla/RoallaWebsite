@@ -34,11 +34,11 @@ export default async function CanadianDigitalSovereigntyPage({ params }: Props) 
         ]),
       ]} />
 
-      <section className="relative overflow-hidden bg-slate-950 px-4 pb-20 pt-28 text-white sm:px-6 lg:px-8 lg:pb-24 lg:pt-32">
+      <section data-header-tone="dark" className="relative overflow-hidden bg-slate-950 px-4 pb-20 pt-28 text-white sm:px-6 lg:px-8 lg:pb-24 lg:pt-32">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_20%,rgba(6,182,212,0.20),transparent_36%),radial-gradient(circle_at_20%_90%,rgba(234,179,8,0.12),transparent_32%)]" />
         <div className="relative mx-auto max-w-6xl">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">{c.eyebrow}</p>
-          <h1 className="mt-5 max-w-4xl font-serif text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">{c.title}</h1>
+          <h1 className="mt-5 max-w-4xl font-serif text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">{c.title}</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200 sm:text-xl">{c.intro}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href={{ pathname: '/contact', query: { intent: 'consulting', focus: 'technology', need: 'digital-sovereignty', from_page: path } }} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white hover:bg-cyan-600">
@@ -74,7 +74,7 @@ export default async function CanadianDigitalSovereigntyPage({ params }: Props) 
 
         <section className="overflow-hidden rounded-3xl bg-slate-950 text-white shadow-xl">
           <div className="grid gap-8 px-6 py-10 sm:px-10 lg:grid-cols-[1fr_0.9fr] lg:px-12 lg:py-14">
-            <div><KeyRound className="h-9 w-9 text-amber-400" aria-hidden /><h2 className="mt-5 font-serif text-3xl font-bold">{c.pqTitle}</h2><p className="mt-4 leading-7 text-slate-200">{c.pqBody}</p></div>
+            <div><KeyRound className="h-9 w-9 text-amber-400" aria-hidden /><h2 className="mt-5 font-serif text-3xl font-bold text-white">{c.pqTitle}</h2><p className="mt-4 leading-7 text-slate-200">{c.pqBody}</p></div>
             <div><ul className="space-y-3">{c.pqActions.map((action) => <li key={action} className="flex gap-3 rounded-xl bg-white/5 p-3 text-sm leading-6 text-slate-100"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" aria-hidden />{action}</li>)}</ul></div>
           </div>
           <p className="border-t border-white/10 bg-white/5 px-6 py-5 text-sm leading-6 text-slate-300 sm:px-10 lg:px-12">{c.pqBoundary}</p>

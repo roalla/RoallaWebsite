@@ -20,6 +20,7 @@ export const routing = defineRouting({
     "/home-preview": "/home-preview",
     "/services/managed-optimization": "/services/managed-optimization",
     "/services/security-risk-compliance": "/services/security-risk-compliance",
+    "/services/canadian-digital-sovereignty": "/services/canadian-digital-sovereignty",
     "/services/business-technology-risk": "/services/business-technology-risk",
     "/services/digital-events": "/services/digital-events",
     "/services/workshops": "/services/workshops",

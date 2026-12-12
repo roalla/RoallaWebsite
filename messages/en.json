@@ -4059,6 +4059,14 @@
         "deliver": "A risk- and requirements-led starting point, followed by qualified cybersecurity or business-continuity options and an implementation plan that accounts for privacy, compliance, integration, support, and adoption.",
         "fit": "Organizations facing customer, insurer, privacy, or compliance expectations without a clear security roadmap or sourcing brief."
       },
+      "digital-sovereignty": {
+        "title": "Assess Canadian digital sovereignty and post-quantum readiness",
+        "outcome": "A defensible view of data jurisdiction, operational control, supplier dependencies, exit resilience, and cryptographic transition priorities.",
+        "need": "We need to know whether our data and critical technology remain under acceptable Canadian control.",
+        "consider": "Canadian hosting alone does not resolve cross-border access, subprocessors, legal authority, key control, portability, continuity, or long-term cryptographic exposure. Requirements must reflect the information, service and risk involved.",
+        "deliver": "A sovereignty requirements matrix, data and supplier dependency map, qualified option comparison, exit and continuity findings, and a scoped post-quantum readiness workstream where long-lived sensitive data or critical systems justify it.",
+        "fit": "Canadian organizations evaluating sensitive workloads, public-sector or customer requirements, cloud renewals, supplier concentration, exit risk, or crypto-agility."
+      },
       "communications-modernization": {
         "title": "Modernize business calling and customer communications",
         "outcome": "A staged communications transition that improves customer routing and staff mobility while protecting critical calling.",

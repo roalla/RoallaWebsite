@@ -405,6 +405,14 @@ const TechnologyAdvisory = () => {
                       {copy.journeys.communicationsLink}
                     </Link>
                   )}
+                  {selectedCategory.id === 'digital-sovereignty' && (
+                    <Link
+                      href="/services/canadian-digital-sovereignty"
+                      className="mt-4 inline-flex text-sm font-semibold text-primary-dark underline underline-offset-4"
+                    >
+                      {locale === 'fr' ? 'Explorer la souveraineté numérique canadienne' : 'Explore Canadian digital sovereignty'}
+                    </Link>
+                  )}
                 </div>}
               </div>
             </article>

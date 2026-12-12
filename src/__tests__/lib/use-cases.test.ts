@@ -26,7 +26,7 @@ describe('outcome-led use cases', () => {
     const ids = USE_CASES.map((item) => item.id)
 
     expect(new Set(ids).size).toBe(ids.length)
-    expect(USE_CASES).toHaveLength(37)
+    expect(USE_CASES).toHaveLength(38)
 
     for (const category of USE_CASE_CATEGORIES) {
       expect(USE_CASES.some((item) => item.category === category)).toBe(true)
@@ -81,7 +81,7 @@ describe('outcome-led use cases', () => {
   })
 
   it('combines facet filters with AND and round-trips the URL query', () => {
-    expect(filterUseCases(DEFAULT_USE_CASE_FACETS)).toHaveLength(37)
+    expect(filterUseCases(DEFAULT_USE_CASE_FACETS)).toHaveLength(38)
 
     const state = parseUseCaseFacets('?group=growth-visibility&industry=trades-field&tech=websites')
     expect(state).toEqual({ group: 'growth-visibility', industry: 'trades-field', tech: 'websites' })
@@ -110,7 +110,7 @@ describe('outcome-led use cases', () => {
     )
 
     expect(schema['@type']).toBe('ItemList')
-    expect(schema.numberOfItems).toBe(37)
+    expect(schema.numberOfItems).toBe(38)
     expect(schema.itemListElement[0]).toMatchObject({
       '@type': 'ListItem',
       position: 1,

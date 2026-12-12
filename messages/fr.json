@@ -4059,6 +4059,14 @@
         "deliver": "Un point de départ fondé sur les risques et les exigences, suivi d'options qualifiées en cybersécurité ou continuité et d'un plan de mise en œuvre tenant compte de la vie privée, conformité, intégration, soutien et adoption.",
         "fit": "Organisations soumises à des attentes de clients, assureurs, confidentialité ou conformité sans feuille de route de sécurité claire."
       },
+      "digital-sovereignty": {
+        "title": "Évaluer la souveraineté numérique canadienne et la préparation postquantique",
+        "outcome": "Une vue défendable de la juridiction des données, du contrôle opérationnel, des fournisseurs, de la résilience de sortie et des priorités de transition cryptographique.",
+        "need": "Nous devons savoir si nos données et technologies critiques demeurent sous un contrôle canadien acceptable.",
+        "consider": "L’hébergement canadien ne règle pas à lui seul les accès transfrontaliers, les sous-traitants, l’autorité juridique, le contrôle des clés, la portabilité, la continuité ni l’exposition cryptographique à long terme. Les exigences doivent suivre l’information, le service et le risque visés.",
+        "deliver": "Une matrice d’exigences de souveraineté, une carte des données et dépendances fournisseurs, une comparaison d’options qualifiées, des constats de sortie et continuité et, lorsque justifié, un chantier de préparation postquantique.",
+        "fit": "Organisations canadiennes évaluant des charges sensibles, des exigences publiques ou clients, des renouvellements infonuagiques, la concentration des fournisseurs, le risque de sortie ou l’agilité cryptographique."
+      },
       "communications-modernization": {
         "title": "Moderniser la téléphonie d'affaires et les communications clients",
         "outcome": "Une transition graduelle qui améliore le routage client et la mobilité tout en protégeant les appels essentiels.",

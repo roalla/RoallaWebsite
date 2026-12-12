@@ -25,6 +25,10 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
         "Continuity and Incident Readiness",
         "Clarify essential services, recovery expectations, response responsibilities, dependencies, and practical exercises.",
       ],
+      [
+        "Digital Sovereignty and Post-Quantum Readiness",
+        "Map data location, jurisdiction, supplier control, cryptographic dependencies, crypto-agility, and the qualified expertise required for a defensible transition path.",
+      ],
     ],
     process: [
       ["Clarify", "Confirm the business obligations, sensitive assets, current controls, accountable owners, and risk tolerance."],
@@ -84,6 +88,7 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
       ["Can ROALLA certify us as compliant?", "No. ROALLA can support readiness, evidence, control ownership, remediation, and solution sourcing. Formal audits, attestations, legal opinions, and certifications remain with appropriately qualified independent professionals."],
       ["Do we need to replace our current security tools?", "Not necessarily. The review begins with risks, obligations, ownership, evidence, and current capabilities. Replacement is recommended only when the business case and requirements support it."],
       ["Can ROALLA help source managed security?", "Yes. ROALLA can define requirements, compare qualified providers and commercial options, disclose relevant relationships, and support implementation and accountability."],
+      ["Can ROALLA make us quantum-safe?", "No single review or product can guarantee quantum safety. ROALLA can help inventory long-lived data and cryptographic dependencies, define crypto-agility and post-quantum requirements, and evaluate a roadmap with qualified security and cryptographic specialists."],
     ],
     finalTitle: "Turn security pressure into a prioritized, accountable plan.",
     finalBody:
@@ -91,6 +96,8 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
     cta: "Discuss security and compliance",
     resources: [
       { label: "Explore the security outcome", href: "/solutions/security" },
+      { label: "Explore Canadian digital sovereignty", href: "/services/canadian-digital-sovereignty" },
+      { label: "Read the data residency and sovereignty guide", href: "/insights/data-residency-sovereignty-hosting-location" },
       { label: "Review security providers and disclosures", href: "/partners" },
     ],
     metadataTitle: "Reduce Security and Compliance Risk | ROALLA",
@@ -109,6 +116,7 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
       ["Soutien à la préparation à la conformité", "Structurer les politiques, la responsabilité des contrôles, les preuves et la remédiation pour les exigences clients ou des cadres comme SOC 2."],
       ["Recherche de solutions de sécurité gérée", "Définir les exigences et comparer des options qualifiées de MDR, sécurité gérée, identité, infonuagique, réseau, sauvegarde et reprise."],
       ["Continuité et préparation aux incidents", "Clarifier les services essentiels, les attentes de reprise, les responsabilités d’intervention, les dépendances et les exercices pratiques."],
+      ["Souveraineté numérique et préparation postquantique", "Cartographier l’emplacement et la juridiction des données, le contrôle des fournisseurs, les dépendances cryptographiques, l’agilité et l’expertise qualifiée requise pour une transition défendable."],
     ],
     process: [
       ["Clarifier", "Confirmer les obligations, les actifs sensibles, les contrôles actuels, les responsables et la tolérance au risque."],
@@ -165,12 +173,15 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
       ["ROALLA peut-elle nous certifier conformes?", "Non. ROALLA peut soutenir la préparation, les preuves, la responsabilité des contrôles, la remédiation et la recherche de solutions. Les audits, attestations, opinions juridiques et certifications demeurent la responsabilité de professionnels indépendants qualifiés."],
       ["Devons-nous remplacer nos outils de sécurité actuels?", "Pas nécessairement. La revue commence par les risques, obligations, responsabilités, preuves et capacités actuelles. Un remplacement n’est recommandé que lorsque les exigences et l’analyse de rentabilité le justifient."],
       ["ROALLA peut-elle aider à rechercher une sécurité gérée?", "Oui. ROALLA peut définir les exigences, comparer des fournisseurs et options commerciales qualifiés, divulguer les relations pertinentes et soutenir la mise en œuvre et la responsabilité."],
+      ["ROALLA peut-elle nous rendre sécuritaires face au quantique?", "Aucune revue ni aucun produit ne peut garantir la sécurité quantique. ROALLA peut inventorier les données à longue durée de vie et les dépendances cryptographiques, définir les exigences d’agilité et de transition postquantique, puis évaluer une feuille de route avec des spécialistes qualifiés."],
     ],
     finalTitle: "Transformer la pression de sécurité en plan priorisé et responsable.",
     finalBody: "Apportez l’exigence client, la préoccupation de risque, la pression de conformité ou la responsabilité floue. ROALLA aidera à définir le parcours de preuves, remédiation, service et mise en œuvre approprié.",
     cta: "Discuter sécurité et conformité",
     resources: [
       { label: "Explorer le résultat sécurité", href: "/solutions/security" },
+      { label: "Explorer la souveraineté numérique canadienne", href: "/services/canadian-digital-sovereignty" },
+      { label: "Lire le guide sur la résidence et la souveraineté des données", href: "/insights/data-residency-sovereignty-hosting-location" },
       { label: "Voir les fournisseurs et divulgations", href: "/partners" },
     ],
     metadataTitle: "Réduire les risques de sécurité et de conformité | ROALLA",

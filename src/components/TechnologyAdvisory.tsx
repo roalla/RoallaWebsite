@@ -413,6 +413,14 @@ const TechnologyAdvisory = () => {
                       {locale === 'fr' ? 'Explorer la souveraineté numérique canadienne' : 'Explore Canadian digital sovereignty'}
                     </Link>
                   )}
+                  {selectedCategory.id === 'cybersecurity-continuity' && (
+                    <Link
+                      href="/services/post-quantum-readiness"
+                      className="mt-4 inline-flex text-sm font-semibold text-primary-dark underline underline-offset-4"
+                    >
+                      {locale === 'fr' ? 'Explorer la préparation postquantique' : 'Explore post-quantum readiness'}
+                    </Link>
+                  )}
                 </div>}
               </div>
             </article>

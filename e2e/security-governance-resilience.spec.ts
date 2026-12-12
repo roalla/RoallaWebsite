@@ -35,6 +35,49 @@ for (const locale of ['en', 'fr'] as const) {
       await expect(header).toHaveAttribute('data-header-over-dark', 'true')
     })
 
+    test('business technology risk links to digital sovereignty from the page content', async ({ page }) => {
+      await page.goto(`/${locale}/services/business-technology-risk`)
+      const label = locale === 'fr' ? 'Explorer la souveraineté numérique canadienne' : 'Explore Canadian Digital Sovereignty'
+      const link = page.getByRole('main').getByRole('link', { name: label, exact: true })
+      const destination = `/${locale}/services/canadian-digital-sovereignty`
+      await expect(link).toHaveAttribute('href', destination)
+      await link.click()
+      await expect(page).toHaveURL(destination)
+    })
+
+    test('post-quantum readiness connects risk content to the localized review inquiry', async ({ page }) => {
+      const destination = `/${locale}/services/post-quantum-readiness`
+      await page.goto(`/${locale}/services/business-technology-risk`)
+      const title = locale === 'fr' ? 'Préparation postquantique' : 'Post-Quantum Readiness'
+      const card = page.getByRole('region', { name: title, exact: true })
+      const link = card.getByRole('link')
+      await expect(link).toHaveAttribute('href', destination)
+      await link.click()
+      await expect(page).toHaveURL(destination)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('color', 'rgb(255, 255, 255)')
+      await expect(page.getByRole('banner')).toHaveAttribute('data-header-over-dark', 'true')
+      const reviewLabel = locale === 'fr' ? 'Demander une revue de préparation postquantique' : 'Request a Post-Quantum Readiness Review'
+      const review = page.getByRole('main').getByRole('link', { name: reviewLabel, exact: true }).first()
+      await expect(review).toHaveAttribute('href', new RegExp(`/${locale}/contact\\?intent=security&`))
+      await review.click()
+      await expect(page).toHaveURL(new RegExp(`/${locale}/contact\\?.*intent=security`))
+    })
+
+    test('post-quantum readiness is linked from security, sovereignty and advisory', async ({ page }) => {
+      const destination = `/${locale}/services/post-quantum-readiness`
+      for (const service of ['security-risk-compliance', 'canadian-digital-sovereignty', 'technology-advisory']) {
+        await page.goto(`/${locale}/services/${service}`)
+        if (service === 'security-risk-compliance') {
+          const resources = locale === 'fr' ? 'Autres façons de commencer' : 'Other ways to get started'
+          await page.locator('summary').filter({ hasText: resources }).click()
+        } else if (service === 'technology-advisory') {
+          const category = locale === 'fr' ? 'Cybersécurité et continuité' : 'Cybersecurity & continuity'
+          await page.getByRole('button', { name: category, exact: true }).click()
+        }
+        await expect(page.locator(`#main-content a[href="${destination}"]`)).toBeVisible()
+      }
+    })
+
     test('assessment routes into the security inquiry with context', async ({ page }) => {
       await page.goto(`/${locale}/services/business-technology-risk`)
       await expect(page.locator('main section').first()).toHaveAttribute('data-header-tone', 'dark')

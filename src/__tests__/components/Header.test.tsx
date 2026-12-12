@@ -243,7 +243,7 @@ describe('Header', () => {
       'href',
       '/assessment',
     )
-    expect(within(menu).getAllByRole('menuitem')).toHaveLength(21)
+    expect(within(menu).getAllByRole('menuitem')).toHaveLength(22)
   })
 
   it('groups explore capabilities under the four homepage outcomes', () => {
@@ -279,6 +279,7 @@ describe('Header', () => {
       [/technologyAdvisory/i, '/services/technology-advisory'],
       [/helpSecurityServices/i, '/services/security-risk-compliance'],
       [/helpDigitalSovereignty/i, '/services/canadian-digital-sovereignty'],
+      [/helpPostQuantumReadiness/i, '/services/post-quantum-readiness'],
     ]
     expectedLinks.forEach(([name, href]) => {
       expect(within(capabilities).getByRole('menuitem', { name })).toHaveAttribute('href', href)
@@ -307,6 +308,10 @@ describe('Header', () => {
     expect(within(panel!).getByRole('link', { name: 'helpDigitalSovereignty' })).toHaveAttribute(
       'href',
       '/services/canadian-digital-sovereignty',
+    )
+    expect(within(panel!).getByRole('link', { name: 'helpPostQuantumReadiness' })).toHaveAttribute(
+      'href',
+      '/services/post-quantum-readiness',
     )
     expect(within(panel!).getByRole('link', { name: /browseOutcomes/i })).toHaveAttribute('href', '/solutions')
     expect(within(panel!).getByText('helpGroupAutomation')).toBeInTheDocument()

@@ -23,6 +23,7 @@ const paths = [
   "/services/managed-optimization",
   "/services/security-risk-compliance",
   "/services/business-technology-risk",
+  "/services/post-quantum-readiness",
   "/services/digital-events",
   "/services/portfolio",
   "/services/portfolio/websites",

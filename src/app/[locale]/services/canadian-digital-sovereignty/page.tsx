@@ -78,6 +78,12 @@ export default async function CanadianDigitalSovereigntyPage({ params }: Props) 
             <div><ul className="space-y-3">{c.pqActions.map((action) => <li key={action} className="flex gap-3 rounded-xl bg-white/5 p-3 text-sm leading-6 text-slate-100"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" aria-hidden />{action}</li>)}</ul></div>
           </div>
           <p className="border-t border-white/10 bg-white/5 px-6 py-5 text-sm leading-6 text-slate-300 sm:px-10 lg:px-12">{c.pqBoundary}</p>
+          <div className="px-6 pb-6 pt-2 sm:px-10 lg:px-12">
+            <Link href="/services/post-quantum-readiness" className="inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-300 underline underline-offset-4 hover:text-white">
+              {language === 'fr' ? 'Explorer la revue de préparation postquantique' : 'Explore the Post-Quantum Readiness Review'}
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+            </Link>
+          </div>
         </section>
 
         <section className="grid gap-10 lg:grid-cols-2">

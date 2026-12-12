@@ -21,6 +21,7 @@ export const routing = defineRouting({
     "/services/managed-optimization": "/services/managed-optimization",
     "/services/security-risk-compliance": "/services/security-risk-compliance",
     "/services/canadian-digital-sovereignty": "/services/canadian-digital-sovereignty",
+    "/services/post-quantum-readiness": "/services/post-quantum-readiness",
     "/services/business-technology-risk": "/services/business-technology-risk",
     "/services/digital-events": "/services/digital-events",
     "/services/workshops": "/services/workshops",

@@ -11,6 +11,12 @@ const COPY = {
     secondary: 'Read the supporting research',
     outcomeTitle: 'Know where you stand. Know what to improve next.',
     outcomeBody: 'This is an executive and operational review of technology dependencies and priorities. It is not a penetration test, certification, legal opinion or guarantee that incidents will not occur.',
+    sovereigntyTitle: 'Canadian Digital Sovereignty',
+    sovereigntyBody: 'If a critical service depends on a cloud or software provider, check where your data is stored and accessed, who controls it, and what it would take to recover or move it.',
+    sovereigntyCta: 'Explore Canadian Digital Sovereignty',
+    postQuantumTitle: 'Post-Quantum Readiness',
+    postQuantumBody: 'If sensitive information needs to stay confidential for years, identify which systems rely on public-key cryptography and plan for supplier upgrades before your next renewal.',
+    postQuantumCta: 'Explore Post-Quantum Readiness',
     steps: [
       ['Discover', 'Confirm business objectives, critical processes, systems, information and suppliers.', FileSearch],
       ['Assess', 'Review exposure across the six ROALLA framework domains using available evidence.', ClipboardCheck],
@@ -35,6 +41,12 @@ const COPY = {
     secondary: 'Lire la recherche à l’appui',
     outcomeTitle: 'Sachez où vous en êtes. Sachez quoi améliorer ensuite.',
     outcomeBody: 'Il s’agit d’une revue exécutive et opérationnelle des dépendances et priorités technologiques. Ce n’est ni un test d’intrusion, ni une certification, ni un avis juridique, ni une garantie contre les incidents.',
+    sovereigntyTitle: 'Souveraineté numérique canadienne',
+    sovereigntyBody: 'Si un service essentiel dépend d’un fournisseur de services infonuagiques ou de logiciels, vérifiez où vos données sont stockées et consultées, qui les contrôle et ce qu’il faudrait pour les restaurer ou les transférer.',
+    sovereigntyCta: 'Explorer la souveraineté numérique canadienne',
+    postQuantumTitle: 'Préparation postquantique',
+    postQuantumBody: 'Si des renseignements sensibles doivent rester confidentiels pendant des années, repérez les systèmes qui utilisent la cryptographie à clé publique et planifiez les mises à niveau avec vos fournisseurs avant le prochain renouvellement.',
+    postQuantumCta: 'Explorer la préparation postquantique',
     steps: [
       ['Découvrir', 'Confirmer les objectifs, processus critiques, systèmes, informations et fournisseurs.', FileSearch],
       ['Évaluer', 'Examiner l’exposition dans les six domaines ROALLA à partir des preuves disponibles.', ClipboardCheck],
@@ -65,6 +77,22 @@ export default function BusinessTechnologyRiskLanding({ locale }: { locale: stri
         <div className="rounded-3xl border border-white/15 bg-white/[.06] p-7"><p className="text-xs font-bold uppercase tracking-[.16em] text-brand-gold">ROALLA</p><h2 className="mt-3 font-serif text-3xl font-bold text-white">{c.outcomeTitle}</h2><p className="mt-4 leading-7 text-slate-300">{c.outcomeBody}</p></div>
       </div>
     </section>
+    <div className="container mx-auto grid max-w-7xl gap-5 px-4 pt-10 sm:px-6 md:grid-cols-2 lg:px-8">
+      {([
+        ['/services/canadian-digital-sovereignty', 'risk-sovereignty-title', c.sovereigntyTitle, c.sovereigntyBody, c.sovereigntyCta],
+        ['/services/post-quantum-readiness', 'risk-post-quantum-title', c.postQuantumTitle, c.postQuantumBody, c.postQuantumCta],
+      ] as const).map(([href, id, title, body, label]) => (
+        <section key={href} aria-labelledby={id} className="flex flex-col gap-5 rounded-2xl border border-primary/20 bg-slate-50 p-6 sm:p-8">
+          <div className="flex-1">
+            <h2 id={id} className="font-serif text-2xl font-bold text-slate-950">{title}</h2>
+            <p className="mt-2 leading-7 text-slate-700">{body}</p>
+          </div>
+          <Link href={href} className="inline-flex min-h-12 items-center gap-2 self-start rounded-lg bg-primary-dark px-5 py-3 text-sm font-bold text-white hover:bg-primary-darker">
+            {label}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+          </Link>
+        </section>
+      ))}
+    </div>
     <section className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{c.steps.map(([title, body, Icon], i) => <li key={title} className="rounded-2xl border border-slate-200 p-6"><Icon className="h-7 w-7 text-primary-dark" aria-hidden /><p className="mt-5 text-xs font-bold text-slate-500">{String(i + 1).padStart(2, '0')}</p><h2 className="mt-2 text-xl font-bold text-slate-950">{title}</h2><p className="mt-2 text-sm leading-6 text-slate-700">{body}</p></li>)}</ol></section>
     <SecurityGovernanceFramework locale={language} />
     <section className="container mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-3 lg:px-8">{[[c.includesTitle,c.includes],[c.deliverablesTitle,c.deliverables],[c.fitTitle,c.fit]].map(([title, items]) => <div key={title as string} className="rounded-3xl border border-slate-200 bg-slate-50 p-7"><h2 className="font-serif text-2xl font-bold text-slate-950">{title}</h2><ul className="mt-5 space-y-3">{(items as readonly string[]).map(item => <li key={item} className="flex gap-3 text-sm leading-6 text-slate-700"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-primary-dark" aria-hidden />{item}</li>)}</ul></div>)}</section>

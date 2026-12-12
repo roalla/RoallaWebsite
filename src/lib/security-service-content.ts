@@ -97,6 +97,7 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
     resources: [
       { label: "Explore the security outcome", href: "/solutions/security" },
       { label: "Explore Canadian digital sovereignty", href: "/services/canadian-digital-sovereignty" },
+      { label: "Explore post-quantum readiness", href: "/services/post-quantum-readiness" },
       { label: "Read the data residency and sovereignty guide", href: "/insights/data-residency-sovereignty-hosting-location" },
       { label: "Review security providers and disclosures", href: "/partners" },
     ],
@@ -181,6 +182,7 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
     resources: [
       { label: "Explorer le résultat sécurité", href: "/solutions/security" },
       { label: "Explorer la souveraineté numérique canadienne", href: "/services/canadian-digital-sovereignty" },
+      { label: "Explorer la préparation postquantique", href: "/services/post-quantum-readiness" },
       { label: "Lire le guide sur la résidence et la souveraineté des données", href: "/insights/data-residency-sovereignty-hosting-location" },
       { label: "Voir les fournisseurs et divulgations", href: "/partners" },
     ],

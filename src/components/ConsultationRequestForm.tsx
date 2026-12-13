@@ -191,6 +191,7 @@ type ConsultationRequestFormProps = {
   };
   initialQuickMode?: boolean;
   preserveQuickIntent?: boolean;
+  requireQuickCompany?: boolean;
 };
 
 const intentOptions: {
@@ -389,6 +390,7 @@ export default function ConsultationRequestForm({
   conversionReview,
   initialQuickMode = false,
   preserveQuickIntent = false,
+  requireQuickCompany = preserveQuickIntent,
 }: ConsultationRequestFormProps) {
   const t = useTranslations("consultationRequest");
   const locale = useLocale();
@@ -615,7 +617,7 @@ export default function ConsultationRequestForm({
       if (form.goal.trim().length < 5) {
         gaps.push({ id: "field-goal", label: t("gapQuickMessage") });
       }
-      gaps.push(...contactGaps(preserveQuickIntent));
+      gaps.push(...contactGaps(requireQuickCompany));
       if (!form.timeline) gaps.push({ id: "field-timeline", label: t("gapTimeline") });
       return gaps;
     }
@@ -667,7 +669,7 @@ export default function ConsultationRequestForm({
     }
 
     return contactGaps();
-  }, [digitalLightMode, form, preserveQuickIntent, quickMode, step, t]);
+  }, [digitalLightMode, form, requireQuickCompany, quickMode, step, t]);
 
   const missingIds = useMemo(
     () => new Set(missingFields.map((field) => field.id)),
@@ -1145,7 +1147,7 @@ export default function ConsultationRequestForm({
                 id="field-goal"
                 value={form.goal}
                 onChange={(e) => update({ goal: e.target.value })}
-                rows={4}
+                rows={fromAssessment ? 8 : 4}
                 placeholder={t("quickInquiryMessagePlaceholder")}
                 className={controlClass("field-goal", "resize-y min-h-[112px]")}
                 aria-invalid={fieldInvalid("field-goal") || undefined}
@@ -1178,7 +1180,7 @@ export default function ConsultationRequestForm({
                   required
                 />
               </Field>
-              <Field label={t(preserveQuickIntent ? "companyLabel" : "companyOptionalLabel")} required={preserveQuickIntent} fieldId="field-company">
+              <Field label={t(requireQuickCompany ? "companyLabel" : "companyOptionalLabel")} required={requireQuickCompany} fieldId="field-company">
                 <input id="field-company" required={preserveQuickIntent} type="text" value={form.company} onChange={(e) => update({ company: e.target.value })} className={controlClass("field-company")} autoComplete="organization" />
               </Field>
             </div>

@@ -50,6 +50,7 @@ export type AssessmentServiceKey =
 export type AssessmentQuestionId =
   | 'lane'
   | 'direction'
+  | 'situation'
   | 'strategy'
   | 'operations'
   | 'team'

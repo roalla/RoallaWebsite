@@ -17,6 +17,7 @@ import {
 import { useLocale, useTranslations } from 'next-intl'
 import { trackAnalyticsEvent } from '@/lib/analytics'
 import { Link } from '@/i18n/navigation'
+import { assessmentFollowUp, assessmentStartingPoint, assessmentStartingPoints } from '@/lib/assessment-starting-points'
 import {
   ASSESSMENT_QUESTION_IDS,
   DIRECTION_VALUES,
@@ -78,9 +79,11 @@ function loadResultMessages(
 
 const SELECT_ADVANCE_MS = 450
 const RESULT_DELAY_MS = 1500
+const ASSESSMENT_DRAFT_KEY = 'roalla-assessment-inquiry-draft'
 
 const InteractiveAssessment = () => {
   const t = useTranslations('assessmentTool')
+  const french = useLocale() === 'fr'
   const [currentQuestion, setCurrentQuestion] = useState(0)
   const [answers, setAnswers] = useState<AssessmentAnswers>({})
   const [isComplete, setIsComplete] = useState(false)
@@ -89,11 +92,20 @@ const InteractiveAssessment = () => {
   const [pendingValue, setPendingValue] = useState<string | null>(null)
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const questions = ASSESSMENT_QUESTION_IDS
+  const followUp = assessmentFollowUp(answers.lane)
+  const questions: AssessmentQuestionId[] = followUp.length
+    ? ['lane', 'situation', ...ASSESSMENT_QUESTION_IDS.slice(1)]
+    : ASSESSMENT_QUESTION_IDS
   const activeQuestionId = questions[currentQuestion]
+  const questionText = activeQuestionId === 'situation'
+    ? (french ? 'Quelle situation vous concerne le plus?' : 'Which situation is closest to yours?')
+    : t('questions.' + activeQuestionId + '.text')
   const selectedValue = pendingValue ?? answers[activeQuestionId] ?? null
 
   const options = useMemo(() => {
+    if (activeQuestionId === 'situation') {
+      return followUp.map((value) => ({ value, score: null }))
+    }
     if (activeQuestionId === 'lane') {
       return LANE_VALUES.map((value) => ({ value, score: null as number | null }))
     }
@@ -104,7 +116,7 @@ const InteractiveAssessment = () => {
       value,
       score: Number.parseInt(value, 10),
     }))
-  }, [activeQuestionId])
+  }, [activeQuestionId, followUp])
 
   useEffect(() => {
     setPendingValue(null)
@@ -116,16 +128,38 @@ const InteractiveAssessment = () => {
     }
   }, [])
 
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('edit') !== 'inquiry') return
+    try {
+      const draft = window.sessionStorage.getItem(ASSESSMENT_DRAFT_KEY)
+      if (!draft) return
+      const restoredAnswers: AssessmentAnswers = JSON.parse(draft)
+      const restoredResult = computeAssessmentResult(restoredAnswers)
+      if (!restoredResult) return
+      setAnswers(restoredAnswers)
+      setResult(restoredResult)
+      setCurrentQuestion(0)
+      setIsComplete(true)
+    } catch {
+      // The assessment still works when browser storage is unavailable.
+    }
+  }, [])
+
   const handleAnswer = (questionId: AssessmentQuestionId, value: string) => {
     if (pendingValue || isLoading) return
 
     const nextAnswers = { ...answers, [questionId]: value }
+    if (questionId === 'lane' && value !== answers.lane) {
+      delete nextAnswers.situation
+      setResult(null)
+    }
     setAnswers(nextAnswers)
     setPendingValue(value)
 
     if (advanceTimer.current) clearTimeout(advanceTimer.current)
 
-    if (currentQuestion < questions.length - 1) {
+    const updatingCompletedSituation = questionId === 'situation' && result !== null
+    if (!updatingCompletedSituation && currentQuestion < questions.length - 1) {
       advanceTimer.current = setTimeout(() => {
         setCurrentQuestion((prev) => prev + 1)
       }, SELECT_ADVANCE_MS)
@@ -196,9 +230,9 @@ const InteractiveAssessment = () => {
                         })}
                       </span>
                       <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-2 leading-snug">
-                        {t(`questions.${activeQuestionId}.text`)}
+                        {questionText}
                       </h2>
-                      {activeQuestionId !== 'lane' && (
+                      {activeQuestionId !== 'lane' && activeQuestionId !== 'situation' && (
                         <p className="mt-2 text-sm leading-6 text-slate-500">
                           {t(`questions.${activeQuestionId}.hint`)}
                         </p>
@@ -208,7 +242,7 @@ const InteractiveAssessment = () => {
                     <div
                       className="space-y-3"
                       role="radiogroup"
-                      aria-label={t(`questions.${activeQuestionId}.text`)}
+                      aria-label={questionText}
                     >
                       {options.map((option) => {
                         const isSelected = selectedValue === option.value
@@ -233,7 +267,9 @@ const InteractiveAssessment = () => {
                                   isSelected ? 'text-slate-950' : 'text-slate-800'
                                 }`}
                               >
-                                {t(`questions.${activeQuestionId}.options.${option.value}`)}
+                                {activeQuestionId === 'situation'
+                                  ? assessmentStartingPoints[option.value as keyof typeof assessmentStartingPoints].situation[french ? 1 : 0]
+                                  : t(`questions.${activeQuestionId}.options.${option.value}`)}
                               </span>
                               {isSelected ? (
                                 <CheckCircle
@@ -269,7 +305,10 @@ const InteractiveAssessment = () => {
                 )}
               </div>
             ) : result ? (
-              <AssessmentResultsView result={result} onReset={resetAssessment} t={t} />
+              <AssessmentResultsView result={result} answers={answers} onReset={resetAssessment} onChangeSituation={() => {
+                setIsComplete(false)
+                setCurrentQuestion(1)
+              }} t={t} />
             ) : (
               <div className="py-12 text-center">
                 <p className="text-slate-600">{t('analyzing')}</p>
@@ -287,20 +326,20 @@ const InteractiveAssessment = () => {
 
 function AssessmentResultsView({
   result,
+  answers,
+  onChangeSituation,
   onReset,
   t,
 }: {
   result: AssessmentResult
+  answers: AssessmentAnswers
+  onChangeSituation: () => void
   onReset: () => void
   t: ReturnType<typeof useTranslations<'assessmentTool'>>
 }) {
   const locale = useLocale()
   const french = locale === 'fr'
   const [saved, setSaved] = useState(false)
-  const scheduleHref = useMemo(
-    () => ({ pathname: '/contact' as const, query: buildScheduleQuery(result) }),
-    [result],
-  )
   const { recommendations, nextSteps } = useMemo(
     () => loadResultMessages(t, result),
     [t, result],
@@ -359,7 +398,33 @@ function AssessmentResultsView({
     result.primaryService != null ? t(`services.${result.primaryService}`) : null
   const secondaryServiceName =
     result.secondaryService != null ? t(`services.${result.secondaryService}`) : null
-  const starter = starterOffer(result, french)
+  const language = french ? 1 : 0
+  const match = assessmentStartingPoint(answers.lane, answers.situation)
+  const starter = match
+    ? { key: match.key, name: match.name[language], body: match.reason[language], timeline: '' }
+    : starterOffer(result, french)
+  const situation = match?.situation[language] ?? t(`lanes.${result.lane}`)
+  const readinessAnswers = ASSESSMENT_QUESTION_IDS.flatMap((id) => {
+    const value = answers[id]
+    return id !== 'lane' && value
+      ? [t(`questions.${id}.text`) + ' ' + t(`questions.${id}.options.${value}`)]
+      : []
+  })
+  const goal = [
+    (french ? 'Ma situation' : 'My situation') + ' — ' + situation,
+    (french ? 'Point de départ recommandé' : 'Recommended starting point') + ' — ' + starter.name,
+    ...readinessAnswers,
+  ].join('\n')
+  const scheduleHref = {
+    pathname: '/contact' as const,
+    query: {
+      ...buildScheduleQuery(result),
+      from_page: '/assessment',
+      conversion_source: 'assessment_result',
+      goal,
+      ...(match ? { offer: match.key, intent: match.intent } : {}),
+    },
+  }
   const direction = french
     ? [
         'Confirmer la situation actuelle, le résultat visé, la personne responsable et le principal risque.',
@@ -373,8 +438,16 @@ function AssessmentResultsView({
       ]
   const directionLabels = french ? ['Premiers 30 jours', 'D’ici 60 jours', 'D’ici 90 jours'] : ['First 30 days', 'By 60 days', 'By 90 days']
 
+  function rememberAnswersForInquiry() {
+    try {
+      window.sessionStorage.setItem(ASSESSMENT_DRAFT_KEY, JSON.stringify(answers))
+    } catch {
+      // The inquiry URL still carries the recommendation and answers.
+    }
+  }
+
   function saveBlueprint() {
-    window.localStorage.setItem('roalla-business-value-blueprint', JSON.stringify({ result, starter, savedAt: new Date().toISOString() }))
+    window.localStorage.setItem('roalla-business-value-blueprint', JSON.stringify({ result, starter, answers, savedAt: new Date().toISOString() }))
     setSaved(true)
     trackAnalyticsEvent('business_blueprint_saved', { lane: result.lane, starter: starter.key })
   }
@@ -389,12 +462,36 @@ function AssessmentResultsView({
         readiness={primaryServiceName}
         secondary={secondaryServiceName}
         starter={starter}
-        recommendations={recommendations}
-        nextSteps={nextSteps}
+        recommendations={match ? [starter.body] : recommendations}
+        nextSteps={match ? [situation] : nextSteps}
         direction={direction}
         directionLabels={directionLabels}
       />
       <div className="animate-fade-in text-center">
+      <section className="mb-8 rounded-2xl border border-brand-gold/50 bg-brand-gold/10 p-6 text-left" aria-labelledby="assessment-starting-point">
+        <p className="text-sm font-semibold text-slate-700">{french ? 'Votre point de départ recommandé' : 'Your recommended starting point'}</p>
+        <h2 id="assessment-starting-point" className="mt-2 font-serif text-2xl font-bold text-slate-950">{starter.name}</h2>
+        {match && <p className="mt-2 text-sm font-semibold text-slate-800">{situation}</p>}
+        <p className="mt-2 leading-7 text-slate-700">{starter.body}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <Link href={scheduleHref} onClick={rememberAnswersForInquiry} className="btn-primary inline-flex items-center">
+            <Send className="mr-2 h-5 w-5" aria-hidden />
+            {t('submitInquiry')}
+          </Link>
+          {match && (
+            <>
+              <Link href={match.href} className="btn-secondary">{french ? 'Voir la recommandation' : 'Explore this recommendation'}</Link>
+              <button type="button" onClick={onChangeSituation} className="min-h-11 px-2 font-semibold text-primary-dark underline">
+                {french ? 'Modifier ma situation' : 'Change my situation'}
+              </button>
+            </>
+          )}
+          {result.lane === 'technology' && <Link href="/tools/technology-decision-brief" className="btn-secondary">{french ? 'Créer ma fiche de décision' : 'Build my decision brief'}</Link>}
+        </div>
+      </section>
+      {!match && (
+      <details className="mb-8 rounded-xl border border-slate-200 p-5">
+        <summary className="cursor-pointer text-left font-semibold">{french ? 'Voir le détail de l’évaluation' : 'See the assessment details'}</summary>
       <div className="mb-8">
         <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary-dark rounded-full mx-auto mb-4 flex items-center justify-center">
           <BarChart3 className="w-10 h-10 text-white" />
@@ -481,24 +578,8 @@ function AssessmentResultsView({
         </div>
       </div>
 
-      <section className="mb-8 rounded-2xl border border-brand-gold/50 bg-brand-gold/10 p-6 text-left">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-700">
-          {french ? 'Point de départ à faible risque' : 'Low-risk starting point'}
-        </p>
-        <h3 className="mt-2 text-2xl font-serif font-bold text-slate-950">{starter.name}</h3>
-        <p className="mt-2 text-sm leading-6 text-slate-700">{starter.body}</p>
-        <p className="mt-3 text-sm font-semibold text-slate-800">{starter.timeline}</p>
-        <p className="mt-1 text-xs text-slate-600">{french ? 'La portée et le prix sont confirmés après une revue gratuite. Aucun résultat n’est garanti.' : 'Scope and pricing are confirmed after a free fit review. Results are not guaranteed.'}</p>
-        {result.lane === 'technology' ? (
-          <Link
-            href="/tools/technology-decision-brief"
-            className="mt-4 inline-flex items-center text-sm font-semibold text-primary-dark hover:underline"
-          >
-            {french ? 'Créer ma fiche de décision technologique' : 'Build my Technology Decision Brief'}
-            <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden />
-          </Link>
-        ) : null}
-      </section>
+      </details>
+      )}
 
       <section className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 text-left">
         <h3 className="text-2xl font-serif font-bold text-slate-950">{french ? 'Votre direction sur 30, 60 et 90 jours' : 'Your 30, 60, and 90-day direction'}</h3>
@@ -513,11 +594,6 @@ function AssessmentResultsView({
       </section>
 
       <div className="space-y-3">
-        <Link href={scheduleHref} className="btn-primary inline-flex items-center">
-          <Send className="w-5 h-5 mr-2" />
-          {t('submitInquiry')}
-        </Link>
-
         <div className="flex justify-center">
           <Link
             href={{ pathname: '/solutions/need/[groupId]', params: { groupId: result.outcomeGroup } }}
@@ -529,8 +605,8 @@ function AssessmentResultsView({
         </div>
 
         <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-2">
-          {evidenceLink}
-          {result.useCaseHref && (
+          {!match && evidenceLink}
+          {!match && result.useCaseHref && (
             <Link
               href={result.useCaseHref}
               className="inline-flex items-center text-sm font-semibold text-primary-dark hover:underline"
@@ -539,13 +615,13 @@ function AssessmentResultsView({
               <ArrowRight className="ml-1.5 w-4 h-4" />
             </Link>
           )}
-          <Link
+          {!match && <Link
             href={result.supportingServiceHref as '/services/business-advisory'}
             className="inline-flex items-center text-sm font-semibold text-slate-600 hover:text-primary-dark hover:underline"
           >
             {t('viewSupportingService')}
             <ArrowRight className="ml-1.5 w-4 h-4" />
-          </Link>
+          </Link>}
         </div>
 
         <button type="button" onClick={onReset} className="btn-secondary block mx-auto mt-4">

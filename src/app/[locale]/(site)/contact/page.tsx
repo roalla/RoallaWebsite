@@ -2,6 +2,7 @@
 
 import React, { Suspense, useMemo } from 'react'
 import { useSearchParams } from 'next/navigation'
+import { assessmentStartingPoints } from '@/lib/assessment-starting-points'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { CheckCircle2 } from 'lucide-react'
@@ -131,6 +132,10 @@ const focusedOffers: ReadonlyMap<string, readonly [string, string]> = new Map([
   ["Revue de préparation en sécurité et conformité", ["Security and Compliance Readiness Review","Revue de préparation en sécurité et conformité"]],
 ])
 
+const assessmentOffers: ReadonlyMap<string, readonly [string, string]> = new Map(
+  Object.entries(assessmentStartingPoints).map(([id, offer]) => [id, offer.name]),
+)
+
 function getServiceOfferFromPath(path: string | null) {
   return path?.startsWith('/services/') ? path.slice('/services/'.length) : ''
 }
@@ -144,7 +149,7 @@ function ScheduleContent() {
   const needParam = searchParams.get('need')
   const referenceParam = searchParams.get('reference')
   const offerParam = searchParams.get('offer')
-  const selectedOffer = focusedOffers.get(offerParam ?? '') ?? focusedOffers.get(getServiceOfferFromPath(searchParams.get('from_page')))
+  const selectedOffer = assessmentOffers.get(offerParam ?? '') ?? focusedOffers.get(offerParam ?? '') ?? focusedOffers.get(getServiceOfferFromPath(searchParams.get('from_page')))
   const conversionReview = offerParam === CONVERSION_OFFER
   const reviewCopy = conversionReviewCopy[locale === 'fr' ? 'fr' : 'en']
   const conversionReviewContext = conversionReview ? {
@@ -216,6 +221,9 @@ function ScheduleContent() {
     : referenceGoal ?? packagePrefillGoal ?? searchParams.get('goal') ?? signalGoal
 
   const isDigital = isDigitalIntent(initialIntent)
+  const genericInquiry = searchParams.size === 0 ||
+    (searchParams.get('quick') === 'outcome' && initialIntent === 'unsure' && !initialGoal)
+  const simpleInquiry = genericInquiry || fromAssessment || Boolean(selectedOffer)
   const whatYouGetItems = conversionReview ? reviewCopy.benefits : visibilityReview
     ? [
         t('visibilityReviewBenefit1'),
@@ -228,7 +236,9 @@ function ScheduleContent() {
     ? [t('whatYouGetDigital1'), t('whatYouGetDigital2'), t('whatYouGetDigital3'), t('whatYouGetDigital4')]
     : [t('whatYouGet1'), t('whatYouGet2'), t('whatYouGet3'), t('whatYouGet4')]
 
-  const title = conversionReview ? reviewCopy.title : visibilityReview ? t('visibilityReviewPageTitle') : t('title')
+  const title = conversionReview ? reviewCopy.title : visibilityReview ? t('visibilityReviewPageTitle') : (genericInquiry || fromAssessment)
+    ? (locale === 'fr' ? 'Que souhaitez-vous améliorer ou décider?' : 'What would you like to improve or decide?')
+    : t('title')
   const subtitle = conversionReview ? reviewCopy.formHint : visibilityReview
     ? t('visibilityReviewPageSubtitle')
     : isDigital
@@ -260,6 +270,11 @@ function ScheduleContent() {
             </h1>
             <p className="mt-4 text-lg text-slate-600">{subtitle}</p>
             <p className="mt-3 text-sm text-slate-500">{expectation}</p>
+            {genericInquiry && (
+              <Link href="/partners/commercialization" className="mt-4 inline-flex font-semibold text-primary-dark underline underline-offset-4">
+                {locale === 'fr' ? 'Vous voulez commercialiser votre technologie?' : 'Looking to bring your technology to market?'}
+              </Link>
+            )}
           </div>
 
           {selectedOffer && (
@@ -302,6 +317,15 @@ function ScheduleContent() {
             </div>
           ) : null}
 
+          {fromAssessment && (
+            <div className="mb-6 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
+              <p>{locale === 'fr' ? 'Vos réponses sont reprises ci-dessous. Vous pouvez les modifier avant l’envoi.' : 'Your answers are included below. You can edit them before sending.'}</p>
+              <Link href={{ pathname: '/assessment', query: { edit: 'inquiry' } }} className="mt-2 inline-flex font-semibold text-primary-dark underline underline-offset-4">
+                {locale === 'fr' ? 'Revenir à ma recommandation' : 'Return to my recommendation'}
+              </Link>
+            </div>
+          )}
+
           <div className="mb-8 rounded-2xl border border-primary/25 border-l-4 border-l-brand-gold bg-gradient-to-br from-primary/[0.08] to-cyan-50/80 p-5 lg:hidden">
             <p className="text-sm font-semibold text-slate-900 mb-3">
               {visibilityReview ? t('visibilityReviewBenefitsTitle') : t('whatYouGetTitle')}
@@ -338,8 +362,9 @@ function ScheduleContent() {
               fromFoundingOffer={fromPackageOffer}
               visibilityReview={visibilityReview}
               conversionReview={conversionReviewContext}
-              initialQuickMode={Boolean(selectedOffer) || searchParams.get('quick') === 'outcome'}
-              preserveQuickIntent={Boolean(selectedOffer)}
+              initialQuickMode={simpleInquiry || searchParams.get('quick') === 'outcome'}
+              preserveQuickIntent={Boolean(selectedOffer) || fromAssessment}
+              requireQuickCompany={simpleInquiry}
             />
             <aside className="sticky top-28 hidden rounded-2xl border border-primary/25 border-l-4 border-l-brand-gold bg-gradient-to-br from-primary/[0.08] via-cyan-50/90 to-white p-6 lg:block">
               <p className="text-sm font-semibold text-slate-900 mb-4">

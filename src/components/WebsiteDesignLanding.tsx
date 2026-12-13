@@ -558,6 +558,9 @@ export default function WebsiteDesignLanding() {
               <Link href="/services/digital" className="underline-offset-4 hover:text-white hover:underline">
                 {t('ctaLinkDigital')}
               </Link>
+              <Link href="/services/managed-optimization" className="underline-offset-4 hover:text-white hover:underline">
+                {t('ctaLinkAfterLaunch')}
+              </Link>
             </div>
           </Reveal>
         </div>

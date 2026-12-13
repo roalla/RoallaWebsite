@@ -5,7 +5,7 @@ for (const locale of ['en', 'fr'] as const) {
     const french = locale === 'fr'
     const outcome = french ? 'Améliorer la façon de travailler' : 'Improve how work gets done'
     const menuName = french ? 'Comment nous aidons' : 'How We Help'
-    const group = french ? 'Flux de travail, automatisation et soutien aux équipes' : 'Workflows, automation & team support'
+    const group = french ? 'Parcourir nos services' : 'Browse services'
     const choices = french
       ? ['Nous saisissons les mêmes renseignements deux fois', 'Des demandes ou des suivis passent entre les mailles du filet', 'Nous devons traiter plus de demandes avec la même équipe']
       : ['We enter the same information twice', 'Requests or follow-ups fall through the cracks', 'We need to handle more work with the team we have']
@@ -15,7 +15,7 @@ for (const locale of ['en', 'fr'] as const) {
     await expect(page.getByRole('main').getByRole('heading', { name: outcome })).toBeVisible()
     await page.getByRole('button', { name: menuName, exact: true }).press('Enter')
     const menu = page.getByRole('menu', { name: menuName })
-    const capabilityHeading = menu.getByText(group, { exact: true })
+    const capabilityHeading = menu.getByRole('group', { name: group }).getByText(outcome, { exact: true })
     await expect(capabilityHeading).toBeVisible()
     await expect(capabilityHeading.locator('..').getByRole('menuitem').first()).toHaveAttribute('href', `/${locale}/services/automation`)
     await menu.getByRole('menuitem', { name: new RegExp(outcome) }).click()
@@ -58,10 +58,10 @@ test.describe('Solutions by Need', () => {
     await expect(menu.getByRole('menuitem', { name: /Improve how work gets done/ })).toHaveAttribute('href', '/en/solutions/need/automation-ai')
     await expect(menu.getByRole('menuitem', { name: /Choose technology with confidence/ })).toHaveAttribute('href', '/en/services/technology-advisory')
     await expect(menu.getByRole('menuitem', { name: /Protect your data and manage risk/ })).toHaveAttribute('href', '/en/services/business-technology-risk')
-    await expect(menu.getByRole('menuitem', { name: /Technology Advisory & Solution Sourcing/ })).toHaveAttribute('href', '/en/services/technology-advisory')
-    await expect(menu.getByRole('menuitem', { name: /Security, Risk & Compliance/ })).toHaveAttribute('href', '/en/services/security-risk-compliance')
+    await expect(menu.getByRole('menuitem', { name: /Technology selection & supplier comparison/ })).toHaveAttribute('href', '/en/services/technology-advisory')
+    await expect(menu.getByRole('menuitem', { name: /Privacy policies & compliance/ })).toHaveAttribute('href', '/en/services/security-risk-compliance')
     await expect(menu.getByRole('menuitem', { name: /View all outcome pathways/ })).toHaveAttribute('href', '/en/solutions')
-    await expect(menu.getByRole('menuitem', { name: /Explore Your Options/ })).toHaveAttribute('href', '/en/assessment')
+    await expect(menu.getByRole('menuitem', { name: /5-minute assessment/i })).toHaveAttribute('href', '/en/assessment')
   })
 
   test('central page presents guided outcomes linked to dedicated pages', async ({ page }) => {
@@ -92,7 +92,7 @@ test.describe('Solutions by Need', () => {
     await expect(mobileMenu.getByText('Browse by Business Outcome', { exact: true })).toBeVisible()
     await expect(mobileMenu.getByRole('link', { name: /Attract more customers/ })).toHaveAttribute('href', '/en/solutions/need/growth-visibility')
     await expect(mobileMenu.getByRole('link', { name: /Choose technology with confidence/ })).toHaveAttribute('href', '/en/services/technology-advisory')
-    await expect(mobileMenu.getByRole('link', { name: /Security, Risk & Compliance/ })).toHaveAttribute('href', '/en/services/security-risk-compliance')
+    await expect(mobileMenu.getByRole('link', { name: /Privacy policies & compliance/ })).toHaveAttribute('href', '/en/services/security-risk-compliance')
     await expect(mobileMenu.getByRole('link', { name: /Browse by Business Outcome/ })).toHaveAttribute('href', '/en/solutions')
   })
 

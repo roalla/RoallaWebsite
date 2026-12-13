@@ -18,7 +18,7 @@ export const serviceLandingContent: Record<
         "We design and build customer portals, operational platforms, workflow systems, and digital services that help organizations generate revenue, serve customers, and operate more effectively.",
       outcome:
         "Discovery → Validation Sprint → MVP. Define the outcome, test the riskiest assumption, then build the first release.",
-      sibling: { description: "This path is for building a custom product. For the broader menu of digital services, explore", label: "Digital Enablement", href: "/services/digital" },
+      sibling: { description: "This path is for building a custom product. Looking for another service?", label: "Explore digital services", href: "/services/digital" },
       capabilities: [
         [
           "Create Revenue",
@@ -82,7 +82,7 @@ export const serviceLandingContent: Record<
       packages: [
         { name: "Validation Sprint", description: "Resolve the riskiest assumptions and define the smallest useful release.", cadence: "1–2 weeks", action: { label: "Start with Discovery", href: "/digital-product-discovery" } },
         { name: "MVP Build", description: "Design, build, integrate, and launch a focused production release.", cadence: "Usually 8–16 weeks", action: { label: "Discuss an MVP build", href: "/contact" } },
-        { name: "Product Evolution", description: "Improve adoption, journeys, and features using real usage evidence.", cadence: "Monthly or quarterly", action: { label: "Discuss product evolution", href: "/contact" } },
+        { name: "Product Evolution", description: "Improve adoption, journeys, and features using real usage evidence.", cadence: "Monthly or quarterly", action: { label: "Ongoing website & product improvement", href: "/services/managed-optimization" } },
       ],
       proof: {
         eyebrow: "Relevant live proof",
@@ -302,7 +302,7 @@ export const serviceLandingContent: Record<
         "Nous concevons des portails clients, plateformes opérationnelles, systèmes de flux et services numériques qui aident les organisations à générer des revenus, servir leurs clients et mieux fonctionner.",
       outcome:
         "Découverte → Sprint de validation → MVP. Précisez le résultat attendu, vérifiez l’hypothèse la plus risquée, puis développez la première version.",
-      sibling: { description: "Ce parcours porte sur le développement d’un produit sur mesure. Pour l’ensemble des services numériques, consultez la page", label: "Accompagnement numérique", href: "/services/digital" },
+      sibling: { description: "Ce parcours porte sur le développement d’un produit sur mesure. Vous cherchez un autre service?", label: "Explorer les services numériques", href: "/services/digital" },
       capabilities: [
         [
           "Créer des revenus",
@@ -361,7 +361,7 @@ export const serviceLandingContent: Record<
       packages: [
         { name: "Sprint de validation", description: "Tester les hypothèses les plus risquées et définir la plus petite version utile.", cadence: "1 à 2 semaines", action: { label: "Commencer par la découverte", href: "/digital-product-discovery" } },
         { name: "Développement MVP", description: "Concevoir, intégrer et lancer une version de production ciblée.", cadence: "Habituellement 8 à 16 semaines", action: { label: "Discuter du développement d’un MVP", href: "/contact" } },
-        { name: "Évolution du produit", description: "Améliorer l’adoption, les parcours et les fonctions selon l’usage réel.", cadence: "Mensuel ou trimestriel", action: { label: "Discuter de l’évolution du produit", href: "/contact" } },
+        { name: "Évolution du produit", description: "Améliorer l’adoption, les parcours et les fonctions selon l’usage réel.", cadence: "Mensuel ou trimestriel", action: { label: "Suivi et amélioration de votre site ou produit", href: "/services/managed-optimization" } },
       ],
       proof: {
         eyebrow: "Preuves pertinentes en ligne",

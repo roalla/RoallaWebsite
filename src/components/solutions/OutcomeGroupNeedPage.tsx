@@ -167,6 +167,12 @@ export default function OutcomeGroupNeedPage({
               </div>
             </div>
           )}
+          {(groupId === 'growth-visibility' || groupId === 'experience-products' || groupId === 'automation-ai') && (
+            <Link href="/services/digital" className="mb-5 inline-flex min-h-11 items-center gap-2 font-semibold text-primary-dark underline underline-offset-4">
+              {locale === 'fr' ? 'Explorer les services numériques' : 'Explore digital services'}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          )}
           <OutcomeGroupPanel groupId={groupId} locale={locale} highlighted expandCommitment={groupId !== "automation-ai"} />
           {groupId === 'automation-ai' && (
             <details className="mt-6 rounded-xl border border-slate-200 bg-white p-5">

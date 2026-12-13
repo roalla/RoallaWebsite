@@ -37,7 +37,7 @@ const copy = {
     title: 'Protégez votre entreprise et les renseignements de vos clients.',
     intro: 'Voyez ce qui fonctionne, où se trouvent les risques et quelles sont les trois premières mesures à prendre. Ce bilan s’adresse aux petites équipes qui traitent des renseignements sensibles sans spécialiste attitré en sécurité ou en protection de la vie privée.',
     description: 'Un bilan pratique pour les petites entreprises canadiennes. Examinez les accès, les sauvegardes et les renseignements clients, puis établissez trois priorités.',
-    cta: 'Demander un bilan pour petite entreprise',
+    cta: 'Demander le bilan',
     goal: 'Évaluer la sécurité et la confidentialité de notre petite entreprise et déterminer les trois premières mesures à prendre.',
     reviewTitle: 'Ce que nous vérifions',
     checks: [

@@ -32,12 +32,13 @@ const COPY = {
   },
 } as const
 
-export default function RiskStartingPoints({ locale }: { locale: string }) {
+export default function RiskStartingPoints({ locale, onSecurityPage = false }: { locale: string; onSecurityPage?: boolean }) {
   const fr = locale === 'fr'
   const c = COPY[fr ? 'fr' : 'en']
   const situations = {
-    '/services/canadian-digital-sovereignty': fr ? 'Nous voulons garder le contrôle de nos données.' : 'We need control over our data.',
-    '/services/critical-technology-supplier-review': fr ? 'Nous renouvelons un contrat.' : 'We’re renewing a provider.',
+    '/services/security-risk-compliance': fr ? 'Un client nous demande notre politique de confidentialité ou des preuves de sécurité.' : 'A customer is asking for our privacy policy or security evidence.',
+    '/services/canadian-digital-sovereignty': fr ? 'Où sont nos données et qui peut y accéder?' : 'Where is our data and who can access it?',
+    '/services/critical-technology-supplier-review': fr ? 'Que vérifier avant de renouveler notre contrat?' : 'What should we check before renewing our contract?',
     '/services/post-quantum-readiness': fr ? 'Nos dossiers doivent rester confidentiels longtemps.' : 'Our records need to stay confidential for years.',
   }
   return (
@@ -55,8 +56,9 @@ export default function RiskStartingPoints({ locale }: { locale: string }) {
         </Link>
       </div>
     </section>
-    <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <div className="mt-5 grid gap-5 md:grid-cols-2">
       {([
+        ['/services/security-risk-compliance', 'risk-privacy-title', fr ? 'Politiques de confidentialité et conformité' : 'Privacy policies & compliance', fr ? 'Faites le point sur vos politiques, les preuves disponibles et les lacunes à corriger en priorité.' : 'Review your policies, the evidence you can share today, and which gaps to address first.', fr ? 'Examiner nos politiques et nos preuves' : 'Review our policies and evidence'],
         ['/services/canadian-digital-sovereignty', 'risk-sovereignty-title', c.sovereigntyTitle, c.sovereigntyBody, c.sovereigntyCta],
         ['/services/critical-technology-supplier-review', 'risk-critical-supplier-title', c.supplierTitle, c.supplierBody, c.supplierCta],
         ['/services/post-quantum-readiness', 'risk-post-quantum-title', c.postQuantumTitle, c.postQuantumBody, c.postQuantumCta],
@@ -67,7 +69,7 @@ export default function RiskStartingPoints({ locale }: { locale: string }) {
             <h3 id={id} className="font-serif text-2xl font-bold text-slate-950">{title}</h3>
             <p className="mt-2 leading-7 text-slate-700">{body}</p>
           </div>
-          <Link href={href} className="inline-flex min-h-12 items-center gap-2 self-start rounded-lg bg-primary-dark px-5 py-3 text-sm font-bold text-white hover:bg-primary-darker">
+          <Link href={onSecurityPage && href === '/services/security-risk-compliance' ? { pathname: '/contact', query: { offer: 'security-compliance-readiness', intent: 'security', from_page: href, goal: situations[href] } } : href} className="inline-flex min-h-12 items-center gap-2 self-start rounded-lg bg-primary-dark px-5 py-3 text-sm font-bold text-white hover:bg-primary-darker">
             {label}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
           </Link>
         </section>

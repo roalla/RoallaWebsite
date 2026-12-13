@@ -69,6 +69,7 @@ export type AnalyticsEventName =
   | "executive_insights_nav_click"
   | "executive_insights_home_click"
   | "solutions_menu_open"
+  | "solutions_service_click"
   | "solutions_pathway_click"
   | "solutions_assessment_click"
   | "solutions_tool_click"

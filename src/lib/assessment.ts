@@ -94,9 +94,10 @@ const ALL_LANE_VALUES: AssessmentLane[] = [
 
 export const LANE_VALUES: AssessmentLane[] = [
   'visibility',
-  'digital',
   'agentic',
+  'technology',
   'security',
+  'digital',
   'consulting',
   'unsure',
 ]

@@ -22,9 +22,10 @@ import { Link, usePathname } from "@/i18n/navigation";
 import ScheduleButton from "./ScheduleButton";
 import { CLIENT_PORTAL_URL } from "@/lib/site";
 import { HEADER_INSIGHT_SLUGS, headerInsightsForGroup, type InsightSlug } from "@/lib/insights";
+import BrowseServices from "./BrowseServices";
+import { rememberMenuChoice } from "@/lib/menu-attribution";
 import { trackAnalyticsEvent } from "@/lib/analytics";
 import { LOCALE_SWITCH_EVENT } from "@/lib/customer-conversion";
-import { solutionsByNeedContent } from "@/lib/solutions-by-need";
 import { campaignReviewIds } from "@/lib/campaign-review-content";
 import { getFeaturedIndustryHubNav } from "@/lib/industry-hub-content";
 
@@ -124,7 +125,7 @@ function ResourceArticleLink({
 }
 
 const FOCUSABLE_SELECTOR =
-  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  'a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
 function getFocusables(container: HTMLElement | null): HTMLElement[] {
   if (!container) return [];
@@ -423,6 +424,14 @@ const Header = ({
 
   type DesktopNavMenu = "digital" | "industry" | "ecosystem" | "resources";
 
+  const menuOpenedByHover = useRef<DesktopNavMenu | null>(null);
+
+  function keepMenuOpenOnFirstClick(menu: DesktopNavMenu, open: boolean, clickDetail: number) {
+    const openedByHover = menuOpenedByHover.current === menu;
+    menuOpenedByHover.current = null;
+    return clickDetail > 0 && open && openedByHover;
+  }
+
   const clearHoverCloseTimeout = useCallback(() => {
     if (hoverCloseTimeoutRef.current) {
       clearTimeout(hoverCloseTimeoutRef.current);
@@ -440,6 +449,7 @@ const Header = ({
       if (!canHoverDesktopNav()) return;
       clearHoverCloseTimeout();
       closeOtherDesktopDropdowns(menu);
+      menuOpenedByHover.current = menu;
       if (menu === "digital") {
         setDigitalDropdownOpen((open) => {
           if (!open) {
@@ -507,9 +517,8 @@ const Header = ({
   const tInsights = useTranslations("insights");
   const tCommon = useTranslations("common");
   const locale = useLocale();
-  const solutionsContent = solutionsByNeedContent[locale === "fr" ? "fr" : "en"];
   const industryNavItems = getFeaturedIndustryHubNav(locale);
-  const startingPointLabel = locale === "fr" ? "Explorer vos options" : "Explore Your Options";
+  const startingPointLabel = t("resourcesAssessment");
 
   const isConsultingPage =
     pathname === "/services/business-advisory" ||
@@ -659,51 +668,6 @@ const Header = ({
     },
   ];
 
-  /** Capability links nested under the same four homepage outcomes. */
-  const capabilityGroups = [
-    {
-      headingKey: "helpGroupGrowth" as const,
-      links: [
-        { nameKey: "digitalVisibility" as const, href: "/services/search-ai-visibility" as const },
-        {
-          nameKey: "unifiedCommunications" as const,
-          href: "/services/unified-communications-contact-centres-ai-employees" as const,
-        },
-        { nameKey: "websitesAndDigital" as const, href: "/services/digital" as const },
-        { nameKey: "digitalWebsites" as const, href: "/website-design" as const },
-        { nameKey: "helpDigitalProducts" as const, href: "/services/digital-products" as const },
-        { nameKey: "digitalEvents" as const, href: "/services/digital-events" as const },
-      ],
-    },
-    {
-      headingKey: "helpGroupAutomation" as const,
-      links: [
-        { nameKey: "digitalAutomation" as const, href: "/services/automation" as const },
-        { nameKey: "aiEmployee" as const, href: "/ai-employee" as const },
-        { nameKey: "agentic" as const, href: "/services/ai-agents" as const },
-        { nameKey: "businessEnablement" as const, href: "/services/business-advisory" as const },
-        { nameKey: "teamWorkshops" as const, href: "/programs/workshops" as const },
-        { nameKey: "helpManagedOptimization" as const, href: "/services/managed-optimization" as const },
-      ],
-    },
-    {
-      headingKey: "helpGroupExecution" as const,
-      links: [
-        { nameKey: "technologyAdvisory" as const, href: "/services/technology-advisory" as const },
-      ],
-    },
-    {
-      headingKey: "helpGroupSecurity" as const,
-      links: [
-        { nameKey: "helpSmallBusinessCheckup" as const, href: "/services/small-business-security-privacy-checkup" as const },
-        { nameKey: "helpSecurityServices" as const, href: "/services/security-risk-compliance" as const },
-        { nameKey: "helpDigitalSovereignty" as const, href: "/services/canadian-digital-sovereignty" as const },
-        { nameKey: "helpPostQuantumReadiness" as const, href: "/services/post-quantum-readiness" as const },
-        { nameKey: "helpCriticalSupplierReview" as const, href: "/services/critical-technology-supplier-review" as const },
-      ],
-    },
-  ];
-
   const ecosystemLinks = [
     { nameKey: "ecosystemOverview" as const, href: "/partners" as const },
     { nameKey: "ecosystemCommercialization" as const, href: "/partners/commercialization" as const },
@@ -735,6 +699,8 @@ const Header = ({
   };
 
   const isDigitalActive =
+    pathname === "/services/customer-conversion-systems" ||
+    pathname === "/services/unified-communications-contact-centres-ai-employees" ||
     pathname === "/solutions" ||
     pathname.startsWith("/solutions/") ||
     pathname === "/services/digital" ||
@@ -922,8 +888,9 @@ const Header = ({
               >
                 <button
                   type="button"
-                  onClick={() => {
+                  onClick={(event) => {
                     clearHoverCloseTimeout();
+                    if (keepMenuOpenOnFirstClick("digital", digitalDropdownOpen, event.detail)) return;
                     closeOtherDesktopDropdowns("digital");
                     setDigitalDropdownOpen((open) => {
                       if (!open) {
@@ -957,7 +924,7 @@ const Header = ({
                 <div
                   role="menu"
                   aria-labelledby="digital-dropdown-desktop"
-                  className={`fixed left-1/2 top-[4.75rem] z-50 w-[min(64rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-xl bg-zinc-950 border border-white/10 shadow-2xl shadow-black/60 ${dropdownPanelClass(digitalDropdownOpen)}`}
+                  className={`fixed left-1/2 top-[4.75rem] z-50 w-[min(64rem,calc(100vw-2rem))] max-h-[calc(100dvh-5.5rem)] -translate-x-1/2 overflow-y-auto rounded-xl bg-zinc-950 border border-white/10 shadow-2xl shadow-black/60 ${dropdownPanelClass(digitalDropdownOpen)}`}
                 >
                   <div className="px-5 py-3 border-b border-white/10 bg-white/[0.03]">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
@@ -980,6 +947,7 @@ const Header = ({
                               role="menuitem"
                               aria-current={current ? "page" : undefined}
                               onClick={() => {
+                                rememberMenuChoice(item.nameKey, "desktop_header");
                                 trackAnalyticsEvent("solutions_pathway_click", {
                                   location: "desktop_header",
                                   pathway: item.nameKey,
@@ -1018,6 +986,7 @@ const Header = ({
                         role="menuitem"
                         aria-current={pathname === "/solutions" ? "page" : undefined}
                         onClick={() => {
+                          rememberMenuChoice("all", "desktop_header");
                           trackAnalyticsEvent("solutions_pathway_click", {
                             location: "desktop_header",
                             pathway: "all",
@@ -1032,50 +1001,11 @@ const Header = ({
                       </Link>
                     </section>
                   </div>
-                  <section
-                    role="group"
-                    aria-labelledby="explore-capabilities-heading"
-                    className="border-t border-white/10 px-5 py-4"
-                  >
-                    <p
-                      id="explore-capabilities-heading"
-                      className="text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400"
-                    >
-                      {t("helpMorePathsHeading")}
-                    </p>
-                    <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4">
-                      {capabilityGroups.map((group) => (
-                        <div key={group.headingKey} className="min-w-0">
-                          <p className="px-2 pb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-primary">
-                            {t(group.headingKey)}
-                          </p>
-                          <div className="space-y-0.5">
-                            {group.links.map((item) => (
-                              <Link
-                                key={item.href}
-                                href={item.href}
-                                role="menuitem"
-                                aria-current={isCurrentHref(item.href) ? "page" : undefined}
-                                onClick={() => {
-                                  setDigitalDropdownOpen(false);
-                                  closeMenu();
-                                }}
-                                className={`block rounded-md px-2 py-1.5 text-xs font-semibold leading-snug transition-colors hover:bg-white/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                                  isCurrentHref(item.href) ? "bg-primary/10 text-primary" : "text-slate-300"
-                                }`}
-                              >
-                                {t(item.nameKey)}
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </section>
                   <Link
                     href="/assessment"
                     role="menuitem"
                     onClick={() => {
+                      rememberMenuChoice("assessment", "desktop_header");
                       trackAnalyticsEvent("solutions_assessment_click", {
                         location: "desktop_header",
                         menu: "how_we_help",
@@ -1087,10 +1017,11 @@ const Header = ({
                   >
                     <span>
                       <span className="font-semibold text-white">{startingPointLabel}</span>{" "}
-                      <span className="text-slate-400">{solutionsContent.assessmentDescription}</span>
+                      <span className="text-slate-400">{t("browseAssessmentHint")}</span>
                     </span>
                     <ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden />
                   </Link>
+                  <BrowseServices location="desktop_header" onNavigate={() => { setDigitalDropdownOpen(false); closeMenu(); }} />
                 </div>
               </div>
 
@@ -1102,8 +1033,9 @@ const Header = ({
               >
                 <button
                   type="button"
-                  onClick={() => {
+                  onClick={(event) => {
                     clearHoverCloseTimeout();
+                    if (keepMenuOpenOnFirstClick("industry", industryDropdownOpen, event.detail)) return;
                     closeOtherDesktopDropdowns("industry");
                     setIndustryDropdownOpen((open) => {
                       if (!open) {
@@ -1197,8 +1129,9 @@ const Header = ({
               >
                 <button
                   type="button"
-                  onClick={() => {
+                  onClick={(event) => {
                     clearHoverCloseTimeout();
+                    if (keepMenuOpenOnFirstClick("ecosystem", ecosystemDropdownOpen, event.detail)) return;
                     closeOtherDesktopDropdowns("ecosystem");
                     setEcosystemDropdownOpen((open) => !open);
                   }}
@@ -1265,8 +1198,9 @@ const Header = ({
               >
                 <button
                   type="button"
-                  onClick={() => {
+                  onClick={(event) => {
                     clearHoverCloseTimeout();
+                    if (keepMenuOpenOnFirstClick("resources", resourcesDropdownOpen, event.detail)) return;
                     closeOtherDesktopDropdowns("resources");
                     setResourcesDropdownOpen((o) => !o);
                   }}
@@ -1601,6 +1535,7 @@ const Header = ({
                           aria-current={current ? "page" : undefined}
                           className={`${mobileDropdownItemClass} ${current ? "text-primary bg-primary/10" : ""}`}
                           onClick={(event) => {
+                            rememberMenuChoice(item.nameKey, "mobile_header");
                             trackAnalyticsEvent("solutions_pathway_click", {
                               location: "mobile_header",
                               pathway: item.nameKey,
@@ -1628,12 +1563,31 @@ const Header = ({
                         </Link>
                       );
                     })}
+                    <Link
+                      href="/assessment"
+                      className="mx-3 mt-2 flex min-h-[44px] items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/5 px-3 py-3 text-sm text-slate-300"
+                      onClick={(event) => {
+                        rememberMenuChoice("assessment", "mobile_header");
+                        trackAnalyticsEvent("solutions_assessment_click", {
+                          location: "mobile_header",
+                          menu: "how_we_help",
+                        });
+                        handleMobileNavClick(event, "/assessment");
+                      }}
+                    >
+                      <span>
+                        <span className="block font-semibold text-white">{startingPointLabel}</span>
+                        <span className="mt-1 block text-xs text-slate-500">{t("browseAssessmentHint")}</span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+                    </Link>
                     <div role="separator" className="mx-3 my-2 border-t border-white/10" />
                     <Link
                       href="/solutions"
                       aria-current={pathname === "/solutions" ? "page" : undefined}
                       className="mx-3 my-2 block rounded-lg border border-primary/30 bg-primary/10 px-3 py-3 text-primary transition-colors hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       onClick={(event) => {
+                        rememberMenuChoice("all", "mobile_header");
                         trackAnalyticsEvent("solutions_pathway_click", {
                           location: "mobile_header",
                           pathway: "all",
@@ -1649,45 +1603,7 @@ const Header = ({
                         {t("browseOutcomesDesc")}
                       </span>
                     </Link>
-                    <p className="px-5 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.15em] text-slate-500">
-                      {t("helpMorePathsHeading")}
-                    </p>
-                    {capabilityGroups.map((group) => (
-                      <div key={group.headingKey}>
-                        <p className="px-5 pb-0.5 pt-2 text-[11px] font-bold uppercase tracking-[0.12em] text-primary">
-                          {t(group.headingKey)}
-                        </p>
-                        {group.links.map((item) => (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            aria-current={isCurrentHref(item.href) ? "page" : undefined}
-                            className="flex min-h-[44px] items-center justify-between gap-3 rounded-md py-2.5 pl-5 pr-3 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40"
-                            onClick={(event) => handleMobileNavClick(event, item.href)}
-                          >
-                            {t(item.nameKey)}
-                            <ArrowRight className="h-4 w-4 shrink-0 opacity-60" aria-hidden />
-                          </Link>
-                        ))}
-                      </div>
-                    ))}
-                    <Link
-                      href="/assessment"
-                      className="mx-3 mt-2 flex min-h-[44px] items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/5 px-3 py-3 text-sm text-slate-300"
-                      onClick={(event) => {
-                        trackAnalyticsEvent("solutions_assessment_click", {
-                          location: "mobile_header",
-                          menu: "how_we_help",
-                        });
-                        handleMobileNavClick(event, "/assessment");
-                      }}
-                    >
-                      <span>
-                        <span className="block font-semibold text-white">{startingPointLabel}</span>
-                        <span className="mt-1 block text-xs text-slate-500">{solutionsContent.assessmentDescription}</span>
-                      </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden />
-                    </Link>
+                    <BrowseServices location="mobile_header" onNavigate={closeMenu} />
                   </div>
                 </div>
               </div>

@@ -38,8 +38,8 @@ it.each(["en", "fr"] as const)("keeps a single Discovery path on the %s landing"
   c.packages.forEach((pkg, index) => {
     const href = screen.getByRole("link", { name: pkg.action!.label }).getAttribute("href")!;
     const url = new URL(href, "https://example.test");
-    expect(url.pathname).toBe(index === 0 ? "/digital-product-discovery" : "/contact");
-    if (index !== 0) expect(url.searchParams.get("goal")).toBe(pkg.name);
+    expect(url.pathname).toBe(["/digital-product-discovery", "/contact", "/services/managed-optimization"][index]);
+    if (url.pathname === "/contact") expect(url.searchParams.get("goal")).toBe(pkg.name);
   });
   const closing = screen.getByRole("heading", { name: c.finalTitle }).closest("section")!;
   expect(within(closing).getByRole("link", { name: primary })).toHaveAttribute("href", expect.stringContaining("/digital-product-discovery?"));

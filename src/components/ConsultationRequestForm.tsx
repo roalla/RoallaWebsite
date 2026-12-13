@@ -59,6 +59,7 @@ import {
   readEvidenceArtifact,
 } from "@/lib/evidence-to-estimate";
 import { shouldUseDigitalDiscoveryFunnel } from "@/lib/discovery-funnel";
+import { clearMenuChoice, menuInquirySource, readMenuChoice } from "@/lib/menu-attribution";
 import { trackAnalyticsEvent } from "@/lib/analytics";
 import {
   getPortfolioItem,
@@ -482,7 +483,10 @@ export default function ConsultationRequestForm({
   const trackInquiryStart = () => {
     if (inquiryStarted.current) return;
     inquiryStarted.current = true;
+    const menu = readMenuChoice();
     trackAnalyticsEvent("consultation_request_started", {
+      header_choice: menu?.service,
+      header_location: menu?.location,
       locale,
       journey: quickMode
         ? "outcome_only"
@@ -744,6 +748,7 @@ export default function ConsultationRequestForm({
             .filter(Boolean)
             .join("\n")
         : form.goal;
+      const menu = readMenuChoice();
       const engagement = buildEngagementForSubmit();
       const res = await fetch("/api/consultation-request", {
         method: "POST",
@@ -787,7 +792,7 @@ export default function ConsultationRequestForm({
           userScale: useLightSubmit ? undefined : form.userScale || undefined,
           budgetBand: useLightSubmit ? undefined : form.budgetBand || undefined,
           portfolioReference: initialReference || undefined,
-          sourcePage: sourcePage || undefined,
+          sourcePage: menuInquirySource(sourcePage, menu) || undefined,
           name: form.name,
           email: form.email,
           company: form.company || undefined,
@@ -813,6 +818,7 @@ export default function ConsultationRequestForm({
       );
       setSubmitted(true);
       trackAnalyticsEvent("consultation_request_submitted", {
+        ...(menu ? { header_choice: menu.service, header_location: menu.location, inquiry_reference: data.submissionId } : {}),
         intent: submitIntent,
         source: conversionReview ? CONVERSION_PATH : visibilityReview
           ? "visibility-review"
@@ -825,6 +831,7 @@ export default function ConsultationRequestForm({
         } : {}),
         ...reviewAnalytics,
       });
+      clearMenuChoice();
       if (visibilityReview) {
         trackAnalyticsEvent("visibility_review_submitted", {
           source: initialSourcePage ?? undefined,

@@ -46,7 +46,7 @@ test("growth pathway preserves the offer and attribution through review confirma
   await page.goto("/en/solutions/need/growth-visibility");
   await page.getByRole("link", { name: "Explore Customer Conversion Systems" }).click();
   await expect(page).toHaveURL(/entry=growth-pathway/);
-  await expect(page.getByRole("heading", { name: "Sample contact-to-meeting map" })).toBeVisible();
+  await expect(page.getByText("Measurement plan for response and conversion", { exact: true })).toBeVisible();
   await page.locator("#conversion-review").getByRole("link", { name: "Request a Customer Conversion Review" }).click();
   await expect(page.getByRole("heading", { name: "Customer Conversion Review", level: 1 })).toBeVisible();
   await expect(page).toHaveURL(/conversion_source=review/);
@@ -80,7 +80,8 @@ test("mobile Digital Enablement visitors retain the review when switching langua
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en/services/digital");
-  await page.getByRole("navigation", { name: "More digital services" }).getByRole("link", { name: /^Customer conversion systems/i }).click();
+  await page.getByRole("main").locator("summary").filter({ hasText: "Get found and keep improving" }).click();
+  await page.getByRole("main").locator('a[href*="/services/customer-conversion-systems"]').click();
   await expect(page).toHaveURL(/entry=digital-enablement/);
   await page.locator("#conversion-review").scrollIntoViewIfNeeded();
   const mobileCta = page.getByRole("region", { name: "Request a Customer Conversion Review" });

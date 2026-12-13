@@ -24,7 +24,7 @@ export type ServiceLandingCopy = {
     name: string;
     description: string;
     cadence: string;
-    action?: { label: string; href: "/digital-product-discovery" | "/contact" };
+    action?: { label: string; href: "/digital-product-discovery" | "/services/managed-optimization" | "/contact" };
   }[];
   proof: {
     eyebrow: string;

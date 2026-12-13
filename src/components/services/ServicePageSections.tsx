@@ -414,6 +414,7 @@ type ServiceCtaHref =
   | '/services/business-advisory'
   | '/services/technology-advisory'
   | '/programs/workshops'
+  | '/programs/workshops/decision-hour'
   | '/services/digital'
   | '/services/digital-events'
   | '/services/portfolio'

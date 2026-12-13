@@ -609,6 +609,8 @@ function appendIntentSpecificRows(
       const source = new URL(data.sourcePage.trim(), "https://www.roalla.com");
       const attributionRows: [string, string | null][] = [
         [labels.campaign, source.searchParams.get("campaign")],
+        [labels.headerChoice, source.searchParams.get("header_choice")],
+        [labels.headerLocation, source.searchParams.get("header_location")],
         [labels.selectedOffer, source.searchParams.get("offer")],
         [labels.entryPage, source.searchParams.get("entry_page") || source.pathname],
         [labels.selectedProblem, source.searchParams.get("selected_problem")],

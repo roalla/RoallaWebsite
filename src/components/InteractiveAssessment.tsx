@@ -415,10 +415,12 @@ function AssessmentResultsView({
     (french ? 'Point de départ recommandé' : 'Recommended starting point') + ' — ' + starter.name,
     ...readinessAnswers,
   ].join('\n')
+  const scheduleQuery = buildScheduleQuery(result)
+  if (match && match.intent !== 'consulting') delete scheduleQuery.focus
   const scheduleHref = {
     pathname: '/contact' as const,
     query: {
-      ...buildScheduleQuery(result),
+      ...scheduleQuery,
       from_page: '/assessment',
       conversion_source: 'assessment_result',
       goal,
@@ -474,19 +476,22 @@ function AssessmentResultsView({
         {match && <p className="mt-2 text-sm font-semibold text-slate-800">{situation}</p>}
         <p className="mt-2 leading-7 text-slate-700">{starter.body}</p>
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <Link href={scheduleHref} onClick={rememberAnswersForInquiry} className="btn-primary inline-flex items-center">
+          {match?.key === 'technology-decision-brief' && (
+            <Link href={match.href} className="btn-primary">{french ? 'Préparer ma fiche de décision' : 'Build my decision brief'}</Link>
+          )}
+          <Link href={scheduleHref} onClick={rememberAnswersForInquiry} className={match?.key === 'technology-decision-brief' ? 'btn-secondary' : 'btn-primary inline-flex items-center'}>
             <Send className="mr-2 h-5 w-5" aria-hidden />
             {t('submitInquiry')}
           </Link>
           {match && (
             <>
-              <Link href={match.href} className="btn-secondary">{french ? 'Voir la recommandation' : 'Explore this recommendation'}</Link>
+              {match.key !== 'technology-decision-brief' && <Link href={match.href} className="btn-secondary">{french ? 'Voir la recommandation' : 'Explore this recommendation'}</Link>}
               <button type="button" onClick={onChangeSituation} className="min-h-11 px-2 font-semibold text-primary-dark underline">
                 {french ? 'Modifier ma situation' : 'Change my situation'}
               </button>
             </>
           )}
-          {result.lane === 'technology' && <Link href="/tools/technology-decision-brief" className="btn-secondary">{french ? 'Créer ma fiche de décision' : 'Build my decision brief'}</Link>}
+          {!match && result.lane === 'technology' && <Link href="/tools/technology-decision-brief" className="btn-secondary">{french ? 'Créer ma fiche de décision' : 'Build my decision brief'}</Link>}
         </div>
       </section>
       {!match && (

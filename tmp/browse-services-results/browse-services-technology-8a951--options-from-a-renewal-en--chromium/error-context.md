@@ -1,0 +1,206 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "Skip to main content" [ref=e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - navigation "Main navigation" [ref=e4]:
+      - generic [ref=e5]:
+        - link "ROALLA" [ref=e7] [cursor=pointer]:
+          - /url: /en
+          - generic [ref=e9]: ROALLA
+        - generic [ref=e11]:
+          - button "How We Help" [ref=e13] [cursor=pointer]:
+            - text: How We Help
+            - img [ref=e14]
+          - button "Industry" [ref=e17] [cursor=pointer]:
+            - text: Industry
+            - img [ref=e18]
+          - button "Ecosystem" [ref=e21] [cursor=pointer]:
+            - text: Ecosystem
+            - img [ref=e22]
+          - button "Insights" [ref=e25] [cursor=pointer]:
+            - text: Insights
+            - img [ref=e26]
+        - generic [ref=e28]:
+          - button "Select language" [ref=e30] [cursor=pointer]:
+            - img [ref=e31]
+            - generic [ref=e36]: EN
+            - img [ref=e37]
+          - generic [ref=e40]:
+            - link "Discuss your needs" [ref=e41] [cursor=pointer]:
+              - /url: /en/contact
+              - img [ref=e42]
+              - text: Discuss your needs
+            - tooltip "~3 min · No obligation · Reply in 1 business day"
+          - img "Proudly Canadian" [ref=e44]
+  - main [ref=e45]:
+    - generic [ref=e49]:
+      - generic [ref=e50]:
+        - paragraph [ref=e51]: ROALLA·Service inquiry
+        - heading "What would you like to improve or decide?" [level=1] [ref=e52]
+        - paragraph [ref=e53]: Tell us what should be better. You do not need to know the service or technical solution—ROALLA will respond within one business day with the most practical next step.
+        - paragraph [ref=e54]: There is no obligation. We review every request personally and respond within one business day.
+      - region "You’re requesting · Critical Technology Supplier Review" [ref=e55]:
+        - heading "You’re requesting · Critical Technology Supplier Review" [level=2] [ref=e56]
+        - paragraph [ref=e57]: We’ll confirm fit, scope and price before you decide to proceed.
+      - generic [ref=e58]:
+        - paragraph [ref=e59]: Your answers are included below. You can edit them before sending.
+        - link "Return to my recommendation" [ref=e60] [cursor=pointer]:
+          - /url: /en/assessment?edit=inquiry
+      - generic [ref=e61]:
+        - generic [ref=e62]:
+          - generic [ref=e65]:
+            - paragraph [ref=e66]: I only know the outcome — describe it in my own words
+            - paragraph [ref=e67]: ~1 min
+          - generic [ref=e68]:
+            - generic [ref=e69]:
+              - heading "How can we reach you?" [level=2] [ref=e70]
+              - paragraph [ref=e71]: Tell us what should be better, plus your name and email. We’ll diagnose the starting point.
+              - generic [ref=e73]:
+                - generic [ref=e74]: What should be better?*
+                - textbox "What should be better?*" [ref=e75]:
+                  - /placeholder: Describe what happens today and what a better result would look like…
+                  - text: My situation — We’re choosing or renewing a critical supplier and need to verify its commitments. Recommended starting point — Critical Technology Supplier Review How clear is your strategy and growth direction? No formal strategy or shifting priorities How efficient are your core processes and handoffs? Frequent bottlenecks and unclear ownership How capable is your team and leadership cadence? Misalignment and leadership gaps How useful are your data, measures, and management visibility? Important decisions rely mostly on instinct How ready is your organization to adopt a new initiative or way of working? Change is reactive and rarely sustained
+              - generic [ref=e76]:
+                - generic [ref=e78]:
+                  - generic [ref=e79]: Full name*
+                  - textbox "Full name*" [ref=e80]
+                - generic [ref=e82]:
+                  - generic [ref=e83]: Work email*
+                  - generic [ref=e84]: Personal email is fine if you're a solo founder.
+                  - textbox "Work email* Personal email is fine if you're a solo founder." [ref=e85]
+                - generic [ref=e87]:
+                  - generic [ref=e88]: Company / organization*
+                  - textbox "Company / organization*" [ref=e89]
+              - generic [ref=e91]:
+                - generic [ref=e92]: When are you hoping to start?*
+                - combobox "When are you hoping to start?*" [ref=e93]:
+                  - option "Select an option"
+                  - option "As soon as possible"
+                  - option "1–3 months"
+                  - option "3–6 months"
+                  - option "Just exploring" [selected]
+              - paragraph [ref=e94]: Your information is kept confidential and used only to respond to your inquiry.
+            - generic [ref=e95]:
+              - checkbox "Send me occasional ROALLA insights and service updates Optional and separate from this inquiry. We will respond to your request whether or not you select this." [ref=e96]
+              - generic [ref=e97]:
+                - generic [ref=e98]: Send me occasional ROALLA insights and service updates
+                - generic [ref=e99]: Optional and separate from this inquiry. We will respond to your request whether or not you select this.
+            - status [ref=e100]:
+              - text: "Still needed before you can send this:"
+              - button "full name" [ref=e101] [cursor=pointer]
+              - text: ·
+              - button "company or organization" [ref=e102] [cursor=pointer]
+              - text: ·
+              - button "work email" [ref=e103] [cursor=pointer]
+            - button "Send my request" [ref=e105] [cursor=pointer]
+        - complementary [ref=e106]:
+          - paragraph [ref=e107]: What you'll get
+          - list [ref=e108]:
+            - listitem [ref=e109]:
+              - img [ref=e110]
+              - text: Personal review by the Roalla team
+            - listitem [ref=e113]:
+              - img [ref=e114]
+              - text: A recommended next step for your situation
+            - listitem [ref=e117]:
+              - img [ref=e118]
+              - text: Clear next steps—not a sales ambush
+            - listitem [ref=e121]:
+              - img [ref=e122]
+              - text: Reply within one business day
+      - paragraph [ref=e125]:
+        - link "Prefer a self-guided start? Take our 5-minute assessment" [ref=e126] [cursor=pointer]:
+          - /url: /en/assessment
+  - contentinfo [ref=e127]:
+    - generic [ref=e131]:
+      - paragraph [ref=e133]: Tell us what needs to improve.
+      - generic [ref=e135]:
+        - generic [ref=e136]:
+          - link "ROALLA" [ref=e137] [cursor=pointer]:
+            - /url: /en
+            - generic [ref=e138]: ROALLA
+          - paragraph [ref=e140]: Technology advice and hands-on implementation for Canadian businesses.
+          - paragraph [ref=e141]: Advise · Source · Agentic · Build / Connect · Improve
+        - generic [ref=e144]:
+          - generic [ref=e145]:
+            - paragraph [ref=e146]: Explore
+            - navigation "Explore" [ref=e147]:
+              - link "Website design" [ref=e148] [cursor=pointer]:
+                - /url: /en/website-design
+              - link "SEO & AI visibility" [ref=e149] [cursor=pointer]:
+                - /url: /en/services/search-ai-visibility
+              - link "AI & automation" [ref=e150] [cursor=pointer]:
+                - /url: /en/services/ai-agents
+              - link "Security" [ref=e151] [cursor=pointer]:
+                - /url: /en/services/security-risk-compliance
+              - link "Industries" [ref=e152] [cursor=pointer]:
+                - /url: /en/industries
+              - link "Digital" [ref=e153] [cursor=pointer]:
+                - /url: /en/services/digital
+              - link "Solutions" [ref=e154] [cursor=pointer]:
+                - /url: /en/solutions
+              - link "Team Workshops" [ref=e155] [cursor=pointer]:
+                - /url: /en/programs/workshops
+              - link "Advisory" [ref=e156] [cursor=pointer]:
+                - /url: /en/services/business-advisory
+              - link "Portfolio" [ref=e157] [cursor=pointer]:
+                - /url: /en/services/portfolio
+          - generic [ref=e158]:
+            - paragraph [ref=e159]: Company
+            - navigation "Company" [ref=e160]:
+              - link "About" [ref=e161] [cursor=pointer]:
+                - /url: /en/about
+              - link "ROALLA Digital Family" [ref=e162] [cursor=pointer]:
+                - /url: /en/digital-family
+              - link "Insights" [ref=e163] [cursor=pointer]:
+                - /url: /en/insights
+              - link "Ecosystem" [ref=e164] [cursor=pointer]:
+                - /url: /en/partners
+              - link "Contact" [ref=e165] [cursor=pointer]:
+                - /url: /en/contact
+          - generic [ref=e166]:
+            - paragraph [ref=e167]: Contact
+            - list [ref=e168]:
+              - listitem [ref=e169]:
+                - link "Send a message" [ref=e170] [cursor=pointer]:
+                  - /url: /en/contact
+            - generic [ref=e171]:
+              - link "ROALLA on LinkedIn" [ref=e172] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/102042431/
+                - img [ref=e173]
+              - link "ROALLA on YouTube" [ref=e177] [cursor=pointer]:
+                - /url: https://www.youtube.com/@RoallaGroup
+                - img [ref=e178]
+            - generic [ref=e181]:
+              - link "Discuss your needs" [ref=e182] [cursor=pointer]:
+                - /url: /en/contact
+                - text: Discuss your needs
+                - img [ref=e183]
+              - paragraph [ref=e185]: ~3 min · No obligation · Reply in 1 business day
+      - generic [ref=e186]:
+        - paragraph [ref=e187]: © 2026 Roalla Business Enablement Group. All Rights Reserved.
+        - generic [ref=e188]:
+          - link "Terms & Conditions" [ref=e189] [cursor=pointer]:
+            - /url: /en/terms
+          - link "Privacy Policy" [ref=e190] [cursor=pointer]:
+            - /url: /en/privacy
+          - link "AI Policy" [ref=e191] [cursor=pointer]:
+            - /url: /en/ai-policy
+          - link "Sign in to the Roalla Client Portal" [ref=e192] [cursor=pointer]:
+            - /url: https://portal.roalla.com
+            - text: Client Portal
+            - img [ref=e193]
+          - link "SSO Home" [ref=e196] [cursor=pointer]:
+            - /url: https://sso.roalla.com/home.html
+            - text: SSO Home
+            - img [ref=e197]
+          - link "Contact" [ref=e200] [cursor=pointer]:
+            - /url: /en/contact
+            - text: Contact
+            - img [ref=e201]
+  - button "Ask ROALLA" [ref=e204] [cursor=pointer]
+  - alert [ref=e205]: Contact ROALLA | Burlington, Ontario
+```

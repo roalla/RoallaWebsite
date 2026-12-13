@@ -16,6 +16,13 @@ export const assessmentStartingPoints = {
     href: '/services/small-business-security-privacy-checkup',
     intent: 'security',
   },
+  'technology-decision-brief': {
+    name: ['Technology Decision Brief', 'Fiche de décision technologique'],
+    situation: ['We’re comparing technology options and need criteria for choosing a supplier.', 'Nous comparons des solutions technologiques et voulons des critères pour choisir un fournisseur.'],
+    reason: ['Build a brief with your requirements, constraints, and questions for suppliers before you compare proposals.', 'Préparez une fiche avec vos besoins, vos contraintes et vos questions aux fournisseurs avant de comparer les propositions.'],
+    href: '/tools/technology-decision-brief',
+    intent: 'consulting',
+  },
   'critical-technology-supplier-review': {
     name: ['Critical Technology Supplier Review', 'Revue des fournisseurs technologiques critiques'],
     situation: ['We’re choosing or renewing a critical supplier and need to verify its commitments.', 'Nous choisissons un fournisseur essentiel ou renouvelons son contrat et voulons vérifier ses engagements.'],
@@ -68,6 +75,7 @@ export const assessmentStartingPoints = {
 } as const satisfies Record<string, StartingPoint>
 
 export function assessmentFollowUp(lane?: string) {
+  if (lane === 'technology') return ['technology-decision-brief', 'critical-technology-supplier-review'] as const
   if (lane === 'security') {
     return ['small-business-security-privacy-checkup', 'critical-technology-supplier-review', 'canadian-digital-sovereignty', 'post-quantum-readiness', 'security-compliance-readiness'] as const
   }

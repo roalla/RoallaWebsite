@@ -500,6 +500,12 @@ const Services = () => {
               hint: t("ctaPathTechnologyHint"),
             },
             {
+              href: "/programs/workshops/decision-hour",
+              label: french ? "Découvrir l’atelier de prise de décision" : "Explore the Decision Hour workshop",
+              title: french ? "Votre équipe doit prendre une décision?" : "Does your team need to make a decision?",
+              hint: french ? "Travaillez sur une question précise et désignez une personne responsable du suivi." : "Bring one open question and leave with a decision record and an owner.",
+            },
+            {
               href: "/programs/workshops",
               label: t("crossLinkWorkshops"),
               title: t("ctaPathWorkshopsTitle"),

@@ -1,0 +1,207 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "Skip to main content" [ref=e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - navigation "Main navigation" [ref=e4]:
+      - generic [ref=e5]:
+        - link "ROALLA" [ref=e7] [cursor=pointer]:
+          - /url: /en
+          - generic [ref=e9]: ROALLA
+        - generic [ref=e10]:
+          - button "Open menu" [ref=e11] [cursor=pointer]:
+            - img [ref=e12]
+          - img "Proudly Canadian" [ref=e13]
+  - main [ref=e14]:
+    - generic [ref=e15]:
+      - generic [ref=e18]:
+        - generic [ref=e19]:
+          - heading "Digital Enablement" [level=1] [ref=e20]
+          - paragraph [ref=e21]: Choose the service that fits what you need to launch, connect, or improve.
+          - link "Discuss your project" [ref=e22] [cursor=pointer]:
+            - /url: /en/contact
+            - text: Discuss your project
+            - img [ref=e23]
+        - generic [ref=e25]:
+          - article [ref=e26]:
+            - group [ref=e27]:
+              - generic "Build or launch Websites, digital products and in-person event technology." [ref=e28] [cursor=pointer]:
+                - generic [ref=e30]:
+                  - generic [ref=e31]: Build or launch
+                  - generic [ref=e32]: Websites, digital products and in-person event technology.
+                - img [ref=e33]
+          - article [ref=e35]:
+            - group [ref=e36]:
+              - generic "Connect and automate Make handoffs easier with connected tools and AI agents." [ref=e37] [cursor=pointer]:
+                - generic [ref=e39]:
+                  - generic [ref=e40]: Connect and automate
+                  - generic [ref=e41]: Make handoffs easier with connected tools and AI agents.
+                - img [ref=e42]
+          - article [ref=e44]:
+            - group [ref=e45]:
+              - generic "Get found and keep improving Bring in inquiries and improve what is already live." [ref=e46] [cursor=pointer]:
+                - generic [ref=e48]:
+                  - generic [ref=e49]: Get found and keep improving
+                  - generic [ref=e50]: Bring in inquiries and improve what is already live.
+                - img [ref=e51]
+        - generic [ref=e53]:
+          - group [ref=e54]:
+            - generic "Buy, build, connect or improve?" [ref=e55] [cursor=pointer]:
+              - text: Buy, build, connect or improve?
+              - img [ref=e56]
+          - group [ref=e58]:
+            - generic "Free decision tools" [ref=e59] [cursor=pointer]:
+              - text: Free decision tools
+              - img [ref=e60]
+        - generic [ref=e62]:
+          - generic [ref=e63]:
+            - paragraph [ref=e64]: Want to see what’s already in use?
+            - link "View Digital Portfolio" [ref=e65] [cursor=pointer]:
+              - /url: /en/services/portfolio
+          - generic [ref=e66]:
+            - paragraph [ref=e67]: Still weighing an existing platform against a custom build?
+            - link "Explore technology advisory" [ref=e68] [cursor=pointer]:
+              - /url: /en/services/technology-advisory
+      - region "Security, governance and resilience by design" [ref=e69]:
+        - generic [ref=e71]:
+          - paragraph [ref=e72]: ROALLA delivery standard
+          - heading "Security, governance and resilience by design" [level=2] [ref=e73]
+          - paragraph [ref=e74]: Every engagement starts with the business outcome, then applies the controls that fit the information, systems, suppliers and operational impact in scope. This is a risk-based delivery framework—not a claim of certification or a substitute for legal, privacy or specialist security advice.
+          - paragraph [ref=e75]: For digital delivery, this includes authentication, role-based access, API security, data lifecycle, dependency management, backup, recovery and production acceptance criteria.
+          - list [ref=e76]:
+            - listitem [ref=e77]:
+              - generic [ref=e78]:
+                - img [ref=e80]
+                - generic [ref=e84]: "01"
+              - heading "Business ownership" [level=3] [ref=e85]
+              - paragraph [ref=e86]: Define the outcome, accountable owner, decision rights and acceptable risk.
+            - listitem [ref=e87]:
+              - generic [ref=e88]:
+                - img [ref=e90]
+                - generic [ref=e93]: "02"
+              - heading "Identity and access" [level=3] [ref=e94]
+              - paragraph [ref=e95]: Manage employee, supplier, application and AI access with appropriate authentication, permissions and offboarding.
+            - listitem [ref=e96]:
+              - generic [ref=e97]:
+                - img [ref=e99]
+                - generic [ref=e103]: "03"
+              - heading "Information and privacy" [level=3] [ref=e104]
+              - paragraph [ref=e105]: Classify information and address collection, use, retention, residency, deletion and customer expectations.
+            - listitem [ref=e106]:
+              - generic [ref=e107]:
+                - img [ref=e109]
+                - generic [ref=e114]: "04"
+              - heading "Connected technology" [level=3] [ref=e115]
+              - paragraph [ref=e116]: Review APIs, integrations, credentials, dependencies and the way systems exchange information.
+            - listitem [ref=e117]:
+              - generic [ref=e118]:
+                - img [ref=e120]
+                - generic [ref=e123]: "05"
+              - heading "Supplier and AI governance" [level=3] [ref=e124]
+              - paragraph [ref=e125]: Evaluate providers, subprocessors, model use, contractual responsibilities, evidence and exit options.
+            - listitem [ref=e126]:
+              - generic [ref=e127]:
+                - img [ref=e129]
+                - generic [ref=e134]: "06"
+              - heading "Continuity and assurance" [level=3] [ref=e135]
+              - paragraph [ref=e136]: Plan for monitoring, incidents, backup, recovery, acceptance and improvement after launch.
+          - paragraph [ref=e137]: The depth of each domain is proportionate to the service and risk profile.
+          - generic [ref=e138]:
+            - link "Explore the Business Technology Risk Assessment" [ref=e139] [cursor=pointer]:
+              - /url: /en/services/business-technology-risk
+              - text: Explore the Business Technology Risk Assessment
+              - img [ref=e140]
+            - link "Read the research behind the framework" [ref=e142] [cursor=pointer]:
+              - /url: /en/insights/saas-ai-business-technology-risk
+  - contentinfo [ref=e143]:
+    - generic [ref=e147]:
+      - paragraph [ref=e149]: Tell us what needs to improve.
+      - generic [ref=e151]:
+        - generic [ref=e152]:
+          - link "ROALLA" [ref=e153] [cursor=pointer]:
+            - /url: /en
+            - generic [ref=e154]: ROALLA
+          - paragraph [ref=e156]: Technology advice and hands-on implementation for Canadian businesses.
+          - paragraph [ref=e157]: Advise · Source · Agentic · Build / Connect · Improve
+        - generic [ref=e158]:
+          - generic [ref=e159]:
+            - paragraph [ref=e160]: Explore
+            - navigation "Explore" [ref=e161]:
+              - link "Website design" [ref=e162] [cursor=pointer]:
+                - /url: /en/website-design
+              - link "SEO & AI visibility" [ref=e163] [cursor=pointer]:
+                - /url: /en/services/search-ai-visibility
+              - link "AI & automation" [ref=e164] [cursor=pointer]:
+                - /url: /en/services/ai-agents
+              - link "Security" [ref=e165] [cursor=pointer]:
+                - /url: /en/services/security-risk-compliance
+              - link "Industries" [ref=e166] [cursor=pointer]:
+                - /url: /en/industries
+              - link "Digital" [ref=e167] [cursor=pointer]:
+                - /url: /en/services/digital
+              - link "Solutions" [ref=e168] [cursor=pointer]:
+                - /url: /en/solutions
+              - link "Team Workshops" [ref=e169] [cursor=pointer]:
+                - /url: /en/programs/workshops
+              - link "Advisory" [ref=e170] [cursor=pointer]:
+                - /url: /en/services/business-advisory
+              - link "Portfolio" [ref=e171] [cursor=pointer]:
+                - /url: /en/services/portfolio
+          - generic [ref=e172]:
+            - paragraph [ref=e173]: Company
+            - navigation "Company" [ref=e174]:
+              - link "About" [ref=e175] [cursor=pointer]:
+                - /url: /en/about
+              - link "ROALLA Digital Family" [ref=e176] [cursor=pointer]:
+                - /url: /en/digital-family
+              - link "Insights" [ref=e177] [cursor=pointer]:
+                - /url: /en/insights
+              - link "Ecosystem" [ref=e178] [cursor=pointer]:
+                - /url: /en/partners
+              - link "Contact" [ref=e179] [cursor=pointer]:
+                - /url: /en/contact
+          - generic [ref=e180]:
+            - paragraph [ref=e181]: Contact
+            - list [ref=e182]:
+              - listitem [ref=e183]:
+                - link "Send a message" [ref=e184] [cursor=pointer]:
+                  - /url: /en/contact
+            - generic [ref=e185]:
+              - link "ROALLA on LinkedIn" [ref=e186] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/102042431/
+                - img [ref=e187]
+              - link "ROALLA on YouTube" [ref=e191] [cursor=pointer]:
+                - /url: https://www.youtube.com/@RoallaGroup
+                - img [ref=e192]
+            - generic [ref=e195]:
+              - link "Discuss your needs" [ref=e196] [cursor=pointer]:
+                - /url: /en/contact
+                - text: Discuss your needs
+                - img [ref=e197]
+              - paragraph [ref=e199]: ~3 min · No obligation · Reply in 1 business day
+      - generic [ref=e200]:
+        - paragraph [ref=e201]: © 2026 Roalla Business Enablement Group. All Rights Reserved.
+        - generic [ref=e202]:
+          - link "Terms & Conditions" [ref=e203] [cursor=pointer]:
+            - /url: /en/terms
+          - link "Privacy Policy" [ref=e204] [cursor=pointer]:
+            - /url: /en/privacy
+          - link "AI Policy" [ref=e205] [cursor=pointer]:
+            - /url: /en/ai-policy
+          - link "Sign in to the Roalla Client Portal" [ref=e206] [cursor=pointer]:
+            - /url: https://portal.roalla.com
+            - text: Client Portal
+            - img [ref=e207]
+          - link "SSO Home" [ref=e210] [cursor=pointer]:
+            - /url: https://sso.roalla.com/home.html
+            - text: SSO Home
+            - img [ref=e211]
+          - link "Contact" [ref=e214] [cursor=pointer]:
+            - /url: /en/contact
+            - text: Contact
+            - img [ref=e215]
+  - button "Ask ROALLA" [ref=e218] [cursor=pointer]
+  - alert [ref=e219]
+```

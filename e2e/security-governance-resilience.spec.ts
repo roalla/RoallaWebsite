@@ -115,7 +115,7 @@ for (const locale of ['en', 'fr'] as const) {
       await page.goto(`/${locale}`)
       const menuName = locale === 'fr' ? 'Comment nous aidons' : 'How We Help'
       const outcome = locale === 'fr' ? 'Protéger vos données et gérer les risques' : 'Protect your data and manage risk'
-      const group = locale === 'fr' ? 'Sécurité, protection de la vie privée et conformité' : 'Security, privacy & compliance'
+      const group = locale === 'fr' ? 'Parcourir nos services' : 'Browse services'
       const privacyLaw = locale === 'fr' ? 'LPRPDE' : 'PIPEDA'
 
       await page.getByRole('button', { name: menuName, exact: true }).press('Enter')
@@ -130,7 +130,7 @@ for (const locale of ['en', 'fr'] as const) {
       const path = '/services/small-business-security-privacy-checkup'
       const destination = `/${locale}${path}`
       const label = locale === 'fr' ? 'Commencer par un bilan pour petite entreprise' : 'Start with a small-business checkup'
-      const request = locale === 'fr' ? 'Demander un bilan pour petite entreprise' : 'Request a small-business checkup'
+      const request = locale === 'fr' ? 'Demander le bilan' : 'Request a small-business checkup'
       const main = page.getByRole('main')
 
       await page.goto(`/${locale}/insights/small-business-cybersecurity-priorities`)

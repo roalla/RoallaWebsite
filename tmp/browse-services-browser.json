@@ -1,0 +1,2412 @@
+{
+  "config": {
+    "configFile": "C:\\Users\\Roalla\\RoallaWebsite\\playwright.config.ts",
+    "rootDir": "C:/Users/Roalla/RoallaWebsite/e2e",
+    "forbidOnly": true,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Roalla/RoallaWebsite/tmp/browse-services-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Roalla/RoallaWebsite/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "runAgents": "none",
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.58.2",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "assessment-inquiry.spec.ts",
+      "file": "assessment-inquiry.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "assessment recommends a focused service and carries editable answers into Contact (en)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11701,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:01.301Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "49a9d3b0648443e47e22-9c5ada5fa277df225a35",
+          "file": "assessment-inquiry.spec.ts",
+          "line": 4,
+          "column": 7
+        },
+        {
+          "title": "assessment recommends a focused service and carries editable answers into Contact (fr)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 11660,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:01.259Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "49a9d3b0648443e47e22-3fc820894bd0d2fd5d2d",
+          "file": "assessment-inquiry.spec.ts",
+          "line": 4,
+          "column": 7
+        },
+        {
+          "title": "work improvement separates a portal from AI and plain Contact starts with the goal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 2049,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:01.289Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "49a9d3b0648443e47e22-8a3182202a5b276b791b",
+          "file": "assessment-inquiry.spec.ts",
+          "line": 32,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "browse-services.spec.ts",
+      "file": "browse-services.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "mobile visitor reaches the small-business privacy inquiry from Browse services (en)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 1608,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:01.346Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e9753d359187ae3aaed6-6458eaafb5d396fb1935",
+          "file": "browse-services.spec.ts",
+          "line": 10,
+          "column": 9
+        },
+        {
+          "title": "mobile visitor reaches the supplier renewal inquiry from Browse services (en)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 759,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:03.105Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e9753d359187ae3aaed6-dcbb615663947f5241fc",
+          "file": "browse-services.spec.ts",
+          "line": 10,
+          "column": 9
+        },
+        {
+          "title": "mobile visitor reaches the missed sales follow-ups inquiry from Browse services (en)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1209,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:03.467Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e9753d359187ae3aaed6-aad0c5cff3aad97dd1da",
+          "file": "browse-services.spec.ts",
+          "line": 10,
+          "column": 9
+        },
+        {
+          "title": "technology assessment distinguishes comparing options from a renewal (en)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "failed",
+                  "duration": 15447,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#requested-offer')\nExpected: \u001b[32m\"Critical Technology Supplier Review\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mYou’re requesting · \u001b[27mCritical Technology Supplier Review\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#requested-offer')\u001b[22m\n\u001b[2m    6 × locator resolved to <h2 id=\"requested-offer\" class=\"font-serif text-xl font-bold text-slate-950\">You’re requesting · Critical Technology Supplier …</h2>\u001b[22m\n\u001b[2m      - unexpected value \"You’re requesting · Critical Technology Supplier Review\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#requested-offer')\nExpected: \u001b[32m\"Critical Technology Supplier Review\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mYou’re requesting · \u001b[27mCritical Technology Supplier Review\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#requested-offer')\u001b[22m\n\u001b[2m    6 × locator resolved to <h2 id=\"requested-offer\" class=\"font-serif text-xl font-bold text-slate-950\">You’re requesting · Critical Technology Supplier …</h2>\u001b[22m\n\u001b[2m      - unexpected value \"You’re requesting · Critical Technology Supplier Review\"\u001b[22m\n\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\browse-services.spec.ts:59:52",
+                    "location": {
+                      "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\browse-services.spec.ts",
+                      "column": 52,
+                      "line": 59
+                    },
+                    "snippet": "  57 |     await group.getByRole('radio', { name: fr ? /renouvelons son contrat/ : /renewing a critical supplier/ }).click()\n  58 |     await page.locator('#assessment a[href*=\"/contact?\"]').first().click()\n> 59 |     await expect(page.locator('#requested-offer')).toHaveText(fr ? 'Revue des fournisseurs technologiques critiques' : 'Critical Technology Supplier Review')\n     |                                                    ^\n  60 |     await expect(page.locator('#field-goal')).toHaveValue(fr ? /renouvelons son contrat/ : /renewing a critical supplier/)\n  61 |   })\n  62 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\browse-services.spec.ts",
+                        "column": 52,
+                        "line": 59
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#requested-offer')\nExpected: \u001b[32m\"Critical Technology Supplier Review\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mYou’re requesting · \u001b[27mCritical Technology Supplier Review\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#requested-offer')\u001b[22m\n\u001b[2m    6 × locator resolved to <h2 id=\"requested-offer\" class=\"font-serif text-xl font-bold text-slate-950\">You’re requesting · Critical Technology Supplier …</h2>\u001b[22m\n\u001b[2m      - unexpected value \"You’re requesting · Critical Technology Supplier Review\"\u001b[22m\n\n\n  57 |     await group.getByRole('radio', { name: fr ? /renouvelons son contrat/ : /renewing a critical supplier/ }).click()\n  58 |     await page.locator('#assessment a[href*=\"/contact?\"]').first().click()\n> 59 |     await expect(page.locator('#requested-offer')).toHaveText(fr ? 'Revue des fournisseurs technologiques critiques' : 'Critical Technology Supplier Review')\n     |                                                    ^\n  60 |     await expect(page.locator('#field-goal')).toHaveValue(fr ? /renouvelons son contrat/ : /renewing a critical supplier/)\n  61 |   })\n  62 | }\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\browse-services.spec.ts:59:52"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:03.877Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Roalla\\RoallaWebsite\\tmp\\browse-services-results\\browse-services-technology-8a951--options-from-a-renewal-en--chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\browse-services.spec.ts",
+                    "column": 52,
+                    "line": 59
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e9753d359187ae3aaed6-be2365ae9a4dd3648af9",
+          "file": "browse-services.spec.ts",
+          "line": 43,
+          "column": 7
+        },
+        {
+          "title": "mobile visitor reaches the small-business privacy inquiry from Browse services (fr)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 738,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:04.686Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e9753d359187ae3aaed6-50bfdd2bde4c25d5da0d",
+          "file": "browse-services.spec.ts",
+          "line": 10,
+          "column": 9
+        },
+        {
+          "title": "mobile visitor reaches the supplier renewal inquiry from Browse services (fr)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 687,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:05.432Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e9753d359187ae3aaed6-dc1ab0b2fc90029a6ffa",
+          "file": "browse-services.spec.ts",
+          "line": 10,
+          "column": 9
+        },
+        {
+          "title": "mobile visitor reaches the missed sales follow-ups inquiry from Browse services (fr)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1172,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:06.125Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e9753d359187ae3aaed6-99aa78f447ac948ccfdc",
+          "file": "browse-services.spec.ts",
+          "line": 10,
+          "column": 9
+        },
+        {
+          "title": "technology assessment distinguishes comparing options from a renewal (fr)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 15428,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#requested-offer')\nExpected: \u001b[32m\"Revue des fournisseurs technologiques critiques\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mVotre demande · \u001b[27mRevue des fournisseurs technologiques critiques\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#requested-offer')\u001b[22m\n\u001b[2m    7 × locator resolved to <h2 id=\"requested-offer\" class=\"font-serif text-xl font-bold text-slate-950\">Votre demande · Revue des fournisseurs technologi…</h2>\u001b[22m\n\u001b[2m      - unexpected value \"Votre demande · Revue des fournisseurs technologiques critiques\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#requested-offer')\nExpected: \u001b[32m\"Revue des fournisseurs technologiques critiques\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mVotre demande · \u001b[27mRevue des fournisseurs technologiques critiques\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#requested-offer')\u001b[22m\n\u001b[2m    7 × locator resolved to <h2 id=\"requested-offer\" class=\"font-serif text-xl font-bold text-slate-950\">Votre demande · Revue des fournisseurs technologi…</h2>\u001b[22m\n\u001b[2m      - unexpected value \"Votre demande · Revue des fournisseurs technologiques critiques\"\u001b[22m\n\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\browse-services.spec.ts:59:52",
+                    "location": {
+                      "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\browse-services.spec.ts",
+                      "column": 52,
+                      "line": 59
+                    },
+                    "snippet": "  57 |     await group.getByRole('radio', { name: fr ? /renouvelons son contrat/ : /renewing a critical supplier/ }).click()\n  58 |     await page.locator('#assessment a[href*=\"/contact?\"]').first().click()\n> 59 |     await expect(page.locator('#requested-offer')).toHaveText(fr ? 'Revue des fournisseurs technologiques critiques' : 'Critical Technology Supplier Review')\n     |                                                    ^\n  60 |     await expect(page.locator('#field-goal')).toHaveValue(fr ? /renouvelons son contrat/ : /renewing a critical supplier/)\n  61 |   })\n  62 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\browse-services.spec.ts",
+                        "column": 52,
+                        "line": 59
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#requested-offer')\nExpected: \u001b[32m\"Revue des fournisseurs technologiques critiques\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mVotre demande · \u001b[27mRevue des fournisseurs technologiques critiques\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#requested-offer')\u001b[22m\n\u001b[2m    7 × locator resolved to <h2 id=\"requested-offer\" class=\"font-serif text-xl font-bold text-slate-950\">Votre demande · Revue des fournisseurs technologi…</h2>\u001b[22m\n\u001b[2m      - unexpected value \"Votre demande · Revue des fournisseurs technologiques critiques\"\u001b[22m\n\n\n  57 |     await group.getByRole('radio', { name: fr ? /renouvelons son contrat/ : /renewing a critical supplier/ }).click()\n  58 |     await page.locator('#assessment a[href*=\"/contact?\"]').first().click()\n> 59 |     await expect(page.locator('#requested-offer')).toHaveText(fr ? 'Revue des fournisseurs technologiques critiques' : 'Critical Technology Supplier Review')\n     |                                                    ^\n  60 |     await expect(page.locator('#field-goal')).toHaveValue(fr ? /renouvelons son contrat/ : /renewing a critical supplier/)\n  61 |   })\n  62 | }\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\browse-services.spec.ts:59:52"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:07.306Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Roalla\\RoallaWebsite\\tmp\\browse-services-results\\browse-services-technology-013e6--options-from-a-renewal-fr--chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\browse-services.spec.ts",
+                    "column": 52,
+                    "line": 59
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e9753d359187ae3aaed6-61863b622e4d8edb813c",
+          "file": "browse-services.spec.ts",
+          "line": 43,
+          "column": 7
+        }
+      ]
+    },
+    {
+      "title": "customer-conversion.spec.ts",
+      "file": "customer-conversion.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "dark service headings stay white and visibility has one main landmark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 5335,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('main')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('main')\u001b[22m\n\u001b[2m    9 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('main')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('main')\u001b[22m\n\u001b[2m    9 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\customer-conversion.spec.ts:9:42",
+                    "location": {
+                      "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\customer-conversion.spec.ts",
+                      "column": 42,
+                      "line": 9
+                    },
+                    "snippet": "   7 |     await page.goto(`/${locale}${conversionPath}`);\n   8 |     await expect(page.getByRole(\"heading\", { level: 1 })).toHaveCSS(\"color\", \"rgb(255, 255, 255)\");\n>  9 |     await expect(page.getByRole(\"main\")).toHaveCount(1);\n     |                                          ^\n  10 |     await expect(page.locator(\"main h3.service-dark-heading\").first()).toHaveCSS(\"color\", \"rgb(255, 255, 255)\");\n  11 |\n  12 |     await page.goto(`/${locale}/services/search-ai-visibility`);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\customer-conversion.spec.ts",
+                        "column": 42,
+                        "line": 9
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('main')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('main')\u001b[22m\n\u001b[2m    9 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n\n   7 |     await page.goto(`/${locale}${conversionPath}`);\n   8 |     await expect(page.getByRole(\"heading\", { level: 1 })).toHaveCSS(\"color\", \"rgb(255, 255, 255)\");\n>  9 |     await expect(page.getByRole(\"main\")).toHaveCount(1);\n     |                                          ^\n  10 |     await expect(page.locator(\"main h3.service-dark-heading\").first()).toHaveCSS(\"color\", \"rgb(255, 255, 255)\");\n  11 |\n  12 |     await page.goto(`/${locale}/services/search-ai-visibility`);\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\customer-conversion.spec.ts:9:42"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:13.065Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Roalla\\RoallaWebsite\\tmp\\browse-services-results\\customer-conversion-dark-s-cfe66-ility-has-one-main-landmark-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\customer-conversion.spec.ts",
+                    "column": 42,
+                    "line": 9
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8f93e2a91048346bc1da-ea9d59ae928a98db8f4b",
+          "file": "customer-conversion.spec.ts",
+          "line": 5,
+          "column": 5
+        },
+        {
+          "title": "growth pathway preserves the offer and attribution through review confirmation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6859,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Sample contact-to-meeting map' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Sample contact-to-meeting map' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Sample contact-to-meeting map' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Sample contact-to-meeting map' })\u001b[22m\n\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\customer-conversion.spec.ts:49:86",
+                    "location": {
+                      "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\customer-conversion.spec.ts",
+                      "column": 86,
+                      "line": 49
+                    },
+                    "snippet": "  47 |   await page.getByRole(\"link\", { name: \"Explore Customer Conversion Systems\" }).click();\n  48 |   await expect(page).toHaveURL(/entry=growth-pathway/);\n> 49 |   await expect(page.getByRole(\"heading\", { name: \"Sample contact-to-meeting map\" })).toBeVisible();\n     |                                                                                      ^\n  50 |   await page.locator(\"#conversion-review\").getByRole(\"link\", { name: \"Request a Customer Conversion Review\" }).click();\n  51 |   await expect(page.getByRole(\"heading\", { name: \"Customer Conversion Review\", level: 1 })).toBeVisible();\n  52 |   await expect(page).toHaveURL(/conversion_source=review/);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\customer-conversion.spec.ts",
+                        "column": 86,
+                        "line": 49
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Sample contact-to-meeting map' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Sample contact-to-meeting map' })\u001b[22m\n\n\n  47 |   await page.getByRole(\"link\", { name: \"Explore Customer Conversion Systems\" }).click();\n  48 |   await expect(page).toHaveURL(/entry=growth-pathway/);\n> 49 |   await expect(page.getByRole(\"heading\", { name: \"Sample contact-to-meeting map\" })).toBeVisible();\n     |                                                                                      ^\n  50 |   await page.locator(\"#conversion-review\").getByRole(\"link\", { name: \"Request a Customer Conversion Review\" }).click();\n  51 |   await expect(page.getByRole(\"heading\", { name: \"Customer Conversion Review\", level: 1 })).toBeVisible();\n  52 |   await expect(page).toHaveURL(/conversion_source=review/);\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\customer-conversion.spec.ts:49:86"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:13.155Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Roalla\\RoallaWebsite\\tmp\\browse-services-results\\customer-conversion-growth-5f4b4-through-review-confirmation-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\customer-conversion.spec.ts",
+                    "column": 86,
+                    "line": 49
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8f93e2a91048346bc1da-c79285a695a74f9b30c1",
+          "file": "customer-conversion.spec.ts",
+          "line": 18,
+          "column": 5
+        },
+        {
+          "title": "mobile Digital Enablement visitors retain the review when switching languages",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 1,
+                  "status": "timedOut",
+                  "duration": 30054,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\customer-conversion.spec.ts",
+                        "column": 134,
+                        "line": 83
+                      },
+                      "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('navigation', { name: 'More digital services' }).getByRole('link', { name: /^Customer conversion systems/i })\u001b[22m\n\n\n  81 |   await page.emulateMedia({ reducedMotion: \"reduce\" });\n  82 |   await page.goto(\"/en/services/digital\");\n> 83 |   await page.getByRole(\"navigation\", { name: \"More digital services\" }).getByRole(\"link\", { name: /^Customer conversion systems/i }).click();\n     |                                                                                                                                      ^\n  84 |   await expect(page).toHaveURL(/entry=digital-enablement/);\n  85 |   await page.locator(\"#conversion-review\").scrollIntoViewIfNeeded();\n  86 |   const mobileCta = page.getByRole(\"region\", { name: \"Request a Customer Conversion Review\" });\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\customer-conversion.spec.ts:83:134"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:20.274Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Roalla\\RoallaWebsite\\tmp\\browse-services-results\\customer-conversion-mobile-9d927-ew-when-switching-languages-chromium\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8f93e2a91048346bc1da-39df4e7eaf3f2866a23a",
+          "file": "customer-conversion.spec.ts",
+          "line": 79,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "header.spec.ts",
+      "file": "header.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Header",
+          "file": "header.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "homepage has skip link and main content",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 821,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:21.048Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2de9cb50cb022a3f1ddd-7a04ca3578db6cd5ae50",
+              "file": "header.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "How We Help exposes needs and the comprehensive outcome browser",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5611,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[aria-labelledby=\"digital-dropdown-desktop\"]').getByText('What needs to change next?', { exact: true })\nExpected: visible\nReceived: hidden\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[aria-labelledby=\"digital-dropdown-desktop\"]').getByText('What needs to change next?', { exact: true })\u001b[22m\n\u001b[2m    9 × locator resolved to <p id=\"help-needs-heading\" class=\"px-2 pb-2 text-xs font-bold uppercase tracking-[0.15em] text-primary\">What needs to change next?</p>\u001b[22m\n\u001b[2m      - unexpected value \"hidden\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[aria-labelledby=\"digital-dropdown-desktop\"]').getByText('What needs to change next?', { exact: true })\nExpected: visible\nReceived: hidden\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[aria-labelledby=\"digital-dropdown-desktop\"]').getByText('What needs to change next?', { exact: true })\u001b[22m\n\u001b[2m    9 × locator resolved to <p id=\"help-needs-heading\" class=\"px-2 pb-2 text-xs font-bold uppercase tracking-[0.15em] text-primary\">What needs to change next?</p>\u001b[22m\n\u001b[2m      - unexpected value \"hidden\"\u001b[22m\n\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts:21:81",
+                        "location": {
+                          "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts",
+                          "column": 81,
+                          "line": 21
+                        },
+                        "snippet": "  19 |     await page.getByLabel(\"Main navigation\").getByRole(\"button\", { name: \"How We Help\" }).click();\n  20 |     const menu = page.locator('[aria-labelledby=\"digital-dropdown-desktop\"]');\n> 21 |     await expect(menu.getByText(\"What needs to change next?\", { exact: true })).toBeVisible();\n     |                                                                                 ^\n  22 |     await expect(\n  23 |       menu.locator('a[href=\"/en/solutions/need/growth-visibility\"]'),\n  24 |     ).toHaveAttribute(\"role\", \"menuitem\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts",
+                            "column": 81,
+                            "line": 21
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[aria-labelledby=\"digital-dropdown-desktop\"]').getByText('What needs to change next?', { exact: true })\nExpected: visible\nReceived: hidden\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[aria-labelledby=\"digital-dropdown-desktop\"]').getByText('What needs to change next?', { exact: true })\u001b[22m\n\u001b[2m    9 × locator resolved to <p id=\"help-needs-heading\" class=\"px-2 pb-2 text-xs font-bold uppercase tracking-[0.15em] text-primary\">What needs to change next?</p>\u001b[22m\n\u001b[2m      - unexpected value \"hidden\"\u001b[22m\n\n\n  19 |     await page.getByLabel(\"Main navigation\").getByRole(\"button\", { name: \"How We Help\" }).click();\n  20 |     const menu = page.locator('[aria-labelledby=\"digital-dropdown-desktop\"]');\n> 21 |     await expect(menu.getByText(\"What needs to change next?\", { exact: true })).toBeVisible();\n     |                                                                                 ^\n  22 |     await expect(\n  23 |       menu.locator('a[href=\"/en/solutions/need/growth-visibility\"]'),\n  24 |     ).toHaveAttribute(\"role\", \"menuitem\");\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts:21:81"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:21.745Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Roalla\\RoallaWebsite\\tmp\\browse-services-results\\header-Header-How-We-Help--6d73e-mprehensive-outcome-browser-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts",
+                        "column": 81,
+                        "line": 21
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "2de9cb50cb022a3f1ddd-84de120e3d1c7e2c9584",
+              "file": "header.spec.ts",
+              "line": 13,
+              "column": 7
+            },
+            {
+              "title": "Ecosystem exposes the approved desktop destinations without a duplicate",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 5500,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[aria-labelledby=\"ecosystem-dropdown-desktop\"]').getByRole('menuitem', { name: 'Ecosystem Overview' })\nExpected: \u001b[32m\"/en/partners\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[aria-labelledby=\"ecosystem-dropdown-desktop\"]').getByRole('menuitem', { name: 'Ecosystem Overview' })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[aria-labelledby=\"ecosystem-dropdown-desktop\"]').getByRole('menuitem', { name: 'Ecosystem Overview' })\nExpected: \u001b[32m\"/en/partners\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[aria-labelledby=\"ecosystem-dropdown-desktop\"]').getByRole('menuitem', { name: 'Ecosystem Overview' })\u001b[22m\n\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts:43:78",
+                        "location": {
+                          "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts",
+                          "column": 78,
+                          "line": 43
+                        },
+                        "snippet": "  41 |     const menu = page.locator('[aria-labelledby=\"ecosystem-dropdown-desktop\"]');\n  42 |     await expect(menu.locator('a[role=\"menuitem\"]')).toHaveCount(7);\n> 43 |     await expect(menu.getByRole(\"menuitem\", { name: \"Ecosystem Overview\" })).toHaveAttribute(\"href\", \"/en/partners\");\n     |                                                                              ^\n  44 |     await expect(menu.getByRole(\"menuitem\", { name: \"Bring your technology to market\" })).toHaveAttribute(\"href\", \"/en/partners/commercialization\");\n  45 |     await expect(menu.getByRole(\"menuitem\", { name: \"Technology Providers\" })).toHaveAttribute(\"href\", \"/en/partners/technology-providers\");\n  46 |     await expect(menu.getByRole(\"menuitem\", { name: \"Delivery Platforms\" })).toHaveAttribute(\"href\", \"/en/partners/delivery-platforms\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts",
+                            "column": 78,
+                            "line": 43
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[aria-labelledby=\"ecosystem-dropdown-desktop\"]').getByRole('menuitem', { name: 'Ecosystem Overview' })\nExpected: \u001b[32m\"/en/partners\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[aria-labelledby=\"ecosystem-dropdown-desktop\"]').getByRole('menuitem', { name: 'Ecosystem Overview' })\u001b[22m\n\n\n  41 |     const menu = page.locator('[aria-labelledby=\"ecosystem-dropdown-desktop\"]');\n  42 |     await expect(menu.locator('a[role=\"menuitem\"]')).toHaveCount(7);\n> 43 |     await expect(menu.getByRole(\"menuitem\", { name: \"Ecosystem Overview\" })).toHaveAttribute(\"href\", \"/en/partners\");\n     |                                                                              ^\n  44 |     await expect(menu.getByRole(\"menuitem\", { name: \"Bring your technology to market\" })).toHaveAttribute(\"href\", \"/en/partners/commercialization\");\n  45 |     await expect(menu.getByRole(\"menuitem\", { name: \"Technology Providers\" })).toHaveAttribute(\"href\", \"/en/partners/technology-providers\");\n  46 |     await expect(menu.getByRole(\"menuitem\", { name: \"Delivery Platforms\" })).toHaveAttribute(\"href\", \"/en/partners/delivery-platforms\");\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts:43:78"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:21.984Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Roalla\\RoallaWebsite\\tmp\\browse-services-results\\header-Header-Ecosystem-ex-5f632-nations-without-a-duplicate-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts",
+                        "column": 78,
+                        "line": 43
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "2de9cb50cb022a3f1ddd-5a1a0db0edf5e46e5e94",
+              "file": "header.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "digital portfolio remains a global destination",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 5479,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('contentinfo').getByRole('link', { name: 'Digital Portfolio' })\nExpected: \u001b[32m\"/en/services/portfolio\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('contentinfo').getByRole('link', { name: 'Digital Portfolio' })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('contentinfo').getByRole('link', { name: 'Digital Portfolio' })\nExpected: \u001b[32m\"/en/services/portfolio\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('contentinfo').getByRole('link', { name: 'Digital Portfolio' })\u001b[22m\n\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts:61:7",
+                        "location": {
+                          "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts",
+                          "column": 7,
+                          "line": 61
+                        },
+                        "snippet": "  59 |         .getByRole(\"contentinfo\")\n  60 |         .getByRole(\"link\", { name: \"Digital Portfolio\" }),\n> 61 |     ).toHaveAttribute(\"href\", \"/en/services/portfolio\");\n     |       ^\n  62 |   });\n  63 |\n  64 |   test(\"business advisory and workshops share one navigation category\", async ({"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts",
+                            "column": 7,
+                            "line": 61
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('contentinfo').getByRole('link', { name: 'Digital Portfolio' })\nExpected: \u001b[32m\"/en/services/portfolio\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('contentinfo').getByRole('link', { name: 'Digital Portfolio' })\u001b[22m\n\n\n  59 |         .getByRole(\"contentinfo\")\n  60 |         .getByRole(\"link\", { name: \"Digital Portfolio\" }),\n> 61 |     ).toHaveAttribute(\"href\", \"/en/services/portfolio\");\n     |       ^\n  62 |   });\n  63 |\n  64 |   test(\"business advisory and workshops share one navigation category\", async ({\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts:61:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:24.447Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Roalla\\RoallaWebsite\\tmp\\browse-services-results\\header-Header-digital-portfolio-remains-a-global-destination-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts",
+                        "column": 7,
+                        "line": 61
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "2de9cb50cb022a3f1ddd-c0d588909f9926c65124",
+              "file": "header.spec.ts",
+              "line": 53,
+              "column": 7
+            },
+            {
+              "title": "business advisory and workshops share one navigation category",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 513,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:29.010Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2de9cb50cb022a3f1ddd-16ecdc7d4d46e28b68b8",
+              "file": "header.spec.ts",
+              "line": 64,
+              "column": 7
+            },
+            {
+              "title": "primary service routes are reachable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1283,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:29.039Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2de9cb50cb022a3f1ddd-a2102f128f01b70076e1",
+              "file": "header.spec.ts",
+              "line": 78,
+              "column": 7
+            },
+            {
+              "title": "homepage hides founding client promo link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 447,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:29.648Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2de9cb50cb022a3f1ddd-792649b6ef2088532091",
+              "file": "header.spec.ts",
+              "line": 111,
+              "column": 7
+            },
+            {
+              "title": "founding client promo appears on digital routes",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5371,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: /website packages/i })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: /website packages/i })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: /website packages/i })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: /website packages/i })\u001b[22m\n\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts:125:25",
+                        "location": {
+                          "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts",
+                          "column": 25,
+                          "line": 125
+                        },
+                        "snippet": "  123 |\n  124 |     const promo = page.getByRole(\"link\", { name: /website packages/i });\n> 125 |     await expect(promo).toBeVisible();\n      |                         ^\n  126 |     await expect(promo).toHaveAttribute(\"href\", \"/en/website-package\");\n  127 |   });\n  128 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts",
+                            "column": 25,
+                            "line": 125
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: /website packages/i })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: /website packages/i })\u001b[22m\n\n\n  123 |\n  124 |     const promo = page.getByRole(\"link\", { name: /website packages/i });\n> 125 |     await expect(promo).toBeVisible();\n      |                         ^\n  126 |     await expect(promo).toHaveAttribute(\"href\", \"/en/website-package\");\n  127 |   });\n  128 |\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts:125:25"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:30.108Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Roalla\\RoallaWebsite\\tmp\\browse-services-results\\header-Header-founding-cli-ea2b3-o-appears-on-digital-routes-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\header.spec.ts",
+                        "column": 25,
+                        "line": 125
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "2de9cb50cb022a3f1ddd-efd5995b56476ab5ffb6",
+              "file": "header.spec.ts",
+              "line": 120,
+              "column": 7
+            },
+            {
+              "title": "founding client promo is hidden on the offer page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 439,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:31.776Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2de9cb50cb022a3f1ddd-0a05836fb0fd0a95661b",
+              "file": "header.spec.ts",
+              "line": 129,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "security-governance-resilience.spec.ts",
+      "file": "security-governance-resilience.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "security, governance and resilience (en)",
+          "file": "security-governance-resilience.spec.ts",
+          "line": 11,
+          "column": 8,
+          "specs": [
+            {
+              "title": "/services/business-technology-risk renders with a usable semantic structure",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 413,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:30.454Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-48309d117ebe827a1050",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 13,
+              "column": 11
+            },
+            {
+              "title": "/insights/saas-ai-business-technology-risk renders with a usable semantic structure",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 319,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:30.878Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-dbe8785bb4840aa4ad20",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 13,
+              "column": 11
+            },
+            {
+              "title": "/partners/evaluation-standard renders with a usable semantic structure",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 380,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:31.209Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-7df529a03c1a1216b7d0",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 13,
+              "column": 11
+            },
+            {
+              "title": "/services/technology-advisory renders with a usable semantic structure",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 360,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:31.600Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-560aacb275534aa3ca46",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 13,
+              "column": 11
+            },
+            {
+              "title": "sovereignty hero has a readable title and an adaptive header",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 614,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:31.970Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-77ebbb4e680435d0e263",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 23,
+              "column": 9
+            },
+            {
+              "title": "business technology risk links to digital sovereignty from the page content",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 797,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:32.361Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-93593dd375c170f7d206",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 38,
+              "column": 9
+            },
+            {
+              "title": "post-quantum readiness connects risk content to the localized review inquiry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 721,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:32.594Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-0f33b039bbf04a64f617",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 48,
+              "column": 9
+            },
+            {
+              "title": "post-quantum readiness is linked from security, sovereignty and advisory",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 834,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:33.168Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-95b1d2f13481d06a45c8",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 66,
+              "column": 9
+            },
+            {
+              "title": "critical technology supplier review connects the companion advisories and the renewal inquiry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2927,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:33.324Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-8834369cd9786ddb4689",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 78,
+              "column": 9
+            },
+            {
+              "title": "the privacy and risk menu leads to the localized assessment scope",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 905,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:34.009Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-49d1ad1cee2490dcd230",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 114,
+              "column": 9
+            },
+            {
+              "title": "small-business checkup is easy to find and opens a localized inquiry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 789,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:34.920Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-1d07ba4ef3c98cf352e4",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 129,
+              "column": 9
+            },
+            {
+              "title": "assessment routes into the security inquiry with context",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 857,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:37.318Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-07b49230f04ecea7d43d",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 154,
+              "column": 9
+            },
+            {
+              "title": "framework and research links resolve",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 716,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:35.717Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-0655b301385144477b33",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 165,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "security, governance and resilience (fr)",
+          "file": "security-governance-resilience.spec.ts",
+          "line": 11,
+          "column": 8,
+          "specs": [
+            {
+              "title": "/services/business-technology-risk renders with a usable semantic structure",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 349,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:36.261Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-4f0cfd7f0ce6b5e35cd9",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 13,
+              "column": 11
+            },
+            {
+              "title": "/insights/saas-ai-business-technology-risk renders with a usable semantic structure",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 339,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:36.443Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-c2654f6f95c41870d449",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 13,
+              "column": 11
+            },
+            {
+              "title": "/partners/evaluation-standard renders with a usable semantic structure",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 374,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:36.622Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-3651706599baf79e8575",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 13,
+              "column": 11
+            },
+            {
+              "title": "/services/technology-advisory renders with a usable semantic structure",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 395,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:36.790Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-d01811065666a4305efd",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 13,
+              "column": 11
+            },
+            {
+              "title": "sovereignty hero has a readable title and an adaptive header",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 630,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:37.006Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-42422a82b5c8f917aed3",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 23,
+              "column": 9
+            },
+            {
+              "title": "business technology risk links to digital sovereignty from the page content",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 539,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:37.197Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-1e3e0e8ab726695c768f",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 38,
+              "column": 9
+            },
+            {
+              "title": "post-quantum readiness connects risk content to the localized review inquiry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 969,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:37.644Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-d2b1b77da7a5c09f55f6",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 48,
+              "column": 9
+            },
+            {
+              "title": "post-quantum readiness is linked from security, sovereignty and advisory",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1064,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:37.747Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-f29aeff9bd90c4e5a8f3",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 66,
+              "column": 9
+            },
+            {
+              "title": "critical technology supplier review connects the companion advisories and the renewal inquiry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3608,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:38.308Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-d0c611db5bb997215087",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 78,
+              "column": 9
+            },
+            {
+              "title": "the privacy and risk menu leads to the localized assessment scope",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 915,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:38.622Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-2baa02e40f9195316c57",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 114,
+              "column": 9
+            },
+            {
+              "title": "small-business checkup is easy to find and opens a localized inquiry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1188,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:38.820Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-1eef6d52637856399179",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 129,
+              "column": 9
+            },
+            {
+              "title": "assessment routes into the security inquiry with context",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 887,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:39.548Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-24996d5f8f07171642ed",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 154,
+              "column": 9
+            },
+            {
+              "title": "framework and research links resolve",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 765,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:40.017Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d115803647e40e22bb44-ac1aa3c57b58a0b3ca8d",
+              "file": "security-governance-resilience.spec.ts",
+              "line": 165,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "solutions-by-need.spec.ts",
+      "file": "solutions-by-need.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "operations wording and next steps agree across navigation and pages (en)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 3,
+                  "status": "failed",
+                  "duration": 5562,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('menu', { name: 'How We Help' }).getByText('Workflows, automation & team support', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('menu', { name: 'How We Help' }).getByText('Workflows, automation & team support', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('menu', { name: 'How We Help' }).getByText('Workflows, automation & team support', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('menu', { name: 'How We Help' }).getByText('Workflows, automation & team support', { exact: true })\u001b[22m\n\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\solutions-by-need.spec.ts:19:37",
+                    "location": {
+                      "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\solutions-by-need.spec.ts",
+                      "column": 37,
+                      "line": 19
+                    },
+                    "snippet": "  17 |     const menu = page.getByRole('menu', { name: menuName })\n  18 |     const capabilityHeading = menu.getByText(group, { exact: true })\n> 19 |     await expect(capabilityHeading).toBeVisible()\n     |                                     ^\n  20 |     await expect(capabilityHeading.locator('..').getByRole('menuitem').first()).toHaveAttribute('href', `/${locale}/services/automation`)\n  21 |     await menu.getByRole('menuitem', { name: new RegExp(outcome) }).click()\n  22 |     await expect(page).toHaveURL(destination)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\solutions-by-need.spec.ts",
+                        "column": 37,
+                        "line": 19
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('menu', { name: 'How We Help' }).getByText('Workflows, automation & team support', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('menu', { name: 'How We Help' }).getByText('Workflows, automation & team support', { exact: true })\u001b[22m\n\n\n  17 |     const menu = page.getByRole('menu', { name: menuName })\n  18 |     const capabilityHeading = menu.getByText(group, { exact: true })\n> 19 |     await expect(capabilityHeading).toBeVisible()\n     |                                     ^\n  20 |     await expect(capabilityHeading.locator('..').getByRole('menuitem').first()).toHaveAttribute('href', `/${locale}/services/automation`)\n  21 |     await menu.getByRole('menuitem', { name: new RegExp(outcome) }).click()\n  22 |     await expect(page).toHaveURL(destination)\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\solutions-by-need.spec.ts:19:37"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:40.451Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Roalla\\RoallaWebsite\\tmp\\browse-services-results\\solutions-by-need-operatio-493b3-ss-navigation-and-pages-en--chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\solutions-by-need.spec.ts",
+                    "column": 37,
+                    "line": 19
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "72cbaf6284f109672d16-49de6a40a873d38625fa",
+          "file": "solutions-by-need.spec.ts",
+          "line": 4,
+          "column": 7
+        },
+        {
+          "title": "operations wording and next steps agree across navigation and pages (fr)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 2,
+                  "status": "failed",
+                  "duration": 5512,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('menu', { name: 'Comment nous aidons' }).getByText('Flux de travail, automatisation et soutien aux équipes', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('menu', { name: 'Comment nous aidons' }).getByText('Flux de travail, automatisation et soutien aux équipes', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('menu', { name: 'Comment nous aidons' }).getByText('Flux de travail, automatisation et soutien aux équipes', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('menu', { name: 'Comment nous aidons' }).getByText('Flux de travail, automatisation et soutien aux équipes', { exact: true })\u001b[22m\n\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\solutions-by-need.spec.ts:19:37",
+                    "location": {
+                      "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\solutions-by-need.spec.ts",
+                      "column": 37,
+                      "line": 19
+                    },
+                    "snippet": "  17 |     const menu = page.getByRole('menu', { name: menuName })\n  18 |     const capabilityHeading = menu.getByText(group, { exact: true })\n> 19 |     await expect(capabilityHeading).toBeVisible()\n     |                                     ^\n  20 |     await expect(capabilityHeading.locator('..').getByRole('menuitem').first()).toHaveAttribute('href', `/${locale}/services/automation`)\n  21 |     await menu.getByRole('menuitem', { name: new RegExp(outcome) }).click()\n  22 |     await expect(page).toHaveURL(destination)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\solutions-by-need.spec.ts",
+                        "column": 37,
+                        "line": 19
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('menu', { name: 'Comment nous aidons' }).getByText('Flux de travail, automatisation et soutien aux équipes', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('menu', { name: 'Comment nous aidons' }).getByText('Flux de travail, automatisation et soutien aux équipes', { exact: true })\u001b[22m\n\n\n  17 |     const menu = page.getByRole('menu', { name: menuName })\n  18 |     const capabilityHeading = menu.getByText(group, { exact: true })\n> 19 |     await expect(capabilityHeading).toBeVisible()\n     |                                     ^\n  20 |     await expect(capabilityHeading.locator('..').getByRole('menuitem').first()).toHaveAttribute('href', `/${locale}/services/automation`)\n  21 |     await menu.getByRole('menuitem', { name: new RegExp(outcome) }).click()\n  22 |     await expect(page).toHaveURL(destination)\n    at C:\\Users\\Roalla\\RoallaWebsite\\e2e\\solutions-by-need.spec.ts:19:37"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T16:57:40.800Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Roalla\\RoallaWebsite\\tmp\\browse-services-results\\solutions-by-need-operatio-1954d-ss-navigation-and-pages-fr--chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Roalla\\RoallaWebsite\\e2e\\solutions-by-need.spec.ts",
+                    "column": 37,
+                    "line": 19
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "72cbaf6284f109672d16-747683fbd14dfd9f45a7",
+          "file": "solutions-by-need.spec.ts",
+          "line": 4,
+          "column": 7
+        }
+      ],
+      "suites": [
+        {
+          "title": "Solutions by Need",
+          "file": "solutions-by-need.spec.ts",
+          "line": 36,
+          "column": 6,
+          "specs": [
+            {
+              "title": "primary navigation begins with outcomes rather than service expertise",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 486,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:41.934Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72cbaf6284f109672d16-2a87632f9148954ccdda",
+              "file": "solutions-by-need.spec.ts",
+              "line": 37,
+              "column": 7
+            },
+            {
+              "title": "How We Help leads with four homepage outcomes and preserves detailed capabilities",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 548,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:42.434Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72cbaf6284f109672d16-cd482770f67681d28e92",
+              "file": "solutions-by-need.spec.ts",
+              "line": 49,
+              "column": 7
+            },
+            {
+              "title": "central page presents guided outcomes linked to dedicated pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 617,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:42.990Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72cbaf6284f109672d16-d0aa2f2688e25bd0045e",
+              "file": "solutions-by-need.spec.ts",
+              "line": 67,
+              "column": 7
+            },
+            {
+              "title": "mobile navigation exposes the responsive needs menu",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 532,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:43.615Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72cbaf6284f109672d16-0f32e0fba667012115fd",
+              "file": "solutions-by-need.spec.ts",
+              "line": 85,
+              "column": 7
+            },
+            {
+              "title": "dedicated outcome page is visual, concise, and preserves context in its quick inquiry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 831,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:44.154Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72cbaf6284f109672d16-44909019393e8aa5ef8a",
+              "file": "solutions-by-need.spec.ts",
+              "line": 99,
+              "column": 7
+            },
+            {
+              "title": "growth and visibility tiles change guidance and reserve the website checker for findability",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1827,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T16:57:44.992Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72cbaf6284f109672d16-f372c258f3db18fdd15d",
+              "file": "solutions-by-need.spec.ts",
+              "line": 113,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-13T16:56:59.655Z",
+    "duration": 50889.562,
+    "expected": 46,
+    "skipped": 0,
+    "unexpected": 11,
+    "flaky": 0
+  }
+}

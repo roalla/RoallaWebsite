@@ -232,19 +232,19 @@ describe('Header', () => {
       'href',
       '/solutions',
     )
-    expect(within(menu).getByRole('menuitem', { name: /helpDigitalProducts/i })).toHaveAttribute(
+    expect(within(menu).getByRole('menuitem', { name: /browseApps/i })).toHaveAttribute(
       'href',
       '/services/digital-products',
     )
-    expect(within(menu).getByRole('menuitem', { name: /helpSecurityServices/i })).toHaveAttribute(
+    expect(within(menu).getByRole('menuitem', { name: /browsePrivacy/i })).toHaveAttribute(
       'href',
       '/services/security-risk-compliance',
     )
-    expect(within(menu).getByRole('menuitem', { name: /Explore Your Options/i })).toHaveAttribute(
+    expect(within(menu).getByRole('menuitem', { name: /resourcesAssessment/i })).toHaveAttribute(
       'href',
       '/assessment',
     )
-    expect(within(menu).getAllByRole('menuitem')).toHaveLength(24)
+    expect(within(menu).getByRole('menuitem', { name: 'browseSales' })).toHaveAttribute('href', '/services/customer-conversion-systems')
   })
 
   it('groups explore capabilities under the four homepage outcomes', () => {
@@ -254,32 +254,33 @@ describe('Header', () => {
     const menu = screen.getByRole('menu', { name: 'digitalEnablement' })
     const capabilities = within(menu).getByRole('group', { name: 'helpMorePathsHeading' })
     ;[
-      'helpGroupGrowth',
-      'helpGroupAutomation',
-      'helpGroupExecution',
-      'helpGroupSecurity',
+      'helpGetFound',
+      'helpUseAi',
+      'helpChooseTechnology',
+      'helpReduceRisk',
     ].forEach((heading) => {
       expect(within(capabilities).getByText(heading)).toBeInTheDocument()
     })
     expect(within(capabilities).queryByText('helpGroupExperience')).not.toBeInTheDocument()
     expect(within(capabilities).queryByText('helpGroupOngoing')).not.toBeInTheDocument()
 
+    capabilities.querySelectorAll('summary').forEach(summary => fireEvent.click(summary))
     const expectedLinks: [RegExp, string][] = [
-      [/digitalVisibility/i, '/services/search-ai-visibility'],
-      [/unifiedCommunications/i, '/services/unified-communications-contact-centres-ai-employees'],
-      [/websitesAndDigital/i, '/services/digital'],
+      [/browseSearch/i, '/services/search-ai-visibility'],
+      [/browsePhones/i, '/services/unified-communications-contact-centres-ai-employees'],
+      [/browseSales/i, '/services/customer-conversion-systems'],
       [/digitalWebsites/i, '/website-design'],
-      [/helpDigitalProducts/i, '/services/digital-products'],
-      [/digitalEvents/i, '/services/digital-events'],
-      [/aiEmployee/i, '/ai-employee'],
-      [/agentic/i, '/services/ai-agents'],
-      [/digitalAutomation/i, '/services/automation'],
-      [/businessEnablement/i, '/services/business-advisory'],
+      [/browseApps/i, '/services/digital-products'],
+      [/browseEvents/i, '/services/digital-events'],
+      [/browseFrontline/i, '/ai-employee'],
+      [/browseAgents/i, '/services/ai-agents'],
+      [/browseAutomation/i, '/services/automation'],
+      [/browsePlanning/i, '/services/business-advisory'],
       [/teamWorkshops/i, '/programs/workshops'],
-      [/helpManagedOptimization/i, '/services/managed-optimization'],
-      [/technologyAdvisory/i, '/services/technology-advisory'],
+      [/browseRenewal/i, '/services/critical-technology-supplier-review'],
+      [/browseSelection/i, '/services/technology-advisory'],
       [/helpSmallBusinessCheckup/i, '/services/small-business-security-privacy-checkup'],
-      [/helpSecurityServices/i, '/services/security-risk-compliance'],
+      [/browsePrivacy/i, '/services/security-risk-compliance'],
       [/helpDigitalSovereignty/i, '/services/canadian-digital-sovereignty'],
       [/helpPostQuantumReadiness/i, '/services/post-quantum-readiness'],
       [/helpCriticalSupplierReview/i, '/services/critical-technology-supplier-review'],
@@ -290,7 +291,7 @@ describe('Header', () => {
     expect(within(capabilities).getAllByRole('menuitem')).toHaveLength(expectedLinks.length)
     expect(within(menu).queryByRole('menuitem', { name: /helpDevelopTeam/i })).not.toBeInTheDocument()
     expect(within(menu).getByRole('menuitem', { name: /browseOutcomesCta/i })).toHaveAttribute('href', '/solutions')
-    expect(within(menu).getByRole('menuitem', { name: /Explore Your Options/i })).toHaveAttribute('href', '/assessment')
+    expect(within(menu).getByRole('menuitem', { name: /resourcesAssessment/i })).toHaveAttribute('href', '/assessment')
   })
 
   it('exposes the same customer needs and outcomes in the mobile navigation', () => {
@@ -321,8 +322,8 @@ describe('Header', () => {
       '/services/critical-technology-supplier-review',
     )
     expect(within(panel!).getByRole('link', { name: /browseOutcomes/i })).toHaveAttribute('href', '/solutions')
-    expect(within(panel!).getByText('helpGroupAutomation')).toBeInTheDocument()
-    expect(within(panel!).getByRole('link', { name: /businessEnablement/i })).toHaveAttribute(
+    expect(within(within(panel!).getByRole('group', { name: 'helpMorePathsHeading' })).getByText('helpUseAi')).toBeInTheDocument()
+    expect(within(panel!).getByRole('link', { name: /browsePlanning/i })).toHaveAttribute(
       'href',
       '/services/business-advisory',
     )
@@ -378,8 +379,8 @@ describe('Header', () => {
     expect(screen.queryByRole('button', { name: 'businessAdvisoryWorkshops' })).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'digitalEnablement' }))
     const menu = screen.getByRole('menu', { name: 'digitalEnablement' })
-    expect(within(menu).getByText('helpGroupExecution')).toBeInTheDocument()
-    expect(within(menu).getByRole('menuitem', { name: /businessEnablement/i })).toHaveAttribute(
+    fireEvent.click(within(menu).getByText('businessAdvisoryWorkshops'))
+    expect(within(menu).getByRole('menuitem', { name: /browsePlanning/i })).toHaveAttribute(
       'href',
       '/services/business-advisory',
     )

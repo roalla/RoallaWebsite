@@ -10,6 +10,13 @@ describe('assessment follow-up routing', () => {
     expect(assessmentFollowUp('visibility')).toEqual([])
   })
 
+  it('distinguishes comparing options from verifying one supplier before renewal', () => {
+    expect(assessmentFollowUp('technology')).toEqual(['technology-decision-brief', 'critical-technology-supplier-review'])
+    expect(assessmentStartingPoint('technology', 'technology-decision-brief')).toMatchObject({ href: '/tools/technology-decision-brief', intent: 'consulting' })
+    expect(assessmentStartingPoint('technology', 'critical-technology-supplier-review')).toMatchObject({ intent: 'security' })
+    expect(assessmentStartingPoint('security', 'technology-decision-brief')).toBeNull()
+  })
+
   it.each([
     ['automation-opportunity-review', 'automation'],
     ['digital-product-discovery', 'platform'],

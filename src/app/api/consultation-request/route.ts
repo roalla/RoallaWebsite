@@ -127,6 +127,8 @@ const EMAIL_LABELS: Record<string, string> = {
   portfolioReference: "Portfolio inspiration",
   sourcePage: "Referrer page",
   campaign: "Campaign",
+  headerChoice: "How We Help menu choice",
+  headerLocation: "Menu location",
   selectedOffer: "Selected offer",
   entryPage: "Entry page",
   selectedProblem: "Selected business problem",

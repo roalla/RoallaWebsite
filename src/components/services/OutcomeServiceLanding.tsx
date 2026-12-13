@@ -317,7 +317,7 @@ export default function OutcomeServiceLanding({
             </p>
           </ServiceDetails>
         )}
-        {service === "security" && <RiskStartingPoints locale={lang} />}
+        {service === "security" && <RiskStartingPoints locale={lang} onSecurityPage />}
         {tiles ? (
           <section aria-labelledby="service-outcomes-title">
             <h2 id="service-outcomes-title" className="mb-4 font-serif text-2xl font-bold sm:text-3xl">

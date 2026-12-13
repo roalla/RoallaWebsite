@@ -22,21 +22,14 @@ test.describe("Header", () => {
     await expect(
       menu.locator('a[href="/en/solutions/need/growth-visibility"]'),
     ).toHaveAttribute("role", "menuitem");
-    await expect(
-      menu.locator('a[href="/en/solutions/need/experience-products"]'),
-    ).toHaveAttribute("role", "menuitem");
-    await expect(
-      menu.locator('a[href="/en/solutions/need/automation-ai"]'),
-    ).toHaveAttribute("role", "menuitem");
-    await expect(
-      menu.locator('a[href="/en/solutions/need/security-compliance"]'),
-    ).toHaveAttribute("role", "menuitem");
-    await expect(menu.locator('a[href="/en/services/technology-advisory"]')).toHaveAttribute("role", "menuitem");
-    await expect(menu.locator('a[href="/en/services/security-risk-compliance"]')).toHaveAttribute("role", "menuitem");
+    await expect(menu.getByRole("menuitem", { name: /Improve how work gets done/ })).toHaveAttribute("href", "/en/solutions/need/automation-ai");
+    await expect(menu.getByRole("menuitem", { name: /Protect your data and manage risk/ })).toHaveAttribute("href", "/en/services/business-technology-risk");
+    await expect(menu.getByRole("menuitem", { name: "Technology selection & supplier comparison" })).toHaveAttribute("href", "/en/services/technology-advisory");
+    await expect(menu.getByRole("menuitem", { name: "Privacy policies & compliance" })).toHaveAttribute("href", "/en/services/security-risk-compliance");
     await expect(
       menu.getByRole("menuitem", { name: /View all outcome pathways/i }),
     ).toHaveAttribute("href", "/en/solutions");
-    await expect(menu.locator('a[role="menuitem"]')).toHaveCount(14);
+    await expect(menu.getByRole("group", { name: "Browse services" }).getByRole("menuitem")).toHaveCount(11);
   });
 
   test("Ecosystem exposes the approved desktop destinations without a duplicate", async ({ page }) => {
@@ -64,7 +57,7 @@ test.describe("Header", () => {
     await expect(
       page
         .getByRole("contentinfo")
-        .getByRole("link", { name: "Digital Portfolio" }),
+        .getByRole("link", { name: "Portfolio", exact: true }),
     ).toHaveAttribute("href", "/en/services/portfolio");
   });
 
@@ -74,18 +67,11 @@ test.describe("Header", () => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/en");
 
-    await page.getByLabel("Main navigation").getByRole("button", { name: "Advisory & Workshops" }).click();
-    const menu = page.locator('[aria-labelledby="workshops-dropdown-desktop"]');
-    await expect(menu.getByText("Advisory Outcomes", { exact: true })).toBeVisible();
-    await expect(menu.getByText("Ways to Work With Us", { exact: true })).toBeVisible();
-    await expect(menu.getByRole("menuitem", { name: /Business Advisory/ })).toHaveAttribute(
-      "href",
-      "/en/services/business-advisory",
-    );
-    await expect(menu.getByRole("menuitem", { name: /Team Workshops/ })).toHaveAttribute(
-      "href",
-      "/en/programs/workshops",
-    );
+    await page.getByRole("button", { name: "How We Help", exact: true }).press("Enter");
+    const menu = page.getByRole("menu", { name: "How We Help" });
+    await menu.locator("summary").filter({ hasText: "Advisory & Workshops" }).press("Enter");
+    await expect(menu.getByRole("menuitem", { name: "Business planning & priorities" })).toHaveAttribute("href", "/en/services/business-advisory");
+    await expect(menu.getByRole("menuitem", { name: "Team Workshops" })).toHaveAttribute("href", "/en/programs/workshops");
     await expect(menu.getByRole("menuitem", { name: /Focus Circle/ })).toHaveCount(0);
   });
 
@@ -133,9 +119,9 @@ test.describe("Header", () => {
 
   test("founding client promo appears on digital routes", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto("/en/services/digital");
+    await page.goto("/en/website-design");
 
-    const promo = page.getByRole("link", { name: /website packages/i });
+    const promo = page.getByLabel("Main navigation").getByRole("link", { name: /website packages/i });
     await expect(promo).toBeVisible();
     await expect(promo).toHaveAttribute("href", "/en/website-package");
   });

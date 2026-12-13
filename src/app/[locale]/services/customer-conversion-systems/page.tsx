@@ -179,7 +179,6 @@ export default async function Page({ params, searchParams }: Props) {
         ]}
       />
 
-      <main>
         <section
           data-header-tone="dark"
           className="relative overflow-hidden bg-slate-950 px-6 pb-20 pt-32 text-white sm:px-10 lg:px-16 lg:pb-28 lg:pt-36"
@@ -321,7 +320,6 @@ export default async function Page({ params, searchParams }: Props) {
             <ConversionReviewCta placement="closing" className={outlineCtaClass} />
           </div>
         </section>
-      </main>
 
       <ConversionReviewCta placement="mobile" />
     </div>

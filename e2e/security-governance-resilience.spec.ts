@@ -118,7 +118,9 @@ for (const locale of ['en', 'fr'] as const) {
       const group = locale === 'fr' ? 'Parcourir nos services' : 'Browse services'
       const privacyLaw = locale === 'fr' ? 'LPRPDE' : 'PIPEDA'
 
-      await page.getByRole('button', { name: menuName, exact: true }).press('Enter')
+      const menuButton = page.getByRole('button', { name: menuName, exact: true })
+      await expect(menuButton).toBeEnabled()
+      await menuButton.press('Enter')
       const menu = page.getByRole('menu', { name: menuName })
       await expect(menu.getByText(group, { exact: true })).toBeVisible()
       await menu.getByRole('menuitem', { name: new RegExp(outcome) }).click()

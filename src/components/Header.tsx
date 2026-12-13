@@ -426,10 +426,10 @@ const Header = ({
 
   const menuOpenedByHover = useRef<DesktopNavMenu | null>(null);
 
-  function keepMenuOpenOnFirstClick(menu: DesktopNavMenu, open: boolean, clickDetail: number) {
+  function shouldOpenOnClick(menu: DesktopNavMenu, open: boolean, clickDetail: number) {
     const openedByHover = menuOpenedByHover.current === menu;
     menuOpenedByHover.current = null;
-    return clickDetail > 0 && open && openedByHover;
+    return !open || (clickDetail > 0 && openedByHover);
   }
 
   const clearHoverCloseTimeout = useCallback(() => {
@@ -890,18 +890,14 @@ const Header = ({
                   type="button"
                   onClick={(event) => {
                     clearHoverCloseTimeout();
-                    if (keepMenuOpenOnFirstClick("digital", digitalDropdownOpen, event.detail)) return;
+                    const nextOpen = shouldOpenOnClick("digital", digitalDropdownOpen, event.detail);
                     closeOtherDesktopDropdowns("digital");
-                    setDigitalDropdownOpen((open) => {
-                      if (!open) {
-                        trackAnalyticsEvent("solutions_menu_open", {
-                          location: "desktop_header",
-                          menu: "how_we_help",
-                        });
-                      }
-                      return !open;
-                    });
+                    if (!digitalDropdownOpen && nextOpen) {
+                      trackAnalyticsEvent("solutions_menu_open", { location: "desktop_header", menu: "how_we_help" });
+                    }
+                    setDigitalDropdownOpen(nextOpen);
                   }}
+                  disabled={!mounted}
                   aria-expanded={digitalDropdownOpen}
                   aria-haspopup="menu"
                   id="digital-dropdown-desktop"
@@ -1035,17 +1031,14 @@ const Header = ({
                   type="button"
                   onClick={(event) => {
                     clearHoverCloseTimeout();
-                    if (keepMenuOpenOnFirstClick("industry", industryDropdownOpen, event.detail)) return;
+                    const nextOpen = shouldOpenOnClick("industry", industryDropdownOpen, event.detail);
                     closeOtherDesktopDropdowns("industry");
-                    setIndustryDropdownOpen((open) => {
-                      if (!open) {
-                        trackAnalyticsEvent("industry_menu_open", {
-                          location: "desktop_header",
-                        });
-                      }
-                      return !open;
-                    });
+                    if (!industryDropdownOpen && nextOpen) {
+                      trackAnalyticsEvent("industry_menu_open", { location: "desktop_header" });
+                    }
+                    setIndustryDropdownOpen(nextOpen);
                   }}
+                  disabled={!mounted}
                   aria-expanded={industryDropdownOpen}
                   aria-haspopup="menu"
                   id="industry-dropdown-desktop"
@@ -1131,10 +1124,11 @@ const Header = ({
                   type="button"
                   onClick={(event) => {
                     clearHoverCloseTimeout();
-                    if (keepMenuOpenOnFirstClick("ecosystem", ecosystemDropdownOpen, event.detail)) return;
+                    const nextOpen = shouldOpenOnClick("ecosystem", ecosystemDropdownOpen, event.detail);
                     closeOtherDesktopDropdowns("ecosystem");
-                    setEcosystemDropdownOpen((open) => !open);
+                    setEcosystemDropdownOpen(nextOpen);
                   }}
+                  disabled={!mounted}
                   aria-expanded={ecosystemDropdownOpen}
                   aria-haspopup="menu"
                   id="ecosystem-dropdown-desktop"
@@ -1200,10 +1194,11 @@ const Header = ({
                   type="button"
                   onClick={(event) => {
                     clearHoverCloseTimeout();
-                    if (keepMenuOpenOnFirstClick("resources", resourcesDropdownOpen, event.detail)) return;
+                    const nextOpen = shouldOpenOnClick("resources", resourcesDropdownOpen, event.detail);
                     closeOtherDesktopDropdowns("resources");
-                    setResourcesDropdownOpen((o) => !o);
+                    setResourcesDropdownOpen(nextOpen);
                   }}
+                  disabled={!mounted}
                   aria-expanded={resourcesDropdownOpen}
                   aria-haspopup="menu"
                   id="resources-dropdown-desktop"
@@ -1357,6 +1352,7 @@ const Header = ({
                     setLocaleDropdownOpen((o) => !o);
                   }}
                   className={localeBtnClass}
+                  disabled={!mounted}
                   aria-expanded={localeDropdownOpen}
                   aria-haspopup="listbox"
                   aria-label={tCommon("selectLanguage")}
@@ -1444,6 +1440,7 @@ const Header = ({
               onKeyDown={handleNavButtonKeyDown}
               className={mobileToggleClass}
               aria-label={isMenuOpen ? t("closeMenu") : t("openMenu")}
+              disabled={!mounted}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
             >
@@ -1874,6 +1871,7 @@ const Header = ({
                     type="button"
                     onClick={() => setLocaleDropdownOpen((o) => !o)}
                     className="w-full flex items-center gap-2 text-base font-medium text-white bg-white/10 border border-white/20 rounded-lg px-3 py-2.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                    disabled={!mounted}
                     aria-expanded={localeDropdownOpen}
                     aria-haspopup="listbox"
                     aria-label={tCommon("selectLanguage")}

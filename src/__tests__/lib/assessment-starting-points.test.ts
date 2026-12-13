@@ -1,3 +1,4 @@
+import { describe, expect, it } from '@jest/globals'
 import { assessmentFollowUp, assessmentStartingPoint } from '@/lib/assessment-starting-points'
 
 describe('assessment follow-up routing', () => {

@@ -504,6 +504,7 @@ export default function ConsultationRequestForm({
   };
 
   const isConversionReview = Boolean(conversionReview);
+  const [reviewGoalReady, setReviewGoalReady] = useState(!isConversionReview);
   useEffect(() => {
     if (!isConversionReview) return;
     try {
@@ -517,6 +518,8 @@ export default function ConsultationRequestForm({
       }
     } catch {
       // The localized default remains available when storage is disabled.
+    } finally {
+      setReviewGoalReady(true);
     }
   }, [isConversionReview]);
 
@@ -1152,6 +1155,7 @@ export default function ConsultationRequestForm({
             <Field label={reviewCopy?.goalLabel ?? t("quickInquiryMessageLabel")} required fieldId="field-goal">
               <textarea
                 id="field-goal"
+                readOnly={isConversionReview && !reviewGoalReady}
                 value={form.goal}
                 onChange={(e) => update({ goal: e.target.value })}
                 rows={fromAssessment ? 8 : 4}

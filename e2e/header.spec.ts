@@ -16,7 +16,8 @@ test.describe("Header", () => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/en");
 
-    await page.getByLabel("Main navigation").getByRole("button", { name: "How We Help" }).click();
+    const toggle = page.getByLabel("Main navigation").getByRole("button", { name: "How We Help" });
+    await toggle.click();
     const menu = page.locator('[aria-labelledby="digital-dropdown-desktop"]');
     await expect(menu.getByText("What needs to change next?", { exact: true })).toBeVisible();
     await expect(
@@ -30,6 +31,12 @@ test.describe("Header", () => {
       menu.getByRole("menuitem", { name: /View all outcome pathways/i }),
     ).toHaveAttribute("href", "/en/solutions");
     await expect(menu.getByRole("group", { name: "Browse services" }).getByRole("menuitem")).toHaveCount(11);
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await toggle.press("Enter");
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await toggle.press("Escape");
+    await expect(toggle).toBeFocused();
   });
 
   test("Ecosystem exposes the approved desktop destinations without a duplicate", async ({ page }) => {
@@ -67,7 +74,9 @@ test.describe("Header", () => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/en");
 
-    await page.getByRole("button", { name: "How We Help", exact: true }).press("Enter");
+    const menuButton = page.getByRole("button", { name: "How We Help", exact: true })
+    await expect(menuButton).toBeEnabled()
+    await menuButton.press('Enter');
     const menu = page.getByRole("menu", { name: "How We Help" });
     await menu.locator("summary").filter({ hasText: "Advisory & Workshops" }).press("Enter");
     await expect(menu.getByRole("menuitem", { name: "Business planning & priorities" })).toHaveAttribute("href", "/en/services/business-advisory");

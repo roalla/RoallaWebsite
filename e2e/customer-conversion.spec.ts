@@ -96,7 +96,9 @@ test("mobile Digital Enablement visitors retain the review when switching langua
   expect(new URL(page.url()).search).toBe(query);
   const frenchGoal = page.getByLabel("Que souhaitez-vous améliorer?");
   await expect(frenchGoal).toHaveValue(/J’aimerais une revue de conversion client/);
+  await expect(frenchGoal).toBeEditable();
   await frenchGoal.fill("Nous voulons mieux suivre les demandes de démonstration.");
+  await expect(frenchGoal).toHaveValue("Nous voulons mieux suivre les demandes de démonstration.");
   await page.locator("#locale-dropdown-desktop").click();
   await page.getByRole("option", { name: "EN", exact: true }).click();
   await expect(page.getByLabel("What would you like to improve?")).toHaveValue("Nous voulons mieux suivre les demandes de démonstration.");

@@ -56,7 +56,7 @@ function languageFallbacks(language: string): string[] {
 }
 
 const FEMALE_VOICE_NAMES =
-  /\b(clara|aria|jenny|ava|emma|sonia|libby|natasha|zira|samantha|victoria|karen|moira|tessa|fiona|susan|hazel|linda|heather|sylvie|denise|brigitte|am[eé]lie|audrey|marie|julie|hortense|caroline|l[eé]a|celine|c[eé]line|female|woman)\b/i
+  /\b(clara|aria|jenny|ava|emma|sonia|libby|natasha|michelle|zira|samantha|victoria|karen|moira|tessa|fiona|susan|hazel|linda|heather|sylvie|denise|brigitte|am[eé]lie|audrey|marie|julie|hortense|caroline|l[eé]a|celine|c[eé]line|female|woman)\b/i
 
 const MALE_VOICE_NAMES =
   /\b(david|mark|george|liam|guy|ryan|andrew|brian|christopher|eric|roger|steffan|richard|james|daniel|alex|fred|antoine|jean|henri|paul|thomas|claude|alain|male|man)\b/i
@@ -91,6 +91,7 @@ export function pickPreferredVoice(
 export default function useGuideVoice(language: string) {
   const recognition = useRef<Recognition | null>(null)
   const utterance = useRef<SpeechSynthesisUtterance | null>(null)
+  const voices = useRef<SpeechSynthesisVoice[]>([])
   const [canListen, setCanListen] = useState(false)
   const [canSpeak, setCanSpeak] = useState(false)
   const [listening, setListening] = useState(false)
@@ -100,11 +101,20 @@ export default function useGuideVoice(language: string) {
     setCanListen(Boolean(getRecognition()))
     const hasSpeech = 'speechSynthesis' in window
     setCanSpeak(hasSpeech)
-    if (hasSpeech) {
-      // Trigger voice list loading early so Natural/female voices are ready on first reply.
-      window.speechSynthesis.getVoices()
+    if (!hasSpeech) {
+      return () => {
+        recognition.current?.abort()
+      }
     }
+
+    const refreshVoices = () => {
+      voices.current = window.speechSynthesis.getVoices()
+    }
+    refreshVoices()
+    // Chrome/Edge often return an empty list until voiceschanged fires.
+    window.speechSynthesis.addEventListener?.('voiceschanged', refreshVoices)
     return () => {
+      window.speechSynthesis.removeEventListener?.('voiceschanged', refreshVoices)
       recognition.current?.abort()
       if (utterance.current) window.speechSynthesis.cancel()
     }
@@ -212,18 +222,42 @@ export default function useGuideVoice(language: string) {
     if (!canSpeak || !text) return
     stopListening()
     stopSpeaking()
-    const response = new SpeechSynthesisUtterance(text)
-    response.lang = language
-    const voices = window.speechSynthesis.getVoices()
-    response.voice = pickPreferredVoice(voices, language)
-    response.onend = response.onerror = () => {
-      if (utterance.current !== response) return
-      utterance.current = null
-      setSpeaking(false)
+
+    const start = () => {
+      if (!voices.current.length) voices.current = window.speechSynthesis.getVoices()
+      const response = new SpeechSynthesisUtterance(text)
+      response.lang = language
+      response.voice = pickPreferredVoice(voices.current, language)
+      // Slightly slower rate makes neural/desktop voices sound less abrupt.
+      response.rate = 0.95
+      response.pitch = 1.05
+      response.onend = response.onerror = () => {
+        if (utterance.current !== response) return
+        utterance.current = null
+        setSpeaking(false)
+      }
+      utterance.current = response
+      setSpeaking(true)
+      window.speechSynthesis.speak(response)
     }
-    utterance.current = response
-    setSpeaking(true)
-    window.speechSynthesis.speak(response)
+
+    if (!voices.current.length) {
+      // Wait briefly for the asynchronous voice list before speaking.
+      let started = false
+      const begin = () => {
+        if (started) return
+        started = true
+        window.clearTimeout(wait)
+        window.speechSynthesis.removeEventListener?.('voiceschanged', onReady)
+        voices.current = window.speechSynthesis.getVoices()
+        start()
+      }
+      const wait = window.setTimeout(begin, 150)
+      const onReady = () => begin()
+      window.speechSynthesis.addEventListener?.('voiceschanged', onReady)
+      return
+    }
+    start()
   }
 
   return {

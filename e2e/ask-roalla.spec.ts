@@ -119,28 +119,45 @@ test('the demo explains a different dispatch outcome for an active leak', async 
   await expect(guide.getByRole('definition').filter({ hasText: 'because water is still flowing' })).toBeVisible()
 })
 
-test('voice controls review dictated text before sending and can play the reply', async ({ page }) => {
+test('voice controls send dictated text and can play the reply', async ({ page }) => {
   await page.addInitScript(() => {
     class Recognition {
       lang = ''
-      onresult?: (event: { results: { transcript: string }[][] }) => void
+      interimResults = false
+      onresult?: (event: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal?: boolean }> }) => void
       onend?: () => void
+      onerror?: (event?: { error?: string }) => void
       start() {
         queueMicrotask(() => {
-          this.onresult?.({ results: [[{ transcript: 'Explore an AI Employee' }]] })
+          this.onresult?.({ results: [Object.assign([{ transcript: 'Explore an AI Employee' }], { isFinal: true })] })
           this.onend?.()
         })
       }
+      stop() {
+        this.onend?.()
+      }
       abort() {}
     }
+    // Force the Web Speech path so the Recognition mock is used (not on-device Whisper).
+    Object.defineProperty(window, 'MediaRecorder', { configurable: true, value: undefined })
     Object.defineProperty(window, 'SpeechRecognition', { configurable: true, value: Recognition })
+    Object.defineProperty(window, 'webkitSpeechRecognition', { configurable: true, value: Recognition })
     Object.defineProperty(window, 'speechSynthesis', {
       configurable: true,
       value: {
-        getVoices: () => [],
+        getVoices: () => [{
+          name: 'Microsoft Clara Online (Natural) - English (Canada)',
+          lang: 'en-CA',
+          default: false,
+          localService: false,
+          voiceURI: 'clara',
+        }],
         cancel: () => undefined,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
         speak: (reply: SpeechSynthesisUtterance) => {
           document.documentElement.dataset.spoken = reply.text
+          queueMicrotask(() => reply.onend?.(new Event('end') as SpeechSynthesisEvent))
         },
       },
     })
@@ -149,9 +166,6 @@ test('voice controls review dictated text before sending and can play the reply'
   await page.getByRole('button', { name: 'Ask ROALLA', exact: true }).click()
   const guide = page.getByRole('dialog', { name: 'Ask ROALLA' })
   await guide.getByRole('button', { name: 'Speak', exact: true }).click()
-  await expect(guide.getByRole('textbox', { name: 'Your message' })).toHaveValue('Explore an AI Employee')
-  await expect(guide.getByRole('link', { name: 'Check AI Employee fit' })).toHaveCount(0)
-  await guide.getByRole('button', { name: 'Send message' }).click()
   await expect(guide.getByRole('link', { name: 'Check AI Employee fit' })).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('data-spoken', /repeatable task/)
   await guide.getByRole('button', { name: 'Stop reply' }).click()

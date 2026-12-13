@@ -357,8 +357,8 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
       spokenReplies.current = true
       setDraft(text.slice(0, guideInputLimit))
       if (isFinal) {
-        setVoiceStatus(c.transcribed)
-        input.current?.focus()
+        setVoiceStatus('')
+        void send(text)
       }
     }, (code, detail) => {
       setVoiceStatus(code === 'unknown' ? `${c.micErrors.unknown} (code: ${detail})` : c.micErrors[code])
@@ -377,8 +377,8 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
     spokenReplies.current = true
     void onDevice.start((text) => {
       setDraft(text.slice(0, guideInputLimit))
-      setVoiceStatus(c.transcribed)
-      input.current?.focus()
+      setVoiceStatus('')
+      void send(text)
     }, (code, detail) => setVoiceStatus(
       code === 'unknown' ? `${c.micErrors.unknown} (code: ${detail})` : c.micErrors[code],
     ))

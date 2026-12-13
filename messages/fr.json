@@ -13,7 +13,7 @@
     "continueExploring": "Explorer aussi",
     "companyName": "ROALLA",
     "canadianCompany": "Fièrement canadien",
-    "tagline": "Conseiller, rechercher, rendre agentique, construire, relier et améliorer les technologies qui soutiennent la croissance et les opérations.",
+    "tagline": "Conseil technologique et mise en œuvre pour les entreprises canadiennes.",
     "languageLabel": "Langue",
     "selectLanguage": "Choisir la langue",
     "inquiryPath": {
@@ -78,6 +78,8 @@
     "ecosystem": "Écosystème",
     "ecosystemOverview": "Vue d’ensemble de l’écosystème",
     "ecosystemTechnologyProviders": "Fournisseurs technologiques",
+    "ecosystemCommercialization": "Commercialiser votre technologie",
+    "helpSmallBusinessCheckup": "Bilan de sécurité et de confidentialité pour petites entreprises",
     "ecosystemDeliveryPlatforms": "Plateformes de livraison",
     "ecosystemStrategicRelationships": "Relations stratégiques",
     "ecosystemStrategicRelationshipsDesc": "Accès conseiller Telarus et livraison Alliance",
@@ -262,7 +264,7 @@
         "eyebrow": "ROALLA",
         "titleLine": "Choisissez la bonne technologie.",
         "titleHighlight": "Mettez-la au service de votre entreprise.",
-        "subtitle": "ROALLA aide les entreprises à comparer leurs options technologiques, à moderniser leurs opérations et à créer ou à connecter les systèmes dont elles ont besoin.",
+        "subtitle": "Nous aidons les entreprises à choisir les bonnes technologies, à créer et à connecter leurs systèmes, et à protéger leurs renseignements. Nos conseils s’accompagnent d’un soutien concret à la mise en œuvre.",
         "credibility": "Expérience en entreprise. Regard indépendant. Mise en œuvre concrète.",
         "primary": "Dites-nous ce que vous souhaitez améliorer.",
         "secondary": "Pour les fournisseurs de technologies"
@@ -280,7 +282,7 @@
         "title": "Validez votre solution et lancez-la sur le marché.",
         "description": "Avec ROALLA, ciblez des marchés, validez les cas d’usage, établissez des partenariats et intégrez votre solution.",
         "contact": "Discuter d’un partenariat",
-        "explore": "Explorer les relations stratégiques"
+        "explore": "Découvrir l’accompagnement à la commercialisation"
       },
       "capabilitiesEyebrow": "Nos expertises",
       "capabilitiesJump": "Explorer nos expertises",
@@ -957,7 +959,7 @@
     "portfolioReferenceChip": "Inspiré par : {project}",
     "whatYouGetTitle": "Ce que vous obtiendrez",
     "whatYouGet1": "Examen personnel par l'équipe Roalla",
-    "whatYouGet2": "Le bon point de départ—Préparer, Transformer, Émerger ou S'élever",
+    "whatYouGet2": "Une recommandation adaptée à votre situation",
     "whatYouGet3": "Des prochaines étapes claires—pas une vente forcée",
     "whatYouGet4": "Réponse dans un délai d'un jour ouvrable",
     "whatYouGetDigital1": "Examen personnel par l'équipe numérique Roalla",

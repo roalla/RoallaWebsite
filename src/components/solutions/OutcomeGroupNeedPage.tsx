@@ -167,8 +167,15 @@ export default function OutcomeGroupNeedPage({
               </div>
             </div>
           )}
-          <OutcomeGroupPanel groupId={groupId} locale={locale} highlighted expandCommitment />
-          {groupId === 'automation-ai' ? <AutomationAiNeedExtras locale={locale} /> : null}
+          <OutcomeGroupPanel groupId={groupId} locale={locale} highlighted expandCommitment={groupId !== "automation-ai"} />
+          {groupId === 'automation-ai' && (
+            <details className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
+              <summary className="cursor-pointer font-bold text-slate-950">
+                {locale === 'fr' ? 'Votre flux de travail a-t-il besoin d’IA?' : 'Would AI help with this workflow?'}
+              </summary>
+              <AutomationAiNeedExtras locale={locale} />
+            </details>
+          )}
         </div>
       </section>
 

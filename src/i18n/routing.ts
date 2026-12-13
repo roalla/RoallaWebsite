@@ -87,6 +87,7 @@ export const routing = defineRouting({
     "/about": "/about",
     "/digital-family": "/digital-family",
     "/partners": "/partners",
+    "/partners/commercialization": "/partners/commercialization",
     "/partners/strategic-relationships": "/partners/strategic-relationships",
     "/partners/technology-providers": "/partners/technology-providers",
     "/partners/delivery-platforms": "/partners/delivery-platforms",

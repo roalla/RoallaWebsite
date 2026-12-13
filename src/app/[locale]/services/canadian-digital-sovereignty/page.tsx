@@ -41,7 +41,7 @@ export default async function CanadianDigitalSovereigntyPage({ params }: Props) 
           <h1 className="mt-5 max-w-4xl font-serif text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">{c.title}</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200 sm:text-xl">{c.intro}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href={{ pathname: '/contact', query: { intent: 'consulting', focus: 'technology', need: 'digital-sovereignty', from_page: path } }} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white hover:bg-cyan-600">
+            <Link href={{ pathname: '/contact', query: { intent: 'consulting', focus: 'technology', need: 'digital-sovereignty', offer: "canadian-digital-sovereignty", from_page: path } }} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white hover:bg-cyan-600">
               {c.primaryCta}<ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <Link href={{ pathname: '/insights/[slug]', params: { slug: 'data-residency-sovereignty-hosting-location' } }} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/30 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">
@@ -51,7 +51,7 @@ export default async function CanadianDigitalSovereigntyPage({ params }: Props) 
         </div>
       </section>
 
-      <main className="mx-auto max-w-6xl space-y-20 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-6xl space-y-20 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <section className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <div><ShieldCheck className="h-10 w-10 text-primary" aria-hidden /><h2 className="mt-4 font-serif text-3xl font-bold text-slate-950">{c.definitionTitle}</h2></div>
           <p className="text-lg leading-8 text-slate-700">{c.definitionBody}</p>
@@ -101,9 +101,9 @@ export default async function CanadianDigitalSovereigntyPage({ params }: Props) 
             </Link>
           </div>
         </section>
-      </main>
+      </div>
 
-      <section className="bg-primary px-4 py-14 text-white sm:px-6 lg:px-8"><div className="mx-auto flex max-w-6xl flex-col gap-6 lg:flex-row lg:items-center lg:justify-between"><div className="max-w-3xl"><h2 className="font-serif text-3xl font-bold">{c.finalTitle}</h2><p className="mt-3 leading-7 text-cyan-50">{c.finalBody}</p></div><Link href={{ pathname: '/contact', query: { intent: 'consulting', focus: 'technology', need: 'digital-sovereignty', from_page: path } }} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-bold text-primary-dark hover:bg-cyan-50">{c.finalCta}<ArrowRight className="h-4 w-4" aria-hidden /></Link></div></section>
+      <section className="bg-primary px-4 py-14 text-white sm:px-6 lg:px-8"><div className="mx-auto flex max-w-6xl flex-col gap-6 lg:flex-row lg:items-center lg:justify-between"><div className="max-w-3xl"><h2 className="font-serif text-3xl font-bold">{c.finalTitle}</h2><p className="mt-3 leading-7 text-cyan-50">{c.finalBody}</p></div><Link href={{ pathname: '/contact', query: { intent: 'consulting', focus: 'technology', need: 'digital-sovereignty', offer: "canadian-digital-sovereignty", from_page: path } }} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-bold text-primary-dark hover:bg-cyan-50">{c.finalCta}<ArrowRight className="h-4 w-4" aria-hidden /></Link></div></section>
     </div>
   )
 }

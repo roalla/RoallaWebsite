@@ -73,7 +73,7 @@ export default async function PostQuantumReadinessPage({ params }: Props) {
   const c = copy[language]
   const inquiry = {
     pathname: '/contact' as const,
-    query: { intent: 'security', from_page: path, goal: c.goal },
+    query: { intent: 'security', offer: "post-quantum-readiness", from_page: path, goal: c.goal },
   }
 
   return (

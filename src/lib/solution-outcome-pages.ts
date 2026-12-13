@@ -202,7 +202,7 @@ export const outcomeGroups: Record<
     },
     {
       id: "security-compliance",
-      title: "Reduce security and compliance risk",
+      title: "Protect your data and manage risk",
       description:
         "Strengthen protection, continuity, and readiness for the obligations you face—and provide the evidence customers, insurers, or leaders need.",
       pathwayIds: ["security", "cloud-infrastructure", "network"],
@@ -235,7 +235,7 @@ export const outcomeGroups: Record<
     },
     {
       id: "security-compliance",
-      title: "Réduire les risques de sécurité et de conformité",
+      title: "Protéger vos données et gérer les risques",
       description:
         "Renforcez la protection, la continuité et votre préparation aux obligations applicables—et fournissez les preuves dont les clients, assureurs ou dirigeants ont besoin.",
       pathwayIds: ["security", "cloud-infrastructure", "network"],

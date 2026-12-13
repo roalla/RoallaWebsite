@@ -310,7 +310,7 @@ const growthEn: OutcomeGroupPanelCopy = {
     },
   ],
   vignetteEyebrow: 'Illustrative path',
-  vignetteLabel: 'Anonymized example',
+  vignetteLabel: 'Illustrative scenario',
   vignetteHeadline: 'The page looked fine. The snapshot showed why buyers still hesitated.',
   vignetteBody:
     'A mid-market service firm had traffic but weak inquiries. The snapshot separated lab performance, search readability, and conversion friction—then ROALLA sequenced fixes against the outcome: more qualified conversations.',
@@ -539,7 +539,7 @@ const growthFr: OutcomeGroupPanelCopy = {
     },
   ],
   vignetteEyebrow: 'Parcours illustratif',
-  vignetteLabel: 'Exemple anonymisé',
+  vignetteLabel: 'Situation illustrative',
   vignetteHeadline: 'La page semblait correcte. L’aperçu a montré pourquoi les acheteurs hésitaient encore.',
   vignetteBody:
     'Une entreprise de services du marché intermédiaire avait du trafic mais peu de demandes. L’aperçu a séparé performance de laboratoire, lisibilité pour la recherche et friction de conversion—puis ROALLA a séquencé les correctifs selon le résultat : plus de conversations qualifiées.',
@@ -864,7 +864,7 @@ const experienceEn: OutcomeGroupPanelCopy = {
     },
   ],
   vignetteEyebrow: 'Illustrative path',
-  vignetteLabel: 'Anonymized example',
+  vignetteLabel: 'Illustrative scenario',
   vignetteHeadline: 'The team wanted a rebuild. Discovery showed a journey problem.',
   vignetteBody:
     'A growth-stage firm assumed they needed a new platform. Framing the customer journey first revealed unclear offers and weak handoffs—so the build focused on conversion paths instead of a full rewrite.',
@@ -1189,7 +1189,7 @@ const experienceFr: OutcomeGroupPanelCopy = {
     },
   ],
   vignetteEyebrow: 'Parcours illustratif',
-  vignetteLabel: 'Exemple anonymisé',
+  vignetteLabel: 'Situation illustrative',
   vignetteHeadline: 'L’équipe voulait une refonte. La découverte a montré un problème de parcours.',
   vignetteBody:
     'Une entreprise en croissance croyait devoir changer de plateforme. Cadré le parcours client d’abord a révélé des offres floues et de faibles transferts—donc la réalisation a ciblé les chemins de conversion plutôt qu’une réécriture complète.',
@@ -1564,7 +1564,7 @@ const automationEn: OutcomeGroupPanelCopy = {
     },
   ],
   vignetteEyebrow: 'Illustrative path',
-  vignetteLabel: 'Anonymized example',
+  vignetteLabel: 'Illustrative scenario',
   vignetteHeadline: 'The demo looked impressive. Readiness showed the ownership gap.',
   vignetteBody:
     'An operations team wanted automated intake help. A short review separated high-volume work with clear owners from work that lacked exception ownership—so the pilot started where accountability already existed.',
@@ -1579,7 +1579,7 @@ const automationEn: OutcomeGroupPanelCopy = {
     { slug: 'automation-ai', label: 'Automate work with control' },
     { slug: 'iot', label: 'Connect operations with equipment data' },
   ],
-  highlightLabel: 'You chose automation—start with evidence',
+  highlightLabel: 'Start with the work your team already does',
 }
 
 const automationFr: OutcomeGroupPanelCopy = {
@@ -1939,7 +1939,7 @@ const automationFr: OutcomeGroupPanelCopy = {
     },
   ],
   vignetteEyebrow: 'Parcours illustratif',
-  vignetteLabel: 'Exemple anonymisé',
+  vignetteLabel: 'Situation illustrative',
   vignetteHeadline: 'La démo était impressionnante. La préparation a montré l’écart de responsabilité.',
   vignetteBody:
     'Une équipe opérations voulait de l’aide automatisée à l’accueil. Une courte revue a séparé le travail à fort volume avec responsables clairs d’un autre sans propriétaire d’exceptions—donc le pilote a commencé là où la responsabilisation existait déjà.',
@@ -1954,7 +1954,7 @@ const automationFr: OutcomeGroupPanelCopy = {
     { slug: 'automation-ai', label: 'Automatiser avec contrôle' },
     { slug: 'iot', label: 'Connecter les opérations aux données d’équipement' },
   ],
-  highlightLabel: 'Vous avez choisi l’automatisation—commencez par des preuves',
+  highlightLabel: 'Commencez par le travail de votre équipe',
 }
 
 const securityEn: OutcomeGroupPanelCopy = {
@@ -2230,7 +2230,7 @@ const securityEn: OutcomeGroupPanelCopy = {
     },
   ],
   vignetteEyebrow: 'Illustrative path',
-  vignetteLabel: 'Anonymized example',
+  vignetteLabel: 'Illustrative scenario',
   vignetteHeadline: 'Procurement wanted a product. Criteria came first.',
   vignetteBody:
     'A leadership team faced competing security proposals. A decision review locked requirements and residual-risk tolerance before scoring options—so the shortlist was comparable and disclosure-ready.',
@@ -2522,7 +2522,7 @@ const securityFr: OutcomeGroupPanelCopy = {
     },
   ],
   vignetteEyebrow: 'Parcours illustratif',
-  vignetteLabel: 'Exemple anonymisé',
+  vignetteLabel: 'Situation illustrative',
   vignetteHeadline: 'Les achats voulaient un produit. Les critères sont venus d’abord.',
   vignetteBody:
     'Une direction faisait face à des propositions de sécurité concurrentes. Une revue de décision a figé exigences et tolérance au risque résiduel avant de noter les options—donc la shortlist était comparable et prête à la divulgation.',
@@ -2673,7 +2673,7 @@ const executionEn: OutcomeGroupPanelCopy = {
     },
   ],
   vignetteEyebrow: 'Illustrative path',
-  vignetteLabel: 'Anonymized example',
+  vignetteLabel: 'Illustrative scenario',
   vignetteHeadline: 'The roadmap was long. The operating rhythm was missing.',
   vignetteBody:
     'A leadership team had twelve “P1” initiatives. Assessment and advisory reframed them into a 90-day sequence with owners and review cadence—so progress became visible without adding headcount.',
@@ -2820,7 +2820,7 @@ const executionFr: OutcomeGroupPanelCopy = {
     },
   ],
   vignetteEyebrow: 'Parcours illustratif',
-  vignetteLabel: 'Exemple anonymisé',
+  vignetteLabel: 'Situation illustrative',
   vignetteHeadline: 'La feuille de route était longue. Le rythme opérationnel manquait.',
   vignetteBody:
     'Une direction avait douze initiatives « P1 ». L’évaluation et le conseil les ont reframées en séquence de 90 jours avec responsables et cadence de revue—donc le progrès est devenu visible sans ajouter d’effectifs.',

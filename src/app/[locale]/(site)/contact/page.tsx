@@ -120,6 +120,21 @@ function resolvePortfolioReference(
   }
 }
 
+const focusedOffers: ReadonlyMap<string, readonly [string, string]> = new Map([
+  ["small-business-security-privacy-checkup", ["Small Business Security & Privacy Checkup","Bilan de sécurité et de confidentialité pour petites entreprises"]],
+  ["critical-technology-supplier-review", ["Critical Technology Supplier Review","Revue des fournisseurs technologiques critiques"]],
+  ["canadian-digital-sovereignty", ["Canadian Digital Sovereignty Review","Revue de souveraineté numérique canadienne"]],
+  ["post-quantum-readiness", ["Post-Quantum Readiness Review","Revue de préparation postquantique"]],
+  ["business-technology-risk-assessment", ["Business Technology Risk Review","Revue des risques technologiques"]],
+  ["technology-commercialization", ["Technology Commercialization","Commercialisation de technologies"]],
+  ["Security and Compliance Readiness Review", ["Security and Compliance Readiness Review","Revue de préparation en sécurité et conformité"]],
+  ["Revue de préparation en sécurité et conformité", ["Security and Compliance Readiness Review","Revue de préparation en sécurité et conformité"]],
+])
+
+function getServiceOfferFromPath(path: string | null) {
+  return path?.startsWith('/services/') ? path.slice('/services/'.length) : ''
+}
+
 function ScheduleContent() {
   const t = useTranslations('consultationRequest')
   const tPortfolio = useTranslations('digitalCreations')
@@ -129,6 +144,7 @@ function ScheduleContent() {
   const needParam = searchParams.get('need')
   const referenceParam = searchParams.get('reference')
   const offerParam = searchParams.get('offer')
+  const selectedOffer = focusedOffers.get(offerParam ?? '') ?? focusedOffers.get(getServiceOfferFromPath(searchParams.get('from_page')))
   const conversionReview = offerParam === CONVERSION_OFFER
   const reviewCopy = conversionReviewCopy[locale === 'fr' ? 'fr' : 'en']
   const conversionReviewContext = conversionReview ? {
@@ -246,6 +262,19 @@ function ScheduleContent() {
             <p className="mt-3 text-sm text-slate-500">{expectation}</p>
           </div>
 
+          {selectedOffer && (
+            <section aria-labelledby="requested-offer" className="mb-8 rounded-2xl border border-primary/25 bg-cyan-50 p-5">
+              <h2 id="requested-offer" className="font-serif text-xl font-bold text-slate-950">
+                {locale === 'fr' ? 'Votre demande' : 'You’re requesting'}{' · '}{selectedOffer[locale === 'fr' ? 1 : 0]}
+              </h2>
+              <p className="mt-2 leading-7 text-slate-700">
+                {locale === 'fr'
+                  ? 'Nous confirmerons si ce service vous convient, ainsi que la portée et le prix, avant tout engagement.'
+                  : 'We’ll confirm fit, scope and price before you decide to proceed.'}
+              </p>
+            </section>
+          )}
+
           {fromWebsiteEstimate && (estimateTotal || estimateSummary) ? (
             <div className="mb-8 rounded-2xl border border-primary/25 bg-primary/[0.06] p-5 sm:p-6">
               <p className="text-sm font-bold uppercase tracking-[.14em] text-primary-dark">{t('estimateEchoTitle')}</p>
@@ -309,7 +338,8 @@ function ScheduleContent() {
               fromFoundingOffer={fromPackageOffer}
               visibilityReview={visibilityReview}
               conversionReview={conversionReviewContext}
-              initialQuickMode={searchParams.get('quick') === 'outcome'}
+              initialQuickMode={Boolean(selectedOffer) || searchParams.get('quick') === 'outcome'}
+              preserveQuickIntent={Boolean(selectedOffer)}
             />
             <aside className="sticky top-28 hidden rounded-2xl border border-primary/25 border-l-4 border-l-brand-gold bg-gradient-to-br from-primary/[0.08] via-cyan-50/90 to-white p-6 lg:block">
               <p className="text-sm font-semibold text-slate-900 mb-4">

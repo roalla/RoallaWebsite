@@ -190,6 +190,7 @@ type ConsultationRequestFormProps = {
     placement?: ConversionPlacement;
   };
   initialQuickMode?: boolean;
+  preserveQuickIntent?: boolean;
 };
 
 const intentOptions: {
@@ -387,6 +388,7 @@ export default function ConsultationRequestForm({
   visibilityReview = false,
   conversionReview,
   initialQuickMode = false,
+  preserveQuickIntent = false,
 }: ConsultationRequestFormProps) {
   const t = useTranslations("consultationRequest");
   const locale = useLocale();
@@ -613,7 +615,7 @@ export default function ConsultationRequestForm({
       if (form.goal.trim().length < 5) {
         gaps.push({ id: "field-goal", label: t("gapQuickMessage") });
       }
-      gaps.push(...contactGaps(false));
+      gaps.push(...contactGaps(preserveQuickIntent));
       if (!form.timeline) gaps.push({ id: "field-timeline", label: t("gapTimeline") });
       return gaps;
     }
@@ -665,7 +667,7 @@ export default function ConsultationRequestForm({
     }
 
     return contactGaps();
-  }, [digitalLightMode, form, quickMode, step, t]);
+  }, [digitalLightMode, form, preserveQuickIntent, quickMode, step, t]);
 
   const missingIds = useMemo(
     () => new Set(missingFields.map((field) => field.id)),
@@ -714,13 +716,17 @@ export default function ConsultationRequestForm({
     }
 
     const submitIntent: ConsultationIntent = quickMode
-      ? form.intent && shouldUseDigitalDiscoveryFunnel(form.intent)
+      ? form.intent && (
+          shouldUseDigitalDiscoveryFunnel(form.intent) ||
+          (preserveQuickIntent && (form.intent === "security" || (form.intent === "consulting" && form.consultingFocus)))
+        )
         ? (form.intent as ConsultationIntent)
         : "unsure"
       : (form.intent as ConsultationIntent);
     if (!quickMode && !form.intent) return;
     if (digitalLightMode && !form.intent) return;
 
+    const submitLightMode = useLightSubmit && submitIntent !== "consulting";
     setSubmitting(true);
     setSubmissionError("");
     try {
@@ -744,8 +750,8 @@ export default function ConsultationRequestForm({
           intent: submitIntent,
           goal: submittedGoal,
           timeline: form.timeline,
-          lightMode: useLightSubmit || undefined,
-          consultingFocus: useLightSubmit
+          lightMode: submitLightMode || undefined,
+          consultingFocus: submitLightMode
             ? undefined
             : form.consultingFocus || undefined,
           websiteGoal: useLightSubmit
@@ -1172,8 +1178,8 @@ export default function ConsultationRequestForm({
                   required
                 />
               </Field>
-              <Field label={t("companyOptionalLabel")} fieldId="field-company">
-                <input id="field-company" type="text" value={form.company} onChange={(e) => update({ company: e.target.value })} className={controlClass("field-company")} autoComplete="organization" />
+              <Field label={t(preserveQuickIntent ? "companyLabel" : "companyOptionalLabel")} required={preserveQuickIntent} fieldId="field-company">
+                <input id="field-company" required={preserveQuickIntent} type="text" value={form.company} onChange={(e) => update({ company: e.target.value })} className={controlClass("field-company")} autoComplete="organization" />
               </Field>
             </div>
             <Field label={t("timelineLabel")} required fieldId="field-timeline">
@@ -1182,7 +1188,7 @@ export default function ConsultationRequestForm({
               </select>
             </Field>
             <p className="text-xs text-slate-500">{t("privacyNote")}</p>
-            {!reviewCopy && <button
+            {!reviewCopy && !preserveQuickIntent && <button
               type="button"
               onClick={() => setQuickMode(false)}
               className="text-sm text-primary font-medium hover:underline"

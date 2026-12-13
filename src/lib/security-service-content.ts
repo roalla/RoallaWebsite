@@ -3,7 +3,7 @@ import type { ServiceLandingCopy } from "@/lib/service-landing-types";
 export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
   en: {
     eyebrow: "Secure",
-    title: "Reduce security and compliance risk.",
+    title: "Strengthen security and prepare for compliance.",
     description:
       "ROALLA helps leaders understand material security gaps, prioritize remediation, clarify control ownership, and evaluate qualified security and managed-service options around the organization’s real obligations and risk tolerance.",
     outcome:
@@ -96,10 +96,6 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
     cta: "Discuss security and compliance",
     resources: [
       { label: "Explore the security outcome", href: "/solutions/security" },
-      { label: "Start with a small-business security and privacy checkup", href: "/services/small-business-security-privacy-checkup" },
-      { label: "Explore Canadian digital sovereignty", href: "/services/canadian-digital-sovereignty" },
-      { label: "Explore post-quantum readiness", href: "/services/post-quantum-readiness" },
-      { label: "Review a critical technology supplier", href: "/services/critical-technology-supplier-review" },
       { label: "Read the data residency and sovereignty guide", href: "/insights/data-residency-sovereignty-hosting-location" },
       { label: "Review security providers and disclosures", href: "/partners" },
     ],
@@ -109,7 +105,7 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
   },
   fr: {
     eyebrow: "Sécuriser",
-    title: "Réduire les risques de sécurité et de conformité.",
+    title: "Renforcez votre sécurité et préparez-vous à vos obligations.",
     description:
       "ROALLA aide les dirigeants à comprendre les écarts de sécurité importants, prioriser la remédiation, clarifier la responsabilité des contrôles et évaluer des options qualifiées de sécurité et de services gérés selon les obligations et la tolérance au risque de l’organisation.",
     outcome:
@@ -183,10 +179,6 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
     cta: "Discuter sécurité et conformité",
     resources: [
       { label: "Explorer le résultat sécurité", href: "/solutions/security" },
-      { label: "Faire un bilan de sécurité et de confidentialité pour petite entreprise", href: "/services/small-business-security-privacy-checkup" },
-      { label: "Explorer la souveraineté numérique canadienne", href: "/services/canadian-digital-sovereignty" },
-      { label: "Explorer la préparation postquantique", href: "/services/post-quantum-readiness" },
-      { label: "Évaluer un fournisseur technologique critique", href: "/services/critical-technology-supplier-review" },
       { label: "Lire le guide sur la résidence et la souveraineté des données", href: "/insights/data-residency-sovereignty-hosting-location" },
       { label: "Voir les fournisseurs et divulgations", href: "/partners" },
     ],

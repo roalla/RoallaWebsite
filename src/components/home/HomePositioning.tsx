@@ -26,10 +26,10 @@ export default async function HomePositioning({ locale }: { locale: string }) {
           <h2 id="provider-journey-title" className="mt-2 font-serif text-2xl font-bold text-slate-950">{t("providers.title")}</h2>
           <p className="mt-3 leading-7 text-slate-600">{t("providers.description")}</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link href={{ pathname: "/contact", query: { intent: "consulting", focus: "technology", from_page: "/", conversion_source: "home_partner_journey" } }} className={`${linkClass} bg-primary text-slate-950 hover:bg-cyan-300`}>
+            <Link href={{ pathname: "/partners/commercialization", hash: "start" }} className={`${linkClass} bg-primary text-slate-950 hover:bg-cyan-300`}>
               {t("providers.contact")}
             </Link>
-            <Link href="/partners/strategic-relationships" className={`${linkClass} border border-slate-300 text-slate-900 hover:border-primary`}>
+            <Link href="/partners/commercialization" className={`${linkClass} border border-slate-300 text-slate-900 hover:border-primary`}>
               {t("providers.explore")}
             </Link>
           </div>

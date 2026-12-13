@@ -67,10 +67,7 @@ for (const locale of ['en', 'fr'] as const) {
       const destination = `/${locale}/services/post-quantum-readiness`
       for (const service of ['security-risk-compliance', 'canadian-digital-sovereignty', 'technology-advisory']) {
         await page.goto(`/${locale}/services/${service}`)
-        if (service === 'security-risk-compliance') {
-          const resources = locale === 'fr' ? 'Autres façons de commencer' : 'Other ways to get started'
-          await page.locator('summary').filter({ hasText: resources }).click()
-        } else if (service === 'technology-advisory') {
+        if (service === 'technology-advisory') {
           const category = locale === 'fr' ? 'Cybersécurité et continuité' : 'Cybersecurity & continuity'
           await page.getByRole('button', { name: category, exact: true }).click()
         }
@@ -89,8 +86,6 @@ for (const locale of ['en', 'fr'] as const) {
         await expect(main.getByRole('link', { name: label, exact: true })).toHaveAttribute('href', destination)
       }
       await page.goto(`/${locale}/services/security-risk-compliance`)
-      const resources = locale === 'fr' ? 'Autres façons de commencer' : 'Other ways to get started'
-      await page.locator('summary').filter({ hasText: resources }).click()
       await expect(main.locator(`a[href="${destination}"]`)).toBeVisible()
 
       await page.goto(`/${locale}/services/technology-advisory`)
@@ -152,6 +147,8 @@ for (const locale of ['en', 'fr'] as const) {
         url.searchParams.get('from_page') === path &&
         Boolean(url.searchParams.get('goal')),
       )
+      await expect(page.locator('#requested-offer')).toContainText(locale === 'fr' ? 'Bilan de sécurité et de confidentialité' : 'Small Business Security & Privacy Checkup')
+      await expect(page.locator('#field-goal')).toBeVisible()
     })
 
     test('assessment routes into the security inquiry with context', async ({ page }) => {
@@ -169,7 +166,8 @@ for (const locale of ['en', 'fr'] as const) {
       await page.goto(`/${locale}/services/technology-advisory`)
       const framework = page.getByRole('heading', { name: locale === 'fr' ? /sécurité, gouvernance et résilience/i : /security, governance and resilience/i })
       await expect(framework).toBeVisible()
-      const links = page.locator('a[href*="business-technology-risk"], a[href*="saas-ai-business-technology-risk"]')
+      const links = page.getByRole('region', { name: locale === 'fr' ? /sécurité, gouvernance et résilience/i : /security, governance and resilience/i })
+        .locator('a[href*="business-technology-risk"], a[href*="saas-ai-business-technology-risk"]')
       await expect(links).toHaveCount(2)
       for (const href of await links.evaluateAll((anchors) => anchors.map((anchor) => (anchor as HTMLAnchorElement).href))) {
         const response = await page.request.get(href)

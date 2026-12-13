@@ -398,7 +398,7 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
     <>
       <button ref={launcher} type="button" aria-haspopup="dialog" aria-label={c.title}
         onClick={openPanel}
-        className="fixed bottom-24 right-4 z-30 flex min-h-12 items-center gap-2 rounded-full border border-white/20 bg-slate-950 py-1.5 pl-1.5 pr-4 text-sm font-bold text-white shadow-lg transition-colors hover:bg-slate-800 sm:right-6 xl:bottom-6">
+        className="fixed bottom-3 right-3 z-30 flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-slate-950 p-1.5 sm:bottom-24 sm:pr-4 text-sm font-bold text-white shadow-lg transition-colors hover:bg-slate-800 sm:right-6 xl:bottom-6">
         <Image src="/ask-roalla-avatar.webp" alt="" width={34} height={34} className="rounded-full object-cover" />
         {c.title}
       </button>

@@ -71,7 +71,7 @@ export default async function CriticalTechnologySupplierReviewPage({ params }: P
   const c = copy[language]
   const inquiry = {
     pathname: '/contact' as const,
-    query: { intent: 'security', from_page: path, goal: c.goal },
+    query: { intent: 'security', offer: "critical-technology-supplier-review", from_page: path, goal: c.goal },
   }
 
   return (

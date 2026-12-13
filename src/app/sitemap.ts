@@ -75,6 +75,7 @@ const paths = [
   "/about",
   "/digital-family",
   "/partners",
+  "/partners/commercialization",
   "/partners/strategic-relationships",
   "/partners/technology-providers",
   "/partners/delivery-platforms",

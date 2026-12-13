@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import HomeHero from "@/components/home/HomeHero";
+import HomeEvidence from "@/components/home/HomeEvidence";
 import HomePositioning from "@/components/home/HomePositioning";
 import HomeCapabilities from "@/components/home/HomeCapabilities";
 import TrackedOutcomeLink from "@/components/home/TrackedOutcomeLink";
@@ -233,10 +234,10 @@ const content = {
       },
       {
         icon: "security" as const,
-        line1: "Reduce security",
-        line2: "and compliance risk",
+        line1: "Protect your data",
+        line2: "and manage risk",
         body: "“A customer is asking how we protect their data, and we’re unsure what to show them.”",
-        href: "/services/security-risk-compliance" as const,
+        href: "/services/business-technology-risk" as const,
       },
     ],
     storyEyebrow: "Illustrative customer situation",
@@ -336,10 +337,10 @@ const content = {
       },
       {
         icon: "security" as const,
-        line1: "Réduire les risques",
-        line2: "de sécurité et conformité",
+        line1: "Protéger vos données",
+        line2: "et gérer les risques",
         body: "« Un client nous demande comment nous protégeons ses données, et nous ne savons pas quoi lui présenter. »",
-        href: "/services/security-risk-compliance" as const,
+        href: "/services/business-technology-risk" as const,
       },
     ],
     storyEyebrow: "Situation client illustrative",
@@ -500,19 +501,6 @@ export default async function Home({ params }: Props) {
 
       <HomePositioning locale={locale} />
 
-      <section className="border-y border-slate-200 bg-white px-4 py-8 sm:px-6 lg:px-8" aria-labelledby="home-sovereignty-title">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 rounded-2xl border border-primary/20 bg-cyan-50/60 p-6 shadow-sm sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-dark">{language === "fr" ? "Nouveau parcours-conseil" : "New advisory pathway"}</p>
-            <h2 id="home-sovereignty-title" className="mt-2 font-serif text-2xl font-bold text-slate-950 sm:text-3xl">{language === "fr" ? "Souveraineté numérique canadienne" : "Canadian digital sovereignty"}</h2>
-            <p className="mt-2 leading-7 text-slate-700">{language === "fr" ? "Évaluez la résidence et la juridiction des données, le contrôle des fournisseurs, la continuité, la sortie et la préparation postquantique avant de vous engager." : "Assess data residency and jurisdiction, supplier control, continuity, exit and post-quantum readiness before you commit."}</p>
-          </div>
-          <Link href="/services/canadian-digital-sovereignty" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark">
-            {language === "fr" ? "Explorer la souveraineté numérique" : "Explore digital sovereignty"}<ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-        </div>
-      </section>
-
       {/* Outcome choices */}
       <section
         id="lanes"
@@ -549,6 +537,20 @@ export default async function Home({ params }: Props) {
           {t("positioning.capabilitiesJump")}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
+      </section>
+
+      <HomeEvidence locale={language} />
+      <section className="border-y border-slate-200 bg-white px-4 py-8 sm:px-6 lg:px-8" aria-labelledby="home-sovereignty-title">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 rounded-2xl border border-primary/20 bg-cyan-50/60 p-6 shadow-sm sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-dark">{language === "fr" ? "Avant de choisir un fournisseur infonuagique" : "Before you choose a cloud provider"}</p>
+            <h2 id="home-sovereignty-title" className="mt-2 font-serif text-2xl font-bold text-slate-950 sm:text-3xl">{language === "fr" ? "Souveraineté numérique canadienne" : "Canadian digital sovereignty"}</h2>
+            <p className="mt-2 leading-7 text-slate-700">{language === "fr" ? "Vérifiez où vont vos données, qui peut y accéder et ce qu’il faudrait pour les transférer si vous changez de fournisseur." : "Know where your data goes, who can access it, and what it would take to move it if you change providers."}</p>
+          </div>
+          <Link href="/services/canadian-digital-sovereignty" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark">
+            {language === "fr" ? "Explorer la souveraineté numérique" : "Explore digital sovereignty"}<ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        </div>
       </section>
 
       <HomeCapabilities locale={language} />

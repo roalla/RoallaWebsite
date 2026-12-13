@@ -7,6 +7,7 @@ import ServiceTrends2027 from "@/components/services/ServiceTrends2027";
 import type { ServiceLandingCopy } from "@/lib/service-landing-types";
 import type { ServiceActionServiceId } from "@/lib/service-action-tiles";
 import { attributedServiceTileHref } from "@/lib/service-action-tiles";
+import RiskStartingPoints from "@/components/services/RiskStartingPoints";
 import RouteCinematicHero, { type CinematicHeroVariant } from "@/components/hero/RouteCinematicHero";
 import { DigitalTransformationVisual } from "@/components/hero/RoallaHeroVisuals";
 import ServiceVisualTiles, { ServiceDetails } from "@/components/services/ServiceVisualTiles";
@@ -316,6 +317,7 @@ export default function OutcomeServiceLanding({
             </p>
           </ServiceDetails>
         )}
+        {service === "security" && <RiskStartingPoints locale={lang} />}
         {tiles ? (
           <section aria-labelledby="service-outcomes-title">
             <h2 id="service-outcomes-title" className="mb-4 font-serif text-2xl font-bold sm:text-3xl">

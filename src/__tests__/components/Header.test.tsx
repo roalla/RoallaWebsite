@@ -166,8 +166,9 @@ describe('Header', () => {
     fireEvent.click(ecosystemButton)
 
     const menu = screen.getByRole('menu', { name: 'ecosystem' })
-    expect(within(menu).getAllByRole('menuitem')).toHaveLength(6)
+    expect(within(menu).getAllByRole('menuitem')).toHaveLength(7)
     expect(within(menu).getByRole('menuitem', { name: /ecosystemOverview/i })).toHaveAttribute('href', '/partners')
+    expect(within(menu).getByRole('menuitem', { name: /ecosystemCommercialization/i })).toHaveAttribute('href', '/partners/commercialization')
     expect(within(menu).getByRole('menuitem', { name: /ecosystemTechnologyProviders/i })).toHaveAttribute('href', '/partners/technology-providers')
     expect(within(menu).getByRole('menuitem', { name: /ecosystemDeliveryPlatforms/i })).toHaveAttribute('href', '/partners/delivery-platforms')
     expect(within(menu).getByRole('menuitem', { name: /ecosystemStrategicRelationships/i })).toHaveAttribute('href', '/partners/strategic-relationships')
@@ -243,7 +244,7 @@ describe('Header', () => {
       'href',
       '/assessment',
     )
-    expect(within(menu).getAllByRole('menuitem')).toHaveLength(23)
+    expect(within(menu).getAllByRole('menuitem')).toHaveLength(24)
   })
 
   it('groups explore capabilities under the four homepage outcomes', () => {
@@ -277,6 +278,7 @@ describe('Header', () => {
       [/teamWorkshops/i, '/programs/workshops'],
       [/helpManagedOptimization/i, '/services/managed-optimization'],
       [/technologyAdvisory/i, '/services/technology-advisory'],
+      [/helpSmallBusinessCheckup/i, '/services/small-business-security-privacy-checkup'],
       [/helpSecurityServices/i, '/services/security-risk-compliance'],
       [/helpDigitalSovereignty/i, '/services/canadian-digital-sovereignty'],
       [/helpPostQuantumReadiness/i, '/services/post-quantum-readiness'],
@@ -341,7 +343,7 @@ describe('Header', () => {
     fireEvent.click(ecosystemToggle!)
 
     const panel = document.getElementById('ecosystem-mobile-panel')
-    expect(within(panel!).getAllByRole('link')).toHaveLength(6)
+    expect(within(panel!).getAllByRole('link')).toHaveLength(7)
     expect(within(panel!).getByRole('link', { name: /ecosystemTransparency/i })).toHaveAttribute('href', '/partners/compensation')
   })
 

@@ -1,28 +1,18 @@
 import { ArrowRight, CheckCircle2, ClipboardCheck, FileSearch, Route, ShieldCheck } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
+import RiskStartingPoints from '@/components/services/RiskStartingPoints'
 import SecurityGovernanceFramework from '@/components/services/SecurityGovernanceFramework'
 
 const COPY = {
   en: {
     eyebrow: 'Technology advisory · Business risk',
-    title: 'How exposed is your business through the technology you depend on?',
-    intro: 'Cloud applications, communications platforms, AI tools and connected systems help your business operate. A practical assessment shows what matters most when access is misused, a supplier fails, information is exposed or a critical service is unavailable.',
+    title: 'Protect your data and manage risk.',
+    intro: 'Find out what to protect first, who can access your information, and how your team could keep working if a critical system or supplier failed.',
     primary: 'Request a Business Technology Risk Review',
     secondary: 'Read the supporting research',
     outcomeTitle: 'Know where you stand. Know what to improve next.',
     outcomeBody: 'This is an executive and operational review of technology dependencies and priorities. It is not a penetration test, certification, legal opinion or guarantee that incidents will not occur.',
-    sovereigntyTitle: 'Canadian Digital Sovereignty',
-    sovereigntyBody: 'If a critical service depends on a cloud or software provider, check where your data is stored and accessed, who controls it, and what it would take to recover or move it.',
-    sovereigntyCta: 'Explore Canadian Digital Sovereignty',
-    postQuantumTitle: 'Post-Quantum Readiness',
-    postQuantumBody: 'If sensitive information needs to stay confidential for years, identify which systems rely on public-key cryptography and plan for supplier upgrades before your next renewal.',
-    postQuantumCta: 'Explore Post-Quantum Readiness',
-    supplierTitle: 'Critical Technology Supplier Review',
-    supplierBody: 'Before you sign or renew, check one provider’s evidence on data access, recovery, exit options, and planned security upgrades.',
-    supplierCta: 'Review a supplier before renewal',
-    checkupTitle: 'Small Business Security & Privacy Checkup',
-    checkupBody: 'Could you get back to work if you lost access to email or shared files tomorrow? Check your accounts, backups, and how you handle customer information, then get three clear priorities.',
-    checkupCta: 'Start with a small-business checkup',
+
     steps: [
       ['Discover', 'Confirm business objectives, critical processes, systems, information and suppliers.', FileSearch],
       ['Assess', 'Review exposure across the six ROALLA framework domains using available evidence.', ClipboardCheck],
@@ -50,24 +40,13 @@ const COPY = {
   },
   fr: {
     eyebrow: 'Conseil technologique · Risque d’affaires',
-    title: 'Dans quelle mesure votre entreprise est-elle exposée par les technologies dont elle dépend?',
-    intro: 'Les applications infonuagiques, plateformes de communication, outils d’IA et systèmes connectés soutiennent vos activités. Une évaluation pratique montre ce qui compte le plus lorsque l’accès est mal utilisé, qu’un fournisseur échoue, que l’information est exposée ou qu’un service critique devient indisponible.',
+    title: 'Protégez vos données et gérez les risques.',
+    intro: 'Voyez quoi protéger en priorité, qui peut accéder à vos renseignements et comment poursuivre vos activités si un service essentiel tombe en panne.',
     primary: 'Demander une revue des risques technologiques',
     secondary: 'Lire la recherche à l’appui',
     outcomeTitle: 'Sachez où vous en êtes. Sachez quoi améliorer ensuite.',
     outcomeBody: 'Il s’agit d’une revue exécutive et opérationnelle des dépendances et priorités technologiques. Ce n’est ni un test d’intrusion, ni une certification, ni un avis juridique, ni une garantie contre les incidents.',
-    sovereigntyTitle: 'Souveraineté numérique canadienne',
-    sovereigntyBody: 'Si un service essentiel dépend d’un fournisseur de services infonuagiques ou de logiciels, vérifiez où vos données sont stockées et consultées, qui les contrôle et ce qu’il faudrait pour les restaurer ou les transférer.',
-    sovereigntyCta: 'Explorer la souveraineté numérique canadienne',
-    postQuantumTitle: 'Préparation postquantique',
-    postQuantumBody: 'Si des renseignements sensibles doivent rester confidentiels pendant des années, repérez les systèmes qui utilisent la cryptographie à clé publique et planifiez les mises à niveau avec vos fournisseurs avant le prochain renouvellement.',
-    postQuantumCta: 'Explorer la préparation postquantique',
-    supplierTitle: 'Revue des fournisseurs technologiques critiques',
-    supplierBody: 'Avant de signer ou de renouveler, vérifiez les preuves d’un fournisseur concernant l’accès aux données, la reprise, les options de sortie et les mises à niveau de sécurité prévues.',
-    supplierCta: 'Évaluer un fournisseur avant le renouvellement',
-    checkupTitle: 'Bilan de sécurité et de confidentialité pour petites entreprises',
-    checkupBody: 'Pourriez-vous reprendre vos activités si vous perdiez l’accès à vos courriels ou à vos fichiers partagés demain? Faites le point sur vos comptes, vos sauvegardes et le traitement des renseignements clients, puis établissez trois priorités.',
-    checkupCta: 'Commencer par un bilan pour petite entreprise',
+
     steps: [
       ['Découvrir', 'Confirmer les objectifs, processus critiques, systèmes, informations et fournisseurs.', FileSearch],
       ['Évaluer', 'Examiner l’exposition dans les six domaines ROALLA à partir des preuves disponibles.', ClipboardCheck],
@@ -102,39 +81,12 @@ export default function BusinessTechnologyRiskLanding({ locale }: { locale: stri
 
   return <div className="page-shell bg-white">
     <section data-header-tone="dark" className="bg-slate-950 pt-24 text-white lg:pt-28">
-      <div className="container mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.15fr_.85fr] lg:px-8 lg:py-20">
-        <div><p className="text-xs font-bold uppercase tracking-[.18em] text-primary-light">{c.eyebrow}</p><h1 className="mt-4 max-w-4xl font-serif text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">{c.title}</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">{c.intro}</p><div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link href={inquiry} className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-6 py-3 font-bold text-white hover:bg-primary-dark">{c.primary}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link><Link href={{ pathname: '/insights/[slug]', params: { slug: 'saas-ai-business-technology-risk' } }} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/25 px-6 py-3 font-bold text-white hover:bg-white/10">{c.secondary}</Link></div></div>
+      <div className="container mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:py-12 sm:px-6 lg:grid-cols-[1.15fr_.85fr] lg:px-8 lg:py-20">
+        <div><p className="text-xs font-bold uppercase tracking-[.18em] text-primary-light">{c.eyebrow}</p><h1 className="mt-4 max-w-4xl font-serif text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">{c.title}</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">{c.intro}</p><div className="mt-8 flex flex-col gap-3 sm:flex-row"><a href="#risk-starting-points" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-6 py-3 font-bold text-slate-950 hover:bg-cyan-300">{language === "fr" ? "Trouver la revue adaptée" : "Find the right review"}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></a><Link href={{ pathname: '/insights/[slug]', params: { slug: 'saas-ai-business-technology-risk' } }} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/25 px-6 py-3 font-bold text-white hover:bg-white/10">{c.secondary}</Link></div></div>
         <div className="rounded-3xl border border-white/15 bg-white/[.06] p-7"><p className="text-xs font-bold uppercase tracking-[.16em] text-brand-gold">ROALLA</p><h2 className="mt-3 font-serif text-3xl font-bold text-white">{c.outcomeTitle}</h2><p className="mt-4 leading-7 text-slate-300">{c.outcomeBody}</p></div>
       </div>
     </section>
-    <section aria-labelledby="risk-small-business-title" className="container mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-5 rounded-2xl border border-primary/25 bg-cyan-50/60 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-3xl">
-          <h2 id="risk-small-business-title" className="font-serif text-2xl font-bold text-slate-950">{c.checkupTitle}</h2>
-          <p className="mt-2 leading-7 text-slate-700">{c.checkupBody}</p>
-        </div>
-        <Link href="/services/small-business-security-privacy-checkup" className="inline-flex min-h-12 shrink-0 items-center gap-2 self-start rounded-lg bg-primary-dark px-5 py-3 text-sm font-bold text-white hover:bg-primary-darker lg:self-auto">
-          {c.checkupCta}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
-        </Link>
-      </div>
-    </section>
-    <div className="container mx-auto grid max-w-7xl gap-5 px-4 pt-5 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
-      {([
-        ['/services/canadian-digital-sovereignty', 'risk-sovereignty-title', c.sovereigntyTitle, c.sovereigntyBody, c.sovereigntyCta],
-        ['/services/post-quantum-readiness', 'risk-post-quantum-title', c.postQuantumTitle, c.postQuantumBody, c.postQuantumCta],
-        ['/services/critical-technology-supplier-review', 'risk-critical-supplier-title', c.supplierTitle, c.supplierBody, c.supplierCta],
-      ] as const).map(([href, id, title, body, label]) => (
-        <section key={href} aria-labelledby={id} className="flex flex-col gap-5 rounded-2xl border border-primary/20 bg-slate-50 p-6 sm:p-8">
-          <div className="flex-1">
-            <h2 id={id} className="font-serif text-2xl font-bold text-slate-950">{title}</h2>
-            <p className="mt-2 leading-7 text-slate-700">{body}</p>
-          </div>
-          <Link href={href} className="inline-flex min-h-12 items-center gap-2 self-start rounded-lg bg-primary-dark px-5 py-3 text-sm font-bold text-white hover:bg-primary-darker">
-            {label}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
-          </Link>
-        </section>
-      ))}
-    </div>
+    <RiskStartingPoints locale={language} />
     <section className="container mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{c.steps.map(([title, body, Icon], i) => <li key={title} className="rounded-2xl border border-slate-200 p-6"><Icon className="h-7 w-7 text-primary-dark" aria-hidden /><p className="mt-5 text-xs font-bold text-slate-500">{String(i + 1).padStart(2, '0')}</p><h2 className="mt-2 text-xl font-bold text-slate-950">{title}</h2><p className="mt-2 text-sm leading-6 text-slate-700">{body}</p></li>)}</ol></section>
     <SecurityGovernanceFramework locale={language} />
     <section className="container mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-3 lg:px-8">{[[c.includesTitle,c.includes],[c.deliverablesTitle,c.deliverables],[c.fitTitle,c.fit]].map(([title, items]) => <div key={title as string} className="rounded-3xl border border-slate-200 bg-slate-50 p-7"><h2 className="font-serif text-2xl font-bold text-slate-950">{title}</h2><ul className="mt-5 space-y-3">{(items as readonly string[]).map(item => <li key={item} className="flex gap-3 text-sm leading-6 text-slate-700"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-primary-dark" aria-hidden />{item}</li>)}</ul></div>)}</section>

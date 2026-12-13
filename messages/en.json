@@ -13,7 +13,7 @@
     "continueExploring": "Continue exploring",
     "companyName": "ROALLA",
     "canadianCompany": "Proudly Canadian",
-    "tagline": "Advise, source, make agentic, build, connect, and improve the technology that supports growth and operations.",
+    "tagline": "Technology advice and hands-on implementation for Canadian businesses.",
     "languageLabel": "Language",
     "selectLanguage": "Select language",
     "inquiryPath": {
@@ -78,6 +78,8 @@
     "ecosystem": "Ecosystem",
     "ecosystemOverview": "Ecosystem Overview",
     "ecosystemTechnologyProviders": "Technology Providers",
+    "ecosystemCommercialization": "Bring your technology to market",
+    "helpSmallBusinessCheckup": "Small Business Security & Privacy Checkup",
     "ecosystemDeliveryPlatforms": "Delivery Platforms",
     "ecosystemStrategicRelationships": "Strategic Relationships",
     "ecosystemStrategicRelationshipsDesc": "Telarus advisor access & Alliance delivery",
@@ -262,7 +264,7 @@
         "eyebrow": "ROALLA",
         "titleLine": "Choose the right technology.",
         "titleHighlight": "Make it work for your business.",
-        "subtitle": "ROALLA helps businesses compare technology options, modernize how they operate, and build or connect the systems they need.",
+        "subtitle": "We help businesses choose the right technology, build and connect their systems, and protect the information they rely on—with practical advice and hands-on delivery.",
         "credibility": "Enterprise experience. Independent perspective. Hands-on delivery.",
         "primary": "Tell us what you want to improve.",
         "secondary": "For technology providers"
@@ -280,7 +282,7 @@
         "title": "Validate your solution and bring it to market.",
         "description": "Work with ROALLA to identify markets, validate use cases, build partnerships and integrate your solution.",
         "contact": "Discuss a partnership",
-        "explore": "Explore strategic relationships"
+        "explore": "Explore commercialization support"
       },
       "capabilitiesEyebrow": "Our Capabilities",
       "capabilitiesJump": "Explore our capabilities",
@@ -957,7 +959,7 @@
     "portfolioReferenceChip": "Inspired by: {project}",
     "whatYouGetTitle": "What you'll get",
     "whatYouGet1": "Personal review by the Roalla team",
-    "whatYouGet2": "The right entry point—Prepare, Transform, Emerge, or Soar",
+    "whatYouGet2": "A recommended next step for your situation",
     "whatYouGet3": "Clear next steps—not a sales ambush",
     "whatYouGet4": "Reply within one business day",
     "whatYouGetDigital1": "Personal review by the Roalla digital team",

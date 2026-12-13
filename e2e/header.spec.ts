@@ -46,8 +46,9 @@ test.describe("Header", () => {
     const navigation = page.getByLabel("Main navigation");
     await navigation.getByRole("button", { name: "Ecosystem", exact: true }).click();
     const menu = page.locator('[aria-labelledby="ecosystem-dropdown-desktop"]');
-    await expect(menu.locator('a[role="menuitem"]')).toHaveCount(6);
+    await expect(menu.locator('a[role="menuitem"]')).toHaveCount(7);
     await expect(menu.getByRole("menuitem", { name: "Ecosystem Overview" })).toHaveAttribute("href", "/en/partners");
+    await expect(menu.getByRole("menuitem", { name: "Bring your technology to market" })).toHaveAttribute("href", "/en/partners/commercialization");
     await expect(menu.getByRole("menuitem", { name: "Technology Providers" })).toHaveAttribute("href", "/en/partners/technology-providers");
     await expect(menu.getByRole("menuitem", { name: "Delivery Platforms" })).toHaveAttribute("href", "/en/partners/delivery-platforms");
     await expect(menu.getByRole("menuitem", { name: "Strategic Relationships" })).toHaveAttribute("href", "/en/partners/strategic-relationships");

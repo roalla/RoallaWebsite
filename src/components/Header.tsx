@@ -695,6 +695,7 @@ const Header = ({
     {
       headingKey: "helpGroupSecurity" as const,
       links: [
+        { nameKey: "helpSmallBusinessCheckup" as const, href: "/services/small-business-security-privacy-checkup" as const },
         { nameKey: "helpSecurityServices" as const, href: "/services/security-risk-compliance" as const },
         { nameKey: "helpDigitalSovereignty" as const, href: "/services/canadian-digital-sovereignty" as const },
         { nameKey: "helpPostQuantumReadiness" as const, href: "/services/post-quantum-readiness" as const },
@@ -705,6 +706,7 @@ const Header = ({
 
   const ecosystemLinks = [
     { nameKey: "ecosystemOverview" as const, href: "/partners" as const },
+    { nameKey: "ecosystemCommercialization" as const, href: "/partners/commercialization" as const },
     { nameKey: "ecosystemTechnologyProviders" as const, href: "/partners/technology-providers" as const },
     { nameKey: "ecosystemDeliveryPlatforms" as const, href: "/partners/delivery-platforms" as const },
     {

@@ -1,5 +1,38 @@
 import { expect, test } from '@playwright/test'
 
+for (const locale of ['en', 'fr'] as const) {
+  test(`operations wording and next steps agree across navigation and pages (${locale})`, async ({ page }) => {
+    const french = locale === 'fr'
+    const outcome = french ? 'Améliorer la façon de travailler' : 'Improve how work gets done'
+    const menuName = french ? 'Comment nous aidons' : 'How We Help'
+    const group = french ? 'Flux de travail, automatisation et soutien aux équipes' : 'Workflows, automation & team support'
+    const choices = french
+      ? ['Nous saisissons les mêmes renseignements deux fois', 'Des demandes ou des suivis passent entre les mailles du filet', 'Nous devons traiter plus de demandes avec la même équipe']
+      : ['We enter the same information twice', 'Requests or follow-ups fall through the cracks', 'We need to handle more work with the team we have']
+    const destination = `/${locale}/solutions/need/automation-ai`
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/${locale}`)
+    await expect(page.getByRole('main').getByRole('heading', { name: outcome })).toBeVisible()
+    await page.getByRole('button', { name: menuName, exact: true }).press('Enter')
+    const menu = page.getByRole('menu', { name: menuName })
+    const capabilityHeading = menu.getByText(group, { exact: true })
+    await expect(capabilityHeading).toBeVisible()
+    await expect(capabilityHeading.locator('..').getByRole('menuitem').first()).toHaveAttribute('href', `/${locale}/services/automation`)
+    await menu.getByRole('menuitem', { name: new RegExp(outcome) }).click()
+    await expect(page).toHaveURL(destination)
+    await expect(page.getByRole('heading', { level: 1, name: outcome })).toBeVisible()
+    const situations = page.getByRole('group', { name: french ? 'Où le travail bloque-t-il?' : 'Where does work get stuck?' })
+    for (const [index, choice] of choices.entries()) {
+      await expect(situations.getByRole('button').nth(index)).toHaveAccessibleName(new RegExp(choice))
+    }
+    const portal = french ? 'Vous avez besoin d’un portail ou d’un outil interne?' : 'Need a portal or internal tool?'
+    await expect(page.getByRole('link', { name: portal })).toHaveAttribute('href', `/${locale}/services/digital-products`)
+    await situations.getByRole('button', { name: new RegExp(choices[1]) }).click()
+    const nextStep = french ? 'Examiner vos transferts et vos suivis' : 'Review your handoffs and follow-ups'
+    await expect(page.getByRole('link', { name: nextStep })).toHaveAttribute('href', new RegExp(`^/${locale}/automation-opportunity-review`))
+  })
+}
+
 test.describe('Solutions by Need', () => {
   test('primary navigation begins with outcomes rather than service expertise', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
@@ -10,7 +43,7 @@ test.describe('Solutions by Need', () => {
     const menu = page.locator('[aria-labelledby="digital-dropdown-desktop"]')
     await expect(menu.getByText('What needs to change next?', { exact: true })).toBeVisible()
     await expect(menu.getByRole('menuitem', { name: /Attract more customers/ })).toBeVisible()
-    await expect(menu.getByRole('menuitem', { name: /Stabilize and run operations/ })).toBeVisible()
+    await expect(menu.getByRole('menuitem', { name: /Improve how work gets done/ })).toBeVisible()
   })
 
   test('How We Help leads with four homepage outcomes and preserves detailed capabilities', async ({ page }) => {
@@ -22,9 +55,9 @@ test.describe('Solutions by Need', () => {
     await expect(menu.getByText('What needs to change next?', { exact: true })).toBeVisible()
     await expect(menu.getByText('Browse by Business Outcome', { exact: true })).toBeVisible()
     await expect(menu.getByRole('menuitem', { name: /Attract more customers/ })).toHaveAttribute('href', '/en/solutions/need/growth-visibility')
-    await expect(menu.getByRole('menuitem', { name: /Stabilize and run operations/ })).toHaveAttribute('href', '/en/solutions/need/automation-ai')
+    await expect(menu.getByRole('menuitem', { name: /Improve how work gets done/ })).toHaveAttribute('href', '/en/solutions/need/automation-ai')
     await expect(menu.getByRole('menuitem', { name: /Choose technology with confidence/ })).toHaveAttribute('href', '/en/services/technology-advisory')
-    await expect(menu.getByRole('menuitem', { name: /Reduce security and compliance risk/ })).toHaveAttribute('href', '/en/services/security-risk-compliance')
+    await expect(menu.getByRole('menuitem', { name: /Protect your data and manage risk/ })).toHaveAttribute('href', '/en/services/business-technology-risk')
     await expect(menu.getByRole('menuitem', { name: /Technology Advisory & Solution Sourcing/ })).toHaveAttribute('href', '/en/services/technology-advisory')
     await expect(menu.getByRole('menuitem', { name: /Security, Risk & Compliance/ })).toHaveAttribute('href', '/en/services/security-risk-compliance')
     await expect(menu.getByRole('menuitem', { name: /View all outcome pathways/ })).toHaveAttribute('href', '/en/solutions')

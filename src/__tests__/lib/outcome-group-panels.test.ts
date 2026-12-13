@@ -15,7 +15,7 @@ const GROUP_IDS: OutcomeGroupId[] = [
 const SITUATION_COUNTS: Record<OutcomeGroupId, number> = {
   'growth-visibility': 5,
   'experience-products': 8,
-  'automation-ai': 5,
+  'automation-ai': 6,
   'security-compliance': 7,
   execution: 3,
 }
@@ -147,13 +147,17 @@ describe('outcome group panels', () => {
     const copy = getOutcomeGroupPanelCopy('automation-ai', locale)
     const ids = copy.situations.map((item) => item.id)
 
-    expect(ids).toEqual(['repetitive-work', 'staffing-capacity', 'peak-continuity', 'ai-employee', 'iot-ops'])
+    expect(ids).toEqual(['repetitive-work', 'missed-handoffs', 'staffing-capacity', 'peak-continuity', 'ai-employee', 'iot-ops'])
     expect(ids).not.toContain('ai-agent')
 
     expect(copy.situations.find((item) => item.id === 'staffing-capacity')).toMatchObject({
-      evidencePath: '/ai-agent-readiness-review',
+      evidencePath: '/capacity-pressure-review',
       pathwaySlug: 'automation-ai',
       contactIntent: 'ai-support',
+    })
+    expect(copy.situations.find((item) => item.id === 'missed-handoffs')).toMatchObject({
+      evidencePath: '/automation-opportunity-review',
+      contactIntent: 'automation',
     })
     expect(copy.situations.find((item) => item.id === 'peak-continuity')).toMatchObject({
       evidencePath: '/automation-opportunity-review',
@@ -174,7 +178,7 @@ describe('outcome group panels', () => {
 
       expect(copy.situations.every((item) => Boolean(item.image?.src && item.image.alt))).toBe(true)
       expect(copy.situationStories).toBeDefined()
-      for (const id of ['repetitive-work', 'staffing-capacity', 'peak-continuity', 'ai-employee', 'iot-ops']) {
+      for (const id of ['repetitive-work', 'missed-handoffs', 'staffing-capacity', 'peak-continuity', 'ai-employee', 'iot-ops']) {
         const story = copy.situationStories?.[id]
         expect(story?.ladderSteps).toHaveLength(3)
         expect(story?.vignetteHeadline).toBeTruthy()

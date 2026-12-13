@@ -196,8 +196,8 @@ export const outcomeGroups: Record<
     },
     {
       id: "automation-ai",
-      title: "Stabilize and run operations",
-      description: "Reduce repetitive work and fragile handoffs, and protect continuity when people leave or knowledge is undocumented—while keeping clear ownership and control.",
+      title: "Improve how work gets done",
+      description: "Connect the tools you already use, cut repeat work, and make sure requests, approvals, and follow-ups reach the right person.",
       pathwayIds: ["automation-ai", "iot"],
     },
     {
@@ -229,8 +229,8 @@ export const outcomeGroups: Record<
     },
     {
       id: "automation-ai",
-      title: "Stabiliser et faire tourner les opérations",
-      description: "Réduisez le travail répétitif et les transferts fragiles, et protégez la continuité lorsque des personnes partent ou que le savoir n’est pas documenté—avec une responsabilité et un contrôle clairs.",
+      title: "Améliorer la façon de travailler",
+      description: "Reliez les outils que vous utilisez déjà, réduisez les tâches répétitives et veillez à ce que les demandes, les approbations et les suivis arrivent à la bonne personne.",
       pathwayIds: ["automation-ai", "iot"],
     },
     {

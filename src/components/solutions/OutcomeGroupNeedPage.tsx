@@ -121,6 +121,15 @@ export default function OutcomeGroupNeedPage({
             >
               {talkLabel}
             </Link>
+            {groupId === 'automation-ai' && (
+              <Link
+                href="/services/digital-products"
+                className="inline-flex min-h-12 items-center gap-2 px-1 text-sm font-semibold text-slate-200 underline underline-offset-4 hover:text-white"
+              >
+                {locale === 'fr' ? 'Vous avez besoin d’un portail ou d’un outil interne?' : 'Need a portal or internal tool?'}
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+              </Link>
+            )}
           </div>
         </div>
       </section>

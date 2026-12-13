@@ -144,7 +144,7 @@ test.describe('Homepage funnel', () => {
     await page.goto('/en')
 
     await expect(page.getByRole('heading', { name: 'Attract more customers' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Stabilize and run operations' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Improve how work gets done' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Choose technology with confidence' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Reduce security and compliance risk' })).toBeVisible()
     await expect(page.locator('#lanes').getByText(/replace our phone or contact centre system/)).toBeVisible()
@@ -164,7 +164,7 @@ test.describe('Homepage funnel', () => {
     await expect(page.getByRole('heading', { name: 'Commercialisez votre technologie.' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Explorer les relations stratégiques' })).toHaveAttribute('href', '/fr/partners/strategic-relationships')
     await expect(page.getByRole('heading', { name: 'Attirer plus de clients' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Stabiliser et faire tourner les opérations' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Améliorer la façon de travailler' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Choisir la technologie en confiance' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Réduire les risques de sécurité et conformité' })).toBeVisible()
     await expect(page.locator('#lanes').getByRole('heading', { level: 3 })).toHaveCount(4)

@@ -14,6 +14,7 @@ export type EvidencePath =
   | '/website-ai-visibility-review'
   | '/digital-asset-health-review'
   | '/automation-opportunity-review'
+  | '/capacity-pressure-review'
   | '/ai-agent-readiness-review'
   | '/technology-decision-review'
   | '/connected-operations-review'
@@ -1208,14 +1209,14 @@ const experienceFr: OutcomeGroupPanelCopy = {
 
 const automationEn: OutcomeGroupPanelCopy = {
   resultEyebrow: 'What better looks like',
-  resultTitle: 'Repeatable work runs smoothly—and people stay accountable.',
+  resultTitle: 'Less re-entry. Fewer missed requests. Clear ownership.',
   resultBody:
-    'Less re-entry and clearer coverage when volume jumps. Start by naming where work piles up and what must stay human-checked, then choose the smallest useful next step.',
-  situationPrompt: 'Which automation pressure is closest?',
+    'Start with where work gets stuck. We can simplify the steps, connect existing tools, and automate routine work while keeping people in charge of exceptions.',
+  situationPrompt: 'Where does work get stuck?',
   situations: [
     {
       id: 'repetitive-work',
-      label: 'Teams re-enter the same information',
+      label: 'We enter the same information twice',
       hint: 'Handoffs and duplicate entry slow everyday work.',
       typicalCauses: [
         'The same details are typed into more than one place after every handoff.',
@@ -1248,8 +1249,32 @@ const automationEn: OutcomeGroupPanelCopy = {
       },
     },
     {
+      id: 'missed-handoffs',
+      label: 'Requests or follow-ups fall through the cracks',
+      hint: 'Work arrives through different channels, and the next step is unclear.',
+      typicalCauses: [
+        'Requests arrive by email, through forms, or over the phone without a shared queue.',
+        'People rely on memory to chase approvals and follow-ups.',
+      ],
+      roallaHelp: 'ROALLA maps how requests arrive, assigns a clear owner at each step, and connects the tools your team already uses to track and follow up.',
+      image: {
+        src: '/images/insights/library/what-to-automate-first.opt.webp',
+        alt: 'A team maps the steps and owners in a workflow',
+      },
+      evidencePath: '/automation-opportunity-review',
+      evidenceLabel: 'Review your handoffs and follow-ups',
+      evidenceNote: 'Bring one request or approval that regularly gets missed.',
+      pathwaySlug: 'automation-ai',
+      contactIntent: 'automation',
+      detail: {
+        issues: ['Requests sit in individual inboxes.', 'Approvals stall without a reminder or a named owner.'],
+        approach: 'Trace one request from intake to completion. Define the owner, deadline, and escalation for each step before connecting the tools.',
+        solutions: ['Shared intake and routing', 'Approval and follow-up reminders', 'A visible status and owner for each request'],
+      },
+    },
+    {
       id: 'staffing-capacity',
-      label: 'We can’t hire or keep enough people',
+      label: 'We need to handle more work with the team we have',
       hint: 'Work stays with a thin team; quality and speed slip.',
       typicalCauses: [
         'Open roles stay unfilled while workload keeps rising.',
@@ -1261,8 +1286,8 @@ const automationEn: OutcomeGroupPanelCopy = {
         src: '/images/insights/library/hire-or-fix-the-work-first.opt.webp',
         alt: 'Leader deciding whether to hire or redesign the work first',
       },
-      evidencePath: '/ai-agent-readiness-review',
-      evidenceLabel: 'Start AI agent readiness review',
+      evidencePath: '/capacity-pressure-review',
+      evidenceLabel: 'Review where your team needs capacity',
       evidenceNote: 'A short plain-language brief—optional to talk with us afterward.',
       pathwaySlug: 'automation-ai',
       contactIntent: 'ai-support',
@@ -1273,10 +1298,10 @@ const automationEn: OutcomeGroupPanelCopy = {
           'Quality slips when remaining staff absorb overflow without better tooling.',
         ],
         approach:
-          'Find repeatable work that a governed agent or automation can carry with human review proportional to risk. Start where volume and accountability already exist—not with a demo that lacks exception owners.',
+          'Identify what can be simplified, reassigned, or automated. Consider AI assistance where the team can define what it may do and when a person needs to step in.',
         solutions: [
-          'AI agent readiness review for high-volume candidate workflows',
-          'Governed agents with escalation paths for exceptions',
+          'Capacity review to identify high-volume work and bottlenecks',
+          'Clear handoffs, workflow automation, or AI assistance where it fits',
           'Pilot measures for containment, handoff quality, and capacity released',
         ],
       },
@@ -1409,6 +1434,16 @@ const automationEn: OutcomeGroupPanelCopy = {
         'Exception ownership was assigned before systems were connected.',
         'The pilot tracked cycle time and rework—not feature count.',
       ],
+    },
+    'missed-handoffs': {
+      ladderSteps: [
+        { title: 'See', body: 'Follow requests from intake to completion and find where they sit unnoticed.' },
+        { title: 'Interpret', body: 'Assign a next action and owner at each handoff before adding notifications.' },
+        { title: 'Improve', body: 'Connect one intake channel to a shared queue and track overdue follow-ups.' },
+      ],
+      vignetteHeadline: 'A shared queue gave every request a next step.',
+      vignetteBody: 'A service team received requests by phone and email. A shared queue showed who owned each request, when to follow up, and which items needed escalation.',
+      vignetteSteps: ['Routine requests went to a named owner.', 'The team tracked missed follow-ups and time to first response.'],
     },
     'staffing-capacity': {
       ladderSteps: [
@@ -1549,14 +1584,14 @@ const automationEn: OutcomeGroupPanelCopy = {
 
 const automationFr: OutcomeGroupPanelCopy = {
   resultEyebrow: 'À quoi ressemble une meilleure situation',
-  resultTitle: 'Le travail répétitif s’exécute sans friction—et les personnes restent responsables.',
+  resultTitle: 'Moins de ressaisie. Moins de demandes oubliées. Des responsables clairement désignés.',
   resultBody:
-    'Moins de ressaisie et une couverture plus claire quand le volume monte. Nommez d’abord où le travail s’accumule et ce qui doit rester vérifié par une personne, puis choisissez la plus petite prochaine étape utile.',
-  situationPrompt: 'Quelle pression d’automatisation est la plus proche?',
+    'Repérez d’abord où le travail bloque. Nous pouvons simplifier les étapes, relier les outils en place et automatiser les tâches courantes, tout en laissant votre équipe gérer les exceptions.',
+  situationPrompt: 'Où le travail bloque-t-il?',
   situations: [
     {
       id: 'repetitive-work',
-      label: 'Les équipes ressaisissent les mêmes données',
+      label: 'Nous saisissons les mêmes renseignements deux fois',
       hint: 'Les transferts et la double saisie ralentissent le travail quotidien.',
       typicalCauses: [
         'Les mêmes détails sont saisis à plus d’un endroit après chaque transfert.',
@@ -1589,8 +1624,32 @@ const automationFr: OutcomeGroupPanelCopy = {
       },
     },
     {
+      id: 'missed-handoffs',
+      label: 'Des demandes ou des suivis passent entre les mailles du filet',
+      hint: 'Le travail arrive par plusieurs canaux et la prochaine étape n’est pas claire.',
+      typicalCauses: [
+        'Les demandes arrivent par courriel, par formulaire ou par téléphone sans file commune.',
+        'Les approbations et les suivis dépendent de la mémoire de chacun.',
+      ],
+      roallaHelp: 'ROALLA retrace le parcours des demandes, désigne un responsable à chaque étape et relie les outils que votre équipe utilise déjà pour faciliter le suivi.',
+      image: {
+        src: '/images/insights/library/what-to-automate-first.opt.webp',
+        alt: 'Une équipe cartographie les étapes et attribue les responsabilités',
+      },
+      evidencePath: '/automation-opportunity-review',
+      evidenceLabel: 'Examiner vos transferts et vos suivis',
+      evidenceNote: 'Choisissez une demande ou une approbation qui reste souvent sans suite.',
+      pathwaySlug: 'automation-ai',
+      contactIntent: 'automation',
+      detail: {
+        issues: ['Des demandes restent dans les boîtes de réception individuelles.', 'Les approbations stagnent faute de rappel ou de responsable désigné.'],
+        approach: 'Suivez une demande de sa réception à sa clôture. Précisez le responsable, le délai et la marche à suivre en cas de blocage avant de relier les outils.',
+        solutions: ['Réception et acheminement des demandes dans une file commune', 'Rappels d’approbation et de suivi', 'État et responsable visibles pour chaque demande'],
+      },
+    },
+    {
       id: 'staffing-capacity',
-      label: 'Nous n’arrivons pas à embaucher ou à retenir assez de gens',
+      label: 'Nous devons traiter plus de demandes avec la même équipe',
       hint: 'Le travail reste sur une équipe mince; qualité et vitesse glissent.',
       typicalCauses: [
         'Les postes ouverts restent vacants tandis que la charge monte.',
@@ -1602,8 +1661,8 @@ const automationFr: OutcomeGroupPanelCopy = {
         src: '/images/insights/library/hire-or-fix-the-work-first.opt.webp',
         alt: 'Dirigeant décidant s’il faut embaucher ou redéfinir le travail d’abord',
       },
-      evidencePath: '/ai-agent-readiness-review',
-      evidenceLabel: 'Commencer la revue de préparation aux agents IA',
+      evidencePath: '/capacity-pressure-review',
+      evidenceLabel: 'Repérer où votre équipe manque de capacité',
       evidenceNote: 'Un court aperçu en langage simple—en parler ensuite est optionnel.',
       pathwaySlug: 'automation-ai',
       contactIntent: 'ai-support',
@@ -1614,10 +1673,10 @@ const automationFr: OutcomeGroupPanelCopy = {
           'La qualité glisse lorsque le personnel restant absorbe le surplus sans meilleurs outils.',
         ],
         approach:
-          'Repérez le travail répétable qu’un agent gouverné ou une automatisation peut porter avec une révision humaine proportionnelle au risque. Commencez là où volume et responsabilisation existent déjà—pas avec une démo sans propriétaire d’exceptions.',
+          'Repérez ce qui peut être simplifié, réattribué ou automatisé. Envisagez l’aide de l’IA lorsque l’équipe peut préciser ce qu’elle peut faire et quand une personne doit intervenir.',
         solutions: [
-          'Revue de préparation aux agents IA pour les flux à fort volume',
-          'Agents gouvernés avec parcours d’escalade pour les exceptions',
+          'Revue de la capacité pour repérer les tâches à fort volume et les blocages',
+          'Transferts clairs, automatisation ou aide de l’IA selon le besoin',
           'Mesures de pilote pour confinement, qualité des transferts et capacité libérée',
         ],
       },
@@ -1750,6 +1809,16 @@ const automationFr: OutcomeGroupPanelCopy = {
         'La responsabilité des exceptions a été assignée avant de connecter les systèmes.',
         'Le pilote a suivi le temps de cycle et la reprise—pas le nombre de fonctions.',
       ],
+    },
+    'missed-handoffs': {
+      ladderSteps: [
+        { title: 'Voir', body: 'Suivez les demandes de la réception à la clôture pour repérer où elles restent sans suivi.' },
+        { title: 'Interpréter', body: 'Désignez un responsable et une prochaine action à chaque transfert avant d’ajouter des notifications.' },
+        { title: 'Améliorer', body: 'Reliez un canal de réception à une file commune et suivez les relances en retard.' },
+      ],
+      vignetteHeadline: 'Une file commune a clarifié la suite pour chaque demande.',
+      vignetteBody: 'Une équipe de services recevait des demandes par téléphone et par courriel. Une file commune indiquait qui devait s’occuper de chaque demande, quand faire le suivi et quels dossiers devaient être signalés.',
+      vignetteSteps: ['Les demandes courantes étaient confiées à une personne désignée.', 'L’équipe suivait les relances manquées et le délai de première réponse.'],
     },
     'staffing-capacity': {
       ladderSteps: [

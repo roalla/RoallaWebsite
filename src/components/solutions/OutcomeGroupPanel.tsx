@@ -289,11 +289,7 @@ export default function OutcomeGroupPanel({
         <p className="text-sm font-semibold text-slate-900">{copy.situationPrompt}</p>
         <p className="mt-1 text-xs font-medium text-slate-500">{situationSelectHint}</p>
         <div
-          className={
-            useImageTiles
-              ? 'mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5'
-              : 'mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5'
-          }
+          className={`mt-3 grid sm:grid-cols-2 lg:grid-cols-3 ${useImageTiles ? 'gap-3' : 'gap-2'} ${groupId === 'automation-ai' ? '' : 'xl:grid-cols-5'}`}
           role="group"
           aria-label={copy.situationPrompt}
         >

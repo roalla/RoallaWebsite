@@ -678,9 +678,9 @@ const Header = ({
     {
       headingKey: "helpGroupAutomation" as const,
       links: [
+        { nameKey: "digitalAutomation" as const, href: "/services/automation" as const },
         { nameKey: "aiEmployee" as const, href: "/ai-employee" as const },
         { nameKey: "agentic" as const, href: "/services/ai-agents" as const },
-        { nameKey: "digitalAutomation" as const, href: "/services/automation" as const },
         { nameKey: "businessEnablement" as const, href: "/services/business-advisory" as const },
         { nameKey: "teamWorkshops" as const, href: "/programs/workshops" as const },
         { nameKey: "helpManagedOptimization" as const, href: "/services/managed-optimization" as const },

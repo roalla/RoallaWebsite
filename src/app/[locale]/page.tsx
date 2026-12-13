@@ -216,8 +216,8 @@ const content = {
       },
       {
         icon: "operations" as const,
-        line1: "Stabilize and",
-        line2: "run operations",
+        line1: "Improve how",
+        line2: "work gets done",
         body: "“Our team spends too much time on manual follow-up. We need a customer portal that connects to the tools we already use.”",
         href: {
           pathname: "/solutions/need/[groupId]" as const,
@@ -319,8 +319,8 @@ const content = {
       },
       {
         icon: "operations" as const,
-        line1: "Stabiliser et",
-        line2: "faire tourner les opérations",
+        line1: "Améliorer la façon",
+        line2: "de travailler",
         body: "« Notre équipe passe trop de temps à faire les suivis à la main. Il nous faut un portail client qui s’intègre à nos outils actuels. »",
         href: {
           pathname: "/solutions/need/[groupId]" as const,

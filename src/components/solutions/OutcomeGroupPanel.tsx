@@ -219,6 +219,7 @@ export default function OutcomeGroupPanel({
       conversion_source: 'solutions_group_interactive',
       entry_page: needPage,
       selected_problem: selectedProblem(situation),
+      ...(situation.id === 'looks-outdated' ? { need: 'redesign' } : {}),
     },
   }
 

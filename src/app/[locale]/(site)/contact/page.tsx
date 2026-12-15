@@ -53,6 +53,7 @@ const ATTRIBUTION_PARAMS = [
   'signal',
   'situation',
   'scope',
+  'need',
   'utm_source',
   'utm_medium',
   'utm_campaign',

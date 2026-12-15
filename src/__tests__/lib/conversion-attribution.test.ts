@@ -18,6 +18,26 @@ describe('conversion attribution', () => {
     })
   })
 
+  it('preserves modernize/redesign need through estimate → contact attribution', () => {
+    const bag = readAttributionFromSearch(
+      '?campaign=solutions-growth-visibility&conversion_source=solutions_group_interactive&entry_page=%2Fsolutions%2Fneed%2Fgrowth-visibility&signal=looks-outdated&selected_problem=looks-outdated&need=redesign',
+    )
+    expect(bag).toMatchObject({
+      campaign: 'solutions-growth-visibility',
+      signal: 'looks-outdated',
+      selected_problem: 'looks-outdated',
+      need: 'redesign',
+      entry_page: '/solutions/need/growth-visibility',
+    })
+    const href = appendAttributionToHref(
+      '/en/contact?intent=website&from_page=%2Fwebsite-estimate',
+      bag,
+    )
+    expect(href).toContain('need=redesign')
+    expect(href).toContain('selected_problem=looks-outdated')
+    expect(href).toContain('signal=looks-outdated')
+  })
+
   it('preserves inbound entry_page when merging campaign defaults', () => {
     const merged = mergeCampaignAttribution(
       {

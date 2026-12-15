@@ -200,7 +200,10 @@ export default function OutcomeGroupPanel({
   function estimateHref(path: EstimatePath) {
     return {
       pathname: path,
-      query: campaignQuery({ selected_problem: selectedProblem(situation) }),
+      query: campaignQuery({
+        selected_problem: selectedProblem(situation),
+        ...(situation.id === 'looks-outdated' ? { need: 'redesign' } : {}),
+      }),
     } as const
   }
 

@@ -188,8 +188,10 @@ function ScheduleContent() {
       needParam,
     ) ?? (fromPackageOffer || fromWebsiteEstimate ? (offerParam === 'custom' ? 'platform' : 'website') : null)
   const initialFocus = resolveInitialFocus(searchParams.get('focus'))
+  const selectedProblemParam = searchParams.get('selected_problem')?.trim()
   const initialWebsiteGoal =
     resolveInitialWebsiteGoal(needParam) ??
+    (selectedProblemParam === 'looks-outdated' ? 'redesign' : null) ??
     (fromPackageOffer && offerParam !== 'custom' ? 'new' : null)
   const initialPlatformType = resolveInitialPlatformType(needParam)
   const initialAutomationGoal = resolveInitialAutomationGoal(needParam)

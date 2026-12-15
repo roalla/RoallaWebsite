@@ -13,7 +13,7 @@ const GROUP_IDS: OutcomeGroupId[] = [
 ]
 
 const SITUATION_COUNTS: Record<OutcomeGroupId, number> = {
-  'growth-visibility': 5,
+  'growth-visibility': 6,
   'experience-products': 8,
   'automation-ai': 6,
   'security-compliance': 7,
@@ -194,11 +194,15 @@ describe('outcome group panels', () => {
     expect(copy.situations.every((item) => Boolean(item.image?.src && item.image.alt))).toBe(true)
     expect(copy.situations.map((item) => item.id)).toEqual([
       'no-presence',
+      'looks-outdated',
       'findability',
       'conversion',
       'ai-clarity',
       'email-deliverability',
     ])
+    expect(copy.situations.find((item) => item.id === 'looks-outdated')?.image?.src).toContain(
+      'website-redesign-or-conversion-refresh',
+    )
     expect(copy.situations.find((item) => item.id === 'findability')?.image?.src).toContain(
       'search-and-ai-visibility',
     )
@@ -206,6 +210,28 @@ describe('outcome group panels', () => {
       'professional-email',
     )
   })
+
+  it.each(['en', 'fr'] as const)(
+    'wires the modernize-existing-site situation on growth-visibility for %s',
+    (locale) => {
+      const situation = getOutcomeGroupPanelCopy('growth-visibility', locale).situations.find(
+        (item) => item.id === 'looks-outdated',
+      )
+
+      expect(situation).toMatchObject({
+        evidencePath: '/website-package',
+        estimatePath: '/website-estimate',
+        pathwaySlug: 'digital-experience',
+        contactIntent: 'website',
+      })
+      expect(situation?.evidenceLabel).toBe(
+        locale === 'fr' ? 'Voir les options de refonte Web' : 'See website redesign options',
+      )
+      expect(situation?.estimateLabel).toBe(
+        locale === 'fr' ? 'Estimer une refonte de site Web' : 'Estimate a website redesign',
+      )
+    },
+  )
 
   it.each(['en', 'fr'] as const)('gives experience-products situations picture tiles for %s', (locale) => {
     const copy = getOutcomeGroupPanelCopy('experience-products', locale)

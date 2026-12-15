@@ -15,6 +15,7 @@ export const ATTRIBUTION_QUERY_KEYS = [
   'selected_problem',
   'situation',
   'scope',
+  'need',
   'utm_source',
   'utm_medium',
   'utm_campaign',

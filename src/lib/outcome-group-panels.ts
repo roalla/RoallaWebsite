@@ -103,7 +103,7 @@ const growthEn: OutcomeGroupPanelCopy = {
   resultEyebrow: 'What better looks like',
   resultTitle: 'Qualified buyers find you—and understand why to act.',
   resultBody:
-    'A clearer public presence: search and AI can describe the business accurately, the landing page earns trust, and the next step is obvious. If you are starting from scratch, begin with a website launch estimate; if you already have a site, start with evidence on the live page.',
+    'A clearer public presence: search and AI can describe the business accurately, the landing page earns trust, and the next step is obvious. If you are starting from scratch, begin with a website launch estimate; if the site looks dated, start a modern redesign; if discovery or messaging is the issue, start with evidence on the live page.',
   situationPrompt: 'Which outcome pressure is closest?',
   situations: [
     {
@@ -138,6 +138,43 @@ const growthEn: OutcomeGroupPanelCopy = {
           'Website package estimate for creation, copy, booking path, and visibility foundations',
           'Website address, professional email, and hosting choices sized to the first year',
           'Launch path that makes the business findable and easy to contact',
+        ],
+      },
+    },
+    {
+      id: 'looks-outdated',
+      label: 'Our site looks outdated—we want it modernized',
+      hint: 'You already have a website; the priority is a fresher look and feel, not a new business online.',
+      typicalCauses: [
+        'The brand, layout, or mobile experience no longer matches how the business presents itself today.',
+        'Competitors feel current while the current site still looks like an older template.',
+      ],
+      roallaHelp:
+        'ROALLA modernizes what you already have—clearer visual design, mobile-friendly layout, and staging reviews—without treating this as a search campaign or a from-scratch launch.',
+      image: {
+        src: '/images/insights/library/website-redesign-or-conversion-refresh.opt.webp',
+        alt: 'Modern website redesign refresh for an existing business site that looks outdated',
+      },
+      evidencePath: '/website-package',
+      evidenceLabel: 'See website redesign options',
+      evidenceNote:
+        'Review redesign scope for an existing site—layout, visual refresh, and staged delivery—then estimate when you are ready.',
+      estimatePath: '/website-estimate',
+      estimateLabel: 'Estimate a website redesign',
+      pathwaySlug: 'digital-experience',
+      contactIntent: 'website',
+      detail: {
+        issues: [
+          'The public site looks older than the brand, office, or competitors buyers compare you with.',
+          'Desktop and mobile layouts feel cramped, dated, or hard to navigate.',
+          'A visual refresh is needed even when search or conversion work is not the main ask.',
+        ],
+        approach:
+          'Scope a redesign of the existing site: keep the business story and useful content where it still works, then renew layout, typography, and presentation on a clear timeline with staging reviews—separate from SEO campaigns or a full rebuild from zero.',
+        solutions: [
+          'Website redesign package for visual modernization of an existing site',
+          'Mobile-friendly layout and presentation refresh with staging checkpoints',
+          'Estimate path sized to redesign—not a new launch from scratch',
         ],
       },
     },
@@ -332,7 +369,7 @@ const growthFr: OutcomeGroupPanelCopy = {
   resultEyebrow: 'À quoi ressemble une meilleure situation',
   resultTitle: 'Les bons acheteurs vous trouvent—et comprennent pourquoi agir.',
   resultBody:
-    'Une présence publique plus claire : la recherche et l’IA décrivent l’entreprise avec justesse, la page d’arrivée inspire confiance, et la prochaine étape est évidente. Si vous partez de zéro, commencez par une estimation de lancement Web; si vous avez déjà un site, commencez par des preuves sur la page en ligne.',
+    'Une présence publique plus claire : la recherche et l’IA décrivent l’entreprise avec justesse, la page d’arrivée inspire confiance, et la prochaine étape est évidente. Si vous partez de zéro, commencez par une estimation de lancement Web; si le site semble daté, commencez une refonte moderne; si la découverte ou le message est le frein, commencez par des preuves sur la page en ligne.',
   situationPrompt: 'Quelle pression de résultat est la plus proche?',
   situations: [
     {
@@ -367,6 +404,43 @@ const growthFr: OutcomeGroupPanelCopy = {
           'Estimation de forfait Web pour la création, la rédaction, le parcours de réservation et les fondations de visibilité',
           'Adresse du site, courriel professionnel et choix d’hébergement adaptés à la première année',
           'Parcours de lancement qui rend l’entreprise trouvable et facile à contacter',
+        ],
+      },
+    },
+    {
+      id: 'looks-outdated',
+      label: 'Notre site semble daté—nous voulons le moderniser',
+      hint: 'Vous avez déjà un site; la priorité est un look plus actuel, pas une nouvelle présence en ligne.',
+      typicalCauses: [
+        'La marque, la mise en page ou l’expérience mobile ne correspondent plus à la façon dont l’entreprise se présente aujourd’hui.',
+        'Les concurrents paraissent à jour pendant que le site actuel ressemble encore à un ancien modèle.',
+      ],
+      roallaHelp:
+        'ROALLA modernise ce que vous avez déjà—design plus clair, mise en page adaptée au mobile et revues en environnement de test—sans traiter cela comme une campagne de recherche ni comme un lancement à partir de zéro.',
+      image: {
+        src: '/images/insights/library/website-redesign-or-conversion-refresh.opt.webp',
+        alt: 'Refonte moderne d’un site d’entreprise existant qui semble daté',
+      },
+      evidencePath: '/website-package',
+      evidenceLabel: 'Voir les options de refonte Web',
+      evidenceNote:
+        'Examinez la portée d’une refonte pour un site existant—mise en page, rafraîchissement visuel et livraison par étapes—puis estimez quand vous êtes prêt.',
+      estimatePath: '/website-estimate',
+      estimateLabel: 'Estimer une refonte de site Web',
+      pathwaySlug: 'digital-experience',
+      contactIntent: 'website',
+      detail: {
+        issues: [
+          'Le site public paraît plus vieux que la marque, les locaux ou les concurrents auxquels les acheteurs vous comparent.',
+          'Les mises en page bureau et mobile semblent compressées, datées ou difficiles à parcourir.',
+          'Un rafraîchissement visuel est nécessaire même si la recherche ou la conversion n’est pas la demande principale.',
+        ],
+        approach:
+          'Cadrez une refonte du site existant : conservez le récit d’affaires et le contenu utile là où il tient encore, puis renouvelez la mise en page, la typographie et la présentation selon un échéancier clair avec des revues en environnement de test—séparé des campagnes SEO ou d’une reconstruction complète à partir de zéro.',
+        solutions: [
+          'Forfait de refonte Web pour moderniser l’apparence d’un site existant',
+          'Rafraîchissement de mise en page adaptée au mobile avec points de contrôle en environnement de test',
+          'Parcours d’estimation adapté à une refonte—pas à un lancement à partir de zéro',
         ],
       },
     },

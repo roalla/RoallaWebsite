@@ -166,10 +166,10 @@ const About = () => {
               {t('workCta')}
             </Link>
             <Link
-              href="/website-estimate"
+              href="/solutions"
               className="inline-flex min-h-12 items-center justify-center rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-bold uppercase tracking-wide text-slate-800 transition hover:border-primary hover:text-primary-dark"
             >
-              {t('estimateCta')}
+              {t('solutionsCta')}
             </Link>
           </Reveal>
         </div>

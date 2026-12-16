@@ -129,6 +129,7 @@ const focusedOffers: ReadonlyMap<string, readonly [string, string]> = new Map([
   ["post-quantum-readiness", ["Post-Quantum Readiness Review","Revue de préparation postquantique"]],
   ["business-technology-risk-assessment", ["Business Technology Risk Review","Revue des risques technologiques"]],
   ["technology-commercialization", ["Technology Commercialization","Commercialisation de technologies"]],
+  ["bill-c8-readiness-analysis", ["Bill C-8 / CCSPA readiness analysis","Analyse de préparation Bill C-8 / LSTPCCI"]],
   ["Security and Compliance Readiness Review", ["Security and Compliance Readiness Review","Revue de préparation en sécurité et conformité"]],
   ["Revue de préparation en sécurité et conformité", ["Security and Compliance Readiness Review","Revue de préparation en sécurité et conformité"]],
 ])

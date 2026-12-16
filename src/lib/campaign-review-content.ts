@@ -16,6 +16,7 @@ export const campaignReviewIds = [
   'compliance-readiness-review',
   'pci-dss-readiness-review',
   'continuity-recovery-review',
+  'bill-c8-readiness-review',
 ] as const
 
 export type CampaignReviewId = (typeof campaignReviewIds)[number]
@@ -1262,6 +1263,138 @@ export const campaignReviewContent: Record<CampaignReviewId, LocalizedCampaignRe
         [
           'Est-ce une shortlist de produits de reprise après sinistre?',
           'Pas d’abord. Indicateurs, domaines et responsabilités précèdent la comparaison des options de sauvegarde, basculement ou installation.',
+        ],
+      ],
+    },
+  },
+  'bill-c8-readiness-review': {
+    en: {
+      path: '/bill-c8-readiness-review',
+      metadataTitle: 'Bill C-8 / CCSPA Readiness Review | ROALLA',
+      metadataDescription:
+        'Map likely Bill C-8 exposure, owners, evidence gaps, and a 90-day readiness plan. Business and technology analysis—not legal advice or a designation determination.',
+      eyebrow: 'Bill C-8 Readiness Review',
+      title: 'Customers and boards are asking about Bill C-8. Do you know your exposure—and who owns the next 90 days?',
+      subtitle:
+        'For leaders who need a practical view of CCSPA exposure, critical systems and dependencies, evidence readiness, and a sequenced plan before questionnaires and obligations harden.',
+      signalsTitle: 'This review is useful when',
+      signals: [
+        'You sell into federally regulated finance, telecom, energy, or transportation',
+        'A customer security questionnaire now asks about cyber program, incidents, or supply chain',
+        'Critical systems, vendors, and incident owners are not documented in one place',
+        'Leadership wants a 90-day plan without waiting for perfect regulatory certainty',
+      ],
+      reviewTitle: 'What the review examines',
+      reviewItems: [
+        'Likely exposure pathways: direct designation, commercial connection, or strategic pressure',
+        'Critical systems, data flows, and service dependencies that matter under pressure',
+        'Executive, legal/compliance, and technology ownership for readiness work',
+        'Evidence gaps versus typical questionnaire and governance expectations',
+        'Vendor access, contract rights, and supply-chain flow-down risk',
+        'A sequenced 90-day plan with funded owners and decision points for counsel',
+      ],
+      outcomeTitle: 'Leave with an owned readiness picture—not a legal opinion',
+      outcomes: [
+        ['Exposure map', 'How your organization may connect to vital-sector systems or customer flow-down.'],
+        ['Evidence and ownership gaps', 'What you can demonstrate today, what is missing, and who owns each gap.'],
+        ['90-day action plan', 'A practical sequence for inventory, evidence, incident readiness, and vendor controls.'],
+      ],
+      fitTitle: 'For organizations facing CCSPA pressure',
+      fit: [
+        'Suppliers to federally regulated vital-sector operators',
+        'Organizations answering recurring cyber questionnaires from Canadian customers',
+        'Teams that need executive ownership before buying more security tools',
+        'Leaders who want ROALLA to coordinate business and technology readiness alongside counsel',
+      ],
+      caveatTitle: 'Analysis and planning—not legal advice or designation',
+      caveat:
+        'ROALLA provides business and technology readiness analysis only. Designation, applicability, prescribed timelines, and legal interpretation remain with qualified counsel and the responsible regulator. This review does not determine CCSPA designation, certify compliance, or replace legal advice.',
+      primaryCta: 'Check Bill C-8 relevance',
+      inquiryCta: 'Request Bill C-8 readiness analysis',
+      serviceCta: 'Explore Security, Risk & Compliance',
+      servicePath: '/services/security-risk-compliance',
+      toolPath: '/tools/bill-c8-relevance',
+      intent: 'security',
+      need: 'bill-c8-readiness',
+      audience: 'Leaders assessing Bill C-8 / CCSPA exposure and readiness',
+      offer: 'bill-c8-readiness-analysis',
+      faqs: [
+        [
+          'Will ROALLA decide if we are designated under Bill C-8?',
+          'No. Designation and legal applicability belong with qualified counsel and the regulator. ROALLA maps likely exposure pathways and the operating work needed to act.',
+        ],
+        [
+          'Is this the same as a free online Bill C-8 self-assessment?',
+          'No. The free relevance helper is a short directional check. The readiness review is a ROALLA analysis engagement focused on ownership, evidence, vendors, and a 90-day plan.',
+        ],
+        [
+          'Do we need SOC 2 first?',
+          'Not necessarily. SOC 2 or similar evidence may help, but neither automatically proves Bill C-8 readiness. Start with exposure, ownership, and evidence gaps.',
+        ],
+      ],
+    },
+    fr: {
+      path: '/bill-c8-readiness-review',
+      metadataTitle: 'Revue de préparation Bill C-8 / LSTPCCI | ROALLA',
+      metadataDescription:
+        'Cartographiez l’exposition probable au projet de loi C-8, les responsables, les écarts de preuves et un plan de 90 jours. Analyse d’affaires et technologique—pas un avis juridique ni une détermination de désignation.',
+      eyebrow: 'Revue de préparation Bill C-8',
+      title: 'Clients et conseils posent des questions sur C-8. Connaissez-vous votre exposition—et qui possède les 90 prochains jours?',
+      subtitle:
+        'Pour les dirigeants qui ont besoin d’une vue pratique de l’exposition à la LSTPCCI, des systèmes critiques et dépendances, de la préparation des preuves et d’un plan séquencé avant que questionnaires et obligations se durcissent.',
+      signalsTitle: 'Cette revue est utile lorsque',
+      signals: [
+        'Vous vendez aux secteurs fédéraux de la finance, des télécoms, de l’énergie ou des transports',
+        'Un questionnaire de sécurité client demande déjà programme cyber, incidents ou chaîne d’approvisionnement',
+        'Systèmes critiques, fournisseurs et responsables d’incident ne sont pas documentés au même endroit',
+        'La direction veut un plan de 90 jours sans attendre une certitude réglementaire parfaite',
+      ],
+      reviewTitle: 'Ce que la revue examine',
+      reviewItems: [
+        'Voies d’exposition probables : désignation directe, lien commercial ou pression stratégique',
+        'Systèmes critiques, flux de données et dépendances de service qui comptent sous pression',
+        'Responsabilités exécutive, juridique/conformité et technologique pour le travail de préparation',
+        'Écarts de preuves par rapport aux attentes typiques des questionnaires et de la gouvernance',
+        'Accès fournisseurs, droits contractuels et risque de cascade dans la chaîne d’approvisionnement',
+        'Un plan séquencé de 90 jours avec responsables financés et points de décision pour les conseillers juridiques',
+      ],
+      outcomeTitle: 'Repartez avec un portrait de préparation attribué—pas un avis juridique',
+      outcomes: [
+        ['Carte d’exposition', 'Comment votre organisation peut se relier aux systèmes de secteurs vitaux ou à la cascade client.'],
+        ['Écarts de preuves et de responsabilités', 'Ce que vous pouvez démontrer aujourd’hui, ce qui manque et qui possède chaque écart.'],
+        ['Plan d’action 90 jours', 'Une séquence pratique pour inventaire, preuves, préparation aux incidents et contrôles fournisseurs.'],
+      ],
+      fitTitle: 'Pour les organisations sous pression LSTPCCI',
+      fit: [
+        'Fournisseurs d’exploitants de secteurs vitaux réglementés fédéralement',
+        'Organisations qui répondent à des questionnaires cyber récurrents de clients canadiens',
+        'Équipes qui ont besoin d’une responsabilité exécutive avant d’acheter plus d’outils de sécurité',
+        'Dirigeants qui veulent que ROALLA coordonne la préparation affaires et technologie aux côtés des conseillers',
+      ],
+      caveatTitle: 'Analyse et planification—pas un avis juridique ni une désignation',
+      caveat:
+        'ROALLA fournit uniquement une analyse de préparation d’affaires et technologique. La désignation, l’applicabilité, les délais prescrits et l’interprétation juridique demeurent la responsabilité de conseillers qualifiés et de l’organisme de réglementation. Cette revue ne détermine pas la désignation LSTPCCI, ne certifie pas la conformité et ne remplace pas un avis juridique.',
+      primaryCta: 'Vérifier la pertinence de C-8',
+      inquiryCta: 'Demander une analyse de préparation C-8',
+      serviceCta: 'Explorer Sécurité, risque et conformité',
+      servicePath: '/services/security-risk-compliance',
+      toolPath: '/tools/bill-c8-relevance',
+      intent: 'security',
+      need: 'bill-c8-readiness',
+      audience: 'Dirigeants qui évaluent l’exposition et la préparation Bill C-8 / LSTPCCI',
+      offer: 'bill-c8-readiness-analysis',
+      faqs: [
+        [
+          'ROALLA décidera-t-elle si nous sommes désignés sous C-8?',
+          'Non. La désignation et l’applicabilité juridique appartiennent aux conseillers qualifiés et au régulateur. ROALLA cartographie les voies d’exposition probables et le travail opérationnel nécessaire pour agir.',
+        ],
+        [
+          'Est-ce la même chose qu’une autoévaluation Bill C-8 en ligne?',
+          'Non. L’aide à la pertinence est une courte vérification directionnelle. La revue de préparation est un engagement d’analyse ROALLA axé sur responsabilités, preuves, fournisseurs et plan de 90 jours.',
+        ],
+        [
+          'Faut-il d’abord SOC 2?',
+          'Pas nécessairement. SOC 2 ou des preuves similaires peuvent aider, mais aucune ne prouve automatiquement la préparation à C-8. Commencez par l’exposition, les responsabilités et les écarts de preuves.',
         ],
       ],
     },

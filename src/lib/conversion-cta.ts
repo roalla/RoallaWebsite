@@ -12,6 +12,7 @@
 export const CONVERSION_BRIEF_PATHS = [
   '/tools/ai-employee-fit-brief',
   '/tools/learning-adoption-brief',
+  '/tools/bill-c8-relevance',
   '/tools/communications-value-brief',
   '/tools/email-reach-brief',
   '/tools/ninety-day-plan-brief',

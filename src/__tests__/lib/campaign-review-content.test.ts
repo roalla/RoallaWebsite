@@ -58,8 +58,17 @@ describe('campaign review landing pages', () => {
         'compliance-readiness-review',
         'pci-dss-readiness-review',
         'continuity-recovery-review',
+        'bill-c8-readiness-review',
       ]),
     )
+    expect(campaignReviewContent['bill-c8-readiness-review'].en).toMatchObject({
+      intent: 'security',
+      offer: 'bill-c8-readiness-analysis',
+      toolPath: '/tools/bill-c8-relevance',
+      servicePath: '/services/security-risk-compliance',
+    })
+    expect(campaignReviewContent['bill-c8-readiness-review'].en.caveat).toMatch(/not legal advice|counsel/i)
+    expect(campaignReviewContent['bill-c8-readiness-review'].fr.offer).toBe('bill-c8-readiness-analysis')
     expect(campaignReviewContent['connected-operations-review'].en).toMatchObject({
       intent: 'consulting',
       focus: 'technology',

@@ -4471,6 +4471,8 @@
     "campaignPciDssReadinessReviewDesc": "Canaux de paiement, portée PCI DSS, responsabilités des fournisseurs, preuves de validation et écarts prioritaires.",
     "campaignContinuityRecoveryReview": "Revue de continuité et de reprise",
     "campaignContinuityRecoveryReviewDesc": "RTO, RPO, disponibilité, PUE et écarts de domaines d’installation pour sites et centres de données.",
+    "campaignBillC8ReadinessReview": "Revue de préparation Bill C-8",
+    "campaignBillC8ReadinessReviewDesc": "Carte d’exposition LSTPCCI, écarts de preuves et de responsabilités, et plan de 90 jours—pas un avis juridique.",
     "campaignVisibilityService": "Optimisation de la visibilité numérique",
     "campaignVisibilityServiceDesc": "Page de service complète sur la recherche, la visibilité IA, l’accessibilité, la conversion et le suivi.",
     "campaignPresenceSnapshot": "Aperçu de la présence numérique",

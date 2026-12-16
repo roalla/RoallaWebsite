@@ -4,7 +4,12 @@ type StartingPoint = {
   name: Localized
   situation: Localized
   reason: Localized
-  href: `/services/${string}` | `/tools/${string}` | '/automation-opportunity-review' | '/ai-agent-readiness-review'
+  href:
+    | `/services/${string}`
+    | `/tools/${string}`
+    | '/automation-opportunity-review'
+    | '/ai-agent-readiness-review'
+    | '/bill-c8-readiness-review'
   intent: 'security' | 'automation' | 'platform' | 'ai-support' | 'consulting'
 }
 
@@ -51,6 +56,19 @@ export const assessmentStartingPoints = {
     href: '/services/security-risk-compliance',
     intent: 'security',
   },
+  'bill-c8-readiness': {
+    name: ['Bill C-8 / CCSPA Readiness Review', 'Revue de préparation Bill C-8 / LSTPCCI'],
+    situation: [
+      'Customers or boards are asking about Bill C-8, or we sell into federally regulated vital sectors.',
+      'Des clients ou des conseils posent des questions sur le projet de loi C-8, ou nous vendons aux secteurs vitaux réglementés fédéralement.',
+    ],
+    reason: [
+      'Map likely exposure, owners, evidence gaps, and a 90-day readiness plan—business and technology analysis, not legal advice.',
+      'Cartographiez l’exposition probable, les responsables, les écarts de preuves et un plan de 90 jours—analyse d’affaires et technologique, pas un avis juridique.',
+    ],
+    href: '/bill-c8-readiness-review',
+    intent: 'security',
+  },
   'automation-opportunity-review': {
     name: ['Automation Opportunity Review', 'Revue des possibilités d’automatisation'],
     situation: ['Requests or follow-ups get missed, or we enter the same information twice.', 'Des demandes ou des suivis se perdent, ou nous saisissons deux fois les mêmes renseignements.'],
@@ -77,7 +95,14 @@ export const assessmentStartingPoints = {
 export function assessmentFollowUp(lane?: string) {
   if (lane === 'technology') return ['technology-decision-brief', 'critical-technology-supplier-review'] as const
   if (lane === 'security') {
-    return ['small-business-security-privacy-checkup', 'critical-technology-supplier-review', 'canadian-digital-sovereignty', 'post-quantum-readiness', 'security-compliance-readiness'] as const
+    return [
+      'small-business-security-privacy-checkup',
+      'critical-technology-supplier-review',
+      'canadian-digital-sovereignty',
+      'post-quantum-readiness',
+      'security-compliance-readiness',
+      'bill-c8-readiness',
+    ] as const
   }
   if (lane === 'agentic' || lane === 'automation' || lane === 'ai') {
     return ['automation-opportunity-review', 'digital-product-discovery', 'ai-agent-readiness-review'] as const

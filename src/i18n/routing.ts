@@ -71,6 +71,7 @@ export const routing = defineRouting({
     "/tools/capacity-pressure-brief": "/tools/capacity-pressure-brief",
     "/tools/ai-employee-fit-brief": "/tools/ai-employee-fit-brief",
     "/tools/learning-adoption-brief": "/tools/learning-adoption-brief",
+    "/tools/bill-c8-relevance": "/tools/bill-c8-relevance",
     "/email-reach-review": "/email-reach-review",
     "/90-day-execution-plan": "/90-day-execution-plan",
     "/capacity-pressure-review": "/capacity-pressure-review",

@@ -96,6 +96,8 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
     cta: "Discuss security and compliance",
     resources: [
       { label: "Explore the security outcome", href: "/solutions/security" },
+      { label: "Check Bill C-8 relevance", href: "/tools/bill-c8-relevance" },
+      { label: "Bill C-8 readiness review", href: "/bill-c8-readiness-review" },
       { label: "Read the data residency and sovereignty guide", href: "/insights/data-residency-sovereignty-hosting-location" },
       { label: "Review security providers and disclosures", href: "/partners" },
     ],
@@ -179,6 +181,8 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
     cta: "Discuter sécurité et conformité",
     resources: [
       { label: "Explorer le résultat sécurité", href: "/solutions/security" },
+      { label: "Vérifier la pertinence de C-8", href: "/tools/bill-c8-relevance" },
+      { label: "Revue de préparation Bill C-8", href: "/bill-c8-readiness-review" },
       { label: "Lire le guide sur la résidence et la souveraineté des données", href: "/insights/data-residency-sovereignty-hosting-location" },
       { label: "Voir les fournisseurs et divulgations", href: "/partners" },
     ],

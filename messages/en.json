@@ -4471,6 +4471,8 @@
     "campaignPciDssReadinessReviewDesc": "Payment channels, PCI DSS scope, provider responsibilities, validation evidence, and priority readiness gaps.",
     "campaignContinuityRecoveryReview": "Continuity & Recovery Review",
     "campaignContinuityRecoveryReviewDesc": "Current-state RTO, RPO, availability, PUE, and facility domain gaps for sites and data centres.",
+    "campaignBillC8ReadinessReview": "Bill C-8 Readiness Review",
+    "campaignBillC8ReadinessReviewDesc": "CCSPA exposure map, evidence and ownership gaps, and a 90-day readiness plan—not legal advice.",
     "campaignVisibilityService": "Digital Visibility Optimization",
     "campaignVisibilityServiceDesc": "Full service page covering search, AI visibility, accessibility, conversion, and monitoring.",
     "campaignPresenceSnapshot": "Digital Presence Snapshot",

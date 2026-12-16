@@ -16,7 +16,7 @@ const SITUATION_COUNTS: Record<OutcomeGroupId, number> = {
   'growth-visibility': 6,
   'experience-products': 8,
   'automation-ai': 6,
-  'security-compliance': 7,
+  'security-compliance': 8,
   execution: 3,
 }
 
@@ -351,6 +351,7 @@ describe('outcome group panels', () => {
       'active-threat-coverage',
       'security-ops-capacity',
       'compliance-readiness',
+      'bill-c8-readiness',
       'cloud-infra',
       'continuity-recovery',
       'network',
@@ -359,6 +360,12 @@ describe('outcome group panels', () => {
     expect(byId('active-threat-coverage')?.evidencePath).toBe('/security-risk-coverage-review')
     expect(byId('security-ops-capacity')?.evidencePath).toBe('/security-risk-coverage-review')
     expect(compliance?.evidencePath).toBe('/compliance-readiness-review')
+    expect(byId('bill-c8-readiness')).toMatchObject({
+      evidencePath: '/tools/bill-c8-relevance',
+      estimatePath: '/bill-c8-readiness-review',
+      pathwaySlug: 'security',
+      contactIntent: 'security',
+    })
     expect(byId('cloud-infra')?.evidencePath).toBe('/technology-decision-review')
     expect(byId('continuity-recovery')).toMatchObject({
       evidencePath: '/continuity-recovery-review',
@@ -367,7 +374,12 @@ describe('outcome group panels', () => {
       contactFocus: 'technology',
     })
     expect(JSON.stringify(byId('continuity-recovery'))).toMatch(/RTO|RPO|PUE/)
-    for (const id of ['active-threat-coverage', 'security-ops-capacity', 'compliance-readiness']) {
+    for (const id of [
+      'active-threat-coverage',
+      'security-ops-capacity',
+      'compliance-readiness',
+      'bill-c8-readiness',
+    ]) {
       expect(byId(id)).toMatchObject({ pathwaySlug: 'security', contactIntent: 'security' })
     }
     expect(compliance?.evidenceLabel).toMatch(

@@ -78,6 +78,12 @@ export const hubCampaignPages = [
     descKey: 'campaignContinuityRecoveryReviewDesc',
   },
   {
+    id: 'bill-c8-readiness-review',
+    path: '/bill-c8-readiness-review',
+    titleKey: 'campaignBillC8ReadinessReview',
+    descKey: 'campaignBillC8ReadinessReviewDesc',
+  },
+  {
     id: 'digital-visibility-optimization',
     path: '/services/search-ai-visibility',
     titleKey: 'campaignVisibilityService',

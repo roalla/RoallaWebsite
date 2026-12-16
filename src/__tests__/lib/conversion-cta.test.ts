@@ -12,6 +12,7 @@ describe('conversion CTA contract', () => {
     expect(isConversionDeadEnd('/assessment')).toBe(true)
     expect(isConversionBriefPath('/tools/ai-employee-fit-brief')).toBe(true)
     expect(isConversionBriefPath('/tools/learning-adoption-brief')).toBe(true)
+    expect(isConversionBriefPath('/tools/bill-c8-relevance')).toBe(true)
   })
 
   it('builds locale-aware conversion hrefs with offer context', () => {

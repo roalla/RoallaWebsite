@@ -203,6 +203,9 @@ export default function OutcomeGroupPanel({
       query: campaignQuery({
         selected_problem: selectedProblem(situation),
         ...(situation.id === 'looks-outdated' ? { need: 'redesign' } : {}),
+        ...(situation.id === 'bill-c8-readiness'
+          ? { need: 'bill-c8-readiness', offer: 'bill-c8-readiness-analysis' }
+          : {}),
       }),
     } as const
   }
@@ -220,6 +223,9 @@ export default function OutcomeGroupPanel({
       entry_page: needPage,
       selected_problem: selectedProblem(situation),
       ...(situation.id === 'looks-outdated' ? { need: 'redesign' } : {}),
+      ...(situation.id === 'bill-c8-readiness'
+        ? { need: 'bill-c8-readiness', offer: 'bill-c8-readiness-analysis' }
+        : {}),
     },
   }
 

@@ -15,6 +15,10 @@ const COPY = {
     checkupTitle: 'Small Business Security & Privacy Checkup',
     checkupBody: 'Could you get back to work if you lost access to email or shared files tomorrow? Check your accounts, backups, and how you handle customer information, then get three clear priorities.',
     checkupCta: 'Start with a small-business checkup',
+    billC8Title: 'Bill C-8 / CCSPA Readiness',
+    billC8Body:
+      'If customers or boards are asking about Bill C-8, or you sell into federally regulated vital sectors, map exposure, owners, and a 90-day plan before buying more tools.',
+    billC8Cta: 'Start Bill C-8 readiness review',
   },
   fr: {
     sovereigntyTitle: 'Souveraineté numérique canadienne',
@@ -29,6 +33,10 @@ const COPY = {
     checkupTitle: 'Bilan de sécurité et de confidentialité pour petites entreprises',
     checkupBody: 'Pourriez-vous reprendre vos activités si vous perdiez l’accès à vos courriels ou à vos fichiers partagés demain? Faites le point sur vos comptes, vos sauvegardes et le traitement des renseignements clients, puis établissez trois priorités.',
     checkupCta: 'Commencer par un bilan pour petite entreprise',
+    billC8Title: 'Préparation Bill C-8 / LSTPCCI',
+    billC8Body:
+      'Si des clients ou des conseils posent des questions sur C-8, ou si vous vendez aux secteurs vitaux réglementés fédéralement, cartographiez exposition, responsables et un plan de 90 jours avant d’acheter plus d’outils.',
+    billC8Cta: 'Commencer la revue de préparation C-8',
   },
 } as const
 
@@ -37,6 +45,9 @@ export default function RiskStartingPoints({ locale, onSecurityPage = false }: {
   const c = COPY[fr ? 'fr' : 'en']
   const situations = {
     '/services/security-risk-compliance': fr ? 'Un client nous demande notre politique de confidentialité ou des preuves de sécurité.' : 'A customer is asking for our privacy policy or security evidence.',
+    '/bill-c8-readiness-review': fr
+      ? 'Des clients ou le conseil posent des questions sur le projet de loi C-8.'
+      : 'Customers or the board are asking about Bill C-8.',
     '/services/canadian-digital-sovereignty': fr ? 'Où sont nos données et qui peut y accéder?' : 'Where is our data and who can access it?',
     '/services/critical-technology-supplier-review': fr ? 'Que vérifier avant de renouveler notre contrat?' : 'What should we check before renewing our contract?',
     '/services/post-quantum-readiness': fr ? 'Nos dossiers doivent rester confidentiels longtemps.' : 'Our records need to stay confidential for years.',
@@ -59,6 +70,7 @@ export default function RiskStartingPoints({ locale, onSecurityPage = false }: {
     <div className="mt-5 grid gap-5 md:grid-cols-2">
       {([
         ['/services/security-risk-compliance', 'risk-privacy-title', fr ? 'Politiques de confidentialité et conformité' : 'Privacy policies & compliance', fr ? 'Faites le point sur vos politiques, les preuves disponibles et les lacunes à corriger en priorité.' : 'Review your policies, the evidence you can share today, and which gaps to address first.', fr ? 'Examiner nos politiques et nos preuves' : 'Review our policies and evidence'],
+        ['/bill-c8-readiness-review', 'risk-bill-c8-title', c.billC8Title, c.billC8Body, c.billC8Cta],
         ['/services/canadian-digital-sovereignty', 'risk-sovereignty-title', c.sovereigntyTitle, c.sovereigntyBody, c.sovereigntyCta],
         ['/services/critical-technology-supplier-review', 'risk-critical-supplier-title', c.supplierTitle, c.supplierBody, c.supplierCta],
         ['/services/post-quantum-readiness', 'risk-post-quantum-title', c.postQuantumTitle, c.postQuantumBody, c.postQuantumCta],

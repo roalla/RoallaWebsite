@@ -32,6 +32,7 @@ const copy = {
     relatedTitle: 'Related advisory services',
     sovereignty: 'Canadian Digital Sovereignty',
     postQuantum: 'Post-Quantum Readiness',
+    billC8: 'Bill C-8 Readiness Review',
   },
   fr: {
     home: 'Accueil',
@@ -56,6 +57,7 @@ const copy = {
     relatedTitle: 'Services-conseils connexes',
     sovereignty: 'Souveraineté numérique canadienne',
     postQuantum: 'Préparation postquantique',
+    billC8: 'Revue de préparation Bill C-8',
   },
 } as const
 
@@ -127,6 +129,7 @@ export default async function CriticalTechnologySupplierReviewPage({ params }: P
           <ul className="mt-3 flex flex-wrap gap-x-6">
             <li><Link href="/services/canadian-digital-sovereignty" className="inline-flex min-h-11 items-center font-semibold text-primary-dark underline underline-offset-4">{c.sovereignty}</Link></li>
             <li><Link href="/services/post-quantum-readiness" className="inline-flex min-h-11 items-center font-semibold text-primary-dark underline underline-offset-4">{c.postQuantum}</Link></li>
+            <li><Link href="/bill-c8-readiness-review" className="inline-flex min-h-11 items-center font-semibold text-primary-dark underline underline-offset-4">{c.billC8}</Link></li>
           </ul>
         </section>
       </div>

@@ -9,6 +9,13 @@ describe('assessment follow-up routing', () => {
     }
     expect(assessmentStartingPoint('security')).toBeNull()
     expect(assessmentFollowUp('visibility')).toEqual([])
+    expect(assessmentFollowUp('security')).toEqual(
+      expect.arrayContaining(['bill-c8-readiness', 'security-compliance-readiness']),
+    )
+    expect(assessmentStartingPoint('security', 'bill-c8-readiness')).toMatchObject({
+      href: '/bill-c8-readiness-review',
+      intent: 'security',
+    })
   })
 
   it('distinguishes comparing options from verifying one supplier before renewal', () => {

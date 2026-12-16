@@ -58,7 +58,9 @@ export default function CampaignReviewCtas({
 
   const tool = { href: primaryTarget, label: primaryLabel, action: 'self_guided' }
   const inquiry = { href: inquiryTarget, label: inquiryLabel, action: 'inquiry' }
-  const actions = campaign === 'pci-dss-readiness-review' ? [inquiry, tool] : [tool, inquiry]
+  const inquiryFirst =
+    campaign === 'pci-dss-readiness-review' || campaign === 'bill-c8-readiness-review'
+  const actions = inquiryFirst ? [inquiry, tool] : [tool, inquiry]
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
       {actions.map(({ href, label, action }, index) => (

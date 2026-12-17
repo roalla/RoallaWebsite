@@ -26,6 +26,7 @@ type BreadcrumbHref =
   | '/use-cases'
   | '/website-design'
   | '/insights'
+  | '/tools/estimates'
   | '/terms'
   | '/privacy'
   | '/ai-policy'

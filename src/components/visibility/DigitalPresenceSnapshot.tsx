@@ -23,6 +23,10 @@ import { Link } from "@/i18n/navigation";
 import DigitalPresenceActionPlanPrintSheet, {
   type PresencePrintModel,
 } from "@/components/visibility/DigitalPresenceActionPlanPrintSheet";
+import DigitalPresenceResultsShell, {
+  resultsShellCopy,
+  type ScoreboardTile,
+} from "@/components/visibility/DigitalPresenceResultsShell";
 import { AgenticScoreTile, PresenceScoreTiles } from "@/components/visibility/PresenceScoreTiles";
 import { formatAgenticScore } from "@/lib/agentic-readiness/score";
 import type { AgenticReadiness } from "@/lib/agentic-readiness/score";
@@ -1607,6 +1611,7 @@ export default function DigitalPresenceSnapshot({
   const [competitorLoading, setCompetitorLoading] = useState(false);
   const [competitorError, setCompetitorError] = useState("");
   const [printMounted, setPrintMounted] = useState(false);
+  const [reportUnlocked, setReportUnlocked] = useState(false);
   const [domainDetailsOpen, setDomainDetailsOpen] = useState(false);
   const [speedDetailsOpen, setSpeedDetailsOpen] = useState<Record<string, boolean>>({});
   const [agenticDetailsOpen, setAgenticDetailsOpen] = useState<Record<string, boolean>>({});
@@ -1616,7 +1621,7 @@ export default function DigitalPresenceSnapshot({
   const [estimatePreferred, setEstimatePreferred] = useState(false);
   const domainScrollTarget = useRef<string | null>(null);
   const securityScrollTarget = useRef<string | null>(null);
-  const resultsRef = useRef<HTMLElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
   const workingRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -1711,6 +1716,7 @@ export default function DigitalPresenceSnapshot({
     const previousResult = readHistory(url);
     setPrevious(previousResult);
     setStarted(true);
+    setReportUnlocked(false);
     setTechnical(null);
     setSocial(null);
     setSecurityFallback(null);
@@ -2171,7 +2177,7 @@ export default function DigitalPresenceSnapshot({
   };
   const snapshotBusy = technicalLoading || socialLoading || domainLoading;
   const resultsReady = started && !snapshotBusy && Boolean(technical || social || domain || technicalError || socialError || domainError);
-  const showPrintPlan = printMounted && resultsReady;
+  const showPrintPlan = printMounted && resultsReady && reportUnlocked;
   const summaryItems: SummaryItem[] = [];
   if (resultsReady) {
     const weakest = weakestCategory(technicalSnapshots);
@@ -2263,6 +2269,30 @@ export default function DigitalPresenceSnapshot({
     }
   }
 
+
+  const scoreboardTiles: ScoreboardTile[] = summaryItems.slice(0, 6).map((item) => {
+    const tab =
+      item.id === "presence-technical" || item.id === "presence-security"
+        ? "speed"
+        : item.id === "presence-agentic" || item.id === "presence-vocabulary"
+          ? "ai"
+          : item.id === "presence-social" || item.id === "presence-contact"
+            ? "reach"
+            : item.id === "presence-domain"
+              ? "domain"
+              : "overview";
+    const scoreMatch = item.detail.match(/(\d+)\/100/);
+    const score = scoreMatch ? Number(scoreMatch[1]) : null;
+    return {
+      id: item.id,
+      tab: tab as ScoreboardTile["tab"],
+      title: item.title,
+      detail: item.detail,
+      tone: item.tone,
+      score,
+    };
+  });
+
   useEffect(() => {
     if (!snapshotBusy) return;
     const previousOverflow = document.body.style.overflow;
@@ -2292,208 +2322,116 @@ export default function DigitalPresenceSnapshot({
       </form>
 
       {resultsReady ? (
-        <section ref={resultsRef} tabIndex={-1} className="space-y-7 outline-none" aria-live="polite">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <h2 className="text-3xl font-serif font-bold text-slate-950">{t.resultsTitle}</h2>
-                <p className="mt-2 max-w-3xl text-slate-700">{t.resultsIntro}</p>
-              </div>
-              <div className="flex shrink-0 flex-col gap-2 print:hidden">
-                <button type="button" disabled={snapshotBusy} onClick={() => runSnapshot(true)} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-primary/30 px-4 py-2 text-sm font-semibold text-primary-dark hover:border-primary disabled:opacity-60">
-                  <RefreshCw className={`h-4 w-4 ${snapshotBusy ? "animate-spin" : ""}`} aria-hidden />{t.freshTest}
-                </button>
-                <button type="button" disabled={snapshotBusy} onClick={() => window.print()} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-primary hover:text-primary-dark disabled:opacity-60">
-                  <Download className="h-4 w-4" aria-hidden />{t.print}
-                </button>
-              </div>
-            </div>
-            <p className="mt-4 text-xs leading-5 text-slate-500 print:hidden">{t.freshHelp}</p>
-          </div>
-
-          <nav aria-label={t.summaryTitle} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-            <h2 className="text-2xl font-serif font-bold text-slate-950">{t.summaryTitle}</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-600">{t.summaryIntro}</p>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-              {summaryItems.map((item) => (
-                <li key={item.id}>
-                  <a href={`#${item.id}`} className="flex items-start gap-3 rounded-xl border border-slate-200 p-4 hover:border-primary">
-                    <CheckCircle2 className={`mt-0.5 h-6 w-6 shrink-0 ${summaryToneClass[item.tone]}`} aria-hidden />
-                    <span>
-                      <span className="block font-semibold text-slate-950">{item.title}</span>
-                      <span className="mt-1 block text-sm leading-5 text-slate-600">{item.detail}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <article className="rounded-2xl border border-primary/20 bg-primary/[0.04] p-6 sm:p-8">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-dark">{t.executiveTitle}</p>
-            <div className="mt-3 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
-              <div>
-                <h2 className="text-2xl font-serif font-bold text-slate-950">{t.recommendedTitle}</h2>
-                <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-slate-950">{lead}</p>
-                <h3 className="mt-3 text-lg font-bold text-primary-dark">{recommendation.title}</h3>
-                <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-700">{recommendation.body}</p>
-              </div>
-              <Link href={{ pathname: "/contact", query: { intent: recommendation.intent, website: resultUrl, from_page: sourcePage, goal: reviewGoal } }} className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-primary px-5 py-3 font-semibold text-white hover:bg-primary-dark print:hidden">
-                {t.cta}<ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-              </Link>
-            </div>
-            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-primary/15 pt-5 text-sm font-semibold print:hidden">
-              <a href={`/${locale}/tools/digital-value-blueprint`} className="text-primary-dark underline underline-offset-4">{t.blueprintLink}</a>
-              <a href={`/${locale}/tools/business-value-calculators`} className="text-primary-dark underline underline-offset-4">{t.calculatorsLink}</a>
-              <a href={`/${locale}/tools/digital-monitoring-dashboard`} className="text-primary-dark underline underline-offset-4">{t.monitoringLink}</a>
-            </div>
-          </article>
-
+        <div ref={resultsRef} tabIndex={-1} className="outline-none">
           {(technicalError || socialError) ? (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 p-5">
+            <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-5">
               <h2 className="font-semibold text-amber-900">{t.partialTitle}</h2>
               {technicalError ? <p className="mt-2 text-sm text-amber-800">{technicalError}</p> : null}
               {socialError ? <p className="mt-2 text-sm text-amber-800">{socialError}</p> : null}
             </div>
           ) : null}
-
-          <div className="space-y-6">
-            {visibleSetup || socialError ? (
-              <article id="presence-setup" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-                <div className="flex items-start gap-3">
-                  <Layers className="mt-1 h-7 w-7 text-primary-dark" aria-hidden />
-                  <div>
-                    <h2 className="text-2xl font-serif font-bold text-slate-950">{t.setupTitle}</h2>
-                    <p className="mt-1 text-sm text-slate-600">{t.setupDescription}</p>
-                  </div>
-                </div>
-                {visibleSetup && !setupIsPartial ? (
-                  <dl className="mt-6 grid gap-3 sm:grid-cols-2">
-                    {siteSetupCards(visibleSetup, t).map((item) => (
-                      <div key={item.id} className="rounded-lg bg-slate-50 p-4">
-                        <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{item.title}</dt>
-                        <dd className="mt-1 text-lg font-bold text-slate-950">{item.value}</dd>
-                        <p className="mt-1 text-sm leading-6 text-slate-600">{item.note}</p>
-                      </div>
-                    ))}
-                  </dl>
-                ) : null}
-                {setupIsPartial || !visibleSetup ? (
-                  <p className="mt-6 text-sm leading-6 text-slate-700">{setupIsPartial ? t.setupPageUnread : socialError}</p>
-                ) : null}
-                {visibleSetup && "registration" in visibleSetup ? (
-                  <div className="mt-8">
-                    <h3 className="text-lg font-semibold text-slate-950">{t.registrationTitle}</h3>
-                    <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-600">{t.registrationNote}</p>
-                    {visibleSetup.registration ? (
-                      <>
-                        <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-                          {registrationCards(visibleSetup.registration, t, language).map((item) => (
-                            <div key={item.id} className="rounded-lg bg-slate-50 p-4">
-                              <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{item.title}</dt>
-                              <dd className="mt-1 break-words text-lg font-bold text-slate-950">{item.value}</dd>
-                            </div>
-                          ))}
-                        </dl>
-                        <p className="mt-4 text-sm">
-                          <a href={`https://www.whois.com/whois/${encodeURIComponent(visibleSetup.registration.domain)}`} className="font-semibold text-primary-dark underline underline-offset-4" target="_blank" rel="noreferrer">Whois.com</a>
-                        </p>
-                      </>
-                    ) : <p className="mt-4 text-sm text-slate-600">{t.registrationMissing}</p>}
-                  </div>
-                ) : null}
-              </article>
-            ) : null}
-
-            {visibleSecurity ? (
-              <article id="presence-security" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-                <div className="flex items-start gap-3">
-                  <ShieldCheck className="mt-1 h-7 w-7 text-primary-dark" aria-hidden />
-                  <div>
-                    <h2 className="text-2xl font-serif font-bold text-slate-950">{t.securityTitle}</h2>
-                    <p className="mt-1 text-sm text-slate-600">{t.securityNote}</p>
-                  </div>
-                </div>
-                <ul className="mt-6 flex flex-wrap gap-2" aria-label={t.securityTitle}>
-                  {visibleSecurity.checks.map((check) => {
-                    const item = t.securityCheck[check.id];
-                    const pill = check.status === "pass"
-                      ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                      : check.status === "review"
-                        ? "border-amber-200 bg-amber-50 text-amber-800"
-                        : "border-rose-200 bg-rose-50 text-rose-800";
-                    const dot = check.status === "pass" ? "bg-emerald-500" : check.status === "review" ? "bg-amber-500" : "bg-rose-500";
+          <DigitalPresenceResultsShell
+            locale={language}
+            website={resultUrl}
+            sourcePage={sourcePage}
+            copy={{ ...resultsShellCopy[language], howItWorksBody: t.methodologyBody, howItWorks: t.methodology }}
+            tiles={scoreboardTiles}
+            lead={lead}
+            recommendationTitle={recommendation.title}
+            recommendationBody={recommendation.body}
+            findingText={findingText}
+            actions={actions.slice(0, 5).map((action) => {
+              const presented = presentAction(action, t, language)
+              return {
+                priority: action.priority === "fixNow" ? t.fixNow : t.planNext,
+                title: presented.title,
+                why: presented.why,
+              }
+            })}
+            reviewHref={{ pathname: "/contact", query: contactReviewQuery }}
+            estimatePreferred={estimatePreferred}
+            estimateHref={estimateHref}
+            methodologyBody={t.methodologyBody}
+            onRecheck={() => runSnapshot(true)}
+            recheckBusy={snapshotBusy}
+            onPrint={() => window.print()}
+            reportUnlocked={reportUnlocked}
+            onReportUnlocked={() => setReportUnlocked(true)}
+            panels={{
+              overview: (
+                <>
+                  <div className="grid gap-6 lg:grid-cols-[1.15fr_.85fr]">
+            <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+              <h2 className="text-2xl font-serif font-bold text-slate-950">{t.actionsTitle}</h2>
+              <p className="mt-2 text-sm text-slate-600">{t.actionsIntro}</p>
+              {findingText ? <p className="mt-4 rounded-lg bg-slate-50 p-4 text-sm leading-6 text-slate-700"><span className="font-semibold text-slate-950">{t.findingTitle}. </span>{findingText}</p> : null}
+              {actions.length ? (
+                <ol className="mt-5 space-y-3">
+                  {actions.map((action, index) => {
+                    const presented = presentAction(action, t, language);
+                    const title = presented.title;
+                    const why = presented.why;
                     return (
-                      <li key={check.id}>
-                        <a
-                          href={`#security-${check.id}`}
-                          className={`inline-flex min-h-[32px] items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${pill}`}
-                          onClick={(event) => {
-                            event.preventDefault();
-                            const id = `security-${check.id}`;
-                            securityScrollTarget.current = id;
-                            setSecurityDetailsOpen(true);
-                            if (securityDetailsOpen) {
-                              securityScrollTarget.current = null;
-                              document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-                            }
-                          }}
-                        >
-                          <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} aria-hidden />
-                          {item.short}
-                          <span className="font-medium">{t.domainStatus[check.status]}</span>
-                        </a>
+                      <li key={`${action.source}-${action.key}`} className="flex gap-4 rounded-xl border border-slate-200 p-4">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary-dark">{index + 1}</span>
+                        <div><span className={`text-xs font-bold uppercase tracking-wide ${action.priority === "fixNow" ? "text-rose-700" : "text-amber-700"}`}>{action.priority === "fixNow" ? t.fixNow : t.planNext}</span><h3 className="mt-1 font-semibold text-slate-950">{title}</h3><p className="mt-1 text-sm text-slate-600">{why}</p><div className="mt-3 flex flex-wrap gap-2"><span className="rounded-full bg-primary/[0.08] px-2.5 py-1 text-[11px] font-semibold text-primary-dark">{t.impact}: {t[action.impact]}</span><span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700">{t.effort}: {t[action.effort]}</span></div></div>
                       </li>
                     );
                   })}
-                </ul>
-                <button
-                  type="button"
-                  className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-primary-dark print:hidden"
-                  aria-expanded={securityDetailsOpen}
-                  aria-controls="security-details"
-                  onClick={() => setSecurityDetailsOpen((open) => !open)}
-                >
-                  {securityDetailsOpen ? t.domainDetailsHide : t.domainDetails}
-                  <ChevronDown className={`h-4 w-4 transition-transform ${securityDetailsOpen ? "rotate-180" : ""}`} aria-hidden />
-                </button>
-                <div id="security-details" className={securityDetailsOpen ? "mt-4" : "mt-4 hidden print:block"}>
-                  <dl className="grid gap-3">
-                    {visibleSecurity.checks.map((check) => {
-                      const item = t.securityCheck[check.id];
-                      const tone = check.status === "pass" ? "text-emerald-700" : check.status === "review" ? "text-amber-700" : "text-rose-700";
-                      return (
-                        <div id={`security-${check.id}`} key={check.id} className="scroll-mt-28 rounded-lg bg-slate-50 p-4">
-                          <dt className="text-[11px] font-semibold text-slate-500">{item.title}</dt>
-                          <dd className={`mt-1 text-lg font-bold ${tone}`}>{t.domainStatus[check.status]}</dd>
-                          <p className="mt-1 text-sm leading-6 text-slate-800">{item[check.status]}</p>
-                          {check.id === "https" && check.evidence ? <p className="mt-1 text-xs leading-5 text-slate-500">{fill(t.securityExpires, { date: registrationDate(check.evidence, language, check.evidence) })}</p> : null}
-                          {check.id === "redirectPath" && visibleSecurity.redirectPath?.hops.length ? (
-                            <div className="mt-2">
-                              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{t.securityHopLabel}</p>
-                              <ol className="mt-1 list-decimal space-y-1 pl-4 text-xs leading-5 text-slate-500">
-                                {visibleSecurity.redirectPath.hops.map((hop, index) => (
-                                  <li key={`${hop.status}-${hop.url}-${index}`} className="break-all">
-                                    <span className="font-semibold text-slate-600">{hop.status}</span>
-                                    {" "}
-                                    {hop.url}
-                                  </li>
-                                ))}
-                              </ol>
-                            </div>
-                          ) : check.id === "redirectPath" && check.evidence ? (
-                            <p className="mt-1 text-xs leading-5 text-slate-500">{check.evidence}</p>
-                          ) : null}
-                          <p className="mt-2 text-sm leading-6 text-slate-600">{item.why}</p>
-                        </div>
-                      );
-                    })}
-                  </dl>
-                </div>
-              </article>
-            ) : null}
+                </ol>
+              ) : <p className="mt-5 rounded-lg bg-emerald-50 p-4 text-sm text-emerald-800">{t.automatedStrong}</p>}
+            </article>
 
-            <article id="presence-technical" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <article className="rounded-2xl border border-brand-gold/40 bg-brand-gold/10 p-6 sm:p-8">
+              <h2 className="text-2xl font-serif font-bold text-slate-950">{t.humanTitle}</h2>
+              <ul className="mt-5 space-y-3">
+                {t.human.map((item) => <li key={item} className="flex gap-3 text-sm leading-6 text-slate-700"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden />{item}</li>)}
+              </ul>
+            </article>
+          </div>
+
+          
+                  {historyRows.some((row) => row.current != null && row.old != null) ? (
+            <article className="rounded-2xl border border-primary/20 bg-primary/[0.04] p-6 sm:p-8">
+              <h2 className="text-2xl font-serif font-bold text-slate-950">{t.previousTitle}</h2>
+              <p className="mt-2 text-sm text-slate-600">{t.previousIntro}</p>
+              <p className="mt-1 text-xs text-slate-500">{t.previousChecked}: {dateFormatter.format(new Date(previous!.checkedAt))}</p>
+              <dl className="mt-5 grid gap-3 sm:grid-cols-3">
+                {historyRows.map((row) => {
+                  const delta = scoreDelta(row.current, row.old);
+                  if (delta == null) return null;
+                  const label = delta > 0 ? t.improved : delta < 0 ? t.declined : t.unchanged;
+                  const figure = "figure" in row ? row.figure : undefined;
+                  return <div key={row.label} className="rounded-xl bg-white p-4"><dt className="text-xs font-semibold text-slate-600">{row.label}</dt><dd className={`mt-1 text-xl font-bold ${delta > 0 ? "text-emerald-700" : delta < 0 ? "text-rose-700" : "text-slate-700"}`}>{figure ?? `${delta > 0 ? "+" : ""}${delta}`} <span className="text-xs font-semibold">{label}</span></dd></div>;
+                })}
+              </dl>
+            </article>
+          ) : null}
+
+          
+                  <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 print:hidden">
+            <h2 className="text-2xl font-serif font-bold text-slate-950">{t.competitorTitle}</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">{t.competitorIntro}</p>
+            <form onSubmit={compareWebsite} className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end">
+              <label className="min-w-0 flex-1"><span className="text-sm font-semibold text-slate-900">{t.competitorLabel}</span><input type="text" inputMode="url" autoComplete="url" required maxLength={2048} value={competitorUrl} onChange={(event) => setCompetitorUrl(event.target.value)} placeholder={t.placeholder} className="mt-2 min-h-[48px] w-full rounded-lg border border-slate-300 px-4 text-slate-950 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></label>
+              <button type="submit" disabled={competitorLoading} className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-dark disabled:opacity-60">{competitorLoading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden /> : null}{competitorLoading ? t.competitorLoading : t.competitorButton}</button>
+            </form>
+            {competitorError ? <p className="mt-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-800" role="alert">{competitorError}</p> : null}
+            {competitor ? (
+              <div className="mt-6 overflow-x-auto">
+                <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+                  <thead><tr className="border-b border-slate-200"><th className="px-3 py-3 text-slate-600"> </th><th className="px-3 py-3 text-slate-900">{t.yourWebsite}</th><th className="px-3 py-3 text-slate-900">{t.comparisonWebsite}</th></tr></thead>
+                  <tbody>{comparisonRows.map((row) => <tr key={row.label} className="border-b border-slate-100"><th className="px-3 py-3 font-medium text-slate-700">{row.label}</th><td className="px-3 py-3 text-xl font-bold text-slate-950">{row.primary ?? t.notScored}</td><td className="px-3 py-3 text-xl font-bold text-slate-950">{row.comparison ?? t.notScored}</td></tr>)}</tbody>
+                </table>
+                <p className="mt-3 break-all text-xs text-slate-500">{competitor.url}</p>
+              </div>
+            ) : null}
+          </article>
+                </>
+              ),
+              speed: (
+                <>
+                  <article id="presence-technical" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
               <div className="flex items-start gap-3">
                 <Gauge className="mt-1 h-7 w-7 text-primary-dark" aria-hidden />
                 <div><h2 className="text-2xl font-serif font-bold text-slate-950">{t.technicalTitle}</h2><p className="mt-1 text-sm text-slate-600">{t.technicalDescription}</p></div>
@@ -2605,7 +2543,104 @@ export default function DigitalPresenceSnapshot({
                 </div>
               ) : technicalLoading ? <p className="mt-6 text-sm text-slate-600">{loadingMessage}</p> : <p className="mt-6 text-sm text-slate-600">{t.technicalError}</p>}
             </article>
-
+                  {(visibleSecurity || socialError) ? (
+                  <article id="presence-security" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+                <div className="flex items-start gap-3">
+                  <ShieldCheck className="mt-1 h-7 w-7 text-primary-dark" aria-hidden />
+                  <div>
+                    <h2 className="text-2xl font-serif font-bold text-slate-950">{t.securityTitle}</h2>
+                    <p className="mt-1 text-sm text-slate-600">{t.securityNote}</p>
+                  </div>
+                </div>
+                {visibleSecurity ? (
+                  <>
+                <ul className="mt-6 flex flex-wrap gap-2" aria-label={t.securityTitle}>
+                  {visibleSecurity.checks.map((check) => {
+                    const item = t.securityCheck[check.id];
+                    const pill = check.status === "pass"
+                      ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                      : check.status === "review"
+                        ? "border-amber-200 bg-amber-50 text-amber-800"
+                        : "border-rose-200 bg-rose-50 text-rose-800";
+                    const dot = check.status === "pass" ? "bg-emerald-500" : check.status === "review" ? "bg-amber-500" : "bg-rose-500";
+                    return (
+                      <li key={check.id}>
+                        <a
+                          href={`#security-${check.id}`}
+                          className={`inline-flex min-h-[32px] items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${pill}`}
+                          onClick={(event) => {
+                            event.preventDefault();
+                            const id = `security-${check.id}`;
+                            securityScrollTarget.current = id;
+                            setSecurityDetailsOpen(true);
+                            if (securityDetailsOpen) {
+                              securityScrollTarget.current = null;
+                              document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+                            }
+                          }}
+                        >
+                          <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} aria-hidden />
+                          {item.short}
+                          <span className="font-medium">{t.domainStatus[check.status]}</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <button
+                  type="button"
+                  className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-primary-dark print:hidden"
+                  aria-expanded={securityDetailsOpen}
+                  aria-controls="security-details"
+                  onClick={() => setSecurityDetailsOpen((open) => !open)}
+                >
+                  {securityDetailsOpen ? t.domainDetailsHide : t.domainDetails}
+                  <ChevronDown className={`h-4 w-4 transition-transform ${securityDetailsOpen ? "rotate-180" : ""}`} aria-hidden />
+                </button>
+                <div id="security-details" className={securityDetailsOpen ? "mt-4" : "mt-4 hidden print:block"}>
+                  <dl className="grid gap-3">
+                    {visibleSecurity.checks.map((check) => {
+                      const item = t.securityCheck[check.id];
+                      const tone = check.status === "pass" ? "text-emerald-700" : check.status === "review" ? "text-amber-700" : "text-rose-700";
+                      return (
+                        <div id={`security-${check.id}`} key={check.id} className="scroll-mt-28 rounded-lg bg-slate-50 p-4">
+                          <dt className="text-[11px] font-semibold text-slate-500">{item.title}</dt>
+                          <dd className={`mt-1 text-lg font-bold ${tone}`}>{t.domainStatus[check.status]}</dd>
+                          <p className="mt-1 text-sm leading-6 text-slate-800">{item[check.status]}</p>
+                          {check.id === "https" && check.evidence ? <p className="mt-1 text-xs leading-5 text-slate-500">{fill(t.securityExpires, { date: registrationDate(check.evidence, language, check.evidence) })}</p> : null}
+                          {check.id === "redirectPath" && visibleSecurity.redirectPath?.hops.length ? (
+                            <div className="mt-2">
+                              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{t.securityHopLabel}</p>
+                              <ol className="mt-1 list-decimal space-y-1 pl-4 text-xs leading-5 text-slate-500">
+                                {visibleSecurity.redirectPath.hops.map((hop, index) => (
+                                  <li key={`${hop.status}-${hop.url}-${index}`} className="break-all">
+                                    <span className="font-semibold text-slate-600">{hop.status}</span>
+                                    {" "}
+                                    {hop.url}
+                                  </li>
+                                ))}
+                              </ol>
+                            </div>
+                          ) : check.id === "redirectPath" && check.evidence ? (
+                            <p className="mt-1 text-xs leading-5 text-slate-500">{check.evidence}</p>
+                          ) : null}
+                          <p className="mt-2 text-sm leading-6 text-slate-600">{item.why}</p>
+                        </div>
+                      );
+                    })}
+                  </dl>
+                </div>
+                  </>
+                ) : (
+                  <p className="mt-6 text-sm text-slate-600">{socialError || t.summaryMissing}</p>
+                )}
+              </article>
+                  ) : null}
+                </>
+              ),
+              ai: (
+                <>
+                  
             {agenticViews.length || social?.agentic ? (
               <article id="presence-agentic" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
                 <div className="flex items-start gap-3">
@@ -2701,8 +2736,8 @@ export default function DigitalPresenceSnapshot({
                   </>
                 ) : null}
               </article>
-            ) : null}
-
+              ) : null}
+                  
             {social?.vocabulary || socialLoading ? (
               <article id="presence-vocabulary" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
                 <div className="flex items-start gap-3">
@@ -2844,8 +2879,11 @@ export default function DigitalPresenceSnapshot({
                   <p className="mt-6 text-sm text-slate-600">{loadingMessage}</p>
                 )}
               </article>
-            ) : null}
-
+              ) : null}
+                </>
+              ),
+              reach: (
+                <>
             <article id="presence-social" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
               <div className="flex items-start gap-3">
                 <Share2 className="mt-1 h-7 w-7 text-primary-dark" aria-hidden />
@@ -2869,7 +2907,7 @@ export default function DigitalPresenceSnapshot({
                 </div>
               ) : socialLoading ? <p className="mt-6 text-sm text-slate-600">{loadingMessage}</p> : <p className="mt-6 text-sm text-slate-600">{t.socialError}</p>}
             </article>
-
+                  
             {social?.contactExposure || socialLoading ? (
               <article id="presence-contact" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
                 <div className="flex items-start gap-3">
@@ -2935,12 +2973,58 @@ export default function DigitalPresenceSnapshot({
                   </div>
                 ) : <p className="mt-6 text-sm text-slate-600">{loadingMessage}</p>}
               </article>
-            ) : null}
-
-          </div>
-
-
-          <article id="presence-domain" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+              ) : null}
+                </>
+              ),
+              domain: (
+                <>
+                  {(visibleSetup || socialError) ? (
+              <article id="presence-setup" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+                <div className="flex items-start gap-3">
+                  <Layers className="mt-1 h-7 w-7 text-primary-dark" aria-hidden />
+                  <div>
+                    <h2 className="text-2xl font-serif font-bold text-slate-950">{t.setupTitle}</h2>
+                    <p className="mt-1 text-sm text-slate-600">{t.setupDescription}</p>
+                  </div>
+                </div>
+                {visibleSetup && !setupIsPartial ? (
+                  <dl className="mt-6 grid gap-3 sm:grid-cols-2">
+                    {siteSetupCards(visibleSetup, t).map((item) => (
+                      <div key={item.id} className="rounded-lg bg-slate-50 p-4">
+                        <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{item.title}</dt>
+                        <dd className="mt-1 text-lg font-bold text-slate-950">{item.value}</dd>
+                        <p className="mt-1 text-sm leading-6 text-slate-600">{item.note}</p>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+                {setupIsPartial || !visibleSetup ? (
+                  <p className="mt-6 text-sm leading-6 text-slate-700">{setupIsPartial ? t.setupPageUnread : socialError}</p>
+                ) : null}
+                {visibleSetup && "registration" in visibleSetup ? (
+                  <div className="mt-8">
+                    <h3 className="text-lg font-semibold text-slate-950">{t.registrationTitle}</h3>
+                    <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-600">{t.registrationNote}</p>
+                    {visibleSetup.registration ? (
+                      <>
+                        <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+                          {registrationCards(visibleSetup.registration, t, language).map((item) => (
+                            <div key={item.id} className="rounded-lg bg-slate-50 p-4">
+                              <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{item.title}</dt>
+                              <dd className="mt-1 break-words text-lg font-bold text-slate-950">{item.value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                        <p className="mt-4 text-sm">
+                          <a href={`https://www.whois.com/whois/${encodeURIComponent(visibleSetup.registration.domain)}`} className="font-semibold text-primary-dark underline underline-offset-4" target="_blank" rel="noreferrer">Whois.com</a>
+                        </p>
+                      </>
+                    ) : <p className="mt-4 text-sm text-slate-600">{t.registrationMissing}</p>}
+                  </div>
+                ) : null}
+              </article>
+              ) : null}
+                  <article id="presence-domain" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             <div className="flex items-start gap-3">
               <Mail className="mt-1 h-7 w-7 text-primary-dark" aria-hidden />
               <div>
@@ -3018,142 +3102,13 @@ export default function DigitalPresenceSnapshot({
               </div>
             ) : domainLoading ? <p className="mt-6 text-sm text-slate-600">{t.domainLoading}</p> : <p className="mt-6 text-sm text-slate-600">{domainError || t.domainError}</p>}
           </article>
-
-          {historyRows.some((row) => row.current != null && row.old != null) ? (
-            <article className="rounded-2xl border border-primary/20 bg-primary/[0.04] p-6 sm:p-8">
-              <h2 className="text-2xl font-serif font-bold text-slate-950">{t.previousTitle}</h2>
-              <p className="mt-2 text-sm text-slate-600">{t.previousIntro}</p>
-              <p className="mt-1 text-xs text-slate-500">{t.previousChecked}: {dateFormatter.format(new Date(previous!.checkedAt))}</p>
-              <dl className="mt-5 grid gap-3 sm:grid-cols-3">
-                {historyRows.map((row) => {
-                  const delta = scoreDelta(row.current, row.old);
-                  if (delta == null) return null;
-                  const label = delta > 0 ? t.improved : delta < 0 ? t.declined : t.unchanged;
-                  const figure = "figure" in row ? row.figure : undefined;
-                  return <div key={row.label} className="rounded-xl bg-white p-4"><dt className="text-xs font-semibold text-slate-600">{row.label}</dt><dd className={`mt-1 text-xl font-bold ${delta > 0 ? "text-emerald-700" : delta < 0 ? "text-rose-700" : "text-slate-700"}`}>{figure ?? `${delta > 0 ? "+" : ""}${delta}`} <span className="text-xs font-semibold">{label}</span></dd></div>;
-                })}
-              </dl>
-            </article>
-          ) : null}
-
-          <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 print:hidden">
-            <h2 className="text-2xl font-serif font-bold text-slate-950">{t.competitorTitle}</h2>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">{t.competitorIntro}</p>
-            <form onSubmit={compareWebsite} className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end">
-              <label className="min-w-0 flex-1"><span className="text-sm font-semibold text-slate-900">{t.competitorLabel}</span><input type="text" inputMode="url" autoComplete="url" required maxLength={2048} value={competitorUrl} onChange={(event) => setCompetitorUrl(event.target.value)} placeholder={t.placeholder} className="mt-2 min-h-[48px] w-full rounded-lg border border-slate-300 px-4 text-slate-950 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" /></label>
-              <button type="submit" disabled={competitorLoading} className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-dark disabled:opacity-60">{competitorLoading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden /> : null}{competitorLoading ? t.competitorLoading : t.competitorButton}</button>
-            </form>
-            {competitorError ? <p className="mt-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-800" role="alert">{competitorError}</p> : null}
-            {competitor ? (
-              <div className="mt-6 overflow-x-auto">
-                <table className="w-full min-w-[520px] border-collapse text-left text-sm">
-                  <thead><tr className="border-b border-slate-200"><th className="px-3 py-3 text-slate-600"> </th><th className="px-3 py-3 text-slate-900">{t.yourWebsite}</th><th className="px-3 py-3 text-slate-900">{t.comparisonWebsite}</th></tr></thead>
-                  <tbody>{comparisonRows.map((row) => <tr key={row.label} className="border-b border-slate-100"><th className="px-3 py-3 font-medium text-slate-700">{row.label}</th><td className="px-3 py-3 text-xl font-bold text-slate-950">{row.primary ?? t.notScored}</td><td className="px-3 py-3 text-xl font-bold text-slate-950">{row.comparison ?? t.notScored}</td></tr>)}</tbody>
-                </table>
-                <p className="mt-3 break-all text-xs text-slate-500">{competitor.url}</p>
-              </div>
-            ) : null}
-          </article>
-
-          <div className="grid gap-6 lg:grid-cols-[1.15fr_.85fr]">
-            <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-              <h2 className="text-2xl font-serif font-bold text-slate-950">{t.actionsTitle}</h2>
-              <p className="mt-2 text-sm text-slate-600">{t.actionsIntro}</p>
-              {findingText ? <p className="mt-4 rounded-lg bg-slate-50 p-4 text-sm leading-6 text-slate-700"><span className="font-semibold text-slate-950">{t.findingTitle}. </span>{findingText}</p> : null}
-              {actions.length ? (
-                <ol className="mt-5 space-y-3">
-                  {actions.map((action, index) => {
-                    const presented = presentAction(action, t, language);
-                    const title = presented.title;
-                    const why = presented.why;
-                    return (
-                      <li key={`${action.source}-${action.key}`} className="flex gap-4 rounded-xl border border-slate-200 p-4">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary-dark">{index + 1}</span>
-                        <div><span className={`text-xs font-bold uppercase tracking-wide ${action.priority === "fixNow" ? "text-rose-700" : "text-amber-700"}`}>{action.priority === "fixNow" ? t.fixNow : t.planNext}</span><h3 className="mt-1 font-semibold text-slate-950">{title}</h3><p className="mt-1 text-sm text-slate-600">{why}</p><div className="mt-3 flex flex-wrap gap-2"><span className="rounded-full bg-primary/[0.08] px-2.5 py-1 text-[11px] font-semibold text-primary-dark">{t.impact}: {t[action.impact]}</span><span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700">{t.effort}: {t[action.effort]}</span></div></div>
-                      </li>
-                    );
-                  })}
-                </ol>
-              ) : <p className="mt-5 rounded-lg bg-emerald-50 p-4 text-sm text-emerald-800">{t.automatedStrong}</p>}
-            </article>
-
-            <article className="rounded-2xl border border-brand-gold/40 bg-brand-gold/10 p-6 sm:p-8">
-              <h2 className="text-2xl font-serif font-bold text-slate-950">{t.humanTitle}</h2>
-              <ul className="mt-5 space-y-3">
-                {t.human.map((item) => <li key={item} className="flex gap-3 text-sm leading-6 text-slate-700"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden />{item}</li>)}
-              </ul>
-            </article>
-          </div>
-
-          <details className="rounded-xl border border-slate-200 bg-white p-5">
-            <summary className="cursor-pointer font-semibold text-slate-950">{t.methodology}</summary>
-            <p className="mt-3 text-sm leading-6 text-slate-700">{t.methodologyBody}</p>
-          </details>
-
-          <aside className="rounded-2xl border border-brand-gold/50 bg-brand-gold/10 p-7 sm:p-9 print:hidden">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-700">{t.sprintEyebrow}</p>
-            <h2 className="mt-3 text-2xl font-serif font-bold text-slate-950">{t.sprintTitle}</h2>
-            <p className="mt-2 text-sm font-semibold text-slate-700">{t.sprintTimeline}</p>
-            <p className="mt-3 max-w-3xl text-slate-700">{t.sprintBody}</p>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-3">{t.sprintItems.map((item) => <li key={item} className="flex gap-2 rounded-lg bg-white/70 p-3 text-sm text-slate-800"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />{item}</li>)}</ul>
-            <p className="mt-4 text-sm text-slate-600">{t.sprintPrice}</p>
-            <Link href={{ pathname: "/contact", query: { intent: "visibility", review: "results", website: resultUrl, from_page: sourcePage, goal: `${note} ${t.sprintTitle}`, offer: "visibility-improvement-sprint", selected_problem: narrative.offer.kind } }} className="mt-5 inline-flex min-h-[48px] items-center justify-center rounded-lg bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-dark">{t.sprintCta}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link>
-          </aside>
-
-          <aside className="rounded-2xl bg-slate-950 p-7 text-white sm:p-9 print:hidden">
-            <SearchCheck className="h-8 w-8 text-primary-light" aria-hidden />
-            {estimatePreferred ? (
-              <>
-                <h2 className="mt-4 text-2xl font-serif font-bold text-white">{t.estimateCtaTitle}</h2>
-                <p className="mt-3 max-w-3xl text-slate-300">{t.estimateCtaBody}</p>
-                <Link
-                  href={estimateHref}
-                  onClick={() =>
-                    trackAnalyticsEvent("digital_snapshot_estimate_cta", {
-                      source_page: sourcePage,
-                      from_tool: "digital-presence-snapshot",
-                    })
-                  }
-                  className="mt-6 inline-flex min-h-[48px] items-center justify-center rounded-lg bg-brand-gold px-6 py-3 font-semibold text-slate-950 hover:bg-brand-gold-light"
-                >
-                  {t.estimateCta}
-                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-                </Link>
-                <Link
-                  href={{ pathname: "/contact", query: contactReviewQuery }}
-                  onClick={() => trackAnalyticsEvent("digital_snapshot_cta", { source_page: sourcePage })}
-                  className="mt-4 inline-flex min-h-[44px] items-center justify-center px-2 text-sm font-semibold text-slate-300 underline-offset-4 hover:text-white hover:underline"
-                >
-                  {t.estimateSecondaryCta}
-                </Link>
-              </>
-            ) : (
-              <>
-                <h2 className="mt-4 text-2xl font-serif font-bold text-white">{t.ctaTitle}</h2>
-                <p className="mt-3 max-w-3xl text-slate-300">{t.ctaBody}</p>
-                <ol className="mt-5 grid gap-3 sm:grid-cols-3">
-                  {t.ctaSteps.map((step, index) => (
-                    <li key={step} className="rounded-lg border border-white/15 bg-white/[0.04] p-3 text-sm text-slate-200">
-                      <span className="mr-2 font-bold text-brand-gold">{index + 1}.</span>
-                      {step}
-                    </li>
-                  ))}
-                </ol>
-                <p className="mt-5 text-sm font-semibold text-white">{t.ctaProof}</p>
-                <Link
-                  href={{ pathname: "/contact", query: contactReviewQuery }}
-                  onClick={() => trackAnalyticsEvent("digital_snapshot_cta", { source_page: sourcePage })}
-                  className="mt-6 inline-flex min-h-[48px] items-center justify-center rounded-lg bg-brand-gold px-6 py-3 font-semibold text-slate-950 hover:bg-brand-gold-light"
-                >
-                  {t.cta}
-                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-                </Link>
-                <p className="mt-3 text-xs text-slate-400">{t.ctaReassurance}</p>
-              </>
-            )}
-          </aside>
-        </section>
+                </>
+              ),
+            }}
+          />
+        </div>
       ) : null}
+
       {printMounted && snapshotBusy ? createPortal(
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/70 p-4 print:hidden">
           <div

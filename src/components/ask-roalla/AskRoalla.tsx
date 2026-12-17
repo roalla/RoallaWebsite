@@ -65,6 +65,7 @@ const copy = {
     goalLabel: 'Goal', constraintLabel: 'Constraint', openInquiry: 'Continue to inquiry',
     industryLead: 'Industry context', resetGuide: 'Start over',
     restart: 'Restart demo', you: 'You', promptCalls: 'Answering calls', promptAutomation: 'Following up',
+    privacyDetails: 'Privacy and voice notes',
     starters: ['What does ROALLA do?', 'We miss calls', 'Explore an AI Employee'],
   },
   fr: {
@@ -111,6 +112,7 @@ const copy = {
     goalLabel: 'Objectif', constraintLabel: 'Contrainte', openInquiry: 'Ouvrir le formulaire',
     industryLead: 'Contexte sectoriel', resetGuide: 'Recommencer',
     restart: 'Recommencer la démonstration', you: 'Vous', promptCalls: 'Répondre aux appels', promptAutomation: 'Faire le suivi',
+    privacyDetails: 'Confidentialité et notes vocales',
     starters: ['Que fait ROALLA?', 'Nous avons des appels manqués', 'Explorer un employé IA'],
   },
 } as const
@@ -118,7 +120,8 @@ const copy = {
 type Message = { role: 'guide' | 'visitor'; text: string }
 type Mode = 'guide' | 'demo'
 const pill = 'min-h-11 rounded-full border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 hover:border-primary hover:bg-slate-50'
-const control = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-900 hover:bg-slate-50 disabled:opacity-50'
+const iconBtn = 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-300 text-slate-900 hover:bg-slate-50 disabled:opacity-50'
+const textAction = 'min-h-11 text-sm font-semibold text-primary-dark underline underline-offset-4 disabled:opacity-50'
 
 export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
   language: GuideLanguage
@@ -165,10 +168,11 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
 
   useEffect(() => {
     if (open) latest.current?.scrollIntoView({ block: 'nearest' })
-  }, [messages, open])
+  }, [messages, open, busy])
   useEffect(() => () => pendingRequest.current?.abort(), [])
   useEffect(() => {
     dialog.current?.close()
+    setOpen(false)
   }, [pagePath])
   useEffect(() => {
     const controller = new AbortController()
@@ -231,11 +235,13 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
   }
 
   function openPanel() {
-    if (!dialog.current || dialog.current.open) return
-    returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    dialog.current.showModal()
+    if (!dialog.current) return
+    if (!dialog.current.open) {
+      returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      dialog.current.showModal()
+      trackAnalyticsEvent('ask_roalla_opened', analytics)
+    }
     setOpen(true)
-    trackAnalyticsEvent('ask_roalla_opened', analytics)
   }
 
   useEffect(() => {
@@ -353,6 +359,7 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
       return
     }
     setVoiceStatus('')
+    spokenReplies.current = true
     voice.listen((text, isFinal) => {
       spokenReplies.current = true
       setDraft(text.slice(0, guideInputLimit))
@@ -388,11 +395,20 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
   // microphone and work across browsers; fall back to Web Speech otherwise.
   const useOnDevice = onDevice.supported
   const showOnDevice = useOnDevice && !complete
+  const chatting = messages.some((entry) => entry.role === 'visitor')
   const onDeviceStatus = onDevice.phase === 'recording'
     ? c.listening
     : onDevice.phase === 'transcribing'
       ? (onDevice.modelPercent !== null && onDevice.modelPercent < 100 ? c.modelLoading(onDevice.modelPercent) : c.transcribing)
       : ''
+  const privacyBody = (
+    <>
+      {mode === 'guide' && <>{c.privacy} {gatewayEnabled && c.gatewayPrivacy}{' '}</>}
+      {voice.canListen || onDevice.supported ? c.voicePrivacy : c.voiceUnavailable}{' '}
+      {showOnDevice && <>{c.onDeviceNote}{' '}</>}
+      <Link href="/privacy" onClick={() => dialog.current?.close()} className="font-semibold underline">{language === 'fr' ? 'Confidentialité' : 'Privacy'}</Link>
+    </>
+  )
 
   return (
     <>
@@ -403,151 +419,240 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
         {c.title}
       </button>
       <dialog ref={dialog} aria-labelledby="ask-roalla-title" onClose={closePanel}
-        className="fixed bottom-0 left-auto right-0 top-auto m-0 max-h-[94dvh] w-full max-w-none overflow-y-auto rounded-t-2xl border border-slate-200 bg-white p-0 text-slate-950 shadow-2xl backdrop:bg-slate-950/55 sm:bottom-5 sm:right-5 sm:max-w-[28rem] sm:rounded-2xl">
-        {open && (
+        className="fixed bottom-0 left-auto right-0 top-auto m-0 max-h-[94dvh] w-full max-w-none overflow-hidden rounded-t-2xl border border-slate-200 bg-white p-0 text-slate-950 shadow-2xl backdrop:bg-slate-950/55 open:flex open:h-[min(94dvh,40rem)] open:flex-col sm:bottom-5 sm:right-5 sm:max-w-[28rem] sm:rounded-2xl sm:open:h-[min(85dvh,36rem)]">
           <>
-            <header className="flex items-center gap-3 bg-slate-950 px-4 py-3 text-white">
+            <header className="flex shrink-0 items-center gap-3 bg-slate-950 px-4 py-3 text-white">
               <span className={`rounded-full ring-2 ring-primary-light/60 ${voice.speaking || voice.listening || onDevice.phase === 'recording' ? 'motion-safe:animate-pulse' : ''}`}>
-                <Image src="/ask-roalla-avatar.webp" alt="" width={58} height={58} className="rounded-full object-cover" />
+                <Image src="/ask-roalla-avatar.webp" alt="" width={chatting ? 40 : 58} height={chatting ? 40 : 58} className="rounded-full object-cover" />
               </span>
               <div className="min-w-0 flex-1">
-                <h2 id="ask-roalla-title" className="font-serif text-xl font-bold text-white">{c.title}</h2>
+                <h2 id="ask-roalla-title" className={`font-serif font-bold text-white ${chatting ? 'text-lg' : 'text-xl'}`}>{c.title}</h2>
                 <p className="text-sm text-slate-300">{c.identity}</p>
               </div>
-              <button type="button" aria-label={c.close} autoFocus onClick={() => dialog.current?.close()}
+              <button type="button" aria-label={c.close} autoFocus={open} onClick={() => dialog.current?.close()}
                 className="flex h-11 w-11 items-center justify-center rounded-lg text-white hover:bg-white/15">
                 <X className="h-5 w-5" aria-hidden />
               </button>
             </header>
-            <div className="space-y-3 p-4">
-              <div className="flex flex-wrap gap-2">
-                {([['guide', c.explore], ['demo', c.demo]] as const).map(([value, label]) => (
-                  <button key={value} type="button" aria-pressed={mode === value}
-                    className={`${pill} aria-pressed:border-primary-dark aria-pressed:bg-primary/10`}
-                    onClick={() => { if (mode !== value) switchMode(value) }}>
-                    {label}
-                  </button>
-                ))}
-              </div>
-              {mode === 'demo' && <p className="text-xs leading-5 text-slate-700">{c.demoIntro}</p>}
-              <div role="log" aria-label={c.title} className="max-h-[28dvh] space-y-2 overflow-y-auto text-sm leading-6">
-                {messages.map(({ role, text }, index) => (
-                  <p key={index} className={`whitespace-pre-line break-words rounded-xl px-3 py-2 ${role === 'guide' ? 'mr-4 bg-slate-100' : 'ml-4 bg-primary/10'}`}>
-                    <span className="sr-only">{role === 'guide' ? c.title : c.you}: </span>{text}
-                  </p>
-                ))}
+
+            <div className="flex min-h-0 flex-1 flex-col">
+              {!chatting && (
+                <div className="shrink-0 space-y-2 border-b border-slate-100 px-4 pt-3">
+                  <div className="flex flex-wrap gap-2">
+                    {([['guide', c.explore], ['demo', c.demo]] as const).map(([value, label]) => (
+                      <button key={value} type="button" aria-pressed={mode === value}
+                        className={`${pill} aria-pressed:border-primary-dark aria-pressed:bg-primary/10`}
+                        onClick={() => { if (mode !== value) switchMode(value) }}>
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  {mode === 'demo' && <p className="pb-2 text-xs leading-5 text-slate-700">{c.demoIntro}</p>}
+                </div>
+              )}
+
+              <div
+                role="log"
+                aria-label={c.title}
+                aria-live="polite"
+                className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-3 text-sm leading-6"
+              >
+                {messages.map(({ role, text }, index) => {
+                  const guide = role === 'guide'
+                  const showAvatar = guide && (index === 0 || messages[index - 1]?.role !== 'guide')
+                  return (
+                    <div key={index} className={`flex ${guide ? 'justify-start' : 'justify-end'}`}>
+                      {guide && (
+                        <span className={`mr-2 mt-1 shrink-0 ${showAvatar ? 'opacity-100' : 'opacity-0'}`} aria-hidden>
+                          <Image src="/ask-roalla-avatar.webp" alt="" width={28} height={28} className="rounded-full object-cover" />
+                        </span>
+                      )}
+                      <p className={`max-w-[85%] whitespace-pre-line break-words px-3.5 py-2.5 ${
+                        guide
+                          ? 'rounded-2xl rounded-bl-md bg-slate-100 text-slate-900'
+                          : 'rounded-2xl rounded-br-md bg-primary text-white'
+                      }`}>
+                        <span className="sr-only">{guide ? c.title : c.you}: </span>{text}
+                      </p>
+                    </div>
+                  )
+                })}
+                {busy && (
+                  <div className="flex justify-start" role="status" aria-label={c.thinking}>
+                    <span className="mr-2 mt-1 shrink-0" aria-hidden>
+                      <Image src="/ask-roalla-avatar.webp" alt="" width={28} height={28} className="rounded-full object-cover" />
+                    </span>
+                    <div className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-slate-100 px-4 py-3">
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-slate-400 motion-safe:[animation-delay:0ms]" />
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-slate-400 motion-safe:[animation-delay:150ms]" />
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-slate-400 motion-safe:[animation-delay:300ms]" />
+                      <span className="sr-only">{c.thinking}</span>
+                    </div>
+                  </div>
+                )}
+                {resource && (
+                  <div className="flex justify-start pl-10">
+                    <Link href={resource.href as AppHref}
+                      onClick={() => {
+                        trackAnalyticsEvent('ask_roalla_resource_clicked', { ...analytics, route: recommended ?? '', source: sourceId ?? '' })
+                        dialog.current?.close()
+                      }}
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary-dark underline underline-offset-4">
+                      {resource.sourceLabel}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                    </Link>
+                  </div>
+                )}
+                {complete && (
+                  <section className="rounded-xl border border-primary/30 bg-primary/5 p-3">
+                    <h3 className="font-bold">{c.summary}</h3>
+                    <dl className="mt-2 space-y-2 break-words text-sm">
+                      {steps.map(({ field }, i) => <div key={field}><dt className="font-semibold">{field}</dt><dd>{answers[i]}</dd></div>)}
+                      <div><dt className="font-semibold">{c.nextAction}</dt><dd>{c.urgency[priority]}</dd></div>
+                    </dl>
+                    <button type="button" className="mt-2 min-h-11 text-sm font-semibold text-primary-dark underline" onClick={() => switchMode('demo')}>{c.restart}</button>
+                  </section>
+                )}
                 <div ref={latest} />
               </div>
-              {busy && <p role="status" className="text-sm text-slate-700">{c.thinking}</p>}
-              {clarifying && (
-                <div className="flex flex-wrap gap-2">
-                  <button type="button" className={pill} onClick={() => void send(c.promptCalls, 'calls')}>{c.promptCalls}</button>
-                  <button type="button" className={pill} onClick={() => void send(c.promptAutomation, 'automation')}>{c.promptAutomation}</button>
+
+              <div className="shrink-0 space-y-2 border-t border-slate-100 bg-white px-4 py-3">
+                {clarifying && (
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" className={pill} onClick={() => void send(c.promptCalls, 'calls')}>{c.promptCalls}</button>
+                    <button type="button" className={pill} onClick={() => void send(c.promptAutomation, 'automation')}>{c.promptAutomation}</button>
+                  </div>
+                )}
+                {mode === 'guide' && showStarters && (
+                  <div className="flex flex-wrap gap-2">
+                    {c.starters.map((prompt) => <button key={prompt} type="button" className={pill} onClick={() => void send(prompt)}>{prompt}</button>)}
+                  </div>
+                )}
+                {step && (
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" className={pill} onClick={() => void send(step.sample)}>{c.useSample}</button>
+                    {answers.length === 2 && (
+                      <button type="button" className={pill} onClick={() => void send(language === 'fr' ? 'L’eau coule toujours.' : 'Water is still flowing.')}>{c.urgentSample}</button>
+                    )}
+                  </div>
+                )}
+
+                {!complete && (
+                  <form onSubmit={submit} className="flex items-end gap-2">
+                    <input
+                      ref={input}
+                      value={draft}
+                      maxLength={guideInputLimit}
+                      onChange={(event) => setDraft(event.target.value)}
+                      aria-label={c.field}
+                      placeholder={c.field}
+                      className="block min-h-11 min-w-0 flex-1 rounded-full border border-slate-300 bg-slate-50 px-4 text-base font-normal text-slate-950 placeholder:text-slate-500 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    />
+                    <button className={`${iconBtn} border-primary bg-primary text-white hover:bg-primary-dark`} type="submit" aria-label={c.send} disabled={!draft.trim() || busy}>
+                      <ArrowRight className="h-4 w-4" aria-hidden />
+                    </button>
+                  </form>
+                )}
+
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  {showOnDevice && (
+                    <button type="button" className={iconBtn} onClick={useOnDeviceMicrophone}
+                      aria-label={onDevice.phase === 'recording' ? c.stopListening : c.voice}
+                      title={onDevice.phase === 'recording' ? c.stopListening : c.voice}
+                      disabled={busy || onDevice.phase === 'transcribing'}>
+                      {onDevice.phase === 'recording' ? <MicOff className="h-4 w-4" aria-hidden /> : <Mic className="h-4 w-4" aria-hidden />}
+                      <span className="sr-only">{onDevice.phase === 'recording' ? c.stopListening : c.voice}</span>
+                    </button>
+                  )}
+                  {!complete && !useOnDevice && voice.canListen && (
+                    <button type="button" className={iconBtn} onClick={useMicrophone} disabled={busy}
+                      aria-label={voice.listening ? c.stopListening : c.voice}
+                      title={voice.listening ? c.stopListening : c.voice}>
+                      {voice.listening ? <MicOff className="h-4 w-4" aria-hidden /> : <Mic className="h-4 w-4" aria-hidden />}
+                      <span className="sr-only">{voice.listening ? c.stopListening : c.voice}</span>
+                    </button>
+                  )}
+                  {voice.canSpeak && (
+                    <button type="button" className={iconBtn} onClick={() => {
+                      if (voice.speaking) { spokenReplies.current = false; voice.stopSpeaking() }
+                      else voice.speak(lastReply)
+                    }}
+                      aria-label={voice.speaking ? c.stopSpeaking : c.listen}
+                      title={voice.speaking ? c.stopSpeaking : c.listen}>
+                      {voice.speaking ? <VolumeX className="h-4 w-4" aria-hidden /> : <Volume2 className="h-4 w-4" aria-hidden />}
+                      <span className="sr-only">{voice.speaking ? c.stopSpeaking : c.listen}</span>
+                    </button>
+                  )}
+                  <button type="button" aria-expanded={Boolean(handoff)} className={textAction} onClick={toggleHandoff}>{c.contact}</button>
+                  {mode === 'guide' && chatting && (
+                    <button type="button" className={textAction} onClick={() => {
+                      context.current = emptyGuideContext
+                      switchMode('guide')
+                    }}>{c.resetGuide}</button>
+                  )}
+                  {chatting && (
+                    <button
+                      type="button"
+                      className={textAction}
+                      onClick={() => switchMode(mode === 'guide' ? 'demo' : 'guide')}
+                    >
+                      {mode === 'guide' ? c.demo : c.explore}
+                    </button>
+                  )}
                 </div>
-              )}
-              {mode === 'guide' && showStarters && (
-                <div className="flex flex-wrap gap-2">
-                  {c.starters.map((prompt) => <button key={prompt} type="button" className={pill} onClick={() => void send(prompt)}>{prompt}</button>)}
-                </div>
-              )}
-              {resource && (
-                <Link href={resource.href as AppHref}
-                  onClick={() => {
-                    trackAnalyticsEvent('ask_roalla_resource_clicked', { ...analytics, route: recommended ?? '', source: sourceId ?? '' })
-                    dialog.current?.close()
-                  }}
-                  className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary-dark underline underline-offset-4">
-                  {resource.sourceLabel}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
-                </Link>
-              )}
-              {step && <button type="button" className={pill} onClick={() => void send(step.sample)}>{c.useSample}</button>}
-              {step && answers.length === 2 && (
-                <button type="button" className={pill} onClick={() => void send(language === 'fr' ? 'L’eau coule toujours.' : 'Water is still flowing.')}>{c.urgentSample}</button>
-              )}
-              {complete && (
-                <section className="rounded-xl border border-primary/30 bg-primary/5 p-3">
-                  <h3 className="font-bold">{c.summary}</h3>
-                  <dl className="mt-2 space-y-2 break-words text-sm">
-                    {steps.map(({ field }, i) => <div key={field}><dt className="font-semibold">{field}</dt><dd>{answers[i]}</dd></div>)}
-                    <div><dt className="font-semibold">{c.nextAction}</dt><dd>{c.urgency[priority]}</dd></div>
-                  </dl>
-                  <button type="button" className="mt-2 min-h-11 text-sm font-semibold text-primary-dark underline" onClick={() => switchMode('demo')}>{c.restart}</button>
-                </section>
-              )}
-              {!complete && (
-                <form onSubmit={submit} className="flex items-end gap-2">
-                  <label className="min-w-0 flex-1 text-sm font-semibold">
-                    {c.field}
-                    <input ref={input} value={draft} maxLength={guideInputLimit} onChange={(event) => setDraft(event.target.value)}
-                      className="mt-1 block min-h-11 w-full rounded-lg border border-slate-400 px-3 text-base font-normal" />
-                  </label>
-                  <button className={control} type="submit" aria-label={c.send} disabled={!draft.trim() || busy}><ArrowRight className="h-4 w-4" aria-hidden /></button>
-                </form>
-              )}
-              <div className="flex flex-wrap gap-2">
-                {showOnDevice && <button type="button" className={control} onClick={useOnDeviceMicrophone}
-                  disabled={busy || onDevice.phase === 'transcribing'}>
-                  {onDevice.phase === 'recording' ? <MicOff className="h-4 w-4" aria-hidden /> : <Mic className="h-4 w-4" aria-hidden />}
-                  {onDevice.phase === 'recording' ? c.stopListening : c.voice}
-                </button>}
-                {!complete && !useOnDevice && voice.canListen && <button type="button" className={control} onClick={useMicrophone} disabled={busy}>
-                  {voice.listening ? <MicOff className="h-4 w-4" aria-hidden /> : <Mic className="h-4 w-4" aria-hidden />}
-                  {voice.listening ? c.stopListening : c.voice}
-                </button>}
-                {voice.canSpeak && <button type="button" className={control} onClick={() => {
-                  if (voice.speaking) { spokenReplies.current = false; voice.stopSpeaking() }
-                  else voice.speak(lastReply)
-                }}>
-                  {voice.speaking ? <VolumeX className="h-4 w-4" aria-hidden /> : <Volume2 className="h-4 w-4" aria-hidden />}
-                  {voice.speaking ? c.stopSpeaking : c.listen}
-                </button>}
-                <button type="button" aria-expanded={Boolean(handoff)} className={control} onClick={toggleHandoff}>{c.contact}</button>
-                {mode === 'guide' && messages.length > 1 && <button type="button" className={control} onClick={() => {
-                  context.current = emptyGuideContext
-                  switchMode('guide')
-                }}>{c.resetGuide}</button>}
+
+                {showOnDevice && onDevice.devices.length > 1 && (
+                  <details className="text-xs text-slate-700">
+                    <summary className="cursor-pointer font-semibold">{c.micLabel}</summary>
+                    <label className="mt-2 flex items-center gap-2 font-semibold">
+                      <span className="sr-only">{c.micLabel}</span>
+                      <select
+                        value={onDevice.selectedDeviceId}
+                        onChange={(event) => onDevice.selectDevice(event.target.value)}
+                        disabled={onDevice.phase !== 'idle'}
+                        className="min-h-9 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2 text-xs font-normal text-slate-900"
+                      >
+                        <option value="">{c.micDefault}</option>
+                        {onDevice.devices.map((device) => (
+                          <option key={device.deviceId} value={device.deviceId}>{device.label}</option>
+                        ))}
+                      </select>
+                    </label>
+                  </details>
+                )}
+
+                {(voice.listening || onDeviceStatus || voiceStatus) && (
+                  <p role="status" className="text-sm text-slate-700">{voice.listening ? c.listening : onDeviceStatus || voiceStatus}</p>
+                )}
+
+                {handoff && (
+                  <div className="rounded-xl bg-slate-100 p-3 text-sm">
+                    <label className="block font-semibold">{c.handoff}
+                      <textarea rows={3} maxLength={guideSummaryLimit} value={handoff.text}
+                        onChange={(event) => setHandoff({ ...handoff, text: event.target.value })}
+                        className="mt-1 block w-full rounded-lg border border-slate-400 px-3 py-2 text-base font-normal" />
+                    </label>
+                    <p className="mt-1 text-xs text-slate-700">{c.handoffNote}</p>
+                    <Link href={{ pathname: '/contact', query: { goal, handoff: handoff.id, intent: 'unsure', quick: 'outcome', from_page: pagePath, conversion_source: 'ask_roalla', campaign: 'ask-roalla' } }}
+                      onClick={() => {
+                        storeGuideHandoff(handoff.id, handoff.text)
+                        trackAnalyticsEvent('ask_roalla_contact_clicked', { ...analytics, mode })
+                        dialog.current?.close()
+                      }}
+                      className="mt-2 inline-flex min-h-11 items-center font-bold text-primary-dark underline">{c.openInquiry}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link>
+                  </div>
+                )}
+
+                {chatting ? (
+                  <details className="text-xs leading-5 text-slate-600">
+                    <summary className="cursor-pointer font-semibold text-slate-700">{c.privacyDetails}</summary>
+                    <p className="mt-2">{privacyBody}</p>
+                  </details>
+                ) : (
+                  <p className="text-xs leading-5 text-slate-600">{privacyBody}</p>
+                )}
               </div>
-              {showOnDevice && onDevice.devices.length > 1 && (
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <span>{c.micLabel}</span>
-                  <select
-                    value={onDevice.selectedDeviceId}
-                    onChange={(event) => onDevice.selectDevice(event.target.value)}
-                    disabled={onDevice.phase !== 'idle'}
-                    className="min-h-9 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2 text-xs font-normal text-slate-900"
-                  >
-                    <option value="">{c.micDefault}</option>
-                    {onDevice.devices.map((device) => (
-                      <option key={device.deviceId} value={device.deviceId}>{device.label}</option>
-                    ))}
-                  </select>
-                </label>
-              )}
-              {(voice.listening || onDeviceStatus || voiceStatus) && <p role="status" className="text-sm text-slate-700">{voice.listening ? c.listening : onDeviceStatus || voiceStatus}</p>}
-              {handoff && <div className="rounded-xl bg-slate-100 p-3 text-sm">
-                <label className="block font-semibold">{c.handoff}
-                  <textarea rows={3} maxLength={guideSummaryLimit} value={handoff.text}
-                    onChange={(event) => setHandoff({ ...handoff, text: event.target.value })}
-                    className="mt-1 block w-full rounded-lg border border-slate-400 px-3 py-2 text-base font-normal" />
-                </label>
-                <p className="mt-1 text-xs text-slate-700">{c.handoffNote}</p>
-                <Link href={{ pathname: '/contact', query: { goal, handoff: handoff.id, intent: 'unsure', quick: 'outcome', from_page: pagePath, conversion_source: 'ask_roalla', campaign: 'ask-roalla' } }}
-                  onClick={() => {
-                    storeGuideHandoff(handoff.id, handoff.text)
-                    trackAnalyticsEvent('ask_roalla_contact_clicked', { ...analytics, mode })
-                    dialog.current?.close()
-                  }}
-                  className="mt-2 inline-flex min-h-11 items-center font-bold text-primary-dark underline">{c.openInquiry}<ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link>
-              </div>}
-              <p className="text-xs leading-5 text-slate-600">
-                {mode === 'guide' && <>{c.privacy} {gatewayEnabled && c.gatewayPrivacy}{' '}</>}
-                {voice.canListen || onDevice.supported ? c.voicePrivacy : c.voiceUnavailable}{' '}
-                {showOnDevice && <>{c.onDeviceNote}{' '}</>}
-                <Link href="/privacy" onClick={() => dialog.current?.close()} className="font-semibold underline">{language === 'fr' ? 'Confidentialité' : 'Privacy'}</Link>
-              </p>
             </div>
           </>
-        )}
       </dialog>
     </>
   )

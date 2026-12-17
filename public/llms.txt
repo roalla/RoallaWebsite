@@ -36,10 +36,12 @@ Workshop tickets are not sold online. A host inquires to book a half-day or full
 - [Growth and visibility](https://www.roalla.com/en/solutions/need/growth-visibility): Findability, AI answers, email deliverability
 - [Experience and products](https://www.roalla.com/en/solutions/need/experience-products): Websites, journeys, communications, UC, AI Employee, point of sale
 - [Automation and AI](https://www.roalla.com/en/solutions/need/automation-ai): Connected operations, capacity, repetitive work
-- [Security and compliance](https://www.roalla.com/en/solutions/need/security-compliance): Security gaps, MDR, SOC 2, continuity and recovery, cloud migration, network
+- [Security and compliance](https://www.roalla.com/en/solutions/need/security-compliance): Security gaps, MDR, SOC 2, Bill C-8 / CCSPA, continuity and recovery, cloud migration, network
 - [Execution](https://www.roalla.com/en/solutions/need/execution): Priorities, ownership, delivery rhythm
-- [Executive insights](https://www.roalla.com/en/executive-insights): Downloadable executive guides
+- [Executive insights](https://www.roalla.com/en/executive-insights): Downloadable executive guides, including EI-49 Bill C-8 readiness
 - [Digital presence snapshot](https://www.roalla.com/en/tools/digital-presence-snapshot): Free automated visibility check
+- [Bill C-8 relevance check](https://www.roalla.com/en/tools/bill-c8-relevance): Six-question directional check for CCSPA exposure and customer flow-down. Informational only, not legal advice
+- [Bill C-8 readiness review](https://www.roalla.com/en/bill-c8-readiness-review): Exposure map, ownership, evidence gaps, and a 90-day readiness plan
 - [Communications value brief](https://www.roalla.com/en/tools/communications-value-brief): UC and contact-centre requirements brief
 - [Technology decision brief](https://www.roalla.com/en/tools/technology-decision-brief): Vendor-neutral decision priorities
 - [Continuity and recovery review](https://www.roalla.com/en/continuity-recovery-review): RTO, RPO, availability, PUE, and facility domain gaps
@@ -50,7 +52,8 @@ Workshop tickets are not sold online. A host inquires to book a half-day or full
 - [SEO, AEO, and AI search visibility](https://www.roalla.com/en/services/search-ai-visibility): Search rankings, direct answers, and AI-readable facts. No ranking or citation guarantee
 - [Business website design](https://www.roalla.com/en/website-design): Conversion-focused websites for Canadian organizations, designed in Burlington
 - [AI Employee](https://www.roalla.com/en/ai-employee): Frontline AI that answers routine work and hands off with context
-- [Security, risk, and compliance](https://www.roalla.com/en/services/security-risk-compliance): Gap reviews, remediation, SOC 2 readiness support, and managed-security sourcing
+- [Security, risk, and compliance](https://www.roalla.com/en/services/security-risk-compliance): Gap reviews, remediation, SOC 2 readiness support, Bill C-8 / CCSPA readiness analysis, and managed-security sourcing
+- [Bill C-8 insight](https://www.roalla.com/en/insights/canada-bill-c8-critical-cyber-systems-readiness): Executive readiness brief on Canada’s Bill C-8 critical cyber systems law
 - [Industries](https://www.roalla.com/en/industries): Industry-specific websites, AI employees, security, communications, and automation
 - [Partners](https://www.roalla.com/en/partners): Technology ecosystem, evaluation standard, and commercial disclosures
 - [Applications and digital products](https://www.roalla.com/en/services/digital-products): Apps and digital products
@@ -94,6 +97,7 @@ Full insight list: see [Sitemap](https://www.roalla.com/sitemap.xml) and [Insigh
 - [How AI systems understand business websites](https://www.roalla.com/en/insights/how-ai-systems-understand-websites): How AI systems read a business site
 - [Search and AI visibility](https://www.roalla.com/en/insights/search-and-ai-visibility): Search and AI visibility
 - [Structured data for small businesses](https://www.roalla.com/en/insights/structured-data-for-small-business): Structured data for small businesses
+- [Canada Bill C-8 critical cyber systems readiness](https://www.roalla.com/en/insights/canada-bill-c8-critical-cyber-systems-readiness): Executive readiness brief on Bill C-8 / CCSPA—informational, not legal advice
 - [Networking ROI for solopreneurs and small business](https://www.roalla.com/en/insights/networking-roi-solopreneurs-small-business): Measurable networking systems
 - [Web development outlook 2027](https://www.roalla.com/en/insights/web-development-digital-experience-outlook-2027): Product and performance operating metrics
 - [Unified communications outlook 2027](https://www.roalla.com/en/insights/unified-communications-contact-centre-outlook-2027): UC and contact-centre readiness

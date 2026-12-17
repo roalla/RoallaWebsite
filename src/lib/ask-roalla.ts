@@ -43,6 +43,17 @@ export const guideRoutes = {
     en: ['Explore security and compliance', 'Start by identifying what needs protection, who owns each control, and what evidence is missing. The security and compliance page describes ways to review those gaps.'],
     fr: ['Explorer la sécurité et la conformité', 'Déterminez ce qui doit être protégé, le responsable de chaque contrôle et les preuves manquantes. La page de sécurité et de conformité présente les façons d’examiner ces écarts.'],
   },
+  'bill-c8': {
+    href: '/tools/bill-c8-relevance',
+    en: [
+      'Check Bill C-8 relevance',
+      'Canada’s Bill C-8 (CCSPA) may reach you through designation, customer flow-down, or board pressure. Start with the free relevance check, then a ROALLA readiness review for ownership, evidence, and a 90-day plan. This is not legal advice.',
+    ],
+    fr: [
+      'Vérifier la pertinence de C-8',
+      'Le projet de loi C-8 (LSTPCCI) peut vous concerner par désignation, cascade client ou pression du conseil. Commencez par la vérification de pertinence gratuite, puis une revue de préparation ROALLA pour responsabilités, preuves et plan de 90 jours. Ceci n’est pas un avis juridique.',
+    ],
+  },
   events: {
     href: '/services/digital-events',
     en: ['Explore event technology', 'Start with what you want the event to generate. ROALLA can help connect displays and QR journeys to inquiries, orders, and follow-up.'],

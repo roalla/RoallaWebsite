@@ -34,11 +34,22 @@ export default function ReviewCampaignPage({ campaign, locale }: { campaign: Cam
     ? [['1', 'Cadrez le besoin', 'Décrivez le résultat, la contrainte ou la décision qui motive la revue.'], ['2', 'Examinez les preuves', 'Passez en revue le travail, les systèmes, les risques et les signaux disponibles.'], ['3', 'Choisissez la suite', 'Utilisez le résultat à l’interne ou demandez un soutien ciblé à ROALLA.']]
     : [['1', 'Frame the need', 'Describe the outcome, constraint, or decision driving the review.'], ['2', 'Review the evidence', 'Examine the work, systems, risks, and available signals.'], ['3', 'Choose the next step', 'Use the result internally or request focused support from ROALLA.']]
   const communicationsCampaign = campaign === 'communications-modernization-review'
+  const breadcrumbItems =
+    campaign === 'bill-c8-readiness-review'
+      ? [
+          { name: language === 'fr' ? 'Accueil' : 'Home', path: '' },
+          {
+            name: language === 'fr' ? 'Sécurité, risque et conformité' : 'Security, Risk & Compliance',
+            path: '/services/security-risk-compliance',
+          },
+          { name: page.eyebrow },
+        ]
+      : [{ name: language === 'fr' ? 'Accueil' : 'Home', path: '' }, { name: page.eyebrow }]
 
   return (
     <div className="page-shell bg-white">
       <JsonLd data={[
-        breadcrumbJsonLd(language, [{ name: language === 'fr' ? 'Accueil' : 'Home', path: '' }, { name: page.eyebrow }]),
+        breadcrumbJsonLd(language, breadcrumbItems),
         webPageJsonLd(language, page.path, page.metadataTitle, page.metadataDescription),
         ...servicePageJsonLd({ locale: language, path: page.path, name: page.eyebrow, description: page.metadataDescription, serviceType: page.eyebrow, offers: page.outcomes.map(([name, description]) => ({ name, description })), faqs: page.faqs.map(([question, answer]) => ({ question, answer })) }),
       ]} />
@@ -96,6 +107,50 @@ export default function ReviewCampaignPage({ campaign, locale }: { campaign: Cam
         <section className="bg-slate-50 py-20"><div className="container mx-auto px-4 sm:px-6 lg:px-8"><h2 className="mx-auto max-w-3xl text-center font-serif text-3xl font-bold text-slate-950">{language === 'fr' ? 'De la question à une prochaine étape claire' : 'From the question to a clear next step'}</h2><ol className="mx-auto mt-10 grid max-w-6xl gap-5 lg:grid-cols-3">{steps.map(([number, title, body]) => <li key={number} className="rounded-2xl border border-slate-200 bg-white p-7"><span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary font-bold text-white">{number}</span><h3 className="mt-5 text-xl font-bold text-slate-950">{title}</h3><p className="mt-3 text-sm leading-6 text-slate-600">{body}</p></li>)}</ol></div></section>
 
         <section className="container mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8"><h2 className="text-center font-serif text-3xl font-bold text-slate-950">{language === 'fr' ? 'Questions avant de commencer' : 'Questions before you begin'}</h2><div className="mt-10 space-y-3">{page.faqs.map(([question, answer]) => <details key={question} className="rounded-xl border border-slate-200 bg-white p-5"><summary className="cursor-pointer font-semibold text-slate-950">{question}</summary><p className="mt-3 text-sm leading-6 text-slate-600">{answer}</p></details>)}</div></section>
+
+        {campaign === 'bill-c8-readiness-review' ? (
+          <section className="border-t border-slate-200 bg-white py-16">
+            <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+              <h2 className="text-center font-serif text-3xl font-bold text-slate-950">
+                {language === 'fr' ? 'Ressources Bill C-8 connexes' : 'Related Bill C-8 resources'}
+              </h2>
+              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                <li>
+                  <a
+                    href={`/${language}/tools/bill-c8-relevance`}
+                    className="flex min-h-14 items-center rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-900 hover:border-primary"
+                  >
+                    {language === 'fr' ? 'Vérifier la pertinence de C-8' : 'Check Bill C-8 relevance'}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`/${language}/insights/canada-bill-c8-critical-cyber-systems-readiness`}
+                    className="flex min-h-14 items-center rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-900 hover:border-primary"
+                  >
+                    {language === 'fr' ? 'Lire l’aperçu exécutif Bill C-8' : 'Read the Bill C-8 executive insight'}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`/${language}/executive-insights?guide=bill-c8-critical-cyber-systems-readiness`}
+                    className="flex min-h-14 items-center rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-900 hover:border-primary"
+                  >
+                    {language === 'fr' ? 'Obtenir le guide EI-49' : 'Get the EI-49 executive guide'}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`/${language}/services/security-risk-compliance`}
+                    className="flex min-h-14 items-center rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-900 hover:border-primary"
+                  >
+                    {language === 'fr' ? 'Sécurité, risque et conformité' : 'Security, Risk & Compliance'}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </section>
+        ) : null}
 
         <section className="bg-primary py-16 text-white"><div className="container mx-auto flex max-w-6xl flex-col gap-7 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8"><div><h2 className="font-serif text-3xl font-bold text-white">{language === 'fr' ? 'Commencez par une revue ciblée.' : 'Start with a focused review.'}</h2><p className="mt-3 max-w-3xl text-primary-lighter">{language === 'fr' ? 'Utilisez l’outil libre-service ou ajoutez votre contexte pour une réponse personnelle de ROALLA.' : 'Use the self-guided tool or add your context for a personal response from ROALLA.'}</p></div><CampaignReviewCtas campaign={campaign} offer={offer} audience={audience} locale={language} primaryHref={primary} primaryLabel={page.primaryCta} inquiryHref={inquiry} inquiryLabel={page.inquiryCta} /></div></section>
       </main>

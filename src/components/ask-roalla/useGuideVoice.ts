@@ -92,6 +92,7 @@ export default function useGuideVoice(language: string) {
   const recognition = useRef<Recognition | null>(null)
   const utterance = useRef<SpeechSynthesisUtterance | null>(null)
   const voices = useRef<SpeechSynthesisVoice[]>([])
+  const canSpeakRef = useRef(false)
   const [canListen, setCanListen] = useState(false)
   const [canSpeak, setCanSpeak] = useState(false)
   const [listening, setListening] = useState(false)
@@ -100,6 +101,7 @@ export default function useGuideVoice(language: string) {
   useEffect(() => {
     setCanListen(Boolean(getRecognition()))
     const hasSpeech = 'speechSynthesis' in window
+    canSpeakRef.current = hasSpeech
     setCanSpeak(hasSpeech)
     if (!hasSpeech) {
       return () => {
@@ -219,7 +221,7 @@ export default function useGuideVoice(language: string) {
   }
 
   function speak(text: string) {
-    if (!canSpeak || !text) return
+    if (!canSpeakRef.current || !text) return
     stopListening()
     stopSpeaking()
 
@@ -227,7 +229,14 @@ export default function useGuideVoice(language: string) {
       if (!voices.current.length) voices.current = window.speechSynthesis.getVoices()
       const response = new SpeechSynthesisUtterance(text)
       response.lang = language
-      response.voice = pickPreferredVoice(voices.current, language)
+      const preferred = pickPreferredVoice(voices.current, language)
+      if (preferred) {
+        try {
+          response.voice = preferred
+        } catch {
+          // Some test doubles and browsers reject non-native voice objects.
+        }
+      }
       // Slightly slower rate makes neural/desktop voices sound less abrupt.
       response.rate = 0.95
       response.pitch = 1.05

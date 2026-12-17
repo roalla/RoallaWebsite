@@ -216,6 +216,23 @@ export const seedAskRoallaSources: AskRoallaSourceRecord[] = [
     status: 'published',
     sortOrder: 110,
   },
+  {
+    id: 'bill-c8-readiness',
+    title: ['Bill C-8 / CCSPA readiness', 'Préparation Bill C-8 / LSTPCCI'],
+    answer: [
+      'Canada’s Bill C-8 (CCSPA) may reach organizations through designation, supply-chain flow-down, or board and customer pressure. Start with the free relevance check, then a ROALLA readiness review for ownership, evidence gaps, and a 90-day plan. ROALLA provides business and technology analysis—not legal advice or a designation determination.',
+      'Le projet de loi C-8 (LSTPCCI) peut concerner les organisations par désignation, cascade de chaîne d’approvisionnement ou pression du conseil et des clients. Commencez par la vérification de pertinence gratuite, puis une revue de préparation ROALLA pour responsabilités, écarts de preuves et plan de 90 jours. ROALLA fournit une analyse d’affaires et technologique—pas un avis juridique ni une détermination de désignation.',
+    ],
+    href: '/tools/bill-c8-relevance',
+    route: 'bill-c8',
+    phrases: [
+      'bill c-8', 'bill c8', 'ccspa', 'critical cyber systems',
+      'projet de loi c-8', 'lstpcci',
+    ],
+    isIndustry: false,
+    status: 'published',
+    sortOrder: 75,
+  },
 ]
 
 /** Classifier phrase overlays in priority order (clarify-calls stays code-enforced first). */
@@ -275,6 +292,15 @@ export const seedAskRoallaRoutePhrases: AskRoallaRoutePhraseRecord[] = [
     phrases: [
       'security', 'cyber', 'cybersecurity', 'compliance', 'securite', 'sécurité',
       'conformite', 'conformité',
+    ],
+  },
+  {
+    routeId: 'bill-c8',
+    sortOrder: 71,
+    phrases: [
+      'bill c-8', 'bill c8', 'c-8', 'c8', 'ccspa', 'critical cyber systems',
+      'projet de loi c-8', 'loi c-8', 'lstpcci', 'systèmes cybernétiques critiques',
+      'systemes cybernetiques critiques',
     ],
   },
   {

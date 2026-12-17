@@ -161,6 +161,12 @@ export const organizationJsonLd = {
     "structured data",
     "accessibility optimization",
     "conversion optimization",
+    "Bill C-8",
+    "CCSPA",
+    "critical cyber systems readiness",
+    "Canadian cybersecurity compliance",
+    "security risk and compliance",
+    "SOC 2 readiness",
   ],
   sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.youtube],
   contactPoint: {
@@ -497,9 +503,7 @@ export function aboutPageJsonLd(locale: string, description: string) {
   return {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    name: french
-      ? "À propos de Roalla Business Enablement Group"
-      : "About Roalla Business Enablement Group",
+    name: "Roalla Business Enablement Group",
     description,
     url: pageUrl(locale, "/about"),
     mainEntity: { "@id": `${SITE_URL}/#organization` },
@@ -536,6 +540,10 @@ export function founderPersonJsonLd(locale: string, description: string) {
       "customer experience",
       "solution architecture",
       "workflow automation",
+      "Bill C-8 readiness",
+      "CCSPA",
+      "cybersecurity governance",
+      "security and compliance readiness",
     ],
     award: [
       "Bell Bravo Award",

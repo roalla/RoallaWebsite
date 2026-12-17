@@ -168,6 +168,8 @@ test('voice controls send dictated text and can play the reply', async ({ page }
   await guide.getByRole('button', { name: 'Speak', exact: true }).click()
   await expect(guide.getByRole('link', { name: 'Check AI Employee fit' })).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('data-spoken', /repeatable task/)
-  await guide.getByRole('button', { name: 'Stop reply' }).click()
+  // The speech mock ends in a microtask, so Stop reply may already have flipped back.
+  const stopReply = guide.getByRole('button', { name: 'Stop reply' })
+  if (await stopReply.isVisible()) await stopReply.click()
   await expect(guide.getByRole('button', { name: 'Play latest reply' })).toBeVisible()
 })

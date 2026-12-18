@@ -59,6 +59,8 @@ import {
   readEvidenceArtifact,
 } from "@/lib/evidence-to-estimate";
 import { shouldUseDigitalDiscoveryFunnel } from "@/lib/discovery-funnel";
+import { parseEstimateItemsParam } from "@/lib/estimate-handoff";
+import { clearContactProfile, readContactProfile, saveContactProfile } from "@/lib/contact-profile";
 import { clearMenuChoice, menuInquirySource, readMenuChoice } from "@/lib/menu-attribution";
 import { trackAnalyticsEvent } from "@/lib/analytics";
 import {
@@ -101,6 +103,10 @@ function buildEngagementForSubmit() {
       estimateTool,
       fromPage: params.get("from_page"),
       pricingVersion: params.get("estimate_pricing_version"),
+      lineItems: parseEstimateItemsParam(params.get("estimate_items")),
+      market: params.get("estimate_market"),
+      clientValue: params.get("client_value"),
+      clientsToPayback: params.get("clients_to_payback"),
       attribution,
       evidence: artifact
         ? {
@@ -171,6 +177,8 @@ type ConsultationRequestFormProps = {
   initialIntent?: ConsultationIntent | null;
   initialFocus?: ConsultingFocus | null;
   initialGoal?: string | null;
+  /** Estimate handoff text; when set the message box becomes an optional note. */
+  estimateGoal?: string | null;
   askRoallaHandoffId?: string | null;
   initialReference?: string | null;
   initialReferenceLabel?: string | null;
@@ -373,6 +381,7 @@ export default function ConsultationRequestForm({
   initialIntent = null,
   initialFocus = null,
   initialGoal = null,
+  estimateGoal = null,
   askRoallaHandoffId = null,
   initialReference = null,
   initialReferenceLabel = null,
@@ -470,6 +479,43 @@ export default function ConsultationRequestForm({
     currentSiteUrl: initialWebsiteUrl ?? "",
     ...skippedStep2Defaults,
   });
+  const hasEstimate = Boolean(estimateGoal?.trim());
+  const [profileRestored, setProfileRestored] = useState(false);
+
+  useEffect(() => {
+    const profile = readContactProfile();
+    if (!profile) return;
+    setForm((current) => {
+      if (current.name.trim() || current.email.trim()) return current;
+      return {
+        ...current,
+        name: profile.name,
+        email: profile.email,
+        company: current.company || profile.company || "",
+        phone: current.phone || profile.phone || "",
+      };
+    });
+    setProfileRestored(true);
+  }, []);
+
+  const forgetProfile = () => {
+    clearContactProfile();
+    setProfileRestored(false);
+    setForm((current) => ({ ...current, name: "", email: "", company: "", phone: "" }));
+  };
+
+  const profileNotice = profileRestored ? (
+    <p className="text-xs text-slate-600">
+      {t("profileRestored", { name: form.name || "" })}{" "}
+      <button
+        type="button"
+        onClick={forgetProfile}
+        className="font-semibold text-primary-dark underline underline-offset-2 hover:text-primary"
+      >
+        {t("profileClear")}
+      </button>
+    </p>
+  ) : null;
 
   useEffect(() => {
     if (!askRoallaHandoffId) return;
@@ -615,14 +661,14 @@ export default function ConsultationRequestForm({
       if (!form.intent)
         gaps.push({ id: "field-intent", label: t("gapServiceType") });
       gaps.push(...contactGaps());
-      if (form.goal.trim().length < 5) gaps.push({ id: "field-goal", label: t("gapGoal") });
+      if (!hasEstimate && form.goal.trim().length < 5) gaps.push({ id: "field-goal", label: t("gapGoal") });
       if (!form.timeline) gaps.push({ id: "field-timeline", label: t("gapTimeline") });
       return gaps;
     }
 
     if (quickMode) {
       const gaps: MissingField[] = [];
-      if (form.goal.trim().length < 5) {
+      if (!hasEstimate && form.goal.trim().length < 5) {
         gaps.push({ id: "field-goal", label: t("gapQuickMessage") });
       }
       gaps.push(...contactGaps(requireQuickCompany));
@@ -667,7 +713,7 @@ export default function ConsultationRequestForm({
       if (form.intent === "workshop" && !form.workshopTopic) {
         gaps.push({ id: "field-workshop", label: t("gapWorkshop") });
       }
-      if (form.goal.trim().length < 5) {
+      if (!hasEstimate && form.goal.trim().length < 5) {
         gaps.push({ id: "field-goal", label: t("gapGoal") });
       }
       if (!form.timeline) {
@@ -677,7 +723,7 @@ export default function ConsultationRequestForm({
     }
 
     return contactGaps();
-  }, [digitalLightMode, form, requireQuickCompany, quickMode, step, t]);
+  }, [digitalLightMode, form, hasEstimate, requireQuickCompany, quickMode, step, t]);
 
   const missingIds = useMemo(
     () => new Set(missingFields.map((field) => field.id)),
@@ -751,7 +797,9 @@ export default function ConsultationRequestForm({
           ]
             .filter(Boolean)
             .join("\n")
-        : form.goal;
+        : hasEstimate
+          ? form.goal.trim() || estimateGoal!.trim()
+          : form.goal;
       const menu = readMenuChoice();
       const engagement = buildEngagementForSubmit();
       const res = await fetch("/api/consultation-request", {
@@ -816,6 +864,12 @@ export default function ConsultationRequestForm({
         return;
       }
 
+      saveContactProfile({
+        name: form.name,
+        email: form.email,
+        company: form.company,
+        phone: form.phone,
+      });
       setSubmittedIntent(submitIntent);
       setDiscoveryUrl(
         typeof data.discoveryUrl === "string" ? data.discoveryUrl : null,
@@ -1046,6 +1100,7 @@ export default function ConsultationRequestForm({
             </Field>
             )}
 
+            {profileNotice}
             <div className="grid sm:grid-cols-2 gap-5">
               <Field label={t("nameLabel")} required fieldId="field-name">
                 <input
@@ -1086,24 +1141,24 @@ export default function ConsultationRequestForm({
             </div>
 
             <Field
-              label={visibilityReview ? t("visibilityReviewNoteLabel") : t("digitalLightNoteLabel")}
-              required
+              label={visibilityReview ? t("visibilityReviewNoteLabel") : hasEstimate ? t("estimateNoteLabel") : t("digitalLightNoteLabel")}
+              required={!hasEstimate}
               fieldId="field-goal"
             >
               <textarea
                 id="field-goal"
                 value={form.goal}
                 onChange={(e) => update({ goal: e.target.value })}
-                rows={2}
-                placeholder={visibilityReview ? t("visibilityReviewNotePlaceholder") : t("digitalLightNotePlaceholder")}
+                rows={hasEstimate ? 3 : 2}
+                placeholder={visibilityReview ? t("visibilityReviewNotePlaceholder") : hasEstimate ? t("estimateNotePlaceholder") : t("digitalLightNotePlaceholder")}
                 className={controlClass("field-goal", "resize-y min-h-[72px]")}
                 aria-invalid={fieldInvalid("field-goal") || undefined}
-                required
-                minLength={5}
-                maxLength={280}
+                required={!hasEstimate}
+                minLength={hasEstimate ? undefined : 5}
+                maxLength={hasEstimate ? 1000 : 280}
               />
               <p className="mt-1.5 text-xs text-slate-500">
-                {visibilityReview ? t("visibilityReviewNoteHint") : t("digitalLightNoteHint")}
+                {visibilityReview ? t("visibilityReviewNoteHint") : hasEstimate ? t("estimateNoteHint") : t("digitalLightNoteHint")}
               </p>
             </Field>
 
@@ -1153,20 +1208,22 @@ export default function ConsultationRequestForm({
               {reviewCopy?.formTitle ?? t("step3Title")}
             </h2>
             <p className="text-sm text-slate-600">{reviewCopy?.formHint ?? t("quickInquiryHint")}</p>
-            <Field label={reviewCopy?.goalLabel ?? t("quickInquiryMessageLabel")} required fieldId="field-goal">
+            <Field label={reviewCopy?.goalLabel ?? (hasEstimate ? t("estimateNoteLabel") : t("quickInquiryMessageLabel"))} required={!hasEstimate} fieldId="field-goal">
               <textarea
                 id="field-goal"
                 readOnly={isConversionReview && !reviewGoalReady}
                 value={form.goal}
                 onChange={(e) => update({ goal: e.target.value })}
-                rows={fromAssessment ? 8 : 4}
-                placeholder={t("quickInquiryMessagePlaceholder")}
+                rows={fromAssessment ? 8 : hasEstimate ? 3 : 4}
+                placeholder={hasEstimate ? t("estimateNotePlaceholder") : t("quickInquiryMessagePlaceholder")}
                 className={controlClass("field-goal", "resize-y min-h-[112px]")}
                 aria-invalid={fieldInvalid("field-goal") || undefined}
-                required
-                minLength={5}
+                required={!hasEstimate}
+                minLength={hasEstimate ? undefined : 5}
               />
+              {hasEstimate ? <p className="mt-1.5 text-xs text-slate-500">{t("estimateNoteHint")}</p> : null}
             </Field>
+            {profileNotice}
             <div className="grid sm:grid-cols-2 gap-5">
               <Field label={t("nameLabel")} required fieldId="field-name">
                 <input
@@ -1745,24 +1802,26 @@ export default function ConsultationRequestForm({
                   </Field>
                 )}
 
-                <Field label={t("goalLabel")} required fieldId="field-goal">
+                <Field label={hasEstimate ? t("estimateNoteLabel") : t("goalLabel")} required={!hasEstimate} fieldId="field-goal">
                   <textarea
                     id="field-goal"
                     value={form.goal}
                     onChange={(e) => update({ goal: e.target.value })}
                     rows={fromAttachedBrief ? 8 : 4}
-                    placeholder={t(goalPlaceholderKey(form.intent))}
+                    placeholder={hasEstimate ? t("estimateNotePlaceholder") : t(goalPlaceholderKey(form.intent))}
                     className={controlClass("field-goal", "resize-y min-h-[112px]")}
                     aria-invalid={fieldInvalid("field-goal") || undefined}
-                    required
-                    minLength={5}
+                    required={!hasEstimate}
+                    minLength={hasEstimate ? undefined : 5}
                   />
                   <p className="mt-1.5 text-xs text-slate-500">
-                    {fromAttachedBrief ? attachedBriefHint : t(goalExampleKey(form.intent))}
+                    {hasEstimate ? t("estimateNoteHint") : fromAttachedBrief ? attachedBriefHint : t(goalExampleKey(form.intent))}
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    {t("goalMinHint")}
-                  </p>
+                  {!hasEstimate ? (
+                    <p className="mt-0.5 text-xs text-slate-400">
+                      {t("goalMinHint")}
+                    </p>
+                  ) : null}
                 </Field>
 
                 <Field label={t("timelineLabel")} required fieldId="field-timeline">
@@ -1789,6 +1848,7 @@ export default function ConsultationRequestForm({
                 <h2 className="text-xl font-serif font-bold text-slate-900">
                   {t("step3Title")}
                 </h2>
+                {profileNotice}
                 <div className="grid sm:grid-cols-2 gap-5">
                   <Field label={t("nameLabel")} required fieldId="field-name">
                     <input

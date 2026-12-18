@@ -17,6 +17,7 @@ import ConsultationRequestForm, {
   resolveInitialWorkshopTopic,
 } from '@/components/ConsultationRequestForm'
 import { isDigitalIntent } from '@/lib/consultation-request'
+import { parseEstimateItemsParam } from '@/lib/estimate-handoff'
 import { getPortfolioItem, getPortfolioIndustryCategory, isValidPortfolioReference } from '@/lib/digitalPortfolio'
 import { isSolutionPathId } from '@/lib/solution-outcome-pages'
 import { CONVERSION_INTENT, CONVERSION_OFFER, conversionEntry, conversionPlacement, conversionReviewCopy } from '@/lib/customer-conversion'
@@ -140,6 +141,12 @@ const assessmentOffers: ReadonlyMap<string, readonly [string, string]> = new Map
   Object.entries(assessmentStartingPoints).map(([id, offer]) => [id, offer.name]),
 )
 
+const ESTIMATOR_PATHS: Record<string, '/website-estimate' | '/visibility-improvement-estimate' | '/ai-business-team-estimate'> = {
+  '/website-estimate': '/website-estimate',
+  '/visibility-improvement-estimate': '/visibility-improvement-estimate',
+  '/ai-business-team-estimate': '/ai-business-team-estimate',
+}
+
 function getServiceOfferFromPath(path: string | null) {
   if (path === '/ai-business-team-estimate') return 'ai-business-team-estimate'
   return path?.startsWith('/services/') ? path.slice('/services/'.length) : ''
@@ -179,6 +186,13 @@ function ScheduleContent() {
   const estimateTotal = searchParams.get('estimate_total')
   const estimateSummary = searchParams.get('estimate_summary')
   const estimateReferralCode = searchParams.get('estimate_referral_code')?.trim().toUpperCase() || null
+  const estimateItems = parseEstimateItemsParam(searchParams.get('estimate_items'))
+  const estimateTool = searchParams.get('estimate_tool')
+  const visibilityEstimate = estimateTool === 'visibility' || estimateFromPage === '/visibility-improvement-estimate'
+  const estimateBackHref = estimateFromPage ? ESTIMATOR_PATHS[estimateFromPage] ?? null : null
+  const hasEstimateHandoff = (fromWebsiteEstimate || aiBusinessTeamEstimate) && Boolean(estimateTotal || estimateSummary)
+  const clientValue = searchParams.get('client_value')
+  const clientsToPayback = searchParams.get('clients_to_payback')
   const tFounding = useTranslations('foundingClient')
   const packagePrefillGoal = (() => {
     if (!fromPackageOffer) return null
@@ -224,9 +238,14 @@ function ScheduleContent() {
     !referenceGoal && !packagePrefillGoal && !searchParams.get('goal') && signalParam
       ? `Selected challenge: ${signalParam.replace(/-/g, ' ')}`
       : null
+  const estimateGoal = hasEstimateHandoff
+    ? searchParams.get('goal') ?? [estimateTotal, estimateSummary].filter(Boolean).join(' — ')
+    : null
   const initialGoal = conversionReview
     ? searchParams.get('goal') ?? reviewCopy.goal
-    : referenceGoal ?? packagePrefillGoal ?? searchParams.get('goal') ?? signalGoal
+    : hasEstimateHandoff
+      ? referenceGoal ?? packagePrefillGoal
+      : referenceGoal ?? packagePrefillGoal ?? searchParams.get('goal') ?? signalGoal
 
   const isDigital = isDigitalIntent(initialIntent)
   const genericInquiry = searchParams.size === 0 ||
@@ -298,31 +317,64 @@ function ScheduleContent() {
             </section>
           )}
 
-          {fromWebsiteEstimate && (estimateTotal || estimateSummary) ? (
-            <div className="mb-8 rounded-2xl border border-primary/25 bg-primary/[0.06] p-5 sm:p-6">
-              <p className="text-sm font-bold uppercase tracking-[.14em] text-primary-dark">{aiBusinessTeamEstimate ? (locale === 'fr' ? 'Votre estimation préliminaire pour l’équipe IA' : 'Your preliminary AI Business Team estimate') : t('estimateEchoTitle')}</p>
-              {estimateTotal ? (
-                <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
-                  <p className="text-sm font-semibold text-slate-700">{aiBusinessTeamEstimate ? (locale === 'fr' ? 'Investissement total estimé' : 'Total estimated investment') : t('estimateEchoTotalLabel')}</p>
-                  <p className="text-2xl font-serif font-bold tabular-nums text-slate-950">{estimateTotal}</p>
+          {hasEstimateHandoff ? (
+            <section aria-labelledby="estimate-echo-title" className="mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 bg-slate-950 px-5 py-4 text-white sm:px-6">
+                <div className="min-w-0">
+                  <p id="estimate-echo-title" className="text-xs font-bold uppercase tracking-[.14em] text-primary-light">
+                    {aiBusinessTeamEstimate
+                      ? (locale === 'fr' ? 'Votre estimation préliminaire pour l’équipe IA' : 'Your preliminary AI Business Team estimate')
+                      : visibilityEstimate
+                        ? t('estimateEchoTitleVisibility')
+                        : t('estimateEchoTitle')}
+                  </p>
+                  <p className="mt-1 text-sm text-slate-200">
+                    {aiBusinessTeamEstimate ? (locale === 'fr' ? 'Investissement total estimé' : 'Total estimated investment') : t('estimateEchoTotalLabel')}
+                  </p>
                 </div>
-              ) : null}
-              {estimateSummary ? (
-                <div className="mt-4 rounded-xl bg-white/80 p-4">
-                  <p className="text-xs font-bold uppercase tracking-wide text-slate-600">{t('estimateEchoSelectionsLabel')}</p>
-                  <p className="mt-2 text-sm leading-6 text-slate-800">{estimateSummary}</p>
-                  {estimateReferralCode ? (
-                    <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-slate-800">
-                      <span className="font-semibold">{t('estimateEchoReferralLabel')}</span>
-                      <span className="inline-flex rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-emerald-900">
-                        {estimateReferralCode}
-                      </span>
-                    </p>
+                {estimateTotal ? (
+                  <p className="font-serif text-3xl font-bold tabular-nums text-white">{estimateTotal}</p>
+                ) : null}
+              </div>
+              <div className="px-5 py-4 sm:px-6">
+                {estimateItems?.length ? (
+                  <dl className="divide-y divide-slate-100 text-sm">
+                    {estimateItems.map((item) => (
+                      <div key={`${item.label}-${item.amount}`} className="flex justify-between gap-4 py-2">
+                        <dt className="min-w-0 text-slate-700">{item.label}</dt>
+                        <dd className="shrink-0 font-semibold tabular-nums text-slate-950">{item.amount}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : estimateSummary ? (
+                  <>
+                    <p className="text-xs font-bold uppercase tracking-wide text-slate-600">{t('estimateEchoSelectionsLabel')}</p>
+                    <p className="mt-2 text-sm leading-6 text-slate-800">{estimateSummary}</p>
+                  </>
+                ) : null}
+                {clientValue && clientsToPayback ? (
+                  <p className="mt-3 rounded-lg bg-cyan-50 px-3 py-2 text-sm text-slate-800">
+                    {t('estimateEchoPayback', { value: clientValue, count: clientsToPayback })}
+                  </p>
+                ) : null}
+                {estimateReferralCode ? (
+                  <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-slate-800">
+                    <span className="font-semibold">{t('estimateEchoReferralLabel')}</span>
+                    <span className="inline-flex rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-emerald-900">
+                      {estimateReferralCode}
+                    </span>
+                  </p>
+                ) : null}
+                <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-3 text-sm sm:flex-row sm:items-center sm:justify-between">
+                  <p className="leading-6 text-slate-700">{t('estimateEchoNote')}</p>
+                  {estimateBackHref ? (
+                    <Link href={estimateBackHref} className="shrink-0 font-semibold text-primary-dark underline underline-offset-4 hover:text-primary">
+                      {t('estimateEchoAdjust')}
+                    </Link>
                   ) : null}
                 </div>
-              ) : null}
-              <p className="mt-3 text-sm leading-6 text-slate-700">{t('estimateEchoNote')}</p>
-            </div>
+              </div>
+            </section>
           ) : null}
 
           {fromAssessment && (
@@ -353,6 +405,7 @@ function ScheduleContent() {
               initialIntent={initialIntent}
               initialFocus={initialFocus}
               initialGoal={initialGoal}
+              estimateGoal={estimateGoal}
               askRoallaHandoffId={searchParams.get('conversion_source') === 'ask_roalla' ? searchParams.get('handoff') : null}
               initialReference={referenceId}
               initialReferenceLabel={referenceLabel}

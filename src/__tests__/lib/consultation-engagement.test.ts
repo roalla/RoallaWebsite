@@ -4,10 +4,17 @@ import {
   buildPlanningReportSalesHtml,
   buildPlanningReportSalesText,
   buildPlanningReportUserHtml,
+  buildPlanningReportUserSubject,
   buildPlanningReportUserText,
   ENGAGEMENT_CAPS,
   parseEngagementFromBody,
 } from '@/lib/consultation-engagement'
+import { customerEmailLabels } from '@/lib/consultation-email-labels'
+import {
+  buildEstimateBriefNote,
+  encodeEstimateItems,
+  parseEstimateItemsParam,
+} from '@/lib/estimate-handoff'
 import {
   buildConsultationSalesEmailHtml,
   buildConsultationUserConfirmationHtml,
@@ -261,10 +268,12 @@ describe('planning report builders', () => {
       'https://www.roalla.com',
       { submissionId: 'CR-99' },
     )
-    const userHtml = buildPlanningReportUserHtml(data, labels, {
+    const userLabels = customerEmailLabels(labels, 'en')
+    const userHtml = buildPlanningReportUserHtml(data, userLabels, {
       submissionId: 'CR-99',
+      discoveryUrl: 'https://app.roalla.com/digital-enablement?goal=visibility&note=x',
     })
-    const userText = buildPlanningReportUserText(data, labels, {
+    const userText = buildPlanningReportUserText(data, userLabels, {
       submissionId: 'CR-99',
     })
 
@@ -281,13 +290,95 @@ describe('planning report builders', () => {
     expect(salesText).toContain('Evidence snapshot')
     expect(salesText).toContain('PARTNER10')
 
-    expect(userHtml).toContain('Your preliminary planning report')
+    expect(userHtml).toContain('Your preliminary visibility estimate')
     expect(userHtml).toContain('What we checked')
-    expect(userHtml).toContain('Your preliminary estimate')
+    expect(userHtml).toContain('Visibility core')
+    expect(userHtml).toContain('$9,800 CAD')
     expect(userHtml).toContain('What happens next')
+    expect(userHtml).toContain('Continue my project brief')
+    expect(userHtml).toContain('Your note')
     expect(userHtml).toContain('CR-99')
     expect(userHtml).toContain('non-binding')
-    expect(userText).toContain('Visibility estimate')
-    expect(userText).toContain('Technical SEO sprint')
+    expect(userHtml).not.toContain('Completely optional')
+    expect(userText).toContain('- Technical SEO sprint: $2,600 CAD')
+    expect(userText).toContain('Within one business day')
+    expect(buildPlanningReportUserSubject(sampleEngagement, userLabels)).toBe(
+      'Your visibility estimate — $12,400 CAD · ROALLA',
+    )
+  })
+
+  it('hides the auto-generated estimate goal and shows payback planning', () => {
+    const data = {
+      ...baseInquiry,
+      goal: 'Visibility estimate: $12,400 CAD including tax. Core program',
+      engagement: {
+        ...sampleEngagement,
+        estimate: { ...sampleEngagement.estimate, clientValue: '$2,000', clientsToPayback: '7' },
+      },
+    }
+    const html = buildPlanningReportUserHtml(data, customerEmailLabels(labels, 'en'))
+    expect(html).not.toContain('Your note')
+    expect(html).toContain('about 7 new client(s)')
+  })
+
+  it('renders the customer planning report in French', () => {
+    const data = { ...baseInquiry, name: 'Marie', engagement: sampleEngagement }
+    const frLabels = customerEmailLabels(labels, 'fr')
+    const html = buildPlanningReportUserHtml(data, frLabels, { locale: 'fr', submissionId: 'CR-7' })
+    const text = buildPlanningReportUserText(data, frLabels, { locale: 'fr' })
+    expect(html).toContain('<html lang="fr">')
+    expect(html).toContain('Bonjour Marie,')
+    expect(html).toContain('Votre estimation de visibilité préliminaire')
+    expect(html).toContain('Prochaines étapes')
+    expect(html).toContain('Référence')
+    expect(html).toContain('/fr/privacy')
+    expect(text).toContain('Tous droits réservés')
+    expect(buildPlanningReportUserSubject(sampleEngagement, frLabels)).toBe(
+      'Votre estimation de visibilité — $12,400 CAD · ROALLA',
+    )
+  })
+})
+
+describe('estimate handoff helpers', () => {
+  it('round-trips estimate items through the contact query param', () => {
+    const encoded = encodeEstimateItems([
+      { label: 'Core', amount: '$1,000' },
+      null,
+      false,
+      { label: 'Tax', amount: '$130' },
+    ])
+    expect(parseEstimateItemsParam(encoded)).toEqual([
+      { label: 'Core', amount: '$1,000' },
+      { label: 'Tax', amount: '$130' },
+    ])
+    expect(parseEstimateItemsParam('not json')).toBeUndefined()
+    expect(parseEstimateItemsParam(null)).toBeUndefined()
+  })
+
+  it('carries line items and payback fields into the engagement packet', () => {
+    const engagement = assembleEngagementFromContactHandoff({
+      estimateTotal: '$4,520.00',
+      estimateSummary: 'Core website',
+      estimateTool: 'website',
+      lineItems: [{ label: 'Core website', amount: '$4,000.00' }],
+      market: 'canada',
+      clientValue: '$1,500.00',
+      clientsToPayback: '3',
+    })
+    expect(engagement?.estimate.lineItems).toEqual([{ label: 'Core website', amount: '$4,000.00' }])
+    expect(engagement?.estimate.clientsToPayback).toBe('3')
+    const reparsed = parseEngagementFromBody(engagement)
+    expect(reparsed.ok && reparsed.engagement?.estimate.market).toBe('canada')
+  })
+
+  it('builds a capped brief note from the engagement', () => {
+    const note = buildEstimateBriefNote(sampleEngagement, 'en')
+    expect(note).toContain('Visibility improvement estimate: $12,400 CAD.')
+    expect(note).toContain('Visibility core, Technical SEO sprint')
+    const long = buildEstimateBriefNote(
+      { ...sampleEngagement, estimate: { ...sampleEngagement.estimate, lineItems: undefined, summary: 'x'.repeat(900) } },
+      'en',
+    )
+    expect(long!.length).toBeLessThanOrEqual(500)
   })
 })

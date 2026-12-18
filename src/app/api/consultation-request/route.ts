@@ -11,6 +11,7 @@ import {
   buildPlanningReportSalesText,
   buildPlanningReportUserHtml,
   buildPlanningReportUserText,
+  buildPlanningReportUserSubject,
   LIGHT_MODE_DEFAULT_GOAL,
   parseConsultationIntent,
   parseEngagementFromBody,
@@ -18,6 +19,8 @@ import {
   type ConsultationRequestPayload,
 } from "@/lib/consultation-request";
 import { resolveDiscoveryUrl } from "@/lib/discovery-funnel";
+import { customerEmailLabels } from "@/lib/consultation-email-labels";
+import { buildEstimateBriefNote } from "@/lib/estimate-handoff";
 import { enqueueConsultationReminder } from "@/lib/consultation-reminders";
 import { CONTACT } from "@/lib/site";
 
@@ -153,26 +156,6 @@ const EMAIL_LABELS: Record<string, string> = {
   discoveryHeading: "Suggested discovery link",
   discoverySalesHint:
     "Share this Digital Enablement brief with the prospect (not Digital Discovery — that is a technical access questionnaire for engaged website work).",
-  userSubject: "We received your service inquiry",
-  userPreheader:
-    "Your inquiry is with the Roalla team. We reply within one business day.",
-  userEyebrow: "Service inquiry",
-  userHtmlHeading: "We received your inquiry",
-  userGreeting: "Thank you for contacting Roalla Business Enablement Group.",
-  userBody:
-    "A member of our team will review your request and reply within one business day with a recommended next step.",
-  userSummaryHeading: "Your inquiry",
-  userNextHeading: "What happens next",
-  userNext1: "A personal review by the Roalla team.",
-  userNext2: "A recommended entry point and clear next steps.",
-  userNext3: "A reply within one business day.",
-  userUrgent:
-    "If you would like to speak with us sooner, call (289) 838-5868 or reply to this email.",
-  userSignoff: "Best regards,\nThe ROALLA Team",
-  userDiscoveryEyebrow: "Optional next step",
-  userDiscoveryBody:
-    "When you're ready, you can start a short digital brief so we can prepare clearer recommendations. Completely optional — we'll still follow up either way.",
-  userDiscoveryCta: "Start your digital brief",
   engagementKind: "Engagement",
   "engagementKind_visibility-estimate": "Visibility estimate",
   "engagementKind_conversion-review-estimate": "Conversion Review estimate",
@@ -203,21 +186,10 @@ const EMAIL_LABELS: Record<string, string> = {
   planningEvidenceSection: "Evidence snapshot",
   planningEstimateSection: "Preliminary estimate",
   planningNoteSection: "Prospect note",
-  planningUserHeading: "Your preliminary planning report",
-  planningUserPreheader:
-    "Your preliminary planning report from Roalla — estimate and next steps inside.",
-  planningUserEyebrow: "Planning report",
-  planningUserGreeting:
-    "Thank you for sharing your estimate with Roalla Business Enablement Group.",
-  planningUserBody: "Here is a preliminary planning report for {kind}.",
-  planningUserEvidenceSection: "What we checked",
-  planningUserEstimateSection: "Your preliminary estimate",
-  planningUserNext1: "We review your tool results and preliminary estimate.",
-  planningUserNext2: "You receive a written scope and confirmed next step.",
-  planningUserNext3: "Kickoff once the plan is agreed in writing.",
-  planningUserCta:
-    "Reply to this email anytime — or call (289) 838-5868.",
-  planningUserSubject: "Your ROALLA planning report",
+  "engagementKind_pci-dss-estimate": "PCI DSS readiness estimate",
+  estimateMarket: "Market",
+  estimateClientValue: "Client value",
+  estimateClientsToPayback: "Clients to pay back",
 };
 
 export async function POST(request: NextRequest) {
@@ -280,7 +252,13 @@ export async function POST(request: NextRequest) {
       company: payload.company,
       sourceRef: submissionId,
       locale: payload.locale,
+      website:
+        payload.engagement?.website ||
+        payload.engagement?.evidence?.url ||
+        payload.currentSiteUrl,
+      note: buildEstimateBriefNote(payload.engagement, payload.locale),
     });
+    const userLabels = customerEmailLabels(EMAIL_LABELS, payload.locale);
 
     const submittedAt = new Date().toLocaleString("en-CA", {
       timeZone: "America/Toronto",
@@ -289,6 +267,7 @@ export async function POST(request: NextRequest) {
     });
     const origin = request.headers.get("origin") || "Unknown";
     const emailOptions = { discoveryUrl, submissionId };
+    const userEmailOptions = { ...emailOptions, locale: payload.locale };
     const hasEngagement = Boolean(payload.engagement);
     const subject = hasEngagement && payload.engagement
       ? buildPlanningReportEmailSubject(payload.name, payload.engagement)
@@ -323,15 +302,15 @@ export async function POST(request: NextRequest) {
           origin,
           emailOptions,
         );
-    const userSubject = hasEngagement
-      ? EMAIL_LABELS.planningUserSubject
-      : EMAIL_LABELS.userSubject;
+    const userSubject = hasEngagement && payload.engagement
+      ? buildPlanningReportUserSubject(payload.engagement, userLabels)
+      : userLabels.userSubject;
     const userText = hasEngagement
-      ? buildPlanningReportUserText(payload, EMAIL_LABELS, emailOptions)
-      : buildConsultationUserConfirmationText(payload, EMAIL_LABELS, emailOptions);
+      ? buildPlanningReportUserText(payload, userLabels, userEmailOptions)
+      : buildConsultationUserConfirmationText(payload, userLabels, userEmailOptions);
     const userHtml = hasEngagement
-      ? buildPlanningReportUserHtml(payload, EMAIL_LABELS, emailOptions)
-      : buildConsultationUserConfirmationHtml(payload, EMAIL_LABELS, emailOptions);
+      ? buildPlanningReportUserHtml(payload, userLabels, userEmailOptions)
+      : buildConsultationUserConfirmationHtml(payload, userLabels, userEmailOptions);
 
     if (hubMailConfigured()) {
       try {

@@ -6,11 +6,12 @@ const LOGO_URL = `${SITE_URL}/email/roalla-mark-2027.png`;
 const PHONE_DISPLAY = "(289) 838-5868";
 const PHONE_HREF = "tel:+12898385868";
 const HOME_URL = SITE_URL;
-const PRIVACY_URL = `${SITE_URL}/en/privacy`;
-const TERMS_URL = `${SITE_URL}/en/terms`;
 
 export const INQUIRY_EMAIL_CUSTOMER_NOTE =
   "You are receiving this email because you submitted a service inquiry at roalla.com.";
+
+export const INQUIRY_EMAIL_CUSTOMER_NOTE_FR =
+  "Vous recevez ce courriel parce que vous avez soumis une demande de service sur roalla.com.";
 
 export const INQUIRY_EMAIL_INTERNAL_NOTE =
   "Internal notification for the Roalla sales team, generated from a service inquiry on roalla.com.";
@@ -51,8 +52,9 @@ export function inquiryEmailButton(
   `.trim();
 }
 
-export function inquiryEmailPlainFooter(note: string): string {
+export function inquiryEmailPlainFooter(note: string, locale?: string): string {
   const year = new Date().getFullYear();
+  const rights = locale === "fr" ? "Tous droits réservés." : "All rights reserved.";
   return [
     "",
     "Roalla Business Enablement Group",
@@ -63,7 +65,7 @@ export function inquiryEmailPlainFooter(note: string): string {
     "",
     note,
     "",
-    `© ${year} Roalla Business Enablement Group. All rights reserved.`,
+    `© ${year} Roalla Business Enablement Group. ${rights}`,
   ].join("\n");
 }
 
@@ -74,8 +76,13 @@ export function renderInquiryEmail(options: {
   headline: string;
   bodyHtml: string;
   footerNote: string;
+  locale?: string;
 }): string {
   const year = new Date().getFullYear();
+  const fr = options.locale === "fr";
+  const lang = fr ? "fr" : "en";
+  const privacyUrl = `${SITE_URL}/${lang}/privacy`;
+  const termsUrl = `${SITE_URL}/${lang}/terms`;
   const title = escapeHtml(options.title);
   const preheader = escapeHtml(options.preheader);
   const eyebrow = escapeHtml(options.eyebrow);
@@ -84,7 +91,7 @@ export function renderInquiryEmail(options: {
   const previewPad = "&nbsp;&zwnj;".repeat(8);
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -140,13 +147,13 @@ export function renderInquiryEmail(options: {
               <p style="margin:0 0 12px;font-family:${FONT};font-size:13px;line-height:1.6;">
                 <a href="${HOME_URL}" style="color:#8fdbe6;text-decoration:none;">roalla.com</a>
                 &nbsp;&middot;&nbsp;
-                <a href="${PRIVACY_URL}" style="color:#8fdbe6;text-decoration:none;">Privacy</a>
+                <a href="${privacyUrl}" style="color:#8fdbe6;text-decoration:none;">${fr ? "Confidentialité" : "Privacy"}</a>
                 &nbsp;&middot;&nbsp;
-                <a href="${TERMS_URL}" style="color:#8fdbe6;text-decoration:none;">Terms</a>
+                <a href="${termsUrl}" style="color:#8fdbe6;text-decoration:none;">${fr ? "Conditions" : "Terms"}</a>
               </p>
               <p style="margin:0 0 12px;font-family:${FONT};font-size:12px;line-height:1.5;color:#94a3b8;">Assess · Build · Optimize · Automate · Evolve</p>
               <p style="margin:0 0 12px;font-family:${FONT};font-size:12px;line-height:1.55;color:#94a3b8;">${footerNote}</p>
-              <p style="margin:0;font-family:${FONT};font-size:11px;line-height:1.5;color:#64748b;">&copy; ${year} Roalla Business Enablement Group. All rights reserved.</p>
+              <p style="margin:0;font-family:${FONT};font-size:11px;line-height:1.5;color:#64748b;">&copy; ${year} Roalla Business Enablement Group. ${fr ? "Tous droits réservés." : "All rights reserved."}</p>
             </td>
           </tr>
         </table>

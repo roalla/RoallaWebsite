@@ -7,6 +7,7 @@ import {
 } from "@/lib/consultation-request";
 import { hubMailConfigured, sendHubMail } from "@/lib/roalla-auth/hub-mail";
 import { CONTACT } from "@/lib/site";
+import { customerEmailLabels } from "@/lib/consultation-email-labels";
 
 const REMINDER_DELAY_MS = 2 * 24 * 60 * 60 * 1000; // T+2 days
 
@@ -162,20 +163,13 @@ export async function processDueConsultationReminders(options?: {
       continue;
     }
 
+    const labels = customerEmailLabels(CONSULTATION_REMINDER_LABELS, row.locale);
     const result = await sendHubMail({
       to: row.email,
       replyTo: CONTACT.email,
-      subject: CONSULTATION_REMINDER_LABELS.reminderSubject,
-      text: buildConsultationReminderText(
-        row.name,
-        discoveryUrl,
-        CONSULTATION_REMINDER_LABELS,
-      ),
-      html: buildConsultationReminderHtml(
-        row.name,
-        discoveryUrl,
-        CONSULTATION_REMINDER_LABELS,
-      ),
+      subject: labels.reminderSubject,
+      text: buildConsultationReminderText(row.name, discoveryUrl, labels, row.locale),
+      html: buildConsultationReminderHtml(row.name, discoveryUrl, labels, row.locale),
     });
 
     if (result.ok) {

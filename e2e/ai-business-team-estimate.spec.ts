@@ -22,9 +22,12 @@ for (const locale of ['en', 'fr'] as const) {
     await page.getByRole('link', { name: fr ? 'Demander la confirmation de la portée' : 'Request scope confirmation', exact: true }).click()
     await expect(page).toHaveURL(url => url.pathname === `/${locale}/contact` && url.searchParams.get('estimate_tool') === 'ai-business-team', { timeout: 20_000 })
     await expect(page.locator('#requested-offer')).toContainText('ROALLA AI Business Team')
-    await expect(page.locator('#field-goal')).toHaveValue(/ROALLA AI Business Team/)
+    await expect(page.locator('#field-goal')).toHaveValue('')
     await expect(page.getByText(fr ? '3 220,50 $ CA' : '$3,220.50 CAD', { exact: true })).toBeVisible()
-    let submitted: { engagement?: { kind?: string; estimate?: { total?: string; summary?: string } } } | undefined
+    let submitted: {
+      goal?: string
+      engagement?: { kind?: string; estimate?: { total?: string; summary?: string; lineItems?: unknown[] } }
+    } | undefined
     await page.route('**/api/consultation-request', route => {
       submitted = route.request().postDataJSON()
       return route.fulfill({ json: { success: true, submissionId: 'CR-test' } })
@@ -36,5 +39,7 @@ for (const locale of ['en', 'fr'] as const) {
     await page.getByRole('button', { name: fr ? 'Soumettre la demande' : 'Send my request' }).click()
     await expect.poll(() => submitted?.engagement?.kind).toBe('ai-business-team-estimate')
     expect(submitted?.engagement?.estimate?.total).toBe(fr ? '3 220,50 $ CA' : '$3,220.50 CAD')
+    expect(submitted?.engagement?.estimate?.lineItems?.length).toBeGreaterThan(1)
+    expect(submitted?.goal).toMatch(/ROALLA AI Business Team/)
   })
 }

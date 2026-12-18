@@ -328,4 +328,18 @@ describe('discovery-funnel', () => {
     expect(url).not.toContain('digitaldiscovery')
     expect(resolveDiscoveryUrl('workshop')).toBeNull()
   })
+
+  it('pre-fills the brief with website and an estimate note', () => {
+    const url = new URL(
+      resolveDiscoveryUrl('website', {
+        name: 'Pat',
+        email: 'pat@example.com',
+        website: 'https://example.com',
+        note: `Website estimate: $4,520.00. ${'x'.repeat(600)}`,
+      })!,
+    )
+    expect(url.searchParams.get('website')).toBe('https://example.com')
+    expect(url.searchParams.get('note')).toMatch(/^Website estimate: \$4,520\.00\./)
+    expect(url.searchParams.get('note')!.length).toBeLessThanOrEqual(500)
+  })
 })

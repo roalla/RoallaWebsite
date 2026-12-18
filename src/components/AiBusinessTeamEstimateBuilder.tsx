@@ -15,6 +15,7 @@ import { useEstimateWizardMode } from '@/hooks/useEstimateWizardMode'
 import { aiBusinessTeamContent } from '@/lib/ai-business-team-content'
 import { calculateAiBusinessTeamEstimate, formatAiBusinessTeamPrice, type AiBusinessTeamAssistance } from '@/lib/ai-business-team-estimate'
 import { ESTIMATE_PRICING_VERSION } from '@/lib/estimate-commercial'
+import { encodeEstimateItems } from '@/lib/estimate-handoff'
 
 const copy = {
   en: {
@@ -110,6 +111,12 @@ export default function AiBusinessTeamEstimateBuilder() {
     goal: `${service.title} — ${totalLabel}. ${summary}`,
     estimate_total: totalLabel,
     estimate_summary: summary,
+    estimate_items: encodeEstimateItems([
+      { label: service.setupTitle, amount: money(estimate.setup) },
+      assistance !== 'none' && { label: assistanceSummary, amount: money(estimate.assistanceCost) },
+      { label: t.subtotal, amount: money(estimate.subtotal) },
+      ...estimate.taxLines.map(line => ({ label: line.label[locale], amount: money(line.amount) })),
+    ]),
     estimate_tool: 'ai-business-team',
     estimate_pricing_version: ESTIMATE_PRICING_VERSION,
     estimate_region: regionId,

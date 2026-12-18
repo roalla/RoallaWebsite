@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { ArrowRight, CheckCircle2, Download, LoaderCircle, RefreshCw } from 'lucide-react'
 import { Link, type AppHref } from '@/i18n/navigation'
 import { trackAnalyticsEvent } from '@/lib/analytics'
+import { readContactProfile, saveContactProfile } from '@/lib/contact-profile'
 
 export type ResultsTone = 'strong' | 'improve' | 'attention'
 export type ResultsTabId = 'overview' | 'speed' | 'ai' | 'reach' | 'domain'
@@ -168,6 +169,14 @@ export default function DigitalPresenceResultsShell({
     if (reportUnlocked) setUnlockDone(true)
   }, [reportUnlocked])
 
+  useEffect(() => {
+    const profile = readContactProfile()
+    if (!profile) return
+    setName((current) => current || profile.name)
+    setEmail((current) => current || profile.email)
+    setPhone((current) => current || profile.phone || '')
+  }, [])
+
   function selectTab(next: ResultsTabId) {
     if (next === tab) return
     setPanelVisible(false)
@@ -213,6 +222,7 @@ export default function DigitalPresenceResultsShell({
         setUnlockError(typeof payload?.error === 'string' ? payload.error : copy.unlockError)
         return
       }
+      saveContactProfile({ name, email, phone })
       setUnlockDone(true)
       onReportUnlocked()
       trackAnalyticsEvent('digital_snapshot_report_unlocked', { source_page: sourcePage })

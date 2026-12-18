@@ -23,6 +23,7 @@ import EstimateFormBody from '@/components/estimates/EstimateFormBody'
 import { useEstimateMarketRegion } from '@/hooks/useEstimateMarketRegion'
 import { useEstimateWizardMode } from '@/hooks/useEstimateWizardMode'
 import { ESTIMATE_PRICING_VERSION } from '@/lib/estimate-commercial'
+import { encodeEstimateItems } from '@/lib/estimate-handoff'
 import {
   EVIDENCE_STORAGE_KEYS,
   readEvidenceArtifact,
@@ -397,6 +398,15 @@ export default function VisibilityImprovementEstimateBuilder() {
     goal: estimateGoal,
     estimate_total: estimateTotalLabel,
     estimate_summary: estimateSummary,
+    estimate_items: encodeEstimateItems([
+      { label: t.coreServices, amount: money(VISIBILITY_IMPROVEMENT_CORE_PRICE) },
+      estimate.referralDiscount > 0 && { label: t.referralDiscount, amount: `–${money(estimate.referralDiscount)}` },
+      estimate.localMaps > 0 && mapsSummaryLabel ? { label: mapsSummaryLabel, amount: money(estimate.localMaps) } : null,
+      estimate.offerRewrite > 0 && { label: t.offerRewrite, amount: money(estimate.offerRewrite) },
+      estimate.monitoring > 0 && { label: t.monitoring, amount: money(estimate.monitoring) },
+      { label: t.subtotal, amount: money(estimate.firstYearBeforeTax) },
+      ...estimate.taxLines.map((line) => ({ label: french ? line.label.fr : line.label.en, amount: money(line.amount) })),
+    ]),
     estimate_tool: 'visibility',
     estimate_pricing_version: ESTIMATE_PRICING_VERSION,
     ...(regionId ? { estimate_region: regionId } : {}),

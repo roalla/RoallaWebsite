@@ -1,5 +1,6 @@
 import {
   INQUIRY_EMAIL_CUSTOMER_NOTE,
+  INQUIRY_EMAIL_CUSTOMER_NOTE_FR,
   INQUIRY_EMAIL_INTERNAL_NOTE,
   inquiryEmailButton,
   inquiryEmailParagraph,
@@ -16,6 +17,7 @@ export {
   buildPlanningReportSalesText,
   buildPlanningReportUserHtml,
   buildPlanningReportUserText,
+  buildPlanningReportUserSubject,
   parseEngagementFromBody,
   parseEngagementKind,
   ENGAGEMENT_CAPS,
@@ -765,10 +767,18 @@ export function buildConsultationSalesEmailText(
   return lines.join("\n");
 }
 
+function customerDear(labels: Record<string, string>, name: string): string {
+  return (labels.userDear || "Dear {name},").replace("{name}", name.trim());
+}
+
+function customerFooterNote(locale?: string): string {
+  return locale === "fr" ? INQUIRY_EMAIL_CUSTOMER_NOTE_FR : INQUIRY_EMAIL_CUSTOMER_NOTE;
+}
+
 export function buildConsultationUserConfirmationHtml(
   data: ConsultationRequestPayload,
   labels: Record<string, string>,
-  options?: { discoveryUrl?: string | null; submissionId?: string },
+  options?: { discoveryUrl?: string | null; submissionId?: string; locale?: string },
 ): string {
   const intentLabel = labels[`intent_${data.intent}`] ?? data.intent;
   const summaryRows: [string, string][] = [
@@ -834,9 +844,10 @@ export function buildConsultationUserConfirmationHtml(
       "Your inquiry is with the Roalla team. We reply within one business day.",
     eyebrow: labels.userEyebrow || "Service inquiry",
     headline: labels.userHtmlHeading,
-    footerNote: INQUIRY_EMAIL_CUSTOMER_NOTE,
+    footerNote: customerFooterNote(options?.locale),
+    locale: options?.locale,
     bodyHtml: `
-      ${inquiryEmailParagraph(`Dear ${escapeHtml(data.name.trim())},`)}
+      ${inquiryEmailParagraph(escapeHtml(customerDear(labels, data.name)))}
       ${inquiryEmailParagraph(escapeHtml(labels.userGreeting))}
       ${inquiryEmailParagraph(escapeHtml(labels.userBody))}
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 22px;">
@@ -859,11 +870,11 @@ export function buildConsultationUserConfirmationHtml(
 export function buildConsultationUserConfirmationText(
   data: ConsultationRequestPayload,
   labels: Record<string, string>,
-  options?: { discoveryUrl?: string | null; submissionId?: string },
+  options?: { discoveryUrl?: string | null; submissionId?: string; locale?: string },
 ): string {
   const intentLabel = labels[`intent_${data.intent}`] ?? data.intent;
   const lines = [
-    `Dear ${data.name.trim()},`,
+    customerDear(labels, data.name),
     "",
     labels.userGreeting,
     "",
@@ -905,7 +916,7 @@ export function buildConsultationUserConfirmationText(
     labels.userUrgent,
     "",
     labels.userSignoff,
-    inquiryEmailPlainFooter(INQUIRY_EMAIL_CUSTOMER_NOTE),
+    inquiryEmailPlainFooter(customerFooterNote(options?.locale), options?.locale),
   );
   return lines.join("\n");
 }
@@ -914,6 +925,7 @@ export function buildConsultationReminderHtml(
   name: string,
   discoveryUrl: string,
   labels: Record<string, string>,
+  locale?: string,
 ): string {
   const signoff = (labels.userSignoff || "Best regards,\nThe ROALLA Team")
     .split("\n")
@@ -926,12 +938,13 @@ export function buildConsultationReminderHtml(
 
   return renderInquiryEmail({
     title: labels.reminderSubject,
-    preheader: "A short digital brief is ready whenever you are. We will still follow up.",
-    eyebrow: "Service inquiry",
+    preheader: labels.reminderPreheader || "A short digital brief is ready whenever you are. We will still follow up.",
+    eyebrow: labels.reminderEyebrow || "Service inquiry",
     headline: labels.reminderSubject,
-    footerNote: INQUIRY_EMAIL_CUSTOMER_NOTE,
+    footerNote: customerFooterNote(locale),
+    locale,
     bodyHtml: `
-      ${inquiryEmailParagraph(`Dear ${escapeHtml(name)},`)}
+      ${inquiryEmailParagraph(escapeHtml(customerDear(labels, name)))}
       ${inquiryEmailParagraph(escapeHtml(labels.reminderBody))}
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 18px;">
         <tr>
@@ -948,9 +961,10 @@ export function buildConsultationReminderText(
   name: string,
   discoveryUrl: string,
   labels: Record<string, string>,
+  locale?: string,
 ): string {
   return [
-    `Dear ${name},`,
+    customerDear(labels, name),
     "",
     labels.reminderBody,
     "",
@@ -959,7 +973,7 @@ export function buildConsultationReminderText(
     labels.reminderFooter,
     "",
     labels.userSignoff,
-    inquiryEmailPlainFooter(INQUIRY_EMAIL_CUSTOMER_NOTE),
+    inquiryEmailPlainFooter(customerFooterNote(locale), locale),
   ].join("\n");
 }
 

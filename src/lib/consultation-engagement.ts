@@ -5,6 +5,7 @@
 
 import {
   INQUIRY_EMAIL_CUSTOMER_NOTE,
+  INQUIRY_EMAIL_CUSTOMER_NOTE_FR,
   INQUIRY_EMAIL_INTERNAL_NOTE,
   inquiryEmailButton,
   inquiryEmailParagraph,
@@ -36,6 +37,9 @@ export type EngagementEstimate = {
   region?: string;
   pricingVersion?: string;
   taxReady?: boolean;
+  market?: string;
+  clientValue?: string;
+  clientsToPayback?: string;
 };
 
 export type EngagementEvidence = {
@@ -216,6 +220,18 @@ function parseEvidence(raw: unknown): EngagementEvidence | undefined {
   return evidence;
 }
 
+function applyPlanningExtras(
+  estimate: EngagementEstimate,
+  source: { market?: unknown; clientValue?: unknown; clientsToPayback?: unknown },
+) {
+  const market = asTrimmedString(source.market, ENGAGEMENT_CAPS.region);
+  if (market) estimate.market = market;
+  const clientValue = asTrimmedString(source.clientValue, ENGAGEMENT_CAPS.lineItemAmount);
+  if (clientValue) estimate.clientValue = clientValue;
+  const clientsToPayback = asTrimmedString(source.clientsToPayback, 12);
+  if (clientsToPayback) estimate.clientsToPayback = clientsToPayback;
+}
+
 export type ParseEngagementResult =
   | { ok: true; engagement?: ConsultationEngagement }
   | { ok: false; error: string };
@@ -286,6 +302,7 @@ export function parseEngagementFromBody(raw: unknown): ParseEngagementResult {
   if (typeof estimateRaw.taxReady === "boolean") {
     estimate.taxReady = estimateRaw.taxReady;
   }
+  applyPlanningExtras(estimate, estimateRaw);
 
   const engagement: ConsultationEngagement = {
     kind,
@@ -364,6 +381,9 @@ export type AssembleEngagementInput = {
   lineItems?: EngagementEstimateLineItem[] | null;
   disclaimer?: string | null;
   kind?: string | null;
+  market?: string | null;
+  clientValue?: string | null;
+  clientsToPayback?: string | null;
 };
 
 /** Client/server helper: build a truncated engagement packet from contact URL + evidence. */
@@ -401,6 +421,7 @@ export function assembleEngagementFromContactHandoff(
   if (pricingVersion) estimate.pricingVersion = pricingVersion;
   const lineItems = parseLineItems(input.lineItems ?? undefined);
   if (lineItems) estimate.lineItems = lineItems;
+  applyPlanningExtras(estimate, input);
 
   const engagement: ConsultationEngagement = {
     kind,
@@ -581,6 +602,18 @@ function estimateMetaRows(
       engagement.estimate.pricingVersion,
     ]);
   }
+  if (engagement.estimate.market) {
+    rows.push([labels.estimateMarket || "Market", engagement.estimate.market]);
+  }
+  if (engagement.estimate.clientValue) {
+    rows.push([labels.estimateClientValue || "Client value", engagement.estimate.clientValue]);
+  }
+  if (engagement.estimate.clientsToPayback) {
+    rows.push([
+      labels.estimateClientsToPayback || "Clients to pay back",
+      engagement.estimate.clientsToPayback,
+    ]);
+  }
   if (engagement.estimate.lineItems?.length) {
     rows.push([
       labels.estimateSummary || "Selections",
@@ -758,51 +791,145 @@ export function buildPlanningReportSalesText(
   return lines.join("\n");
 }
 
+type PlanningUserOptions = {
+  discoveryUrl?: string | null;
+  submissionId?: string;
+  locale?: string;
+};
+
+function fillTemplate(template: string, values: Record<string, string>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
+}
+
+/** The prospect's own note, or "" when `goal` is just the auto-generated estimate text. */
+function prospectNote(data: PlanningReportInquiry, engagement: ConsultationEngagement): string {
+  const goal = data.goal?.trim() || "";
+  if (!goal || goal.includes(engagement.estimate.total)) return "";
+  return goal;
+}
+
+function planningUserCopy(
+  data: PlanningReportInquiry,
+  engagement: ConsultationEngagement,
+  labels: Record<string, string>,
+) {
+  const kind = kindLabel(engagement.kind, labels);
+  const values = { kind, total: engagement.estimate.total, name: data.name.trim() };
+  const estimate = engagement.estimate;
+  const payback =
+    estimate.clientValue && estimate.clientsToPayback
+      ? fillTemplate(
+          labels.planningUserPayback ||
+            "At a client value of {value}, about {count} new client(s) would cover this investment.",
+          { value: estimate.clientValue, count: estimate.clientsToPayback },
+        )
+      : "";
+  return {
+    kind,
+    values,
+    heading: fillTemplate(labels.planningUserHeading || "Your preliminary {kind}", values),
+    preheader: fillTemplate(
+      labels.planningUserPreheader || "{kind}: {total}. Line items and next steps inside.",
+      values,
+    ),
+    dear: fillTemplate(labels.userDear || "Dear {name},", values),
+    payback,
+    note: prospectNote(data, engagement),
+    nextSteps: [
+      labels.planningUserNext1 ||
+        "Within one business day: a specialist reviews your estimate and any tool results.",
+      labels.planningUserNext2 ||
+        "You receive a written scope with confirmed price, timing, and deliverables.",
+      labels.planningUserNext3 || "Work starts only once you approve the plan in writing.",
+    ],
+    meta: [
+      estimate.region ? [labels.estimateRegion || "Region", estimate.region] : null,
+      estimate.market ? [labels.planningUserMarket || "Market", estimate.market] : null,
+      estimate.referralCode
+        ? [labels.estimateReferral || "Referral code", estimate.referralCode]
+        : null,
+    ].filter((row): row is [string, string] => Boolean(row)),
+  };
+}
+
 export function buildPlanningReportUserHtml(
   data: PlanningReportInquiry,
   labels: Record<string, string>,
-  options?: { discoveryUrl?: string | null; submissionId?: string },
+  options?: PlanningUserOptions,
 ): string {
   const engagement = data.engagement;
   if (!engagement) {
     throw new Error("buildPlanningReportUserHtml requires engagement");
   }
-
-  const nextSteps = [
-    labels.planningUserNext1 ||
-      "We review your tool results and preliminary estimate.",
-    labels.planningUserNext2 ||
-      "You receive a written scope and confirmed next step.",
-    labels.planningUserNext3 || "Kickoff once the plan is agreed in writing.",
-  ];
-  const nextRows = nextSteps
-    .map((step, index) => {
-      return `<tr><td valign="top" width="28" style="padding:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;font-weight:bold;color:#007a87;">${index + 1}</td><td valign="top" style="padding:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#1e293b;">${escapeHtml(step)}</td></tr>`;
-    })
-    .join("");
-
-  const evidence = engagement.evidence;
-  const evidenceBlock = evidence
-    ? `
-      ${sectionHeading(labels.planningUserEvidenceSection || "What we checked")}
-      ${detailTable(evidenceRows(engagement, labels))}
-    `
-    : "";
+  const copy = planningUserCopy(data, engagement, labels);
+  const estimate = engagement.estimate;
+  const font = "font-family:Arial,Helvetica,sans-serif;";
 
   const refLine = options?.submissionId
-    ? inquiryEmailParagraph(
-        `<span style="color:#5b6b7c;">${escapeHtml(labels.submissionId || "Reference")}: <strong style="color:#1e293b;">${escapeHtml(options.submissionId)}</strong></span>`,
-      )
+    ? `<p style="margin:6px 0 0;${font}font-size:12px;line-height:1.4;color:#94a3b8;">${escapeHtml(labels.submissionId || "Reference")}: <strong style="color:#e2e8f0;">${escapeHtml(options.submissionId)}</strong></p>`
     : "";
 
-  const discoveryBlock = options?.discoveryUrl
+  const totalCard = `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 0;">
+      <tr>
+        <td bgcolor="#04101f" style="background-color:#04101f;padding:20px 22px;">
+          <p style="margin:0;${font}font-size:12px;line-height:1.4;letter-spacing:0.08em;text-transform:uppercase;color:#8fdbe6;font-weight:bold;">${escapeHtml(labels.planningUserTotalLabel || "Preliminary total")}</p>
+          <p style="margin:6px 0 0;${font}font-size:30px;line-height:1.15;font-weight:bold;color:#ffffff;">${escapeHtml(estimate.total)}</p>
+          <p style="margin:6px 0 0;${font}font-size:13px;line-height:1.4;color:#cbd5e1;">${escapeHtml(copy.kind)}</p>
+          ${refLine}
+        </td>
+      </tr>
+    </table>`;
+
+  const cell = `padding:10px 14px;border-bottom:1px solid #e2e8f0;${font}font-size:14px;line-height:1.45;color:#1e293b;`;
+  const itemRows = estimate.lineItems?.length
+    ? estimate.lineItems
+        .map(
+          (item) =>
+            `<tr><td style="${cell}">${escapeHtml(item.label)}</td><td align="right" style="${cell}white-space:nowrap;font-weight:bold;">${escapeHtml(item.amount)}</td></tr>`,
+        )
+        .join("")
+    : `<tr><td colspan="2" style="${cell}white-space:pre-wrap;">${escapeHtml(estimate.summary)}</td></tr>`;
+  const itemsTable = `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #e2e8f0;border-top:0;margin:0 0 8px;">
+      ${itemRows}
+      <tr><td bgcolor="#f8fafc" style="padding:12px 14px;${font}font-size:13px;font-weight:bold;color:#007a87;">${escapeHtml(labels.estimateTotal || "Preliminary total")}</td><td bgcolor="#f8fafc" align="right" style="padding:12px 14px;${font}font-size:16px;font-weight:bold;color:#04101f;white-space:nowrap;">${escapeHtml(estimate.total)}</td></tr>
+    </table>`;
+
+  const metaLine = copy.meta.length
+    ? `<p style="margin:0 0 6px;${font}font-size:13px;line-height:1.5;color:#5b6b7c;">${copy.meta
+        .map(([label, value]) => `${escapeHtml(label)}: <strong style="color:#1e293b;">${escapeHtml(value)}</strong>`)
+        .join(" &nbsp;·&nbsp; ")}</p>`
+    : "";
+
+  const paybackBlock = copy.payback
+    ? `${sectionHeading(labels.planningUserPaybackHeading || "Payback planning")}${inquiryEmailParagraph(escapeHtml(copy.payback))}`
+    : "";
+
+  const evidenceBlock = engagement.evidence
+    ? `${sectionHeading(labels.planningUserEvidenceSection || "What we checked")}${detailTable(evidenceRows(engagement, labels))}`
+    : "";
+
+  const noteBlock = copy.note
+    ? `${sectionHeading(labels.planningUserNoteHeading || "Your note")}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 8px;"><tr><td bgcolor="#f4f7fb" style="background-color:#f4f7fb;border-left:3px solid #00b4c5;padding:12px 16px;${font}font-size:14px;line-height:1.6;color:#334155;white-space:pre-wrap;">${escapeHtml(copy.note)}</td></tr></table>`
+    : "";
+
+  const nextRows = copy.nextSteps
+    .map(
+      (step, index) =>
+        `<tr><td valign="top" width="28" style="padding:0 0 10px;${font}font-size:14px;line-height:1.5;font-weight:bold;color:#007a87;">${index + 1}</td><td valign="top" style="padding:0 0 10px;${font}font-size:14px;line-height:1.5;color:#1e293b;">${escapeHtml(step)}</td></tr>`,
+    )
+    .join("");
+
+  const briefBlock = options?.discoveryUrl
     ? `
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px;">
           <tr>
-            <td bgcolor="#eefbfd" style="background-color:#eefbfd;border:1px solid #c5eef3;padding:20px 18px;text-align:center;">
-              <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;letter-spacing:0.08em;text-transform:uppercase;color:#007a87;font-weight:bold;">${escapeHtml(labels.userDiscoveryEyebrow || "Optional next step")}</p>
-              <p style="margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#334155;">${escapeHtml(labels.userDiscoveryBody || "")}</p>
-              ${inquiryEmailButton(options.discoveryUrl, labels.userDiscoveryCta || "Start your digital brief")}
+            <td bgcolor="#eefbfd" style="background-color:#eefbfd;border:1px solid #9fe3ec;border-top:3px solid #00b4c5;padding:22px 20px;text-align:center;">
+              <p style="margin:0 0 8px;${font}font-size:12px;line-height:1.4;letter-spacing:0.08em;text-transform:uppercase;color:#007a87;font-weight:bold;">${escapeHtml(labels.planningUserBriefEyebrow || "Recommended next step")}</p>
+              <p style="margin:0 0 16px;${font}font-size:14px;line-height:1.6;color:#334155;">${escapeHtml(labels.planningUserBriefBody || "")}</p>
+              ${inquiryEmailButton(options.discoveryUrl, labels.planningUserBriefCta || "Continue my project brief")}
             </td>
           </tr>
         </table>`
@@ -811,41 +938,33 @@ export function buildPlanningReportUserHtml(
   const signoff = (labels.userSignoff || "Best regards,\nThe ROALLA Team")
     .split("\n")
     .map((line, index, lines) =>
-      index === lines.length - 1
-        ? `<strong>${escapeHtml(line)}</strong>`
-        : escapeHtml(line),
+      index === lines.length - 1 ? `<strong>${escapeHtml(line)}</strong>` : escapeHtml(line),
     )
     .join("<br>");
 
   return renderInquiryEmail({
-    title: labels.planningUserHeading || "Your preliminary planning report",
-    preheader:
-      labels.planningUserPreheader ||
-      "Your preliminary planning report from Roalla — estimate and next steps inside.",
+    title: copy.heading,
+    preheader: copy.preheader,
     eyebrow: labels.planningUserEyebrow || "Planning report",
-    headline: labels.planningUserHeading || "Your preliminary planning report",
-    footerNote: INQUIRY_EMAIL_CUSTOMER_NOTE,
+    headline: copy.heading,
+    footerNote: options?.locale === "fr" ? INQUIRY_EMAIL_CUSTOMER_NOTE_FR : INQUIRY_EMAIL_CUSTOMER_NOTE,
+    locale: options?.locale,
     bodyHtml: `
-      ${inquiryEmailParagraph(`Dear ${escapeHtml(data.name.trim())},`)}
-      ${inquiryEmailParagraph(escapeHtml(labels.planningUserGreeting || "Thank you for sharing your estimate with Roalla Business Enablement Group."))}
-      ${inquiryEmailParagraph(escapeHtml((labels.planningUserBody || "Here is a preliminary planning report for {kind}.").replace("{kind}", kindLabel(engagement.kind, labels))))}
-      ${refLine}
+      ${inquiryEmailParagraph(escapeHtml(copy.dear))}
+      ${inquiryEmailParagraph(escapeHtml(labels.planningUserGreeting || "Thank you for building your estimate with ROALLA."))}
+      ${inquiryEmailParagraph(escapeHtml(labels.planningUserBody || ""))}
+      ${totalCard}
+      ${itemsTable}
+      ${metaLine}
+      ${inquiryEmailParagraph(`<span style="color:#5b6b7c;font-size:12px;">${escapeHtml(engagement.disclaimer || DEFAULT_DISCLAIMER)}</span>`)}
+      ${paybackBlock}
       ${evidenceBlock}
-      ${sectionHeading(labels.planningUserEstimateSection || "Your preliminary estimate")}
-      ${estimateTableHtml(engagement, labels)}
-      ${
-        engagement.estimate.lineItems?.length
-          ? inquiryEmailParagraph(
-              `<span style="color:#5b6b7c;font-size:13px;white-space:pre-wrap;">${escapeHtml(engagement.estimate.summary)}</span>`,
-            )
-          : ""
-      }
-      ${inquiryEmailParagraph(`<span style="color:#5b6b7c;font-size:13px;">${escapeHtml(engagement.disclaimer || DEFAULT_DISCLAIMER)}</span>`)}
+      ${noteBlock}
       ${sectionHeading(labels.userNextHeading || "What happens next")}
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px;">${nextRows}</table>
-      ${discoveryBlock}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;">${nextRows}</table>
+      ${briefBlock}
       ${inquiryEmailParagraph(escapeHtml(labels.planningUserCta || "Reply to this email anytime — or call (289) 838-5868."))}
-      <p style="margin:8px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;color:#1e293b;">${signoff}</p>
+      <p style="margin:8px 0 0;${font}font-size:15px;line-height:1.65;color:#1e293b;">${signoff}</p>
     `,
   });
 }
@@ -853,77 +972,85 @@ export function buildPlanningReportUserHtml(
 export function buildPlanningReportUserText(
   data: PlanningReportInquiry,
   labels: Record<string, string>,
-  options?: { discoveryUrl?: string | null; submissionId?: string },
+  options?: PlanningUserOptions,
 ): string {
   const engagement = data.engagement;
   if (!engagement) {
     throw new Error("buildPlanningReportUserText requires engagement");
   }
+  const copy = planningUserCopy(data, engagement, labels);
+  const estimate = engagement.estimate;
 
   const lines = [
-    `Dear ${data.name.trim()},`,
+    copy.dear,
     "",
-    labels.planningUserGreeting ||
-      "Thank you for sharing your estimate with Roalla Business Enablement Group.",
+    labels.planningUserGreeting || "Thank you for building your estimate with ROALLA.",
     "",
-    (labels.planningUserBody || "Here is a preliminary planning report for {kind}.").replace(
-      "{kind}",
-      kindLabel(engagement.kind, labels),
-    ),
+    labels.planningUserBody || "",
+    "",
+    copy.heading.toUpperCase(),
+    `${labels.planningUserTotalLabel || "Preliminary total"}: ${estimate.total}`,
   ];
   if (options?.submissionId) {
-    lines.push(
-      "",
-      `${labels.submissionId || "Reference"}: ${options.submissionId}`,
-    );
+    lines.push(`${labels.submissionId || "Reference"}: ${options.submissionId}`);
   }
+  lines.push("");
+  if (estimate.lineItems?.length) {
+    for (const item of estimate.lineItems) lines.push(`- ${item.label}: ${item.amount}`);
+  } else {
+    lines.push(estimate.summary);
+  }
+  for (const [label, value] of copy.meta) lines.push(`${label}: ${value}`);
+  lines.push("", engagement.disclaimer || DEFAULT_DISCLAIMER);
 
+  if (copy.payback) {
+    lines.push("", labels.planningUserPaybackHeading || "Payback planning", copy.payback);
+  }
   const evidence = evidenceRows(engagement, labels);
   if (evidence.length) {
     lines.push("", labels.planningUserEvidenceSection || "What we checked");
-    for (const [label, value] of evidence) {
-      lines.push(`${label}: ${value}`);
-    }
+    for (const [label, value] of evidence) lines.push(`${label}: ${value}`);
+  }
+  if (copy.note) {
+    lines.push("", labels.planningUserNoteHeading || "Your note", copy.note);
   }
 
-  lines.push("", labels.planningUserEstimateSection || "Your preliminary estimate");
-  if (engagement.estimate.lineItems?.length) {
-    for (const item of engagement.estimate.lineItems) {
-      lines.push(`- ${item.label}: ${item.amount}`);
-    }
-    lines.push(engagement.estimate.summary);
-  } else {
-    lines.push(engagement.estimate.summary);
-  }
   lines.push(
-    `${labels.estimateTotal || "Preliminary total"}: ${engagement.estimate.total}`,
-    "",
-    engagement.disclaimer || DEFAULT_DISCLAIMER,
     "",
     labels.userNextHeading || "What happens next",
-    `1. ${labels.planningUserNext1 || "We review your tool results and preliminary estimate."}`,
-    `2. ${labels.planningUserNext2 || "You receive a written scope and confirmed next step."}`,
-    `3. ${labels.planningUserNext3 || "Kickoff once the plan is agreed in writing."}`,
+    ...copy.nextSteps.map((step, index) => `${index + 1}. ${step}`),
   );
 
   if (options?.discoveryUrl) {
     lines.push(
       "",
-      labels.userDiscoveryEyebrow || "Optional next step",
-      labels.userDiscoveryBody || "",
-      options.discoveryUrl,
+      labels.planningUserBriefEyebrow || "Recommended next step",
+      labels.planningUserBriefBody || "",
+      `${labels.planningUserBriefCta || "Continue my project brief"}: ${options.discoveryUrl}`,
     );
   }
 
   lines.push(
     "",
-    labels.planningUserCta ||
-      "Reply to this email anytime — or call (289) 838-5868.",
+    labels.planningUserCta || "Reply to this email anytime — or call (289) 838-5868.",
     "",
     labels.userSignoff || "Best regards,\nThe ROALLA Team",
-    inquiryEmailPlainFooter(INQUIRY_EMAIL_CUSTOMER_NOTE),
+    inquiryEmailPlainFooter(
+      options?.locale === "fr" ? INQUIRY_EMAIL_CUSTOMER_NOTE_FR : INQUIRY_EMAIL_CUSTOMER_NOTE,
+      options?.locale,
+    ),
   );
   return lines.join("\n");
+}
+
+/** Customer subject line, e.g. "Your website estimate — $4,520.00 · ROALLA". */
+export function buildPlanningReportUserSubject(
+  engagement: ConsultationEngagement,
+  labels: Record<string, string>,
+): string {
+  const values = { kind: kindLabel(engagement.kind, labels), total: engagement.estimate.total };
+  const subject = fillTemplate(labels.planningUserSubject || "Your {kind} — {total} · ROALLA", values);
+  return subject.charAt(0).toUpperCase() + subject.slice(1);
 }
 
 export function buildPlanningReportEmailSubject(

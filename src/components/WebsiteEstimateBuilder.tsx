@@ -29,6 +29,7 @@ import EstimateFormBody from '@/components/estimates/EstimateFormBody'
 import { useEstimateMarketRegion } from '@/hooks/useEstimateMarketRegion'
 import { useEstimateWizardMode } from '@/hooks/useEstimateWizardMode'
 import { ESTIMATE_PRICING_VERSION } from '@/lib/estimate-commercial'
+import { encodeEstimateItems } from '@/lib/estimate-handoff'
 
 /** Keep server/client currency text identical (ICU may emit NBSP / narrow NBSP). */
 function formatCad(amount: number, locale: string) {
@@ -844,6 +845,22 @@ export default function WebsiteEstimateBuilder() {
     goal: estimateGoal,
     estimate_total: estimateTotalLabel,
     estimate_summary: estimateSummary,
+    estimate_items: encodeEstimateItems([
+      { label: t.coreServices, amount: money(WEBSITE_ESTIMATE_CORE_PRICE) },
+      estimate.referralDiscount > 0 && { label: t.referralDiscount, amount: `–${money(estimate.referralDiscount)}` },
+      { label: domainSummaryLabel, amount: money(domainSource === 'existing' ? 0 : estimate.domain) },
+      email !== 'none' && { label: t.emailSetup, amount: money(estimate.emailSetup) },
+      email !== 'none' && {
+        label: emailSummaryLabel ?? t.emailAnnual,
+        amount: email === 'other' ? t.emailProviderFeesSeparate : money(estimate.emailAnnual),
+      },
+      voice !== 'none' && { label: t.voiceSetup, amount: money(estimate.voiceSetup) },
+      voice !== 'none' && { label: voiceSummaryLabel ?? t.voiceAnnual, amount: money(estimate.voiceAnnual) },
+      socialSummaryLabel && estimate.socialSetup > 0 ? { label: socialSummaryLabel, amount: money(estimate.socialSetup) } : null,
+      hostingSummaryLabel ? { label: hostingSummaryLabel, amount: money(estimate.hostingFirstYear) } : null,
+      { label: t.subtotal, amount: money(estimate.firstYearBeforeTax) },
+      ...estimate.taxLines.map((line) => ({ label: french ? line.label.fr : line.label.en, amount: money(line.amount) })),
+    ]),
     estimate_tool: 'website',
     estimate_pricing_version: ESTIMATE_PRICING_VERSION,
     ...(regionId ? { estimate_region: regionId } : {}),

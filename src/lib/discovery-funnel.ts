@@ -68,6 +68,9 @@ export type DiscoveryPrefill = {
   /** Marketing consultation reference, e.g. CR-… */
   sourceRef?: string;
   locale?: string;
+  website?: string;
+  /** Pre-fills the brief's outcome field (estimate summary); capped at 500 chars by the brief. */
+  note?: string;
 };
 
 /**
@@ -90,6 +93,10 @@ export function buildDigitalEnablementUrl(
     url.searchParams.set("cr", prefill.sourceRef.trim());
   if (prefill.locale?.trim())
     url.searchParams.set("locale", prefill.locale.trim());
+  if (prefill.website?.trim())
+    url.searchParams.set("website", prefill.website.trim().slice(0, 500));
+  if (prefill.note?.trim())
+    url.searchParams.set("note", prefill.note.trim().slice(0, 500));
   return url.toString();
 }
 

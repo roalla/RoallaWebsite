@@ -61,16 +61,28 @@ type ShellCopy = {
   howItWorksBody: string
 }
 
-const toneRing: Record<ResultsTone, string> = {
-  strong: 'border-emerald-200 bg-emerald-50/80',
-  improve: 'border-amber-200 bg-amber-50/80',
-  attention: 'border-rose-200 bg-rose-50/80',
+const toneAccent: Record<ResultsTone, string> = {
+  strong: 'border-l-emerald-700',
+  improve: 'border-l-amber-600',
+  attention: 'border-l-rose-700',
 }
 
-const toneText: Record<ResultsTone, string> = {
-  strong: 'text-emerald-700',
-  improve: 'text-amber-700',
-  attention: 'text-rose-700',
+const toneScore: Record<ResultsTone, string> = {
+  strong: 'text-emerald-800',
+  improve: 'text-amber-800',
+  attention: 'text-rose-800',
+}
+
+const toneBadge: Record<ResultsTone, string> = {
+  strong: 'bg-emerald-100 text-emerald-950',
+  improve: 'bg-amber-100 text-amber-950',
+  attention: 'bg-rose-100 text-rose-950',
+}
+
+const toneLabel: Record<ResultsTone, { en: string; fr: string }> = {
+  strong: { en: 'In good shape', fr: 'En bon état' },
+  improve: { en: 'Can improve', fr: 'Peut s’améliorer' },
+  attention: { en: 'Needs attention', fr: 'Demande l’attention' },
 }
 
 const TAB_ORDER: ResultsTabId[] = ['overview', 'speed', 'ai', 'reach', 'domain']
@@ -211,74 +223,53 @@ export default function DigitalPresenceResultsShell({
     }
   }
 
+  const statusLocale = locale === 'fr' ? 'fr' : 'en'
+
   return (
-    <section className="space-y-6 outline-none" aria-live="polite">
-      <header className="relative overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 p-6 text-white shadow-lg sm:p-8">
+    <section className="space-y-5 outline-none sm:space-y-6" aria-live="polite">
+      <header className="relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 p-5 text-white shadow-lg sm:rounded-3xl sm:p-8">
         <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-primary/25 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-24 left-10 h-48 w-48 rounded-full bg-brand-gold/15 blur-3xl" aria-hidden />
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-light">{copy.checkedJustNow}</p>
-            <h2 className="mt-2 break-all font-serif text-2xl font-bold text-white sm:text-3xl">{website}</h2>
+            <h2 className="mt-2 break-all font-serif text-xl font-bold text-white sm:text-3xl">{website}</h2>
           </div>
           <button
             type="button"
             disabled={recheckBusy}
             onClick={onRecheck}
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white hover:bg-white/10 disabled:opacity-60"
+            className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 text-sm font-semibold text-white hover:bg-white/15 disabled:opacity-60 sm:w-auto"
           >
             <RefreshCw className={`h-4 w-4 ${recheckBusy ? 'animate-spin' : ''}`} aria-hidden />
             {copy.recheck}
           </button>
         </div>
 
-        <ul className={`relative mt-7 grid grid-cols-2 gap-3 lg:grid-cols-3 ${scoresReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'} transition-all duration-500 motion-safe:ease-out`}>
-          {tiles.map((tile) => (
-            <li key={tile.id}>
-              <button
-                type="button"
-                onClick={() => selectTab(tile.tab)}
-                className={`flex w-full min-h-[7.5rem] flex-col rounded-2xl border p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md ${toneRing[tile.tone]}`}
-              >
-                <span className="text-xs font-bold uppercase tracking-wide text-slate-600">{tile.title}</span>
-                {typeof tile.score === 'number' ? (
-                  <span className={`mt-2 font-serif text-3xl font-bold ${toneText[tile.tone]}`}>
-                    <AnimatedScore value={tile.score} active={scoresReady} />
-                    <span className="text-base font-semibold text-slate-500">/100</span>
-                  </span>
-                ) : (
-                  <CheckCircle2 className={`mt-3 h-7 w-7 ${toneText[tile.tone]}`} aria-hidden />
-                )}
-                <span className="mt-2 line-clamp-2 text-sm leading-5 text-slate-700">{tile.detail}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-
-        <div className="relative mt-7 grid gap-5 border-t border-white/10 pt-6 lg:grid-cols-[1.2fr_auto] lg:items-end">
+        <div className="relative mt-6 grid gap-5 border-t border-white/15 pt-5 lg:grid-cols-[1.2fr_auto] lg:items-end">
           <div>
             {findingText ? (
-              <p className="text-sm leading-6 text-slate-200">
+              <p className="text-sm leading-6 text-slate-100">
                 <span className="font-semibold text-brand-gold">{copy.findingLabel}. </span>
                 {findingText}
               </p>
             ) : null}
             <p className="mt-3 text-xs font-bold uppercase tracking-[0.16em] text-primary-light">{copy.nextMoveLabel}</p>
             <h3 className="mt-2 font-serif text-xl font-bold text-white sm:text-2xl">{recommendationTitle}</h3>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">{recommendationBody || lead}</p>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-200">{recommendationBody || lead}</p>
           </div>
-          <div className="flex flex-col gap-2 print:hidden">
+          <div className="flex flex-col gap-2 print:hidden sm:min-w-[14rem]">
             <button
               type="button"
               onClick={jumpToUnlock}
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand-gold px-5 text-sm font-bold text-slate-950 hover:bg-brand-gold-light"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand-gold px-5 text-sm font-bold text-slate-950 hover:bg-brand-gold-light"
             >
               {copy.unlockCta}
               <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
             </button>
             <Link
               href={reviewHref}
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white hover:bg-white/10"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/30 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
             >
               {copy.talkCta}
             </Link>
@@ -286,8 +277,46 @@ export default function DigitalPresenceResultsShell({
         </div>
       </header>
 
-      <div className="sticky top-16 z-20 -mx-1 border-b border-slate-200 bg-white/95 px-1 py-2 backdrop-blur print:static print:border-0">
-        <div role="tablist" aria-label="Results sections" className="flex gap-2 overflow-x-auto pb-1">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-6">
+        <ul
+          className={`grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-3 ${
+            scoresReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+          } transition-all duration-500 motion-safe:ease-out`}
+        >
+          {tiles.map((tile) => (
+            <li key={tile.id}>
+              <button
+                type="button"
+                onClick={() => selectTab(tile.tab)}
+                className={`flex w-full min-h-[8rem] flex-col rounded-2xl border border-slate-200 border-l-4 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${toneAccent[tile.tone]}`}
+              >
+                <span className="flex items-start justify-between gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wide text-slate-800">{tile.title}</span>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold leading-4 ${toneBadge[tile.tone]}`}>
+                    {toneLabel[tile.tone][statusLocale]}
+                  </span>
+                </span>
+                {typeof tile.score === 'number' ? (
+                  <span className={`mt-3 font-serif text-3xl font-bold tabular-nums sm:text-4xl ${toneScore[tile.tone]}`}>
+                    <AnimatedScore value={tile.score} active={scoresReady} />
+                    <span className="text-base font-semibold text-slate-700">/100</span>
+                  </span>
+                ) : (
+                  <CheckCircle2 className={`mt-3 h-7 w-7 ${toneScore[tile.tone]}`} aria-hidden />
+                )}
+                <span className="mt-2 line-clamp-3 text-sm leading-5 text-slate-800">{tile.detail}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="sticky top-14 z-20 border-b border-slate-200 bg-white/95 py-2 backdrop-blur supports-[backdrop-filter]:bg-white/90 sm:top-16 print:static print:border-0">
+        <div
+          role="tablist"
+          aria-label="Results sections"
+          className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {TAB_ORDER.map((id) => (
             <button
               key={id}
@@ -298,7 +327,7 @@ export default function DigitalPresenceResultsShell({
               className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold transition ${
                 tab === id
                   ? 'bg-primary text-white shadow-sm'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:border-primary'
+                  : 'border border-slate-300 bg-white text-slate-800 hover:border-primary'
               }`}
             >
               {copy.tabs[id]}
@@ -324,8 +353,8 @@ export default function DigitalPresenceResultsShell({
       <aside
         ref={unlockRef}
         id="presence-report-unlock"
-        className={`scroll-mt-28 rounded-3xl border p-6 sm:p-8 print:hidden transition-shadow duration-500 ${
-          unlockHighlight ? 'border-brand-gold shadow-[0_0_0_4px_rgba(245,197,24,0.25)]' : 'border-slate-200 bg-slate-50'
+        className={`scroll-mt-28 rounded-3xl border bg-slate-50 p-6 sm:p-8 print:hidden transition-shadow duration-500 ${
+          unlockHighlight ? 'border-brand-gold shadow-[0_0_0_4px_rgba(245,197,24,0.25)]' : 'border-slate-200'
         }`}
       >
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-dark">
@@ -339,11 +368,11 @@ export default function DigitalPresenceResultsShell({
             <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-900" role="status">
               {copy.unlockSuccess}
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <button
                 type="button"
                 onClick={onPrint}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-900 hover:border-primary"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-900 hover:border-primary sm:w-auto"
               >
                 <Download className="h-4 w-4" aria-hidden />
                 {copy.savePdf}
@@ -351,7 +380,7 @@ export default function DigitalPresenceResultsShell({
               <Link
                 href={reviewHref}
                 onClick={() => trackAnalyticsEvent('digital_snapshot_cta', { source_page: sourcePage })}
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-white hover:bg-primary-dark"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-white hover:bg-primary-dark sm:w-auto"
               >
                 {copy.reviewCta}
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
@@ -411,7 +440,7 @@ export default function DigitalPresenceResultsShell({
             <button
               type="submit"
               disabled={unlockBusy}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white hover:bg-primary-dark disabled:opacity-60 sm:col-span-2 sm:justify-self-start"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-white hover:bg-primary-dark disabled:opacity-60 sm:col-span-2 sm:w-auto sm:justify-self-start"
             >
               {unlockBusy ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden /> : null}
               {unlockBusy ? copy.unlockWorking : copy.unlockSubmit}
@@ -433,14 +462,14 @@ export default function DigitalPresenceResultsShell({
                   from_tool: 'digital-presence-snapshot',
                 })
               }
-              className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-brand-gold px-6 text-sm font-bold text-slate-950 hover:bg-brand-gold-light"
+              className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand-gold px-6 text-sm font-bold text-slate-950 hover:bg-brand-gold-light sm:w-auto"
             >
               {copy.estimateCta}
               <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
             </Link>
             <Link
               href={reviewHref}
-              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-slate-300 underline-offset-4 hover:text-white hover:underline"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-slate-200 underline-offset-4 hover:text-white hover:underline"
             >
               {copy.estimateSecondary}
             </Link>
@@ -452,7 +481,7 @@ export default function DigitalPresenceResultsShell({
             <Link
               href={reviewHref}
               onClick={() => trackAnalyticsEvent('digital_snapshot_cta', { source_page: sourcePage })}
-              className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-brand-gold px-6 text-sm font-bold text-slate-950 hover:bg-brand-gold-light"
+              className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand-gold px-6 text-sm font-bold text-slate-950 hover:bg-brand-gold-light sm:w-auto"
             >
               {copy.reviewCta}
               <ArrowRight className="ml-2 h-4 w-4" aria-hidden />

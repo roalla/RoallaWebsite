@@ -26,6 +26,8 @@ export type AnalyticsEventName =
   | "digital_snapshot_cta"
   | "digital_snapshot_estimate_cta"
   | "digital_snapshot_report_unlocked"
+  | "bill_c8_relevance_started"
+  | "bill_c8_relevance_complete"
   | "digital_blueprint_completed"
   | "business_value_calculated"
   | "monitoring_preview_opened"

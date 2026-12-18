@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight, Bot, CalendarDays, ChevronDown, ClipboardList, Clock3, FileCheck2, GraduationCap, Handshake, LifeBuoy, ListChecks, Megaphone, MessagesSquare, UserCheck, Workflow } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronDown, ClipboardList, Clock3, Handshake, ListChecks, Megaphone, MessagesSquare, UserCheck } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
+import { AiBusinessTeamFit, AiBusinessTeamFounder, AiBusinessTeamInclusions, AiBusinessTeamNextSteps, AiBusinessTeamPlainWords, AiBusinessTeamTimeline } from "@/components/AiBusinessTeamInclusions";
+import AiBusinessTeamExamples from "@/components/AiBusinessTeamExamples";
 import { Link } from "@/i18n/navigation";
 import { aiBusinessTeamContent } from "@/lib/ai-business-team-content";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -17,7 +19,6 @@ const heroRoles = [
   { icon: Handshake, colour: styles.sales, en: "Sales", fr: "Ventes" },
   { icon: ListChecks, colour: styles.operations, en: "Operations", fr: "Opérations" },
 ];
-const setupIcons = [UserCheck, Bot, Workflow, GraduationCap, FileCheck2, LifeBuoy];
 const planStyles = [
   { icon: Clock3, colour: styles.coordinator },
   { icon: CalendarDays, colour: styles.sales },
@@ -89,7 +90,13 @@ export default async function AiBusinessTeamPage({ params }: Props) {
         </header>
 
         <div className="mx-auto max-w-6xl space-y-12 pt-12 sm:space-y-16">
+          <AiBusinessTeamPlainWords locale={language} />
+
           <AiBusinessTeamExperience locale={language} />
+
+          <AiBusinessTeamExamples locale={language} />
+
+          <AiBusinessTeamFounder locale={language} consultationHref={consultationHref} />
 
           <section aria-labelledby="setup-heading" className={styles.setupSection}>
             <div>
@@ -99,13 +106,14 @@ export default async function AiBusinessTeamPage({ params }: Props) {
                 {estimateLabel}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
               </Link>
             </div>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {copy.setupIncludes.map((item, index) => {
-                const Icon = setupIcons[index];
-                return <li key={item} className={styles.setupItem}><span className={styles.setupIcon}><Icon className="h-5 w-5" aria-hidden /></span>{item}</li>;
-              })}
-            </ul>
+            <AiBusinessTeamInclusions locale={language} />
           </section>
+
+          <AiBusinessTeamTimeline locale={language} />
+
+          <AiBusinessTeamFit locale={language} />
+
+          <AiBusinessTeamNextSteps locale={language} />
 
           <section aria-labelledby="assistance-heading">
             <h2 id="assistance-heading" className="font-serif text-3xl font-bold text-slate-950 sm:text-4xl">{copy.assistanceTitle}</h2>

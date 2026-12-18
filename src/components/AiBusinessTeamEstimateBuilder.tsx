@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { useLocale } from 'next-intl'
-import { CheckCircle2 } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import EstimateShell from '@/components/estimates/EstimateShell'
 import EstimateFormBody from '@/components/estimates/EstimateFormBody'
@@ -13,6 +12,8 @@ import EstimateCommercialNotes from '@/components/estimates/EstimateCommercialNo
 import { useEstimateMarketRegion } from '@/hooks/useEstimateMarketRegion'
 import { useEstimateWizardMode } from '@/hooks/useEstimateWizardMode'
 import { aiBusinessTeamContent } from '@/lib/ai-business-team-content'
+import { AiBusinessTeamInclusions, AiBusinessTeamPlainWords, AiBusinessTeamTimeline } from '@/components/AiBusinessTeamInclusions'
+import AiBusinessTeamExamples from '@/components/AiBusinessTeamExamples'
 import { calculateAiBusinessTeamEstimate, formatAiBusinessTeamPrice, type AiBusinessTeamAssistance } from '@/lib/ai-business-team-estimate'
 import { ESTIMATE_PRICING_VERSION } from '@/lib/estimate-commercial'
 import { encodeEstimateItems } from '@/lib/estimate-handoff'
@@ -79,6 +80,9 @@ export default function AiBusinessTeamEstimateBuilder() {
     useEstimateMarketRegion(locale, 'ai-business-team')
   const [assistance, setAssistance] = useState<AiBusinessTeamAssistance>('none')
   const [quantity, setQuantity] = useState('1')
+  const [weeklyHours, setWeeklyHours] = useState('')
+  const [hourlyValue, setHourlyValue] = useState('')
+  const [savedShare, setSavedShare] = useState('20')
   const quantityValue = Number(quantity)
   const validQuantity = assistance === 'none' || (Number.isFinite(quantityValue) && quantityValue > 0)
   const estimate = calculateAiBusinessTeamEstimate({ assistance, quantity: validQuantity ? quantityValue : 0, regionId })
@@ -94,6 +98,18 @@ export default function AiBusinessTeamEstimateBuilder() {
     ? selected.name
     : `${selected.name} (${validQuantity ? quantityValue : 0} ${t.quantity[assistance]} × ${selected.price})`
   const totalLabel = money(estimate.total)
+  const hoursValue = Number(weeklyHours)
+  const rateValue = Number(hourlyValue)
+  const shareValue = Number(savedShare)
+  const weeklySavedValue = hoursValue * (shareValue / 100) * rateValue
+  const valueReady = hoursValue > 0 && rateValue > 0 && shareValue > 0 && Number.isFinite(weeklySavedValue)
+  const monthlyHoursSaved = valueReady ? Math.round(hoursValue * (shareValue / 100) * 52 / 12) : 0
+  const paybackWeeks = valueReady ? Math.max(1, Math.ceil(estimate.setup / weeklySavedValue)) : 0
+  const fill = (template: string, values: Record<string, string | number>) =>
+    template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''))
+  const valueHoursText = fill(service.valueCalcResultHours, { share: shareValue, hours: monthlyHoursSaved })
+  const valuePaybackText = fill(service.valueCalcResultPayback, { rate: formatAiBusinessTeamPrice(rateValue, locale), weeks: paybackWeeks })
+  const valueSummary = valueReady ? `${service.valueCalcItemLabel}: ${valueHoursText} ${valuePaybackText}` : ''
   const summary = [
     `${service.setupTitle} (${money(estimate.setup)}): ${service.setupIncludes.join(', ')}`,
     `${assistanceSummary}: ${money(estimate.assistanceCost)}. ${selected.description}`,
@@ -102,6 +118,7 @@ export default function AiBusinessTeamEstimateBuilder() {
     estimate.taxNote?.[locale],
     service.terms,
     contextSummary,
+    valueSummary,
   ].filter(Boolean).join('; ')
   const query = {
     ...attributionQuery,
@@ -116,6 +133,7 @@ export default function AiBusinessTeamEstimateBuilder() {
       assistance !== 'none' && { label: assistanceSummary, amount: money(estimate.assistanceCost) },
       { label: t.subtotal, amount: money(estimate.subtotal) },
       ...estimate.taxLines.map(line => ({ label: line.label[locale], amount: money(line.amount) })),
+      valueReady && { label: service.valueCalcItemLabel, amount: fill(service.valueCalcItemAmount, { hours: monthlyHoursSaved, weeks: paybackWeeks }) },
     ]),
     estimate_tool: 'ai-business-team',
     estimate_pricing_version: ESTIMATE_PRICING_VERSION,
@@ -138,13 +156,16 @@ export default function AiBusinessTeamEstimateBuilder() {
         <h2 className="font-serif text-xl font-bold text-slate-950">{t.required}</h2>
         <span className="font-bold text-primary-dark">{service.setupPrice}</span>
       </div>
-      <ul className="mt-4 space-y-3">
-        {service.setupIncludes.map(item => (
-          <li key={item} className="flex gap-2 text-sm leading-6 text-slate-700">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary-dark" aria-hidden />{item}
-          </li>
-        ))}
-      </ul>
+      <div className="mt-3">
+        <AiBusinessTeamInclusions locale={locale} />
+      </div>
+      <div className="mt-5">
+        <AiBusinessTeamPlainWords locale={locale} compact />
+      </div>
+      <div className="mt-5 space-y-5">
+        <AiBusinessTeamExamples locale={locale} />
+        <AiBusinessTeamTimeline locale={locale} />
+      </div>
     </section>
   )
   const supportSection = (
@@ -183,6 +204,34 @@ export default function AiBusinessTeamEstimateBuilder() {
       )}
     </fieldset>
   )
+  const valueField = (label: string, value: string, onChange: (next: string) => void, max?: number) => (
+    <label className="block text-sm font-semibold text-slate-950">
+      {label}
+      <input type="number" inputMode="decimal" min="0" max={max} step="any" value={value} onChange={event => onChange(event.target.value)} className="mt-2 block min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 font-normal" />
+    </label>
+  )
+  const valueSection = (
+    <section aria-labelledby="ai-team-value-heading" className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+      <h3 id="ai-team-value-heading" className="font-serif text-lg font-bold text-slate-950">{service.valueCalcTitle}</h3>
+      <p className="mt-1 text-sm leading-6 text-slate-600">{service.valueCalcIntro}</p>
+      <div className="mt-4 grid gap-4 sm:grid-cols-3">
+        {valueField(service.valueCalcHours, weeklyHours, setWeeklyHours)}
+        {valueField(service.valueCalcRate, hourlyValue, setHourlyValue)}
+        {valueField(service.valueCalcShare, savedShare, setSavedShare, 100)}
+      </div>
+      <div className="mt-4 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm leading-6 text-slate-800" aria-live="polite" data-testid="ai-team-value-result">
+        {valueReady ? <><p>{valueHoursText}</p><p className="font-semibold text-primary-dark">{valuePaybackText}</p></> : <p>{service.valueCalcInvalid}</p>}
+      </div>
+    </section>
+  )
+  const afterSubmit = (
+    <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <p className="text-sm font-bold text-slate-950">{service.afterSubmitTitle}</p>
+      <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-6 text-slate-700">
+        {service.afterSubmit.map(item => <li key={item}>{item}</li>)}
+      </ol>
+    </div>
+  )
 
   return (
     <EstimateShell
@@ -199,7 +248,10 @@ export default function AiBusinessTeamEstimateBuilder() {
           { id: 'setup', title: t.required, content: setupSection },
           { id: 'assistance', title: t.assistance, content: supportSection, canContinue: validQuantity },
           { id: 'market', title: locale === 'fr' ? 'Votre entreprise' : 'Your business', content: (
-            <EstimateMarketContextFields locale={locale} marketId={marketId} regionId={regionId} onMarketChange={setMarketId} onRegionChange={setRegionId} />
+            <div className="space-y-6">
+              <EstimateMarketContextFields locale={locale} marketId={marketId} regionId={regionId} onMarketChange={setMarketId} onRegionChange={setRegionId} />
+              {valueSection}
+            </div>
           ), canContinue: regionReady },
         ]} />
       }
@@ -221,6 +273,7 @@ export default function AiBusinessTeamEstimateBuilder() {
           </div>
           <p className="mt-3 text-sm leading-6 text-slate-700">{service.terms}</p>
           {cta(false)}
+          {afterSubmit}
           <EstimateCommercialNotes locale={locale} disclaimer={t.disclaimer} taxDisclaimer={t.taxDisclaimer} />
           <EstimateConsiderations locale={locale} items={considerations} />
           <Link href="/services/ai-business-team" className="mt-5 block text-sm font-bold text-primary-dark hover:underline">{t.next} →</Link>

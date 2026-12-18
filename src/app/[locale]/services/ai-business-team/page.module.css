@@ -291,7 +291,7 @@
 .finalSection::after { content: ""; z-index: -1; position: absolute; inset: 0 0 0 55%; background: radial-gradient(ellipse at 80% 15%, #1cbfaf44, transparent 60%), radial-gradient(ellipse at 90% 85%, #e6b93b30, transparent 50%); }
 
 @media (min-width: 768px) {
-  .setupSection { grid-template-columns: .75fr 1.25fr; align-items: center; }
+  .setupSection { grid-template-columns: .75fr 1.25fr; align-items: start; }
 }
 @media (min-width: 1024px) {
   .hero { grid-template-columns: 1fr 1fr; min-height: 31rem; }

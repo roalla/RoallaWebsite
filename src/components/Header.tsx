@@ -709,6 +709,7 @@ const Header = ({
     pathname === "/services/automation" ||
     pathname === "/services/ai-agents" ||
     pathname === "/services/ai-business-team" ||
+    pathname === "/ai-business-team-estimate" ||
     pathname === "/ai-employee" ||
     pathname === "/services/technology-advisory" ||
     pathname === "/services/search-ai-visibility" ||
@@ -928,6 +929,24 @@ const Header = ({
                       {t("digitalEnablementMenuLabel")}
                     </p>
                   </div>
+                  <Link
+                    href="/ai-business-team-estimate"
+                    role="menuitem"
+                    aria-current={pathname === "/ai-business-team-estimate" ? "page" : undefined}
+                    onClick={() => {
+                      rememberMenuChoice("ai-business-team-estimate", "desktop_header");
+                      trackAnalyticsEvent("solutions_service_click", {
+                        location: "desktop_header", locale, group: "helpUseAi",
+                        header_choice: "ai-business-team-estimate", destination: "/ai-business-team-estimate",
+                      });
+                      setDigitalDropdownOpen(false);
+                      closeMenu();
+                    }}
+                    className="flex items-center justify-between gap-3 border-b border-white/10 bg-primary/10 px-5 py-3 text-sm font-semibold text-primary transition hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                  >
+                    {t("browseAiBusinessTeamEstimate")}
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                  </Link>
                   <div className="grid grid-cols-[1.45fr_0.75fr] divide-x divide-white/10">
                     <section role="group" aria-labelledby="help-needs-heading" className="p-3">
                       <p id="help-needs-heading" className="px-2 pb-2 text-xs font-bold uppercase tracking-[0.15em] text-primary">
@@ -1520,6 +1539,22 @@ const Header = ({
                   className={`collapse-grid ${digitalMobileExpanded ? "collapse-grid-open" : "collapse-grid-closed"}`}
                 >
                   <div className="overflow-hidden min-h-0 pb-2">
+                    <Link
+                      href="/ai-business-team-estimate"
+                      aria-current={pathname === "/ai-business-team-estimate" ? "page" : undefined}
+                      className="mx-3 my-2 flex min-h-[44px] items-center justify-between gap-3 rounded-lg border border-primary/30 bg-primary/10 px-3 py-3 text-sm font-semibold text-primary transition hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      onClick={(event) => {
+                        rememberMenuChoice("ai-business-team-estimate", "mobile_header");
+                        trackAnalyticsEvent("solutions_service_click", {
+                          location: "mobile_header", locale, group: "helpUseAi",
+                          header_choice: "ai-business-team-estimate", destination: "/ai-business-team-estimate",
+                        });
+                        handleMobileNavClick(event, "/ai-business-team-estimate");
+                      }}
+                    >
+                      {t("browseAiBusinessTeamEstimate")}
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                    </Link>
                     <p className="px-5 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.15em] text-primary">
                       {t("helpNeedsHeading")}
                     </p>

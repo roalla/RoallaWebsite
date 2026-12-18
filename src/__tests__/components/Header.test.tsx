@@ -293,6 +293,7 @@ describe('Header', () => {
     expect(within(menu).queryByRole('menuitem', { name: /helpDevelopTeam/i })).not.toBeInTheDocument()
     expect(within(menu).getByRole('menuitem', { name: /browseOutcomesCta/i })).toHaveAttribute('href', '/solutions')
     expect(within(menu).getByRole('menuitem', { name: /resourcesAssessment/i })).toHaveAttribute('href', '/assessment')
+    expect(within(menu).getByRole('menuitem', { name: 'browseAiBusinessTeamEstimate' })).toHaveAttribute('href', '/ai-business-team-estimate')
   })
 
   it('exposes the same customer needs and outcomes in the mobile navigation', () => {
@@ -306,6 +307,7 @@ describe('Header', () => {
 
     const panel = document.getElementById('how-we-help-mobile-panel')
     expect(panel).toBeInTheDocument()
+    expect(within(panel!).getByRole('link', { name: 'browseAiBusinessTeamEstimate' })).toHaveAttribute('href', '/ai-business-team-estimate')
     expect(within(panel!).getByRole('link', { name: /helpGetFound/i })).toHaveAttribute('href', '/solutions/need/growth-visibility')
     expect(within(panel!).getByRole('link', { name: /helpUseAi/i })).toHaveAttribute('href', '/solutions/need/automation-ai')
     expect(within(panel!).getByRole('link', { name: /helpChooseTechnology/i })).toHaveAttribute('href', '/services/technology-advisory')
@@ -409,8 +411,8 @@ describe('Header', () => {
     )
   })
 
-  it.each(['/services/business-advisory', '/programs/workshops'])(
-    'opens How We Help on mobile for advisory and workshop routes %s',
+  it.each(['/services/business-advisory', '/programs/workshops', '/ai-business-team-estimate'])(
+    'opens How We Help on mobile for service and estimate routes %s',
     (path) => {
       mockPathname.mockReturnValue(path)
       render(<Header />)

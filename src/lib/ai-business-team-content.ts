@@ -14,7 +14,7 @@ export const aiBusinessTeamContent = {
       { title: "Operations", description: "Create checklists, document routine tasks and organize handovers so everyday work is easier to repeat." },
     ],
     workflowsTitle: "Five practical workflows",
-    workflowsIntro: "We tailor five repeatable ways of working to your business. For example:",
+    workflowsIntro: "We tailor five repeatable ways of working to your business.",
     workflows: [
       "Plan the week from your notes and priorities.",
       "Draft a week of marketing content from a business update.",
@@ -61,7 +61,7 @@ export const aiBusinessTeamContent = {
       { title: "Opérations", description: "Créez des listes de contrôle, documentez les tâches courantes et organisez les transferts pour faciliter le travail quotidien." },
     ],
     workflowsTitle: "Cinq processus de travail pratiques",
-    workflowsIntro: "Nous adaptons cinq méthodes de travail réutilisables à votre entreprise. Par exemple :",
+    workflowsIntro: "Nous adaptons cinq méthodes de travail réutilisables à votre entreprise.",
     workflows: [
       "Planifier la semaine à partir de vos notes et priorités.",
       "Préparer une semaine de contenu marketing à partir de nouvelles de l’entreprise.",

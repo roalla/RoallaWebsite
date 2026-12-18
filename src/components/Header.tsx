@@ -708,6 +708,7 @@ const Header = ({
     pathname === "/services/digital-products" ||
     pathname === "/services/automation" ||
     pathname === "/services/ai-agents" ||
+    pathname === "/services/ai-business-team" ||
     pathname === "/ai-employee" ||
     pathname === "/services/technology-advisory" ||
     pathname === "/services/search-ai-visibility" ||

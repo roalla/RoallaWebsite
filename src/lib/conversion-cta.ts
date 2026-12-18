@@ -25,6 +25,7 @@ export const CONVERSION_BRIEF_PATHS = [
   '/visibility-improvement-estimate',
   '/email-reach-estimate',
   '/workshop-estimate',
+  '/ai-business-team-estimate',
   '/contact',
 ] as const
 

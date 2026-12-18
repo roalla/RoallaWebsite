@@ -179,6 +179,7 @@ const EMAIL_LABELS: Record<string, string> = {
   "engagementKind_email-reach-estimate": "Email reach estimate",
   "engagementKind_website-estimate": "Website estimate",
   "engagementKind_workshop-estimate": "Workshop estimate",
+  "engagementKind_ai-business-team-estimate": "AI Business Team estimate",
   engagementWebsite: "Website",
   engagementFromTool: "From tool",
   conversionSource: "Conversion source",

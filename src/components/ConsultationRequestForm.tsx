@@ -85,7 +85,8 @@ function buildEngagementForSubmit() {
   if (typeof window === "undefined") return undefined;
   const params = new URLSearchParams(window.location.search);
   const fromTool = params.get("from_tool");
-  const artifact = resolveSessionEvidence(fromTool);
+  const estimateTool = params.get("estimate_tool");
+  const artifact = estimateTool === "ai-business-team" ? null : resolveSessionEvidence(fromTool);
   const attribution = readAttributionFromSearch(params);
 
   return (
@@ -97,7 +98,7 @@ function buildEngagementForSubmit() {
       engagementEvidence: params.get("engagement_evidence"),
       estimateReferralCode: params.get("estimate_referral_code"),
       estimateRegion: params.get("estimate_region"),
-      estimateTool: params.get("estimate_tool"),
+      estimateTool,
       fromPage: params.get("from_page"),
       pricingVersion: params.get("estimate_pricing_version"),
       attribution,

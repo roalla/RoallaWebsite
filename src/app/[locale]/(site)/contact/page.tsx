@@ -123,6 +123,8 @@ function resolvePortfolioReference(
 }
 
 const focusedOffers: ReadonlyMap<string, readonly [string, string]> = new Map([
+  ["ai-business-team", ["ROALLA AI Business Team", "ROALLA AI Business Team"]],
+  ["ai-business-team-estimate", ["ROALLA AI Business Team estimate", "Estimation ROALLA AI Business Team"]],
   ["small-business-security-privacy-checkup", ["Small Business Security & Privacy Checkup","Bilan de sécurité et de confidentialité pour petites entreprises"]],
   ["critical-technology-supplier-review", ["Critical Technology Supplier Review","Revue des fournisseurs technologiques critiques"]],
   ["canadian-digital-sovereignty", ["Canadian Digital Sovereignty Review","Revue de souveraineté numérique canadienne"]],
@@ -139,6 +141,7 @@ const assessmentOffers: ReadonlyMap<string, readonly [string, string]> = new Map
 )
 
 function getServiceOfferFromPath(path: string | null) {
+  if (path === '/ai-business-team-estimate') return 'ai-business-team-estimate'
   return path?.startsWith('/services/') ? path.slice('/services/'.length) : ''
 }
 
@@ -164,6 +167,7 @@ function ScheduleContent() {
     value !== null && (packageOffers as readonly string[]).includes(value)
   const fromPackageOffer = isPackageOffer(offerParam)
   const estimateFromPage = searchParams.get('from_page')
+  const aiBusinessTeamEstimate = estimateFromPage === '/ai-business-team-estimate'
   const fromWebsiteEstimate =
     offerParam === 'estimate' &&
     (estimateFromPage === '/website-estimate' ||
@@ -296,10 +300,10 @@ function ScheduleContent() {
 
           {fromWebsiteEstimate && (estimateTotal || estimateSummary) ? (
             <div className="mb-8 rounded-2xl border border-primary/25 bg-primary/[0.06] p-5 sm:p-6">
-              <p className="text-sm font-bold uppercase tracking-[.14em] text-primary-dark">{t('estimateEchoTitle')}</p>
+              <p className="text-sm font-bold uppercase tracking-[.14em] text-primary-dark">{aiBusinessTeamEstimate ? (locale === 'fr' ? 'Votre estimation préliminaire pour l’équipe IA' : 'Your preliminary AI Business Team estimate') : t('estimateEchoTitle')}</p>
               {estimateTotal ? (
                 <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
-                  <p className="text-sm font-semibold text-slate-700">{t('estimateEchoTotalLabel')}</p>
+                  <p className="text-sm font-semibold text-slate-700">{aiBusinessTeamEstimate ? (locale === 'fr' ? 'Investissement total estimé' : 'Total estimated investment') : t('estimateEchoTotalLabel')}</p>
                   <p className="text-2xl font-serif font-bold tabular-nums text-slate-950">{estimateTotal}</p>
                 </div>
               ) : null}

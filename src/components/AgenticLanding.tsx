@@ -68,6 +68,13 @@ export default function AgenticLanding({
       </header>
 
       <div className="mx-auto max-w-6xl space-y-4 pt-8 sm:pt-12">
+        <section className="rounded-2xl border border-primary/20 bg-primary/[.04] p-5 sm:p-6">
+          <h2 className="font-serif text-xl font-bold text-slate-950">ROALLA AI Business Team</h2>
+          <p className="mt-2 text-slate-700">{lang === "fr" ? "Vous débutez avec l’IA ? Découvrez quatre assistants configurés pour les tâches quotidiennes de votre petite entreprise." : "New to AI? Explore four assistants configured to help with your small business’s everyday work."}</p>
+          <Link href="/services/ai-business-team" className="mt-3 inline-flex items-center gap-2 font-semibold text-primary-dark hover:underline">
+            {lang === "fr" ? "Découvrir l’équipe IA" : "Explore the AI Business Team"}<ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        </section>
         <ServiceDetails title={lang === "fr" ? "Exemple de flux avec approbation humaine" : "Example workflow with human approval"}>
           <p className="max-w-3xl text-sm leading-6 text-slate-700">
             {lang === "fr"

@@ -1,6 +1,6 @@
 export type EstimateWizardMode = 'form' | 'wizard'
 
-export type EstimateWizardTool = 'website' | 'visibility' | 'email' | 'workshop' | 'pci-dss' | 'conversion-review'
+export type EstimateWizardTool = 'website' | 'visibility' | 'email' | 'workshop' | 'pci-dss' | 'conversion-review' | 'ai-business-team'
 
 export function estimateWizardStorageKey(tool: EstimateWizardTool): string {
   return `roalla-estimate-wizard-${tool}`

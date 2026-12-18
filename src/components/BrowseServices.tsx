@@ -17,6 +17,7 @@ const groups = [
     title: 'helpUseAi',
     featured: [
       ['browseAutomation', '/services/automation'],
+      ['browseAiBusinessTeam', '/services/ai-business-team'],
       ['browseApps', '/services/digital-products'],
       ['browsePhones', '/services/unified-communications-contact-centres-ai-employees'],
     ],

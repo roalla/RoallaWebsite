@@ -274,6 +274,7 @@ describe('Header', () => {
       [/browseEvents/i, '/services/digital-events'],
       [/browseFrontline/i, '/ai-employee'],
       [/browseAgents/i, '/services/ai-agents'],
+      [/browseAiBusinessTeam/i, '/services/ai-business-team'],
       [/browseAutomation/i, '/services/automation'],
       [/browsePlanning/i, '/services/business-advisory'],
       [/teamWorkshops/i, '/programs/workshops'],

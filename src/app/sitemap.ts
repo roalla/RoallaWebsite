@@ -16,6 +16,7 @@ const paths = [
   ...OUTCOME_GROUP_IDS.map((groupId) => `/solutions/need/${groupId}`),
   "/services/digital",
   "/services/ai-agents",
+  "/services/ai-business-team",
   "/services/search-ai-visibility",
   "/services/digital-products",
   "/services/customer-conversion-systems",
@@ -53,6 +54,7 @@ const paths = [
   "/conversion-review-estimate",
   "/email-reach-estimate",
   "/workshop-estimate",
+  "/ai-business-team-estimate",
   "/tools/estimates",
   "/website-ai-visibility-review",
 

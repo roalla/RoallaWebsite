@@ -17,8 +17,14 @@ const related = {
       'Agents and automations prepare the work. People approve exceptions. The audit trail stays with the outcome.',
     relatedEyebrow: 'Keep exploring',
     relatedTitle: 'Related destinations',
-    relatedLead: 'Go deeper on frontline AI, governed agents, or the full automation pathway.',
+    relatedLead: 'Explore everyday AI assistants, frontline AI, governed agents, or the full automation pathway.',
     links: [
+      {
+        href: '/services/ai-business-team' as const,
+        label: 'ROALLA AI Business Team',
+        description: 'Four configured assistants to help small business owners with everyday work.',
+        track: 'related_ai_business_team',
+      },
       {
         href: '/ai-employee' as const,
         label: 'AI Employee by industry',
@@ -42,8 +48,14 @@ const related = {
       'Agents et automatisations préparent le travail. Les personnes approuvent les exceptions. La piste d’audit reste avec le résultat.',
     relatedEyebrow: 'Continuer l’exploration',
     relatedTitle: 'Destinations connexes',
-    relatedLead: 'Approfondissez l’IA de première ligne, les agents gouvernés ou le parcours d’automatisation complet.',
+    relatedLead: 'Découvrez les assistants IA du quotidien, l’IA de première ligne, les agents gouvernés ou le parcours d’automatisation complet.',
     links: [
+      {
+        href: '/services/ai-business-team' as const,
+        label: 'ROALLA AI Business Team',
+        description: 'Quatre assistants configurés pour aider les petites entreprises dans leur travail quotidien.',
+        track: 'related_ai_business_team',
+      },
       {
         href: '/ai-employee' as const,
         label: 'Employé IA par industrie',
@@ -90,7 +102,7 @@ export default function AutomationAiNeedExtras({ locale }: Props) {
           {copy.relatedTitle}
         </h2>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">{copy.relatedLead}</p>
-        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {copy.links.map((item) => (
             <li key={item.href}>
               <Link

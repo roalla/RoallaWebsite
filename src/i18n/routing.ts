@@ -12,6 +12,7 @@ export const routing = defineRouting({
     "/services": "/services",
     "/services/digital": "/services/digital",
     "/services/ai-agents": "/services/ai-agents",
+    "/services/ai-business-team": "/services/ai-business-team",
     "/services/search-ai-visibility":
       "/services/search-ai-visibility",
     "/services/digital-products": "/services/digital-products",
@@ -52,6 +53,7 @@ export const routing = defineRouting({
     "/conversion-review-estimate": "/conversion-review-estimate",
     "/email-reach-estimate": "/email-reach-estimate",
     "/workshop-estimate": "/workshop-estimate",
+    "/ai-business-team-estimate": "/ai-business-team-estimate",
     "/tools/estimates": "/tools/estimates",
     "/website-ai-visibility-review": "/website-ai-visibility-review",
 

@@ -21,6 +21,7 @@ const exploreLinks = [
   { nameKey: 'websites' as const, href: '/website-design' as const },
   { nameKey: 'digitalVisibility' as const, href: '/services/search-ai-visibility' as const },
   { nameKey: 'aiAutomation' as const, href: '/services/ai-agents' as const },
+  { nameKey: 'aiBusinessTeam' as const, href: '/services/ai-business-team' as const },
   { nameKey: 'security' as const, href: '/services/security-risk-compliance' as const },
   { nameKey: 'industries' as const, href: '/industries' as const },
   { nameKey: 'digitalEnablement' as const, href: '/services/digital' as const },

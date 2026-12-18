@@ -10,7 +10,7 @@ import {
   isEstimateRegionId,
 } from '@/lib/estimate-regions'
 
-export type EstimateToolKind = 'website' | 'visibility' | 'email' | 'workshop' | 'pci-dss' | 'conversion-review'
+export type EstimateToolKind = 'website' | 'visibility' | 'email' | 'workshop' | 'pci-dss' | 'conversion-review' | 'ai-business-team'
 
 export type EstimateMarketId = IndustryHubId | 'other'
 
@@ -68,6 +68,10 @@ export function getEstimateMarketLabel(locale: string, marketId: string | null |
 function toolAngle(locale: string, tool: EstimateToolKind, marketId: IndustryHubId): string {
   const fr = locale === 'fr'
   switch (tool) {
+    case 'ai-business-team':
+      return fr
+        ? 'Choisissez des tâches courantes à documenter et les informations approuvées que vos assistants pourront utiliser.'
+        : 'Choose recurring tasks to document and approved business information your assistants can use.'
     case 'website':
       return fr
         ? `Pour ${getEstimateMarketLabel(locale, marketId)}, le site doit rendre l’offre et le prochain pas évidents pour ce type de client.`

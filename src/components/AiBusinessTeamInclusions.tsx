@@ -1,13 +1,60 @@
-import type { ComponentProps } from 'react'
-import Image from 'next/image'
-import { ArrowRight, Bot, CheckCircle2, ChevronDown, FileCheck2, GraduationCap, LifeBuoy, ShieldCheck, Sparkles, UserCheck, Workflow, XCircle } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
+import { Bot, CheckCircle2, ChevronDown, FileCheck2, Gauge, GraduationCap, LifeBuoy, Rocket, ShieldCheck, Sparkles, TrendingUp, UserCheck, Users, Workflow, XCircle } from 'lucide-react'
 import { aiBusinessTeamContent } from '@/lib/ai-business-team-content'
 
 const ICONS = [UserCheck, Bot, Workflow, GraduationCap, FileCheck2, LifeBuoy]
 const PLAIN_ICONS = [Bot, Workflow, ShieldCheck]
 
 type Locale = 'en' | 'fr'
+
+const OUTCOME_ICONS = [Gauge, TrendingUp, Users]
+
+export function AiBusinessTeamOutcomes({ locale }: { locale: Locale }) {
+  const copy = aiBusinessTeamContent[locale]
+  return (
+    <section aria-labelledby="ai-team-outcomes-heading" className="space-y-6">
+      <div>
+        <h2 id="ai-team-outcomes-heading" className="font-serif text-3xl font-bold text-slate-950">{copy.outcomesTitle}</h2>
+        <p className="mt-2 leading-7 text-slate-700">{copy.outcomesIntro}</p>
+      </div>
+      <div className="grid gap-4 md:grid-cols-3">
+        {copy.outcomes.map((outcome, index) => {
+          const Icon = OUTCOME_ICONS[index] ?? Sparkles
+          return (
+            <article key={outcome.title} className="rounded-2xl border border-slate-200 bg-white p-5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary-dark"><Icon className="h-5 w-5" aria-hidden /></span>
+              <h3 className="mt-3 font-serif text-xl font-bold text-slate-950">{outcome.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-700">{outcome.body}</p>
+              <ul className="mt-3 space-y-2">
+                {outcome.points.map(point => (
+                  <li key={point} className="flex gap-2 text-sm leading-6 text-slate-800">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary-dark" aria-hidden />{point}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          )
+        })}
+      </div>
+      <div className="rounded-2xl bg-slate-950 p-5 text-white sm:p-6">
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-gold text-slate-950"><Rocket className="h-5 w-5" aria-hidden /></span>
+          <h3 className="font-serif text-xl font-bold sm:text-2xl">{copy.startupTitle}</h3>
+        </div>
+        <p className="mt-3 leading-7 text-slate-200">{copy.startupIntro}</p>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+          {copy.startupRoles.map(item => (
+            <li key={item.assistant} className="rounded-xl border border-white/15 bg-white/5 p-4">
+              <p className="text-xs font-bold uppercase tracking-wide text-brand-gold">{item.assistant}</p>
+              <p className="mt-1 font-semibold text-white">{item.role}</p>
+              <p className="mt-1 text-sm leading-6 text-slate-200">{item.helps}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm leading-6 text-slate-300">{copy.startupNote}</p>
+      </div>
+    </section>
+  )
+}
 
 export function AiBusinessTeamPlainWords({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
   const copy = aiBusinessTeamContent[locale]
@@ -48,32 +95,6 @@ export function AiBusinessTeamPlainWords({ locale, compact = false }: { locale: 
           </ul>
         </div>
       )}
-    </section>
-  )
-}
-
-export function AiBusinessTeamFounder({ locale, consultationHref }: { locale: Locale; consultationHref: ComponentProps<typeof Link>['href'] }) {
-  const copy = aiBusinessTeamContent[locale]
-  return (
-    <section aria-labelledby="ai-team-founder-heading" className="grid gap-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 md:grid-cols-[11rem_1fr] md:items-start">
-      <Image src="/images/team/steven-robin.webp" alt={copy.founderPhotoAlt} width={176} height={220} sizes="176px" quality={60} className="mx-auto aspect-[4/5] w-36 rounded-2xl border border-slate-200 object-cover md:w-44" />
-      <div>
-        <p className="text-xs font-bold uppercase tracking-wide text-primary-dark">{copy.founderEyebrow}</p>
-        <h2 id="ai-team-founder-heading" className="mt-2 font-serif text-2xl font-bold text-slate-950 sm:text-3xl">{copy.founderTitle}</h2>
-        <p className="mt-3 leading-7 text-slate-700">{copy.founderBody}</p>
-        <p className="mt-4 font-semibold text-slate-950">{copy.founderExamplesTitle}</p>
-        <ul className="mt-2 space-y-2">
-          {copy.founderExamples.map(item => (
-            <li key={item} className="flex gap-2 text-sm leading-6 text-slate-700">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary-dark" aria-hidden />{item}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-sm font-semibold text-slate-950">{copy.founderName}<span className="font-normal text-slate-600"> · {copy.founderRole}</span></p>
-        <Link href={consultationHref} className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-primary-dark hover:underline">
-          {copy.founderCta}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
-        </Link>
-      </div>
     </section>
   )
 }

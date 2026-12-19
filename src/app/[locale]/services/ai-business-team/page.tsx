@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight, CalendarDays, ChevronDown, ClipboardList, Clock3, Handshake, ListChecks, Megaphone, MessagesSquare, UserCheck } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
-import { AiBusinessTeamFit, AiBusinessTeamFounder, AiBusinessTeamInclusions, AiBusinessTeamNextSteps, AiBusinessTeamPlainWords, AiBusinessTeamTimeline } from "@/components/AiBusinessTeamInclusions";
+import { AiBusinessTeamFit, AiBusinessTeamInclusions, AiBusinessTeamNextSteps, AiBusinessTeamOutcomes, AiBusinessTeamPlainWords, AiBusinessTeamTimeline } from "@/components/AiBusinessTeamInclusions";
 import AiBusinessTeamExamples from "@/components/AiBusinessTeamExamples";
 import { Link } from "@/i18n/navigation";
 import { aiBusinessTeamContent } from "@/lib/ai-business-team-content";
@@ -90,13 +90,13 @@ export default async function AiBusinessTeamPage({ params }: Props) {
         </header>
 
         <div className="mx-auto max-w-6xl space-y-12 pt-12 sm:space-y-16">
+          <AiBusinessTeamOutcomes locale={language} />
+
           <AiBusinessTeamPlainWords locale={language} />
 
           <AiBusinessTeamExperience locale={language} />
 
           <AiBusinessTeamExamples locale={language} />
-
-          <AiBusinessTeamFounder locale={language} consultationHref={consultationHref} />
 
           <section aria-labelledby="setup-heading" className={styles.setupSection}>
             <div>

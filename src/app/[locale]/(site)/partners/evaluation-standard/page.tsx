@@ -4,7 +4,6 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import Breadcrumb from '@/components/Breadcrumb'
 import JsonLd from '@/components/JsonLd'
 import { Link } from '@/i18n/navigation'
-import PartnersHighlights from '@/components/partners/PartnersHighlights'
 import { ServiceDetails } from '@/components/services/ServiceVisualTiles'
 import PartnersClosingCta from '@/components/partners/PartnersClosingCta'
 import PartnersCompensationSection from '@/components/partners/PartnersCompensationSection'
@@ -23,6 +22,7 @@ type Props = {
 
 const path = '/partners/evaluation-standard'
 const ogImage = '/images/partners/partner-hero-evaluation.jpg'
+const contactHref = { pathname: '/contact', query: { intent: 'consulting', focus: 'technology' } } as const
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
@@ -64,13 +64,10 @@ export default async function IndependencePage({ params }: Props) {
         title={copy.title}
         description={copy.description}
         imageSrc={ogImage}
-        primaryCta={{
-          label: t('evaluationPrimaryCta'),
-          href: { pathname: '/contact', query: { intent: 'consulting', focus: 'technology' } },
-        }}
+        primaryCta={{ label: t('evaluationPrimaryCta'), href: contactHref }}
       />
 
-      <div className="container mx-auto space-y-8 px-4 pb-12 pt-5 sm:px-6 lg:px-8">
+      <div className="container mx-auto space-y-12 px-4 pb-12 pt-5 sm:px-6 lg:px-8">
         <Breadcrumb
           items={[
             { label: tBreadcrumb('home'), href: '/' },
@@ -79,35 +76,43 @@ export default async function IndependencePage({ params }: Props) {
           ]}
         />
 
-        <ul className="grid gap-3 md:grid-cols-3">
-          {copy.summary.map((item) => (
-            <li key={item} className="flex gap-2 rounded-2xl border border-slate-200 bg-white p-5 text-sm font-semibold leading-6 text-slate-900">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary-dark" aria-hidden />
-              {item}
-            </li>
-          ))}
-        </ul>
-
-        <section id="evaluation" aria-labelledby="independence-evaluation-heading" className="scroll-mt-28 space-y-4">
+        <section id="evaluation" aria-labelledby="independence-evaluation-heading" className="scroll-mt-28">
           <h2 id="independence-evaluation-heading" className="font-serif text-3xl font-bold text-slate-950">{copy.evaluationTitle}</h2>
-          <PartnersHighlights page="evaluation-standard" locale={locale} />
-          <ServiceDetails title={locale === 'fr' ? 'Méthode complète, liste de contrôle et outils à imprimer' : 'Full method, checklist and printable tools'}>
-            <PartnersEvaluationSection />
-          </ServiceDetails>
+          <ol className="mt-6 grid gap-4 md:grid-cols-3">
+            {copy.steps.map((step, index) => (
+              <li key={step.title} className="rounded-2xl border border-slate-200 bg-white p-5">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-950 text-sm font-bold text-white" aria-hidden>
+                  {index + 1}
+                </span>
+                <p className="mt-3 font-semibold text-slate-950">{step.title}</p>
+                <p className="mt-2 text-sm leading-6 text-slate-700">{step.body}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        <section id="compensation" aria-labelledby="independence-compensation-heading" className="scroll-mt-28 space-y-4">
+        <section id="compensation" aria-labelledby="independence-compensation-heading" className="scroll-mt-28">
           <h2 id="independence-compensation-heading" className="font-serif text-3xl font-bold text-slate-950">{copy.compensationTitle}</h2>
-          <PartnersHighlights page="compensation" locale={locale} />
-          <ServiceDetails title={locale === 'fr' ? 'Modalités et engagements de divulgation' : 'Fee terms and disclosure commitments'}>
-            <PartnersCompensationSection />
-            <PartnersGovernanceBands variant="disclosure" />
-          </ServiceDetails>
-          <PartnersProcurementMatrix />
+          <ul className="mt-6 grid gap-4 md:grid-cols-3">
+            {copy.facts.map((fact) => (
+              <li key={fact.title} className="rounded-2xl border border-slate-200 bg-white p-5">
+                <p className="flex items-center gap-2 font-semibold text-slate-950">
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-primary-dark" aria-hidden />
+                  {fact.title}
+                </p>
+                <p className="mt-2 text-sm leading-6 text-slate-700">{fact.body}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <ServiceDetails title={copy.faqTitle}>
-          <PartnersEnterpriseFaq />
+        <PartnersEnterpriseFaq title={copy.faqTitle} />
+
+        <ServiceDetails id="procurement" title={copy.procurementTitle}>
+          <PartnersEvaluationSection />
+          <PartnersCompensationSection />
+          <PartnersGovernanceBands variant="disclosure" />
+          <PartnersProcurementMatrix />
         </ServiceDetails>
 
         <Link href="/partners" className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary-dark hover:underline">
@@ -118,16 +123,9 @@ export default async function IndependencePage({ params }: Props) {
 
       <PartnersClosingCta
         pagePath={path}
-        title={t('evaluationCloseTitle')}
-        body={t('evaluationCloseBody')}
-        primaryCta={{
-          label: t('evaluationPrimaryCta'),
-          href: { pathname: '/contact', query: { intent: 'consulting', focus: 'technology' } },
-        }}
-        secondaryCta={{
-          label: t('evaluationSecondaryCta'),
-          href: '/tools/technology-decision-brief',
-        }}
+        title={copy.closeTitle}
+        body={copy.closeBody}
+        primaryCta={{ label: t('evaluationPrimaryCta'), href: contactHref }}
       />
     </div>
   )

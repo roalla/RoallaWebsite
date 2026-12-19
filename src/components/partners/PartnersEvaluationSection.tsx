@@ -38,7 +38,7 @@ export default async function PartnersEvaluationSection() {
       <PartnersEvaluationFlow />
       <PartnersEvaluationChecklist
         intro={t('standardIntro')}
-        progressLabel={t('evaluationProgress')}
+        progressLabel={t.raw('evaluationProgress') as string}
         criteria={standardKeys.map((key) => ({ key, label: t(key) }))}
         primaryCtaLabel={t('evaluationPrimaryCta')}
         secondaryCtaLabel={t('evaluationSecondaryCta')}

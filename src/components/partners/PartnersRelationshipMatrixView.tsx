@@ -1,7 +1,7 @@
 'use client'
 
+import { Link } from '@/i18n/navigation'
 import { trackAnalyticsEvent } from '@/lib/analytics'
-import { PARTNERS_HASH_EVENT } from '@/lib/partners-portfolio-ui'
 
 export type MatrixRow = {
   key: string
@@ -28,14 +28,11 @@ type Props = {
   rows: MatrixRow[]
 }
 
-function jumpToVendor(key: string) {
-  const hash = `#${key}`
-  if (window.location.hash !== hash) {
-    window.history.pushState(null, '', hash)
-  }
-  window.dispatchEvent(new CustomEvent(PARTNERS_HASH_EVENT, { detail: { key } }))
-  const el = document.getElementById(key)
-  el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+function vendorHref(key: string) {
+  return { pathname: '/partners' as const, hash: key === 'telarus' ? 'strategic-relationships' : key }
+}
+
+function trackVendorJump(key: string) {
   trackAnalyticsEvent('partners_matrix_jump', { partner: key })
 }
 
@@ -56,11 +53,11 @@ export default function PartnersRelationshipMatrixView({
     <div>
       <div className="md:hidden space-y-3">
         {rows.map((row) => (
-          <button
+          <Link
             key={row.key}
-            type="button"
-            onClick={() => jumpToVendor(row.key)}
-            className="w-full border-l-4 border-slate-300 bg-slate-50 px-4 py-3.5 text-left transition hover:bg-slate-100"
+            href={vendorHref(row.key)}
+            onClick={() => trackVendorJump(row.key)}
+            className="block w-full border-l-4 border-slate-300 bg-slate-50 px-4 py-3.5 text-left transition hover:bg-slate-100"
             aria-label={`${row.name}. ${jumpHint}`}
           >
             <p className="font-semibold text-slate-950">{row.name}</p>
@@ -79,7 +76,7 @@ export default function PartnersRelationshipMatrixView({
             <p className="mt-1 text-xs text-slate-500">
               {row.compensation} · {reviewedLabel}: {row.reviewed}
             </p>
-          </button>
+          </Link>
         ))}
       </div>
 
@@ -115,14 +112,14 @@ export default function PartnersRelationshipMatrixView({
             {rows.map((row) => (
               <tr key={row.key} className="border-b border-slate-200 align-top">
                 <th scope="row" className="py-3.5 pr-4 font-semibold text-slate-950">
-                  <button
-                    type="button"
-                    onClick={() => jumpToVendor(row.key)}
+                  <Link
+                    href={vendorHref(row.key)}
+                    onClick={() => trackVendorJump(row.key)}
                     className="text-left underline-offset-4 transition hover:text-primary-dark hover:underline"
                     title={jumpHint}
                   >
                     {row.name}
-                  </button>
+                  </Link>
                 </th>
                 <td className="py-3.5 pr-4">
                   <ul className="flex list-none flex-wrap gap-1.5 p-0" aria-label={portfolioLabel}>

@@ -18,14 +18,14 @@ export function partnersEnterpriseFaqJsonLd(t: (key: string) => string) {
   }
 }
 
-export default async function PartnersEnterpriseFaq() {
+export default async function PartnersEnterpriseFaq({ title }: { title?: string } = {}) {
   const t = await getTranslations('partnersPlatforms')
 
   return (
     <section className="mt-12 border-t border-slate-200 pt-10" aria-labelledby="partners-enterprise-faq-heading">
       <Reveal>
         <h2 id="partners-enterprise-faq-heading" className="font-serif text-2xl font-bold text-slate-950 sm:text-3xl">
-          {t('enterpriseFaqTitle')}
+          {title ?? t('enterpriseFaqTitle')}
         </h2>
       </Reveal>
       <dl className="mt-6 divide-y divide-slate-200 border-y border-slate-200">

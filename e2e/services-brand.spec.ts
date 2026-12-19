@@ -76,8 +76,8 @@ test.describe("Services brand journey", () => {
     await page.goto("/en/partners");
 
     await expect(page.getByRole("heading", { name: "The technology partners we work with", level: 1 })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Providers and delivery partners", level: 2 })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Wider access through Telarus", level: 2 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Who we work with", level: 2 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Need something not listed?", level: 2 })).toBeVisible();
     await expect(page.getByRole("heading", { name: "How we stay independent", level: 2 })).toBeVisible();
     await expect(page.getByText("A listing is not an endorsement")).toBeVisible();
     await expect(page.getByRole("link", { name: /how we compare options and when we are paid/i })).toHaveAttribute("href", "/en/partners/evaluation-standard");

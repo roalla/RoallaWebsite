@@ -6,19 +6,15 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import Breadcrumb from '@/components/Breadcrumb'
 import JsonLd from '@/components/JsonLd'
 import Reveal from '@/components/motion/Reveal'
-import StickyMobileCTA from '@/components/StickyMobileCTA'
-import { ServiceDetails } from '@/components/services/ServiceVisualTiles'
 import PartnersBrandLockup from '@/components/partners/PartnersBrandLockup'
 import PartnersClosingCta from '@/components/partners/PartnersClosingCta'
-import PartnersDirectoryList from '@/components/partners/PartnersDirectoryList'
+import PartnersGroupedList from '@/components/partners/PartnersGroupedList'
 import PartnersHashRedirect from '@/components/partners/PartnersHashRedirect'
-import PartnersLogoStrip from '@/components/partners/PartnersLogoStrip'
-import PartnersTelarusSection from '@/components/partners/PartnersTelarusSection'
 import PartnersTrackLink from '@/components/partners/PartnersTrackLink'
 import { buildPageMetadata } from '@/lib/page-metadata'
 import { partnersSimpleContent } from '@/lib/partners-simple-content'
 import { breadcrumbJsonLd, ecosystemItemListJsonLd, webPageJsonLd } from '@/lib/structured-data'
-import { ecosystemKeys } from '@/lib/technologyEcosystem'
+import { ecosystemKeys, ecosystemLogos } from '@/lib/technologyEcosystem'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -47,11 +43,7 @@ export default async function PartnersPage({ params }: Props) {
   const tEco = await getTranslations({ locale, namespace: 'home.technologyEcosystem' })
   const tBreadcrumb = await getTranslations('breadcrumb')
   const tCommon = await getTranslations('common')
-  const jumps = [
-    { href: '#technology-providers', label: copy.jumps.providers },
-    { href: '#strategic-relationships', label: copy.jumps.network },
-    { href: '#independence', label: copy.jumps.independence },
-  ]
+  const telarusLogo = ecosystemLogos.telarus
 
   return (
     <div className="page-shell">
@@ -119,37 +111,40 @@ export default async function PartnersPage({ params }: Props) {
         </div>
       </header>
 
-      <PartnersLogoStrip />
-
       <div className="container mx-auto px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pb-20">
         <Breadcrumb items={[{ label: tBreadcrumb('home'), href: '/' }, { label: t('breadcrumbTitle') }]} />
 
-        <nav aria-label={copy.jumpLabel} className="mt-6 flex flex-wrap gap-2">
-          {jumps.map((jump) => (
-            <a
-              key={jump.href}
-              href={jump.href}
-              className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-primary/50 hover:text-primary-dark"
-            >
-              {jump.label}
-            </a>
-          ))}
-        </nav>
-
-        <section id="technology-providers" aria-labelledby="partners-providers-heading" className="scroll-mt-28 pt-12">
+        <section id="technology-providers" aria-labelledby="partners-providers-heading" className="scroll-mt-28 pt-10">
           <h2 id="partners-providers-heading" className="font-serif text-3xl font-bold text-slate-950">{copy.providersTitle}</h2>
           <p className="mt-2 max-w-3xl leading-7 text-slate-600">{copy.providersIntro}</p>
-          <div id="partner-directory" className="mt-6 scroll-mt-28">
-            <PartnersDirectoryList groupId="technology-providers" showHeading={false} />
+          <div className="mt-6">
+            <PartnersGroupedList groupTitles={copy.groupTitles} />
           </div>
         </section>
 
-        <section id="strategic-relationships" aria-labelledby="partners-network-heading" className="scroll-mt-28 pt-14">
-          <h2 id="partners-network-heading" className="font-serif text-3xl font-bold text-slate-950">{copy.networkTitle}</h2>
-          <p className="mt-2 max-w-3xl leading-7 text-slate-600">{copy.networkIntro}</p>
-          <ServiceDetails className="mt-6" title={locale === 'fr' ? 'Voir les détails de Telarus et du réseau Alliance' : 'See Telarus and Alliance Network details'}>
-            <PartnersTelarusSection />
-          </ServiceDetails>
+        <section
+          id="strategic-relationships"
+          aria-labelledby="partners-network-heading"
+          className="mt-14 scroll-mt-28 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:flex sm:items-center sm:gap-8 sm:p-8"
+        >
+          {telarusLogo ? (
+            <div className="flex h-14 w-40 shrink-0 items-center justify-center rounded-xl bg-white px-3 ring-1 ring-slate-200">
+              <Image src={telarusLogo.src} alt="Telarus" width={telarusLogo.width} height={telarusLogo.height} className={telarusLogo.className} unoptimized />
+            </div>
+          ) : null}
+          <div className="mt-4 min-w-0 flex-1 sm:mt-0">
+            <h2 id="partners-network-heading" className="font-serif text-2xl font-bold text-slate-950">{copy.networkTitle}</h2>
+            <p className="mt-2 max-w-3xl leading-7 text-slate-700">{copy.networkIntro}</p>
+          </div>
+          <PartnersTrackLink
+            href={contactHref}
+            event="partners_section_nav"
+            eventParams={{ path: '/partners', location: 'not_listed' }}
+            className="mt-4 inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-slate-950 px-5 text-sm font-semibold text-white hover:bg-slate-800 sm:mt-0"
+          >
+            {copy.networkCta}
+            <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
+          </PartnersTrackLink>
         </section>
 
         <section id="independence" aria-labelledby="partners-independence-heading" className="scroll-mt-28 pt-14">
@@ -182,16 +177,6 @@ export default async function PartnersPage({ params }: Props) {
         title={copy.closeTitle}
         body={copy.closeBody}
         primaryCta={{ label: copy.primaryCta, href: contactHref }}
-      />
-
-      <StickyMobileCTA
-        label={copy.primaryCta}
-        sublabel={tCommon('ctaSubtext')}
-        intent="consulting"
-        focus="technology"
-        brandMark
-        analyticsEvent="partners_sticky_cta"
-        analyticsParams={{ path: '/partners' }}
       />
     </div>
   )

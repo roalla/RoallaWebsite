@@ -114,11 +114,11 @@ export const ecosystemLogos: Partial<Record<EcosystemKey, EcosystemLogo>> = {
 }
 
 export type EcosystemCta =
-  | { type: 'internal'; href: '/partners/strategic-relationships' }
+  | { type: 'internal'; href: { pathname: '/partners'; hash: 'strategic-relationships' } }
   | { type: 'external'; href: string }
 
 export const ecosystemCtas: Partial<Record<EcosystemKey, EcosystemCta>> = {
-  telarus: { type: 'internal', href: '/partners/strategic-relationships' },
+  telarus: { type: 'internal', href: { pathname: '/partners', hash: 'strategic-relationships' } },
   fieldEffect: { type: 'external', href: 'https://fieldeffect.com/' },
   zoom: { type: 'external', href: 'https://www.zoom.com/' },
   dialpad: { type: 'external', href: 'https://www.dialpad.com/' },

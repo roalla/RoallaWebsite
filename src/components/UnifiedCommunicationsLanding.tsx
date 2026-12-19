@@ -296,7 +296,7 @@ export default function UnifiedCommunicationsLanding({ locale }: { locale: strin
           <p className="mt-4 text-center text-sm leading-6 text-slate-600">
             {c.allianceLine}{' '}
             <Link
-              href={{ pathname: '/partners/strategic-relationships', hash: 'alliance-network' }}
+              href={{ pathname: '/partners', hash: 'strategic-relationships' }}
               className="inline-flex shrink-0 items-center text-sm font-semibold text-primary-dark hover:underline"
             >
               {c.allianceCta}

@@ -34,9 +34,9 @@ export const guideRoutes = {
     fr: ['Préparer une fiche de décision technologique', 'Définissez les résultats, les contraintes et les critères avant de comparer des plateformes ou des fournisseurs. La fiche de décision aide à structurer cette démarche.'],
   },
   partners: {
-    href: '/partners/strategic-relationships',
-    en: ['Explore strategic relationships', 'If you supply technology or want to work with ROALLA on delivery, start with Strategic Relationships to see the roles and routes for working together.'],
-    fr: ['Explorer les relations stratégiques', 'Si vous fournissez des technologies ou souhaitez collaborer à la réalisation de projets, consultez les relations stratégiques pour connaître les rôles et les options.'],
+    href: '/partners/commercialization',
+    en: ['Bring your technology to market', 'If you supply technology or want to work with ROALLA on delivery, start here to see how we validate, partner and launch with technology companies.'],
+    fr: ['Commercialiser votre technologie', 'Si vous fournissez des technologies ou souhaitez collaborer à la réalisation de projets, commencez ici pour voir comment nous validons, établissons des partenariats et lançons des solutions avec les entreprises technologiques.'],
   },
   security: {
     href: '/services/security-risk-compliance',

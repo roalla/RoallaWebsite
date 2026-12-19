@@ -213,7 +213,7 @@ const TechnologyAdvisory = () => {
           <p className="mt-3 max-w-4xl text-sm leading-6 text-slate-700">
             {copy.trust.allianceLine}{' '}
             <Link
-              href={{ pathname: '/partners/strategic-relationships', hash: 'alliance-network' }}
+              href={{ pathname: '/partners', hash: 'strategic-relationships' }}
               className="font-semibold text-primary-dark underline-offset-4 hover:underline"
             >
               {copy.trust.allianceCta}
@@ -536,7 +536,7 @@ const TechnologyAdvisory = () => {
                     <DetailList items={disclosureItems} />
                     <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
                       {t('technologyCompensation')}{' '}
-                      <Link href="/partners/compensation" className="font-semibold underline underline-offset-4">
+                      <Link href={{ pathname: "/partners/evaluation-standard", hash: "compensation" }} className="font-semibold underline underline-offset-4">
                         {copy.trust.partnersCta}
                       </Link>
                     </p>

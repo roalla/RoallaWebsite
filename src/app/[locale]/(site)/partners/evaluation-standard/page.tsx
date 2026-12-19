@@ -1,18 +1,20 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import Breadcrumb from '@/components/Breadcrumb'
 import JsonLd from '@/components/JsonLd'
+import { Link } from '@/i18n/navigation'
 import PartnersHighlights from '@/components/partners/PartnersHighlights'
 import { ServiceDetails } from '@/components/services/ServiceVisualTiles'
 import PartnersClosingCta from '@/components/partners/PartnersClosingCta'
+import PartnersCompensationSection from '@/components/partners/PartnersCompensationSection'
 import PartnersEnterpriseFaq, { partnersEnterpriseFaqJsonLd } from '@/components/partners/PartnersEnterpriseFaq'
 import PartnersEvaluationSection from '@/components/partners/PartnersEvaluationSection'
-import PartnersHubContinue from '@/components/partners/PartnersHubContinue'
-import PartnersPageActions from '@/components/partners/PartnersPageActions'
-import PartnersProofVignette from '@/components/partners/PartnersProofVignette'
+import PartnersGovernanceBands from '@/components/partners/PartnersGovernanceBands'
+import PartnersProcurementMatrix from '@/components/partners/PartnersProcurementMatrix'
 import PartnersSectionHero from '@/components/partners/PartnersSectionHero'
-import PartnersSectionNav from '@/components/partners/PartnersSectionNav'
 import { buildPageMetadata } from '@/lib/page-metadata'
+import { partnersSimpleContent } from '@/lib/partners-simple-content'
 import { breadcrumbJsonLd, webPageJsonLd } from '@/lib/structured-data'
 
 type Props = {
@@ -32,12 +34,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: t('evaluationMetadataTitle'),
     description: t('evaluationMetadataDescription'),
     ogImage,
-    ogImageAlt: t('standardTitle'),
+    ogImageAlt: partnersSimpleContent.independencePage[locale === 'fr' ? 'fr' : 'en'].title,
   })
 }
 
-export default async function EvaluationStandardPage({ params }: Props) {
+export default async function IndependencePage({ params }: Props) {
   const { locale } = await params
+  const copy = partnersSimpleContent.independencePage[locale === 'fr' ? 'fr' : 'en']
   const t = await getTranslations({ locale, namespace: 'partnersPlatforms' })
   const tBreadcrumb = await getTranslations('breadcrumb')
 
@@ -48,20 +51,18 @@ export default async function EvaluationStandardPage({ params }: Props) {
           breadcrumbJsonLd(locale, [
             { name: tBreadcrumb('home'), path: '' },
             { name: t('breadcrumbTitle'), path: '/partners' },
-            { name: t('standardTitle') },
+            { name: copy.title },
           ]),
-          webPageJsonLd(locale, path, t('standardTitle'), t('evaluationMetadataDescription')),
+          webPageJsonLd(locale, path, copy.title, t('evaluationMetadataDescription')),
           partnersEnterpriseFaqJsonLd((key) => t(key)),
         ]}
       />
 
       <PartnersSectionHero
         pagePath={path}
-        eyebrow={t('eyebrow')}
-        title={t('standardTitle')}
-        description={locale === 'fr'
-          ? 'Comparez les options selon les mêmes critères, de la pertinence et de la sécurité au soutien et au coût total.'
-          : 'Compare options against the same criteria, from business fit and security to support and total cost.'}
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        description={copy.description}
         imageSrc={ogImage}
         primaryCta={{
           label: t('evaluationPrimaryCta'),
@@ -69,28 +70,50 @@ export default async function EvaluationStandardPage({ params }: Props) {
         }}
       />
 
-      <PartnersSectionNav current={path} />
-
-      <div className="container mx-auto space-y-4 px-4 pb-10 pt-5 sm:space-y-6 sm:px-6 lg:px-8">
+      <div className="container mx-auto space-y-8 px-4 pb-12 pt-5 sm:px-6 lg:px-8">
         <Breadcrumb
           items={[
             { label: tBreadcrumb('home'), href: '/' },
             { label: t('breadcrumbTitle'), href: '/partners' },
-            { label: t('standardTitle') },
+            { label: copy.title },
           ]}
         />
-        <PartnersHighlights page="evaluation-standard" locale={locale} />
-        <ServiceDetails title={locale === 'fr' ? 'Méthode, liste de contrôle et outils à imprimer' : 'Method, checklist and printable tools'}>
-          <PartnersEvaluationSection />
-        </ServiceDetails>
-        <ServiceDetails title={locale === 'fr' ? 'Exemple et questions fréquentes' : 'Example and frequently asked questions'}>
-          <PartnersProofVignette imageSrc={ogImage} pagePath={path} />
+
+        <ul className="grid gap-3 md:grid-cols-3">
+          {copy.summary.map((item) => (
+            <li key={item} className="flex gap-2 rounded-2xl border border-slate-200 bg-white p-5 text-sm font-semibold leading-6 text-slate-900">
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary-dark" aria-hidden />
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        <section id="evaluation" aria-labelledby="independence-evaluation-heading" className="scroll-mt-28 space-y-4">
+          <h2 id="independence-evaluation-heading" className="font-serif text-3xl font-bold text-slate-950">{copy.evaluationTitle}</h2>
+          <PartnersHighlights page="evaluation-standard" locale={locale} />
+          <ServiceDetails title={locale === 'fr' ? 'Méthode complète, liste de contrôle et outils à imprimer' : 'Full method, checklist and printable tools'}>
+            <PartnersEvaluationSection />
+          </ServiceDetails>
+        </section>
+
+        <section id="compensation" aria-labelledby="independence-compensation-heading" className="scroll-mt-28 space-y-4">
+          <h2 id="independence-compensation-heading" className="font-serif text-3xl font-bold text-slate-950">{copy.compensationTitle}</h2>
+          <PartnersHighlights page="compensation" locale={locale} />
+          <ServiceDetails title={locale === 'fr' ? 'Modalités et engagements de divulgation' : 'Fee terms and disclosure commitments'}>
+            <PartnersCompensationSection />
+            <PartnersGovernanceBands variant="disclosure" />
+          </ServiceDetails>
+          <PartnersProcurementMatrix />
+        </section>
+
+        <ServiceDetails title={copy.faqTitle}>
           <PartnersEnterpriseFaq />
         </ServiceDetails>
-        <ServiceDetails title={locale === 'fr' ? 'Partager, imprimer ou poursuivre' : 'Share, print or explore further'}>
-          <PartnersPageActions pagePath={path} pageTitle={t('standardTitle')} />
-          <div className="mt-4"><PartnersHubContinue /></div>
-        </ServiceDetails>
+
+        <Link href="/partners" className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary-dark hover:underline">
+          {copy.backLink}
+          <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
       </div>
 
       <PartnersClosingCta

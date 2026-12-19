@@ -52,7 +52,7 @@ export const seedAskRoallaSources: AskRoallaSourceRecord[] = [
       'ROALLA may receive referral fees or commissions when you buy an eligible solution through ROALLA. We disclose material commercial relationships that affect a recommendation before you commit. Advisory or implementation work may be billed separately under a written proposal.',
       'ROALLA peut recevoir des frais de recommandation ou des commissions si vous achetez une solution admissible par son entremise. Les relations commerciales importantes qui influent sur une recommandation sont divulguées avant votre engagement. Le conseil ou la mise en œuvre peut être facturé séparément selon une proposition écrite.',
     ],
-    href: '/partners/compensation',
+    href: '/partners/evaluation-standard',
     route: null,
     phrases: [
       'commission', 'commissions', 'compensation', 'compensated', 'remuneration', 'rémunérée', 'remuneree',

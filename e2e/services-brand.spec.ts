@@ -72,21 +72,15 @@ test.describe("Services brand journey", () => {
     ).toBeVisible();
   });
 
-  test("ecosystem page publishes relationship types, business needs, and compensation disclosure", async ({ page }) => {
+  test("technology partners page lists partners, the advisor network, and independence commitments", async ({ page }) => {
     await page.goto("/en/partners");
 
-    await expect(page.getByRole("heading", { name: "ROALLA Technology Ecosystem.", level: 1 })).toBeVisible();
-    await expect(
-      page.getByRole("heading", {
-        name: "More options. Clearer decisions.",
-        level: 2,
-      }),
-    ).toBeVisible();
-    await expect(page.getByText("Access is not endorsement.")).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Relationship matrix", level: 2 })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Technology Providers/i }).first()).toHaveAttribute("href", "/en/partners/technology-providers");
-    await expect(page.getByRole("link", { name: /Commercial Transparency/i }).first()).toHaveAttribute("href", "/en/partners/compensation");
-    await expect(page.getByRole("link", { name: /Strategic Relationships/i }).first()).toHaveAttribute("href", "/en/partners/strategic-relationships");
+    await expect(page.getByRole("heading", { name: "The technology partners we work with", level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Providers and delivery partners", level: 2 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Wider access through Telarus", level: 2 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "How we stay independent", level: 2 })).toBeVisible();
+    await expect(page.getByText("A listing is not an endorsement")).toBeVisible();
+    await expect(page.getByRole("link", { name: /how we compare options and when we are paid/i })).toHaveAttribute("href", "/en/partners/evaluation-standard");
   });
 
   for (const locale of ["en", "fr"]) {

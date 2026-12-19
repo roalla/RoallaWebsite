@@ -1264,7 +1264,7 @@ export default function WebsiteEstimateBuilder() {
                   </div>
                   <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
                     <p>{t.voicePartnerDisclosure}</p>
-                    <Link href="/partners/compensation" className="mt-2 inline-flex font-bold text-primary-dark underline underline-offset-4">{t.voiceDisclosureLink}</Link>
+                    <Link href={{ pathname: '/partners/evaluation-standard', hash: 'compensation' }} className="mt-2 inline-flex font-bold text-primary-dark underline underline-offset-4">{t.voiceDisclosureLink}</Link>
                   </div>
                   <p className="mt-3 text-xs leading-5 text-slate-600">{t.voicePriceNote}</p>
                 </div>

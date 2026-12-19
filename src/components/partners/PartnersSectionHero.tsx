@@ -13,7 +13,6 @@ export type PartnersHeroCta =
         | '/services/digital'
         | '/tools/technology-decision-brief'
         | '/partners/evaluation-standard'
-        | '/partners/compensation'
         | '/terms'
     }
   | {

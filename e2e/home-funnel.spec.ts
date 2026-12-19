@@ -162,7 +162,6 @@ test.describe('Homepage funnel', () => {
     await expect(page.getByRole('link', { name: 'Explorer nos expertises' })).toBeVisible()
     await expect(page.getByText('Partenariats technologiques et commercialisation', { exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Commercialisez votre technologie.' })).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Explorer les relations stratégiques' })).toHaveAttribute('href', '/fr/partners/strategic-relationships')
     await expect(page.getByRole('heading', { name: 'Attirer plus de clients' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Améliorer la façon de travailler' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Choisir la technologie en confiance' })).toBeVisible()

@@ -125,7 +125,7 @@ export default function PartnersEvaluationChecklist({
       </div>
       <p className="mt-5">
         <Link
-          href="/partners/compensation"
+          href={{ pathname: '/partners/evaluation-standard', hash: 'compensation' }}
           className="text-sm font-semibold text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline"
         >
           {compensationLinkLabel}

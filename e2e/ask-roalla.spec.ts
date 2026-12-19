@@ -40,7 +40,7 @@ test('French service page gives a localized, source-backed answer', async ({ pag
   const guide = page.getByRole('dialog', { name: 'Demandez à ROALLA' })
   await guide.getByRole('textbox', { name: 'Votre message' }).fill('Comment ROALLA est-elle rémunérée?')
   await guide.getByRole('button', { name: 'Envoyer le message' }).click()
-  await expect(guide.getByRole('link', { name: 'Comment ROALLA est rémunérée' })).toHaveAttribute('href', '/fr/partners/compensation')
+  await expect(guide.getByRole('link', { name: 'Comment ROALLA est rémunérée' })).toHaveAttribute('href', '/fr/partners/evaluation-standard')
 })
 
 test('voice services and UCaaS map to the communications source', async ({ page }) => {
@@ -74,7 +74,7 @@ test('public service and partner pages share the guide and its conversation', as
   await message.fill('How does ROALLA earn commissions?')
   await send.click()
   await guide.getByRole('link', { name: 'How ROALLA is compensated' }).click()
-  await expect(page).toHaveURL(/\/en\/partners\/compensation$/)
+  await expect(page).toHaveURL(/\/en\/partners\/evaluation-standard$/)
   await launcher.click()
   await expect(guide.getByText('How does ROALLA earn commissions?')).toBeVisible()
   await message.fill('Why?')

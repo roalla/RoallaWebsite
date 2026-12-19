@@ -39,22 +39,20 @@ test.describe("Header", () => {
     await expect(toggle).toBeFocused();
   });
 
-  test("Ecosystem exposes the approved desktop destinations without a duplicate", async ({ page }) => {
+  test("Technology Partners exposes three destinations grouped by audience", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/en");
 
     const navigation = page.getByLabel("Main navigation");
-    await navigation.getByRole("button", { name: "Ecosystem", exact: true }).click();
+    await navigation.getByRole("button", { name: "Technology Partners", exact: true }).click();
     const menu = page.locator('[aria-labelledby="ecosystem-dropdown-desktop"]');
-    await expect(menu.locator('a[role="menuitem"]')).toHaveCount(7);
-    await expect(menu.getByRole("menuitem", { name: "Ecosystem Overview" })).toHaveAttribute("href", "/en/partners");
-    await expect(menu.getByRole("menuitem", { name: "Bring your technology to market" })).toHaveAttribute("href", "/en/partners/commercialization");
-    await expect(menu.getByRole("menuitem", { name: "Technology Providers" })).toHaveAttribute("href", "/en/partners/technology-providers");
-    await expect(menu.getByRole("menuitem", { name: "Delivery Platforms" })).toHaveAttribute("href", "/en/partners/delivery-platforms");
-    await expect(menu.getByRole("menuitem", { name: "Strategic Relationships" })).toHaveAttribute("href", "/en/partners/strategic-relationships");
-    await expect(menu.getByRole("menuitem", { name: "How We Evaluate Solutions" })).toHaveAttribute("href", "/en/partners/evaluation-standard");
-    await expect(menu.getByRole("menuitem", { name: "Commercial Transparency" })).toHaveAttribute("href", "/en/partners/compensation");
-    await expect(navigation.getByRole("button", { name: "Ecosystem", exact: true })).toHaveCount(1);
+    await expect(menu.locator('a[role="menuitem"]')).toHaveCount(3);
+    await expect(menu.getByText("For businesses")).toBeVisible();
+    await expect(menu.getByText("For technology companies")).toBeVisible();
+    await expect(menu.getByRole("menuitem", { name: /Our technology partners/ })).toHaveAttribute("href", "/en/partners");
+    await expect(menu.getByRole("menuitem", { name: /How we stay independent/ })).toHaveAttribute("href", "/en/partners/evaluation-standard");
+    await expect(menu.getByRole("menuitem", { name: /Bring your technology to market/ })).toHaveAttribute("href", "/en/partners/commercialization");
+    await expect(navigation.getByRole("button", { name: "Technology Partners", exact: true })).toHaveCount(1);
   });
 
   test("digital portfolio remains a global destination", async ({ page }) => {

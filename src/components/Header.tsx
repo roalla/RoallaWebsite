@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { Fragment, useState, useEffect, useRef, useCallback } from "react";
 import {
   Menu,
   X,
@@ -669,18 +669,27 @@ const Header = ({
   ];
 
   const ecosystemLinks = [
-    { nameKey: "ecosystemOverview" as const, href: "/partners" as const },
-    { nameKey: "ecosystemCommercialization" as const, href: "/partners/commercialization" as const },
-    { nameKey: "ecosystemTechnologyProviders" as const, href: "/partners/technology-providers" as const },
-    { nameKey: "ecosystemDeliveryPlatforms" as const, href: "/partners/delivery-platforms" as const },
     {
-      nameKey: "ecosystemStrategicRelationships" as const,
-      descKey: "ecosystemStrategicRelationshipsDesc" as const,
-      href: "/partners/strategic-relationships" as const,
+      groupKey: "ecosystemGroupBusinesses" as const,
+      nameKey: "ecosystemOverview" as const,
+      descKey: "ecosystemOverviewDesc" as const,
+      href: "/partners" as const,
     },
-    { nameKey: "ecosystemEvaluation" as const, href: "/partners/evaluation-standard" as const },
-    { nameKey: "ecosystemTransparency" as const, href: "/partners/compensation" as const },
+    {
+      groupKey: "ecosystemGroupBusinesses" as const,
+      nameKey: "ecosystemEvaluation" as const,
+      descKey: "ecosystemEvaluationDesc" as const,
+      href: "/partners/evaluation-standard" as const,
+    },
+    {
+      groupKey: "ecosystemGroupProviders" as const,
+      nameKey: "ecosystemCommercialization" as const,
+      descKey: "ecosystemCommercializationDesc" as const,
+      href: "/partners/commercialization" as const,
+    },
   ];
+  const startsEcosystemGroup = (index: number) =>
+    index === 0 || ecosystemLinks[index - 1].groupKey !== ecosystemLinks[index].groupKey;
 
   const isCurrentHref = (
     href:
@@ -1173,11 +1182,19 @@ const Header = ({
                   aria-labelledby="ecosystem-dropdown-desktop"
                   className={`absolute left-1/2 top-full z-50 mt-2 w-80 -translate-x-1/2 overflow-hidden rounded-xl border border-white/10 bg-zinc-950 p-2 shadow-2xl shadow-black/60 ${dropdownPanelClass(ecosystemDropdownOpen)}`}
                 >
-                  {ecosystemLinks.map((item) => {
+                  {ecosystemLinks.map((item, index) => {
                     const current = typeof item.href === "string" && pathname === item.href;
                     return (
+                      <Fragment key={item.nameKey}>
+                      {startsEcosystemGroup(index) ? (
+                        <p
+                          role="presentation"
+                          className={`px-3 pb-1 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-slate-500 ${index === 0 ? "pt-1" : "mt-1 border-t border-white/10 pt-3"}`}
+                        >
+                          {t(item.groupKey)}
+                        </p>
+                      ) : null}
                       <Link
-                        key={item.nameKey}
                         href={item.href}
                         role="menuitem"
                         aria-current={current ? "page" : undefined}
@@ -1199,6 +1216,7 @@ const Header = ({
                         </span>
                         <ArrowRight className="h-4 w-4 shrink-0 opacity-60" aria-hidden />
                       </Link>
+                      </Fragment>
                     );
                   })}
                 </div>
@@ -1738,11 +1756,16 @@ const Header = ({
                   className={`collapse-grid ${ecosystemMobileExpanded ? "collapse-grid-open" : "collapse-grid-closed"}`}
                 >
                   <div className="overflow-hidden min-h-0 pb-2">
-                    {ecosystemLinks.map((item) => {
+                    {ecosystemLinks.map((item, index) => {
                       const current = typeof item.href === "string" && pathname === item.href;
                       return (
+                        <Fragment key={item.nameKey}>
+                        {startsEcosystemGroup(index) ? (
+                          <p className="pb-1 pl-5 pr-3 pt-3 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-slate-500">
+                            {t(item.groupKey)}
+                          </p>
+                        ) : null}
                         <Link
-                          key={item.nameKey}
                           href={item.href}
                           aria-current={current ? "page" : undefined}
                           className={`flex min-h-[44px] items-center justify-between gap-3 rounded-md py-2.5 pl-5 pr-3 transition-colors hover:bg-white/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40 ${
@@ -1760,6 +1783,7 @@ const Header = ({
                           </span>
                           <ArrowRight className="h-4 w-4 shrink-0 opacity-60" aria-hidden />
                         </Link>
+                        </Fragment>
                       );
                     })}
                   </div>

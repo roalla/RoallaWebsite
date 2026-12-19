@@ -5,23 +5,13 @@ import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import {
-  ecosystemDirectoryGroups,
   ecosystemKeys,
   ecosystemLogos,
   type EcosystemKey,
 } from '@/lib/technologyEcosystem'
 
 function hrefFor(key: EcosystemKey) {
-  if (key === 'telarus') {
-    return '/partners/strategic-relationships' as const
-  }
-  const group = ecosystemDirectoryGroups.find((entry) =>
-    (entry.keys as readonly string[]).includes(key),
-  )
-  if (group?.id === 'delivery-platforms') {
-    return { pathname: '/partners/delivery-platforms' as const, hash: key }
-  }
-  return { pathname: '/partners/technology-providers' as const, hash: key }
+  return { pathname: '/partners' as const, hash: key === 'telarus' ? 'strategic-relationships' : key }
 }
 
 export default function PartnersLogoStrip() {

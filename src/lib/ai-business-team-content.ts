@@ -4,7 +4,7 @@ export const aiBusinessTeamContent = {
   en: {
     title: "ROALLA AI Business Team",
     description: "Four AI assistants configured for your small business to help you plan your week, create marketing content, follow up with prospects and organize day-to-day work.",
-    intro: "Get practical help with the work that fills your day. We configure four AI assistants with your business information and brand preferences, then show you how to use them in everyday work. You stay in charge of the decisions.",
+    intro: "Get practical help with the work that fills your day. We configure four AI assistants with your business information and brand preferences, then show you how to use them in everyday work. You stay in charge of the decisions. ROALLA runs on a much larger version of this setup, including specialist assistants for security and delivery.",
     cta: "Book a fit call",
     teamTitle: "Meet your four assistants",
     team: [
@@ -232,7 +232,7 @@ export const aiBusinessTeamContent = {
   fr: {
     title: "ROALLA AI Business Team",
     description: "Quatre assistants IA configurés pour votre petite entreprise afin de planifier votre semaine, créer du contenu, faire vos suivis de vente et organiser le travail quotidien.",
-    intro: "Obtenez une aide concrète pour vos tâches quotidiennes. Nous configurons quatre assistants IA selon les informations de votre entreprise et les préférences de votre marque, puis nous vous montrons comment les utiliser. Vous gardez le contrôle des décisions.",
+    intro: "Obtenez une aide concrète pour vos tâches quotidiennes. Nous configurons quatre assistants IA selon les informations de votre entreprise et les préférences de votre marque, puis nous vous montrons comment les utiliser. Vous gardez le contrôle des décisions. ROALLA fonctionne avec une version beaucoup plus vaste de cette configuration, y compris des assistants spécialisés en sécurité et en livraison de projets.",
     cta: "Planifier un appel découverte",
     teamTitle: "Découvrez vos quatre assistants",
     team: [

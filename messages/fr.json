@@ -2240,7 +2240,7 @@
     "requestAccessLink": "Demander l'accès aux téléchargements, liens et outils"
   },
   "digitalFamily": {
-    "metadataTitle": "Famille numérique ROALLA | Produits détenus et développés par ROALLA",
+    "metadataTitle": "Famille numérique : produits développés par ROALLA",
     "metadataDescription": "Découvrez les sept produits détenus et développés par ROALLA : services sur le terrain, accompagnement de présentation, entraînement sportif, opérations IdO, travail juridique, planification de cours et préparation à la conformité.",
     "home": "Accueil",
     "eyebrow": "Détenus et développés par ROALLA",
@@ -2726,7 +2726,7 @@
       "p4": "Que vous prépariez votre prochaine phase de croissance ou tentiez de suivre la demande actuelle, Roalla cadrera le numérique aux réalités des PME : jalons clairs, livraison responsable et outils que votre équipe utilisera vraiment. Soumettez une demande de service ou passez l'évaluation de cinq minutes pour trouver votre point de départ."
     },
     "search-and-ai-visibility": {
-      "metadataTitle": "Visibilité recherche et IA : pourquoi une taille unique ne convient pas | ROALLA",
+      "metadataTitle": "Visibilité recherche et IA : pas de solution unique | ROALLA",
       "metadataDescription": "Comment être trouvé dans la recherche Web et les outils IA. Pourquoi la stratégie de visibilité dépend de votre marché, offre et clients, et ce qui sépare l'attention de la noyade dans la masse.",
       "title": "Vos clients et l’IA peuvent-ils vraiment trouver votre entreprise?",
       "summary": "La bonne stratégie dépend de la façon dont vos vrais clients cherchent, de leurs besoins et des raisons de vous faire confiance.",
@@ -2759,7 +2759,7 @@
       "p4": "Les données structurées ne garantissent ni résultat enrichi, classement, citation ou réponse générée. Leur valeur est la clarté et la cohérence : elles réduisent l’ambiguïté et donnent aux systèmes une meilleure base factuelle à évaluer avec le contenu, l’accessibilité, la performance et la confiance."
     },
     "professional-email-avoid-spam-phishing": {
-      "metadataTitle": "Courriel professionnel : éviter les indésirables et l’apparence d’hameçonnage | ROALLA",
+      "metadataTitle": "Courriel d’affaires : éviter les indésirables et l’hameçonnage",
       "metadataDescription": "Découvrez pourquoi une entreprise devrait utiliser son domaine et configurer SPF, DKIM et DMARC pour améliorer la livraison, la confiance et la protection contre l’usurpation.",
       "title": "Votre courriel d’entreprise semble-t-il légitime ou frauduleux?",
       "summary": "Utiliser votre domaine n’est que la première étape. L’authentification, les habitudes d’envoi et la qualité des listes aident les messages à atteindre les clients et à inspirer confiance.",
@@ -2791,7 +2791,7 @@
     "founder-decision-bottleneck":{"metadataTitle":"Pourquoi les décisions reviennent à la fondatrice | ROALLA","metadataDescription":"Clarifiez les droits de décision et réduisez le goulot sans perdre le contrôle approprié.","title":"Pourquoi les décisions importantes reviennent-elles toujours à la fondatrice?","summary":"La croissance ralentit lorsque autorité, information et escalade restent floues.","datePublished":"2026-09-27","p1":"Repérez les approbations répétées.","p2":"Définissez les limites.","p3":"Soutenez le jugement.","p4":"Révisez les résultats."},
     "clear-decision-rights":{"metadataTitle":"Des droits de décision clairs | ROALLA","metadataDescription":"Précisez qui recommande, décide, contribue et communique afin de travailler avec responsabilité.","title":"Tout le monde sait-il qui peut prendre la décision?","summary":"Des droits clairs améliorent la vitesse sans isoler les choix importants.","datePublished":"2026-09-27","p1":"Nommez la décision.","p2":"Attribuez l’autorité.","p3":"Fixez les seuils.","p4":"Communiquez la réponse."},
     "90-day-plan-vs-five-year-strategy":{"metadataTitle":"Plan de 90 jours ou stratégie de cinq ans? | ROALLA","metadataDescription":"Reliez la direction à long terme aux résultats trimestriels, responsables et mesures.","title":"Quand un plan de 90 jours fonctionne mieux qu’une stratégie de cinq ans","summary":"La direction compte, mais les équipes exécutent par des engagements à court terme.","datePublished":"2026-09-27","p1":"Fixez la direction.","p2":"Choisissez les priorités.","p3":"Assignez les responsables.","p4":"Apprenez chaque trimestre."},
-    "process-problems-and-ownership":{"metadataTitle":"Quand les problèmes de processus sont des problèmes de responsabilité | ROALLA","metadataDescription":"Repérez les transferts flous et la responsabilité manquante qui créent les délais.","title":"Pourquoi les problèmes de processus sont souvent des problèmes de responsabilité","summary":"Un flux peut être documenté alors que la responsabilité disparaît entre les services.","datePublished":"2026-09-27","p1":"Suivez le travail.","p2":"Examinez les transferts.","p3":"Nommez les responsables.","p4":"Mesurez les délais."},
+    "process-problems-and-ownership":{"metadataTitle":"Problèmes de processus ou de responsabilité? | ROALLA","metadataDescription":"Repérez les transferts flous et la responsabilité manquante qui créent les délais.","title":"Pourquoi les problèmes de processus sont souvent des problèmes de responsabilité","summary":"Un flux peut être documenté alors que la responsabilité disparaît entre les services.","datePublished":"2026-09-27","p1":"Suivez le travail.","p2":"Examinez les transferts.","p3":"Nommez les responsables.","p4":"Mesurez les délais."},
     "team-change-readiness":{"metadataTitle":"Votre équipe est-elle prête au changement? | ROALLA","metadataDescription":"Préparez charge, formation, soutien et responsabilité avant un nouvel outil ou processus.","title":"Votre équipe est-elle prête au changement ou reçoit-elle seulement un autre outil?","summary":"L’adoption dépend de l’environnement autour du changement, pas seulement de l’annonce.","datePublished":"2026-09-27","p1":"Expliquez la raison.","p2":"Créez de l’espace.","p3":"Développez la capacité.","p4":"Retirez les obstacles."},
     "questions-before-choosing-business-platform":{"metadataTitle":"Questions avant de choisir une plateforme | ROALLA","metadataDescription":"Définissez utilisateurs, données, contrôles, intégrations, soutien et coût avant de choisir.","title":"Sept questions avant de choisir une nouvelle plateforme d’affaires","summary":"Des exigences claires protègent la décision contre les fonctions qui ne correspondent pas au travail.","datePublished":"2026-09-27","p1":"Définissez les résultats.","p2":"Cartographiez les utilisateurs.","p3":"Examinez les données.","p4":"Planifiez la responsabilité."},
     "what-technology-advisor-does":{"metadataTitle":"Que fait une conseillère technologique? | ROALLA","metadataDescription":"Comprenez la différence entre conseil indépendant fondé sur les besoins et conversation de vente.","title":"Ce qu’une conseillère technologique fait qu’un fournisseur ne peut pas faire","summary":"La conseillère représente vos exigences devant produits, fournisseurs, conditions et mise en œuvre.","datePublished":"2026-09-27","p1":"Commencez par les besoins.","p2":"Comparez les options.","p3":"Divulguez les relations.","p4":"Planifiez l’adoption."},
@@ -3068,7 +3068,7 @@
       "datePublished": "2026-09-28"
     },
     "it-provider-who-owns-risk": {
-      "metadataTitle": "Votre fournisseur TI gère la technologie, mais qui porte le risque? | ROALLA",
+      "metadataTitle": "Fournisseur TI : qui porte vraiment le risque? | ROALLA",
       "metadataDescription": "Clarifiez les responsabilités pour accès, sauvegarde, surveillance, réponse et rétablissement.",
       "title": "Votre fournisseur TI gère la technologie, mais qui porte le risque?",
       "summary": "Externaliser la technologie n’externalise pas la responsabilité; les deux parties doivent partager la même carte.",
@@ -3100,7 +3100,7 @@
       "datePublished": "2026-09-28"
     },
     "personal-information-stop-collecting": {
-      "metadataTitle": "Quels renseignements personnels devriez-vous cesser de recueillir? | ROALLA",
+      "metadataTitle": "Renseignements personnels à cesser de recueillir | ROALLA",
       "metadataDescription": "Réduisez le risque en reliant chaque donnée à une fin, un accès, une rétention et une suppression.",
       "title": "Quels renseignements personnels votre entreprise devrait-elle cesser de recueillir?",
       "summary": "Chaque champ inutile ajoute de la friction et une information supplémentaire que l’entreprise doit protéger.",

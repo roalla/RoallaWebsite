@@ -109,7 +109,7 @@ export default function CommunicationsValueBriefPrintSheet({
           <p style={{ margin: 0, fontSize: 11, fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "#007a87" }}>
             {lang === "fr" ? "Fiche de valeur communications" : "Communications Value Brief"}
           </p>
-          <h1 style={{ margin: "8px 0 0", fontSize: 28, lineHeight: 1.15 }}>{title}</h1>
+          <h2 style={{ margin: "8px 0 0", fontSize: 28, lineHeight: 1.15 }}>{title}</h2>
           <p style={{ margin: "10px 0 0", maxWidth: 680, fontSize: 14, lineHeight: 1.5, color: "#334155" }}>{subtitle}</p>
           <p style={{ margin: "8px 0 0", fontSize: 11, color: "#64748b" }} suppressHydrationWarning>
             {prepared || "\u00a0"}

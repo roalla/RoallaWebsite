@@ -55,7 +55,11 @@ Workshop tickets are not sold online. A host inquires to book a half-day or full
 - [Security, risk, and compliance](https://www.roalla.com/en/services/security-risk-compliance): Gap reviews, remediation, SOC 2 readiness support, Bill C-8 / CCSPA readiness analysis, and managed-security sourcing
 - [Bill C-8 insight](https://www.roalla.com/en/insights/canada-bill-c8-critical-cyber-systems-readiness): Executive readiness brief on Canada’s Bill C-8 critical cyber systems law
 - [Industries](https://www.roalla.com/en/industries): Industry-specific websites, AI employees, security, communications, and automation
-- [Partners](https://www.roalla.com/en/partners): Technology ecosystem, evaluation standard, and commercial disclosures
+- [AI Business Team](https://www.roalla.com/en/services/ai-business-team): Four AI assistants set up for a small business (planning, marketing content, sales follow-up, daily organization), with a one-time setup and optional monthly assistance
+- [AI Business Team estimator](https://www.roalla.com/en/ai-business-team-estimate): Preliminary setup estimate and time-saved calculator before a fit call
+- [Technology Partners](https://www.roalla.com/en/partners): Technology providers ROALLA works with, grouped by need (phones and contact centres, cybersecurity, connectivity and data centres, cloud and managed services)
+- [How we stay independent](https://www.roalla.com/en/partners/evaluation-standard): How ROALLA compares options, when a supplier may pay ROALLA, and disclosure before you commit
+- [Bring your technology to market](https://www.roalla.com/en/partners/commercialization): For technology providers: find where a solution fits, validate a use case with buyers, and plan an integration or pilot
 - [Applications and digital products](https://www.roalla.com/en/services/digital-products): Apps and digital products
 - [Workflow automation and CRM integration](https://www.roalla.com/en/services/automation): Repeatable handoffs, system integrations, and routing exceptions to the right person
 - [ROALLA Agentic](https://www.roalla.com/en/services/ai-agents): Agentic AI consulting, AI agent development, orchestration, integrations, governance, and human approvals for business workflows

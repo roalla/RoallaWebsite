@@ -340,7 +340,7 @@ export default function DigitalPresenceActionPlanPrintSheet({
                 <p style={{ margin: 0, fontSize: 11, fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "#007a87" }}>
                   {chrome.planLabel}
                 </p>
-                <h1 style={{ margin: "8px 0 0", fontSize: 28, lineHeight: 1.15 }}>{websiteLabel}</h1>
+                <h2 style={{ margin: "8px 0 0", fontSize: 28, lineHeight: 1.15 }}>{websiteLabel}</h2>
                 <p style={{ margin: "8px 0 0", fontSize: 12, lineHeight: 1.45, color: "#334155", overflowWrap: "anywhere" }}>
                   {model.website}
                 </p>

@@ -205,7 +205,7 @@ export default function AssessmentPrintSheet({
               <main>
                 <section className="assessment-print-keep">
                   <p style={{ margin: 0, fontSize: 10, fontWeight: 800, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#007a87' }}>{copy.eyebrow}</p>
-                  <h1 style={{ margin: '7px 0 0', fontSize: 28, lineHeight: 1.12 }}>{copy.title}</h1>
+                  <h2 style={{ margin: '7px 0 0', fontSize: 28, lineHeight: 1.12 }}>{copy.title}</h2>
                   <p style={{ margin: '8px 0 0', maxWidth: 650, fontSize: 13, lineHeight: 1.45, color: '#475569' }}>{copy.subtitle}</p>
                   <p style={{ margin: '7px 0 0', fontSize: 10, color: '#64748b' }} suppressHydrationWarning>{prepared || '\u00a0'}</p>
                 </section>

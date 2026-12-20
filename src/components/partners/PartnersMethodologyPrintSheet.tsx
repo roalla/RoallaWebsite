@@ -60,7 +60,7 @@ export default function PartnersMethodologyPrintSheet({
       <div className="partners-methodology-print" aria-hidden>
         <header className="border-b-4 border-[#c4a35a] pb-4">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">{eyebrow}</p>
-          <h1 className="mt-2 font-serif text-3xl font-bold text-slate-950">{title}</h1>
+          <h2 className="mt-2 font-serif text-3xl font-bold text-slate-950">{title}</h2>
           <p className="mt-2 text-sm text-slate-600">{prepared}</p>
         </header>
         <p className="mt-6 text-sm leading-6 text-slate-700">{intro}</p>

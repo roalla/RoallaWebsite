@@ -186,7 +186,7 @@ export const securityServiceContent: Record<"en" | "fr", ServiceLandingCopy> = {
       { label: "Lire le guide sur la résidence et la souveraineté des données", href: "/insights/data-residency-sovereignty-hosting-location" },
       { label: "Voir les fournisseurs et divulgations", href: "/partners" },
     ],
-    metadataTitle: "Réduire les risques de sécurité et de conformité | ROALLA",
+    metadataTitle: "Services de sécurité, de risque et de conformité | ROALLA",
     metadataDescription: "Revues des écarts, remédiation priorisée, préparation SOC 2, recherche de sécurité gérée et continuité pour les organisations canadiennes.",
   },
 };

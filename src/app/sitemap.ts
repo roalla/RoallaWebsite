@@ -98,6 +98,8 @@ const priorities: Record<string, number> = {
   "/solutions": 0.97,
   "/services/digital": 0.95,
   "/services/ai-agents": 0.96,
+  "/services/ai-business-team": 0.94,
+  "/ai-business-team-estimate": 0.84,
   "/services/search-ai-visibility": 0.94,
   "/services/digital-products": 0.91,
   "/services/customer-conversion-systems": 0.9,

@@ -45,6 +45,28 @@ type PageMetadataOptions = {
   ogDescription?: string
 }
 
+const BRAND_SUFFIX = /\s*\|\s*roalla\s*$/i
+const MAX_TITLE_LENGTH = 65
+const MAX_DESCRIPTION_LENGTH = 160
+const MIN_SENTENCE_CUT = 70
+
+/** Search results truncate long titles, so the brand suffix is dropped before the page-specific words are. */
+export function fitSearchTitle(title: string): string {
+  const normalized = title.replace(BRAND_SUFFIX, ' | ROALLA')
+  return normalized.length > MAX_TITLE_LENGTH ? normalized.replace(BRAND_SUFFIX, '') : normalized
+}
+
+/** Keeps meta descriptions within what search results display, ending on a sentence or whole word. */
+export function fitSearchDescription(description: string): string {
+  const text = description.replace(/\s+/g, ' ').trim()
+  if (text.length <= MAX_DESCRIPTION_LENGTH) return text
+  const cut = text.slice(0, MAX_DESCRIPTION_LENGTH)
+  const sentenceEnd = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '))
+  if (sentenceEnd >= MIN_SENTENCE_CUT) return cut.slice(0, sentenceEnd + 1)
+  const wordCut = cut.slice(0, MAX_DESCRIPTION_LENGTH - 1)
+  return `${wordCut.slice(0, wordCut.lastIndexOf(' ')).replace(/[\s,;:—–-]+$/, '')}…`
+}
+
 function buildOgImages(image: string, alt: string) {
   return [{ url: image, width: 1440, height: 754, alt }]
 }
@@ -67,8 +89,8 @@ export function buildPageMetadata({
   const alternateLocale = locale === 'fr' ? 'en_CA' : 'fr_CA'
 
   return {
-    title,
-    description,
+    title: fitSearchTitle(title),
+    description: fitSearchDescription(description),
     alternates: localeAlternates(path, locale),
     openGraph: {
       title: ogTitle ?? title,

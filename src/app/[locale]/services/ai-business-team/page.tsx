@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const language = locale === "fr" ? "fr" : "en";
   const copy = aiBusinessTeamContent[language];
-  return buildPageMetadata({ locale, path, title: copy.title, description: copy.description });
+  return buildPageMetadata({ locale, path, title: copy.metadataTitle, description: copy.description });
 }
 
 export default async function AiBusinessTeamPage({ params }: Props) {

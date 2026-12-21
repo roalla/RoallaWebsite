@@ -90,6 +90,7 @@ export type AnalyticsEventName =
   | "partners_directory_compare"
   | "partners_directory_brief"
   | "partners_matrix_jump"
+  | "partners_group_filter"
   | "partners_soft_prompt"
   | "partners_proof_cta"
   | "partners_outcome_vignette_cta"

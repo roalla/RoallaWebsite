@@ -44,6 +44,22 @@ test('partners are grouped by need with direct website links', async ({ page }) 
   expect(await page.locator('html').evaluate((html) => html.scrollWidth)).toBeLessThanOrEqual(360)
 })
 
+test('group pills filter the partner list', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/en/partners')
+  const filters = page.getByRole('group', { name: 'Filter partners by need' })
+  await expect(filters.getByRole('button', { name: /^All/ })).toHaveAttribute('aria-pressed', 'true')
+
+  await filters.getByRole('button', { name: /^Cybersecurity/ }).click()
+  await expect(filters.getByRole('button', { name: /^Cybersecurity/ })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('#fieldEffect')).toBeVisible()
+  await expect(page.locator('#dialpad')).toBeHidden()
+
+  await filters.getByRole('button', { name: /^All/ }).click()
+  await expect(page.locator('#dialpad')).toBeVisible()
+  expect(await page.locator('html').evaluate((html) => html.scrollWidth)).toBeLessThanOrEqual(360)
+})
+
 test('procurement details stay available behind one toggle', async ({ page }) => {
   await page.goto('/en/partners/evaluation-standard')
   await page.getByText('For procurement teams: full method, scorecard and fee terms', { exact: true }).click()

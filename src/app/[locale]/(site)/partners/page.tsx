@@ -118,7 +118,7 @@ export default async function PartnersPage({ params }: Props) {
           <h2 id="partners-providers-heading" className="font-serif text-3xl font-bold text-slate-950">{copy.providersTitle}</h2>
           <p className="mt-2 max-w-3xl leading-7 text-slate-600">{copy.providersIntro}</p>
           <div className="mt-6">
-            <PartnersGroupedList groupTitles={copy.groupTitles} />
+            <PartnersGroupedList groupTitles={copy.groupTitles} filterLabel={copy.filterLabel} filterAll={copy.filterAll} />
           </div>
         </section>
 

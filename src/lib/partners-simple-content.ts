@@ -16,6 +16,8 @@ export const partnersSimpleContent = {
     secondaryCta: 'How we stay independent',
     providersTitle: 'Who we work with',
     providersIntro: 'Grouped by what they help with. Ask us which ones fit your business.',
+    filterLabel: 'Filter partners by need',
+    filterAll: 'All',
     groupTitles: {
       communications: 'Phones and contact centres',
       security: 'Cybersecurity',
@@ -43,6 +45,8 @@ export const partnersSimpleContent = {
     secondaryCta: 'Comment nous restons indépendants',
     providersTitle: 'Avec qui nous travaillons',
     providersIntro: 'Regroupés selon ce qu’ils offrent. Demandez-nous lesquels conviennent à votre entreprise.',
+    filterLabel: 'Filtrer les partenaires par besoin',
+    filterAll: 'Tous',
     groupTitles: {
       communications: 'Téléphonie et centres de contact',
       security: 'Cybersécurité',

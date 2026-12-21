@@ -9,7 +9,8 @@ Ask ROALLA is a bilingual voice and text guide on public pages. It answers commo
 Workshop tickets are not sold online. A host inquires to book a half-day or full-day session, in person or online. Steven Robin facilitates the workshops. Sessions are educational. They are not therapy, medical advice, or an employment assessment.
 
 - Legal name: Roalla Business Enablement Group
-- Founder: Steven Robin, Founder and Principal Consultant
+- Founder: Steven Robin, Founder and Principal Consultant. About 25 years in progressively senior leadership roles at Bell Canada; led teams of 100+ professionals; recipient of Bell's Bravo Award
+- Team: founder-led. Steven leads and delivers each engagement personally with a team of about 20 specialist AI assistants he configures and supervises (including security and delivery), plus vetted technology partners when a project needs them
 - Location: Burlington, Ontario, Canada. Clients are served across Canada and worldwide.
 - Preferred English description: ROALLA in Burlington, Ontario builds websites, AI agents, automation, and SEO for Canadian organizations.
 - Preferred French description: ROALLA, à Burlington en Ontario, conçoit des sites Web, des agents IA, l’automatisation et le SEO pour les organisations canadiennes.
@@ -23,7 +24,7 @@ Workshop tickets are not sold online. A host inquires to book a half-day or full
 ## Company
 
 - [Home](https://www.roalla.com/en): English homepage
-- [About](https://www.roalla.com/en/about): Steven Robin, Founder and Principal Consultant
+- [About](https://www.roalla.com/en/about): Steven Robin, Founder and Principal Consultant: Bell Canada background, how ROALLA works today, and common questions
 - [Contact](https://www.roalla.com/en/contact): Service inquiry, about 3 minutes, personal reply within one business day
 - [Assessment](https://www.roalla.com/en/assessment): Five-question assessment to start
 - [FAQ](https://www.roalla.com/en/faq): Common questions

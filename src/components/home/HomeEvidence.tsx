@@ -3,7 +3,7 @@ import { Link } from '@/i18n/navigation'
 const copy = {
   en: {
     title: 'Who you work with and what we’ve built',
-    founder: 'Work directly with Steven Robin, our founder and principal consultant. He brings 30+ years of experience in business transformation and technology, including more than two decades at Bell Canada.',
+    founder: 'Work directly with Steven Robin, our founder and principal consultant. He brings 30+ years of experience in business transformation and technology, including about 25 years at Bell Canada.',
     about: 'Meet Steven',
     client: 'Client project',
     clientBody: 'Valentir needed to explain fleet telematics to Canadian operators. ROALLA built a live site where buyers can explore tracking, video and connected fleet tools before contacting sales.',
@@ -17,7 +17,7 @@ const copy = {
   },
   fr: {
     title: 'Notre expérience et nos réalisations',
-    founder: 'Travaillez directement avec Steven Robin, fondateur et consultant principal. Il compte plus de 30 ans d’expérience en transformation et en technologie, dont plus de deux décennies chez Bell Canada.',
+    founder: 'Travaillez directement avec Steven Robin, fondateur et consultant principal. Il compte plus de 30 ans d’expérience en transformation et en technologie, dont environ 25 ans chez Bell Canada.',
     about: 'Faire connaissance avec Steven',
     client: 'Projet client',
     clientBody: 'Valentir devait expliquer la télématique aux exploitants de parcs canadiens. ROALLA a réalisé un site qui présente le suivi des véhicules, la vidéo et les outils connectés avant le premier échange avec les ventes.',

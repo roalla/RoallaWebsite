@@ -10,6 +10,7 @@ Workshop tickets are not sold online. A host inquires to book a half-day or full
 
 - Legal name: Roalla Business Enablement Group
 - Founder: Steven Robin, Founder and Principal Consultant. About 25 years in progressively senior leadership roles at Bell Canada; led teams of 100+ professionals; recipient of Bell's Bravo Award
+- Founder certifications: Google AI and Google Cybersecurity Professional Certificates, Fortinet NSE 1, NSE 2 and Certified Fundamentals in Cybersecurity, Nextiva Contact Center Sales and XBert AI Sales certifications (all 2026), Microsoft Certified: Azure Fundamentals, AWS Certified Cloud Practitioner, ITIL Foundation and four ITIL Intermediate certificates, CompTIA A+ and Network+, Ivey Bell Strategic Financial Analysis Program, Queen's University Workplace Mental Health Leadership Certificate, and Board Member Executive Certification
 - Team: founder-led. Steven leads and delivers each engagement personally with a team of about 20 specialist AI assistants he configures and supervises (including security and delivery), plus vetted technology partners when a project needs them
 - Location: Burlington, Ontario, Canada. Clients are served across Canada and worldwide.
 - Preferred English description: ROALLA in Burlington, Ontario builds websites, AI agents, automation, and SEO for Canadian organizations.

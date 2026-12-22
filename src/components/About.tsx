@@ -7,12 +7,14 @@ import {
   Award,
   Bot,
   Building2,
-  CheckCircle,
   GraduationCap,
+  Headset,
   Layers3,
   Linkedin,
   MapPin,
+  Quote,
   Ruler,
+  ShieldCheck,
   UserCheck,
   Users,
   Wrench,
@@ -24,9 +26,10 @@ import CountUpNumber from './about/CountUpNumber'
 import FounderPortrait from './about/FounderPortrait'
 
 const proofIcons = [Building2, Users, Layers3, Award] as const
-const qualificationIcons = [GraduationCap, CheckCircle, Building2, Layers3, Wrench, Users] as const
+const qualificationIcons = [ShieldCheck, Bot, Headset, Wrench, GraduationCap, Users] as const
 const todayIcons = [UserCheck, Bot, Ruler] as const
 const faqKeys = ['faq1', 'faq2', 'faq3', 'faq4'] as const
+const testimonialKeys = ['testimonial1', 'testimonial2'] as const
 const todayServices = [
   { key: 'todayServiceAiTeam', href: '/services/ai-business-team' },
   { key: 'todayServiceWebsites', href: '/website-design' },
@@ -175,6 +178,49 @@ const About = () => {
               <p className="mt-2 leading-relaxed text-slate-700">{t('recognitionDesc1')}</p>
             </div>
           </Reveal>
+
+          <div className="mx-auto mt-16 max-w-5xl">
+            <Reveal className="text-center">
+              <p className="text-sm font-bold uppercase tracking-[0.18em] text-primary-dark">
+                {t('testimonialsEyebrow')}
+              </p>
+              <h3 id="testimonials-heading" className="mt-3 font-serif text-2xl font-extrabold text-slate-900 md:text-3xl">
+                {t('testimonialsTitle')}
+              </h3>
+            </Reveal>
+            <div className="mt-8 grid gap-5 md:grid-cols-2">
+              {testimonialKeys.map((key, index) => (
+                <Reveal
+                  key={key}
+                  as="figure"
+                  delayMs={index * 90}
+                  className="flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-card"
+                >
+                  <Quote aria-hidden="true" className="h-8 w-8 text-primary/40" />
+                  <blockquote className="mt-4 flex-1 leading-relaxed text-slate-700">
+                    <p>{t(`${key}Quote`)}</p>
+                  </blockquote>
+                  <figcaption className="mt-6 border-t border-slate-100 pt-4">
+                    <span className="block font-bold text-slate-900">{t(`${key}Name`)}</span>
+                    <span className="block text-sm text-slate-500">{t(`${key}Role`)}</span>
+                  </figcaption>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal delayMs={180} className="mt-6 text-center text-sm text-slate-500">
+              <p>
+                {t('testimonialsNote')}{' '}
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-primary-dark underline-offset-4 hover:underline"
+                >
+                  {t('testimonialsLink')}
+                </a>
+              </p>
+            </Reveal>
+          </div>
         </div>
       </section>
 

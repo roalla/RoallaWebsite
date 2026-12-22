@@ -6,7 +6,7 @@ import { observeRevealOnce } from '@/lib/revealObserver'
 
 type RevealProps = React.HTMLAttributes<HTMLElement> & {
   children: React.ReactNode
-  as?: 'div' | 'section' | 'article' | 'header' | 'aside' | 'h1' | 'p' | 'ul' | 'li'
+  as?: 'div' | 'section' | 'article' | 'header' | 'aside' | 'h1' | 'p' | 'ul' | 'li' | 'figure'
   /** Delay before animation starts (ms) */
   delayMs?: number
   /** `mount` = animate on first paint (hero); `inView` = when scrolled into view */

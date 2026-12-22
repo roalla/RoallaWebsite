@@ -4,6 +4,7 @@ import path from "node:path";
 import { findExecutiveGuide } from "@/lib/executive-guides";
 
 const FILES: Record<string, string> = {
+  "it-cybersecurity-maturity-growing-acquiring-companies": "it-cybersecurity-maturity-growing-acquiring-companies.pdf",
   "early-stage-board-governance-enterprise-trust": "early-stage-board-governance-enterprise-trust.pdf",
   "bill-c8-critical-cyber-systems-readiness": "bill-c8-critical-cyber-systems-readiness.pdf",
   "ai-readiness-governance": "ai-readiness-governance.pdf",

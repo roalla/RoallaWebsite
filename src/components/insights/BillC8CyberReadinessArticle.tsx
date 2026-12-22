@@ -226,6 +226,9 @@ export default function BillC8CyberReadinessArticle({ locale, title, summary, re
     <section className="bg-[#f8fafc] px-4 py-16 sm:px-6 lg:px-8" aria-labelledby="bill-c8-related-title">
       <div className="mx-auto max-w-7xl">
         <h2 id="bill-c8-related-title" className="font-serif text-3xl text-[#07111f]">{c.relatedTitle}</h2>
+        <Link href={{ pathname: '/executive-insights', query: { guide: 'it-cybersecurity-maturity-growing-acquiring-companies' } }} className="mt-5 flex items-center justify-between gap-4 rounded-xl border border-primary/30 bg-white p-5 font-semibold text-slate-900 hover:border-primary">
+          {locale === 'fr' ? 'EI–51 — Maturité TI et cybersécurité pour les entreprises en croissance et en acquisition' : 'EI–51 — IT & Cybersecurity Maturity for Growing and Acquiring Companies'}<ArrowRight className="h-5 w-5 shrink-0 text-primary-dark" aria-hidden />
+        </Link>
         <div className="mt-7 grid gap-4 md:grid-cols-3">
           {c.related.map(([slug, label]) => (
             <Link

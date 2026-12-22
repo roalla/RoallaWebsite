@@ -90,6 +90,21 @@ export default function EnrichedInsightArticle({ slug, locale, title, summary, r
       {slug === 'website-optimized-search-analytics-90-day-review' ? <SearchAnalyticsComparison locale={locale} /> : null}
       {slug === 'what-to-expect-soc-2-examination-saas' ? <Soc2SaasSizeMatrix locale={locale} /> : null}
 
+      {slug === 'it-provider-who-owns-risk' ? (
+        <section className="mx-auto mt-12 max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 sm:p-9" aria-labelledby="it-maturity-title">
+          <h2 id="it-maturity-title" className="text-3xl font-serif font-bold text-slate-950">{french ? 'Quand la croissance dépasse la maturité des TI' : 'When business growth outpaces IT maturity'}</h2>
+          <p className="mt-4 leading-8 text-slate-700">{french ? 'Une entreprise qui grandit ou réalise une acquisition peut découvrir que ses ententes de soutien, ses compétences et ses contrôles ne couvrent plus ses besoins. Une panne de plusieurs jours sans avis aux responsables constitue un signal important qui exige un examen de la surveillance, de la communication et du rétablissement.' : 'A growing or acquiring company may discover its support agreements, capabilities and controls no longer cover its operating needs. A multi-day outage without notification to the business is a serious signal that warrants a review of detection, escalation and recovery.'}</p>
+          <ul className="mt-6 space-y-3 leading-7 text-slate-700">
+            {(french ? ['Confirmez la couverture de surveillance, les objectifs de service et les responsabilités des fournisseurs.', 'Distinguez la surveillance de disponibilité, la détection des menaces et la responsabilité de la réponse.', 'Vérifiez les délais de notification, les procédures de relève et les preuves de tests de restauration.', 'Évaluez les écarts après chaque acquisition et adaptez le modèle opérationnel.'] : ['Confirm monitoring coverage, service targets and provider responsibilities.', 'Clarify infrastructure availability monitoring, security detection and incident-response authority.', 'Verify notification targets, escalation paths and evidence of recovery tests.', 'Assess gaps after each acquisition and evolve the operating model.']).map(item => <li key={item} className="flex gap-3"><Check className="mt-1 h-5 w-5 shrink-0 text-primary-dark" aria-hidden />{item}</li>)}
+          </ul>
+          <p className="mt-6 text-sm leading-6 text-slate-600">{french ? 'Le Centre canadien pour la cybersécurité recommande de définir les responsabilités, la journalisation et les communications avec les fournisseurs de services gérés.' : 'The Canadian Centre for Cyber Security recommends defining logging, incident communications and responsibilities with managed service providers.'} <a className="font-semibold text-primary-dark underline" href="https://www.cyber.gc.ca/en/guidance/cyber-security-considerations-consumers-managed-services-itsm50030" target="_blank" rel="noreferrer">{french ? 'Consulter les recommandations.' : 'Read the guidance.'}</a></p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Link href={{ pathname: '/executive-insights', query: { guide: 'it-cybersecurity-maturity-growing-acquiring-companies' } }} className="inline-flex min-h-12 items-center justify-center gap-3 bg-slate-950 px-5 text-sm font-bold text-white">{french ? 'Obtenir le guide EI–51' : 'Get the EI–51 executive guide'}<ArrowRight className="h-4 w-4" aria-hidden /></Link>
+            <Link href={{ pathname: '/contact', query: { intent: 'security', offer: 'it-cybersecurity-maturity-review', from_page: 'insight-it-provider-who-owns-risk', goal: french ? 'Évaluation de la maturité TI et cybersécurité' : 'IT & Cybersecurity Maturity Review' } }} className="inline-flex min-h-12 items-center justify-center border border-slate-300 px-5 text-sm font-bold text-slate-950">{french ? 'Discuter d’une évaluation de maturité' : 'Discuss a maturity review'}</Link>
+          </div>
+        </section>
+      ) : null}
+
       <section className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-2xl bg-slate-950 px-6 py-8 text-white sm:px-9" aria-labelledby="example-title">
         <div className="flex items-center gap-3 text-white">
           <SearchCheck className="h-5 w-5 text-primary-light" aria-hidden />

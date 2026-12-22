@@ -22,6 +22,14 @@ export type ExecutiveGuide = {
 
 export const EXECUTIVE_GUIDES: readonly ExecutiveGuide[] = [
   {
+    slug: "it-cybersecurity-maturity-growing-acquiring-companies",
+    number: "EI—51",
+    category: "risk",
+    image: "/images/insights/library/it-provider-who-owns-risk.webp",
+    en: { title: "IT & Cybersecurity Maturity for Growing and Acquiring Companies", summary: "Assess whether IT leadership, provider capabilities, monitoring, cybersecurity and service accountability have kept pace with growth and acquisitions. Build an evidence-led 90-day maturity roadmap.", categoryLabel: "IT governance & cybersecurity" },
+    fr: { title: "Maturité TI et cybersécurité pour les entreprises en croissance et en acquisition", summary: "Évaluez si le leadership TI, les capacités des fournisseurs, la surveillance, la cybersécurité et la responsabilité des services suivent le rythme de la croissance et des acquisitions. Élaborez une feuille de route de maturité de 90 jours fondée sur des preuves.", categoryLabel: "Gouvernance TI et cybersécurité" },
+  },
+  {
     slug: "early-stage-board-governance-enterprise-trust",
     number: "EI—50",
     category: "value",

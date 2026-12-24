@@ -215,7 +215,7 @@
     "digitalCreations": "Accompagnement numérique",
     "assessment": "Évaluation",
     "faq": "FAQ",
-    "partners": "Écosystème",
+    "partners": "Partenaires technologiques",
     "technologyAdvisory": "Conseil technologique et recherche de solutions",
     "security": "Sécurité",
     "aiEmployee": "Employé IA",
@@ -238,7 +238,7 @@
     "aiBusinessTeam": "Équipe IA d’affaires",
     "scheduleInquiry": "Demande de service",
     "copyright": "© {year} Roalla Business Enablement Group. Tous droits réservés.",
-    "subtitle": "Conseiller · Rechercher · Agentique · Construire / Relier · Améliorer",
+    "subtitle": "Le résultat d’abord · Conseils indépendants · Mise en œuvre concrète",
     "closeTitle": "Dites-nous ce qui doit s’améliorer.",
     "digitalEnablement": "Numérique",
     "programs": "Conseil",
@@ -274,8 +274,8 @@
     "improveLink": "Explorer l’optimisation gérée"
   },
   "home": {
-    "metadataTitle": "Conseil technologique, commercialisation et ingénierie | ROALLA",
-    "metadataDescription": "ROALLA aide les organisations à choisir, à développer, à intégrer et à commercialiser des technologies pour soutenir leur croissance, améliorer leur performance opérationnelle et renforcer leur résilience.",
+    "metadataTitle": "Commencez par le résultat : technologie pour PME canadiennes | ROALLA",
+    "metadataDescription": "Dites-nous le résultat recherché. ROALLA aide les entreprises canadiennes à attirer des clients, à mieux travailler, à choisir leurs technologies et à protéger leurs données.",
     "positioning": {
       "hero": {
         "eyebrow": "ROALLA",
@@ -1321,7 +1321,7 @@
     "compareBuildingLink": "Explorer les créations numériques",
     "jumpNavLabel": "Aller à un service",
     "jumpNavPillarsLabel": "Aller à une phase",
-    "requestConsultation": "Discuter de ce besoin-conseil",
+    "requestConsultation": "Parlons de vos besoins",
     "learnMore": "En savoir plus",
     "outcomeLabel": "Résultat :",
     "starterOfferLabel": "Offre de départ recommandée",
@@ -1368,7 +1368,7 @@
     "ctaSubtitle": "Partagez vos priorités et nous identifierons le bon point d'entrée ainsi qu'un plan clair, aligné à la direction.",
     "ctaQualifier": "Idéal pour les équipes en croissance qui ont besoin de clarté stratégique, de discipline opérationnelle et d'un suivi mesurable.",
     "ctaBadge": "Planification exécutive",
-    "ctaButton": "Planifier votre prochaine étape",
+    "ctaButton": "Parlez-nous de votre objectif",
     "ctaAssessment": "Vous ne savez pas quel service vous convient? Faites notre évaluation de 5 minutes (option secondaire)",
     "confidentialityLink": "Des questions sur la confidentialité? Contactez-nous pour en discuter",
     "ctaConfidentialTitle": "Confidentialité",

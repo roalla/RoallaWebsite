@@ -5,6 +5,7 @@ import { useLocale } from 'next-intl'
 import { ArrowRight, Target } from 'lucide-react'
 import { Link, usePathname } from '@/i18n/navigation'
 import { trackAnalyticsEvent } from '@/lib/analytics'
+import { ASK_ROALLA_TOGGLE_EVENT } from '@/lib/ask-roalla-events'
 import { getCopy, langOf } from '@/lib/site-2027'
 import { cx } from './cx'
 
@@ -17,6 +18,14 @@ export default function MobileGoalBar() {
   const [endVisible, setEndVisible] = useState(false)
   const [hasForm, setHasForm] = useState(false)
   const [pageHasOwnCta, setPageHasOwnCta] = useState(false)
+  const [askOpen, setAskOpen] = useState(false)
+
+  useEffect(() => {
+    setAskOpen('askRoallaOpen' in document.documentElement.dataset)
+    const onToggle = (event: Event) => setAskOpen(Boolean((event as CustomEvent<boolean>).detail))
+    window.addEventListener(ASK_ROALLA_TOGGLE_EVENT, onToggle)
+    return () => window.removeEventListener(ASK_ROALLA_TOGGLE_EVENT, onToggle)
+  }, [])
 
   useEffect(() => {
     setHasForm(document.getElementById('goal-select') !== null)
@@ -42,7 +51,7 @@ export default function MobileGoalBar() {
 
   if (HIDDEN_ON.test(pathname) || pageHasOwnCta) return null
 
-  const show = pastHero && !endVisible
+  const show = pastHero && !endVisible && !askOpen
 
   return (
     <div

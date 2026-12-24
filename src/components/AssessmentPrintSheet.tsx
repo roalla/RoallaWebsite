@@ -58,7 +58,7 @@ export default function AssessmentPrintSheet({
         direction: 'Direction sur 30, 60 et 90 jours',
         note: 'Ce document fournit une orientation initiale fondée sur vos réponses. La portée, le calendrier et le prix sont confirmés après une revue de pertinence. Aucun résultat n’est garanti.',
         confidential: 'Document préparatoire confidentiel',
-        lifecycle: 'Conseiller · Rechercher · Agentique · Construire / Connecter · Améliorer',
+        lifecycle: 'Le résultat d’abord · Conseils indépendants · Mise en œuvre concrète',
       }
     : {
         eyebrow: 'Business Value Blueprint',
@@ -76,7 +76,7 @@ export default function AssessmentPrintSheet({
         direction: '30, 60, and 90-day direction',
         note: 'This document provides initial direction based on your responses. Scope, timing, and pricing are confirmed after a fit review. Results are not guaranteed.',
         confidential: 'Confidential working document',
-        lifecycle: 'Advise · Source · Agentic · Build / Connect · Improve',
+        lifecycle: 'Outcome first · Independent advice · Hands-on delivery',
       }
 
   useEffect(() => {

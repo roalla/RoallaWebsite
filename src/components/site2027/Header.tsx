@@ -122,7 +122,7 @@ function useNavItems(counts: ContentCounts): NavItem[] {
       links: [
         { label: t.partnersLink, description: t.partnersDesc, href: '/partners', icon: Handshake },
         { label: t.independenceLink, description: t.independenceDesc, href: '/partners/evaluation-standard', icon: Scale },
-        { label: t.providersLink, description: t.providersDesc, href: '/providers', icon: Rocket },
+        { label: t.providersLink, description: t.providersDesc, href: { pathname: '/partners', hash: 'technology-providers' }, icon: Rocket },
       ],
     },
     {

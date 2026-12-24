@@ -283,7 +283,7 @@ const copy = {
       body: 'Outcome first. Then the people, process and technology needed to reach it, and a check that it worked.',
       chain: ['Your outcome', 'People', 'Process', 'Technology', 'Measured result'],
       peopleTitle: 'People',
-      peopleBody: 'Experienced leadership and a ROALLA team with advisory, engineering and delivery expertise, plus vetted partners when a project needs them.',
+      peopleBody: 'One accountable lead, Steven Robin, supported by specialist AI assistants he supervises and vetted partners when a project needs them.',
       processTitle: 'Process',
       steps: [
         { title: 'Understand what needs to change', body: 'Start with the business problem, the people affected and the result you need.' },
@@ -337,7 +337,7 @@ const copy = {
     proof: {
       eyebrow: 'Who you work with',
       title: 'Experienced leadership. Hands-on delivery.',
-      body: 'ROALLA is led by founder and principal consultant Steven Robin. Our team brings advisory, engineering and delivery expertise, working with vetted technology partners when a project needs them.',
+      body: 'Founder and principal consultant Steven Robin leads every engagement himself, from the first call to launch. Specialist AI assistants speed up research, security checks and delivery under his review, and vetted technology partners join when a project needs them.',
       photoAlt: 'Steven Robin, Founder and Principal Consultant',
       stats: [
         { value: '30+ yrs', label: 'of business transformation and technology leadership' },
@@ -355,7 +355,7 @@ const copy = {
     faq: {
       title: 'Common questions',
       items: [
-        { q: 'Who will I work with?', a: 'A ROALLA team led by our founder and principal consultant, Steven Robin, with the right specialists for your project and vetted technology partners where needed.' },
+        { q: 'Who will I work with?', a: 'Steven Robin, our founder and principal consultant. He leads your work from the first call through delivery, supported by specialist AI assistants he supervises and vetted technology partners where needed.' },
         { q: 'How do you measure success?', a: 'Before any work starts, we agree on a few measures tied to your outcome, such as qualified inquiries per month, hours saved or risks closed. We review them with you as the work progresses.' },
         { q: 'What happens if we’re not reaching the goal?', a: 'We find out early because we track the agreed measures. If something isn’t working, we tell you, explain why and recommend how to adjust the plan.' },
         { q: 'Do I pay for technology or for results?', a: 'You pay for the work needed to reach your outcome, scoped and priced up front. We recommend technology independently, and we disclose any partner compensation.' },
@@ -513,7 +513,7 @@ const copy = {
       body: 'Le résultat d’abord. Ensuite, les personnes, la démarche et la technologie nécessaires pour l’atteindre, et une vérification que cela a fonctionné.',
       chain: ['Votre résultat', 'Personnes', 'Démarche', 'Technologie', 'Résultat mesuré'],
       peopleTitle: 'Personnes',
-      peopleBody: 'Une direction expérimentée et une équipe ROALLA en conseil, en ingénierie et en réalisation, avec des partenaires sélectionnés quand un projet le demande.',
+      peopleBody: 'Un seul responsable, Steven Robin, appuyé par des assistants IA spécialisés qu’il supervise et par des partenaires sélectionnés quand un projet le demande.',
       processTitle: 'Démarche',
       steps: [
         { title: 'Comprendre ce qui doit changer', body: 'Partir du problème d’affaires, des personnes touchées et du résultat recherché.' },
@@ -567,7 +567,7 @@ const copy = {
     proof: {
       eyebrow: 'Avec qui vous travaillez',
       title: 'Une direction expérimentée. Une réalisation concrète.',
-      body: 'ROALLA est dirigée par son fondateur et consultant principal, Steven Robin. Notre équipe réunit des compétences en conseil, en ingénierie et en réalisation, et travaille avec des partenaires technologiques sélectionnés quand un projet le demande.',
+      body: 'Le fondateur et consultant principal Steven Robin dirige lui-même chaque mandat, du premier appel au lancement. Des assistants IA spécialisés accélèrent la recherche, les vérifications de sécurité et la réalisation sous sa supervision, et des partenaires technologiques sélectionnés se joignent au besoin.',
       photoAlt: 'Steven Robin, fondateur et consultant principal',
       stats: [
         { value: '30+ ans', label: 'en transformation d’entreprise et en direction technologique' },
@@ -585,7 +585,7 @@ const copy = {
     faq: {
       title: 'Questions fréquentes',
       items: [
-        { q: 'Avec qui vais-je travailler?', a: 'Une équipe ROALLA dirigée par notre fondateur et consultant principal, Steven Robin, avec les spécialistes adaptés à votre projet et des partenaires technologiques sélectionnés au besoin.' },
+        { q: 'Avec qui vais-je travailler?', a: 'Steven Robin, notre fondateur et consultant principal. Il dirige votre projet du premier appel à la réalisation, appuyé par des assistants IA spécialisés qu’il supervise et par des partenaires technologiques sélectionnés au besoin.' },
         { q: 'Comment mesurez-vous le succès?', a: 'Avant de commencer, nous convenons de quelques mesures liées à votre résultat, comme les demandes qualifiées par mois, les heures économisées ou les risques corrigés. Nous les passons en revue avec vous tout au long du mandat.' },
         { q: 'Que se passe-t-il si nous n’atteignons pas l’objectif?', a: 'Nous le voyons tôt, parce que nous suivons les mesures convenues. Si quelque chose ne fonctionne pas, nous vous le disons, nous expliquons pourquoi et nous recommandons comment ajuster le plan.' },
         { q: 'Est-ce que je paie pour la technologie ou pour les résultats?', a: 'Vous payez le travail nécessaire pour atteindre votre résultat, défini et chiffré à l’avance. Nous recommandons la technologie de façon indépendante et divulguons toute rémunération de partenaires.' },

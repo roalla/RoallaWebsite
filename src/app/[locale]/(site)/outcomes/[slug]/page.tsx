@@ -19,7 +19,7 @@ import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/motion/Reveal";
 import CtaBand from "@/components/site2027/CtaBand";
 import InsightCard from "@/components/site2027/InsightCard";
-import OutcomeToolkit from "@/components/solutions/OutcomeToolkit";
+import { OutcomeTools } from "@/components/solutions/OutcomeToolkit";
 import { Link } from "@/i18n/navigation";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/structured-data";
@@ -183,11 +183,7 @@ export default async function OutcomePage({ params }: Props) {
         <section id="tools" className="scroll-mt-24 pb-20 lg:pb-28">
           <div className="mx-auto max-w-5xl px-5 lg:px-8">
             <SectionHeading icon={Wrench} eyebrow={t.toolsEyebrow} title={t.toolsTitle} />
-            {toolGroups.map((groupId) => (
-              <div key={groupId} className="mt-8">
-                <OutcomeToolkit groupId={groupId} locale={lang} fromPage={path} />
-              </div>
-            ))}
+            <OutcomeTools groups={toolGroups} locale={lang} fromPage={path} />
           </div>
         </section>
       )}
@@ -245,7 +241,7 @@ export default async function OutcomePage({ params }: Props) {
             </div>
             {key === "providers" ? (
               <Link
-                href="/providers"
+                href={{ pathname: '/partners', hash: 'technology-providers' }}
                 className="inline-flex items-center gap-2 rounded-full bg-ink-900 px-5 py-3 text-sm font-semibold text-white hover:bg-ink-800"
               >
                 {t.providersDeeperCta} <ArrowRight className="size-4" aria-hidden />

@@ -20,6 +20,8 @@ type Props = {
   highlighted?: boolean
   /** Open the commitment ladder/vignette by default (need pages). */
   expandCommitment?: boolean
+  /** Rendered inside an outcome page section: no "You chose…" eyebrow, rounded 2027 styling. */
+  embedded?: boolean
 }
 
 function normalizeWebsite(value: string) {
@@ -33,7 +35,9 @@ export default function OutcomeGroupPanel({
   locale,
   highlighted = false,
   expandCommitment = false,
+  embedded = false,
 }: Props) {
+  const rounded = embedded ? 'rounded-2xl' : ''
   const copy = getOutcomeGroupPanelCopy(groupId, locale)
   const router = useRouter()
   const domainId = useId()
@@ -277,13 +281,15 @@ export default function OutcomeGroupPanel({
     <div
       ref={panelRef}
       className={[
-        'mt-6 space-y-6 border border-slate-200 bg-white p-5 sm:p-6',
+        embedded
+          ? 'space-y-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8'
+          : 'mt-6 space-y-6 border border-slate-200 bg-white p-5 sm:p-6',
         pulse ? 'partners-vendor-highlight ring-2 ring-primary/40' : '',
       ]
         .filter(Boolean)
         .join(' ')}
     >
-      {highlighted ? (
+      {highlighted && !embedded ? (
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary-dark">{copy.highlightLabel}</p>
       ) : null}
 
@@ -417,7 +423,7 @@ export default function OutcomeGroupPanel({
         <section
           key={situation.id}
           aria-live="polite"
-          className="outcome-situation-guidance mt-4 border border-primary/20 bg-primary/[0.035] px-4 py-5 sm:px-5"
+          className={`outcome-situation-guidance mt-4 border border-primary/20 bg-primary/[0.035] px-4 py-5 sm:px-5 ${rounded}`}
         >
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-dark">
             {selectedChallengeLabel}
@@ -485,7 +491,7 @@ export default function OutcomeGroupPanel({
         </section>
       </div>
 
-      <div ref={evidenceRef} className="border border-slate-200 bg-slate-950 px-4 py-5 text-white sm:px-5">
+      <div ref={evidenceRef} className={`border border-slate-200 bg-slate-950 px-4 py-5 text-white sm:px-5 ${rounded}`}>
         {situation.estimatePath && situation.estimateLabel ? (
           <div className="mb-4">
             <Link
@@ -717,7 +723,7 @@ export default function OutcomeGroupPanel({
       </div>
 
       <details
-        className="group border border-slate-200 open:bg-slate-50/60"
+        className={`group overflow-hidden border border-slate-200 open:bg-slate-50/60 ${rounded}`}
         open={commitmentOpen}
         onToggle={(event) => setCommitmentOpen((event.target as HTMLDetailsElement).open)}
       >
@@ -798,7 +804,7 @@ export default function OutcomeGroupPanel({
               })}
             </ol>
 
-            <div key={ladderStep} className="outcome-ladder-step mt-4 border border-slate-200 bg-white px-4 py-5 sm:px-5">
+            <div key={ladderStep} className={`outcome-ladder-step mt-4 border border-slate-200 bg-white px-4 py-5 sm:px-5 ${rounded}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary-dark">{ladderProgressLabel}</p>
                 <p className="font-serif text-lg font-bold text-slate-950">{activeLadder.title}</p>
@@ -875,7 +881,7 @@ export default function OutcomeGroupPanel({
             </div>
           </div>
 
-          <div className="mt-6 border border-slate-200 bg-white px-4 py-5 sm:px-5">
+          <div className={`mt-6 border border-slate-200 bg-white px-4 py-5 sm:px-5 ${rounded}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-dark">{copy.vignetteEyebrow}</p>
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">{copy.vignetteLabel}</p>

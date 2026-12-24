@@ -39,7 +39,8 @@ test.describe("Header", () => {
     await navigation.getByRole("button", { name: "Technology Partners", exact: true }).click();
     await expect(navigation.locator('a[href="/en/partners"]')).toBeVisible();
     await expect(navigation.locator('a[href="/en/partners/evaluation-standard"]')).toBeVisible();
-    await expect(navigation.locator('a[href="/en/providers"]')).toBeVisible();
+    await expect(navigation.locator('a[href="/en/partners#technology-providers"]')).toBeVisible();
+    await expect(navigation.locator('a[href="/en/providers"]')).toHaveCount(0);
   });
 
   test("Services menu keeps every service destination", async ({ page }) => {

@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { ArrowRight, Mic, MicOff, Volume2, VolumeX, X } from 'lucide-react'
 import { Link, type AppHref } from '@/i18n/navigation'
 import { trackAnalyticsEvent } from '@/lib/analytics'
+import { ASK_ROALLA_TOGGLE_EVENT } from '@/lib/ask-roalla-events'
 import {
   demoSteps, guideInputLimit, guideRoutes, isGuideRoute,
   type GuideLanguage, type GuideRoute,
@@ -170,6 +171,11 @@ export default function AskRoalla({ language, pagePath, gatewayEnabled }: {
     if (open) latest.current?.scrollIntoView({ block: 'nearest' })
   }, [messages, open, busy])
   useEffect(() => () => pendingRequest.current?.abort(), [])
+  useEffect(() => {
+    if (open) document.documentElement.dataset.askRoallaOpen = ''
+    else delete document.documentElement.dataset.askRoallaOpen
+    window.dispatchEvent(new CustomEvent(ASK_ROALLA_TOGGLE_EVENT, { detail: open }))
+  }, [open])
   useEffect(() => {
     dialog.current?.close()
     setOpen(false)

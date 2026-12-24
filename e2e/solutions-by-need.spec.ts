@@ -83,6 +83,19 @@ test.describe('Solutions by Need', () => {
     await expect(page.locator('#tools a[href^="/en/email-reach-estimate"]').first()).toBeVisible()
   })
 
+  test('workflow outcome puts its two toolkits in tabs', async ({ page }) => {
+    await page.goto('/en/outcomes/improve-how-work-gets-done')
+    const tools = page.locator('#tools')
+    const automate = tools.getByRole('tab', { name: 'Automate work' })
+    const experiences = tools.getByRole('tab', { name: 'Customer and team experiences' })
+    await expect(automate).toHaveAttribute('aria-selected', 'true')
+    await expect(tools.getByRole('tabpanel')).toHaveCount(1)
+    await experiences.click()
+    await expect(experiences).toHaveAttribute('aria-selected', 'true')
+    await expect(tools.getByRole('tabpanel').getByRole('button').first()).toBeVisible()
+    await expect(tools.getByText(/^You chose/)).toHaveCount(0)
+  })
+
   test('other outcome pages keep their situation tools', async ({ page }) => {
     for (const slug of ['improve-how-work-gets-done', 'choose-technology-with-confidence', 'protect-your-data']) {
       await page.goto(`/en/outcomes/${slug}`)

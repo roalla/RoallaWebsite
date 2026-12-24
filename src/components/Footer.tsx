@@ -52,7 +52,8 @@ const Footer = () => {
   const t = useTranslations('footer')
   const tCommon = useTranslations('common')
   const lang = langOf(useLocale())
-  const outcomesLabel = getCopy(lang).footer.outcomesLabel
+  const siteCopy = getCopy(lang)
+  const outcomesLabel = siteCopy.footer.outcomesLabel
 
   return (
     <footer data-header-tone="dark" className="s27 relative isolate overflow-hidden bg-ink-950 text-white/75">
@@ -126,12 +127,12 @@ const Footer = () => {
 
             <div>
               <p className={columnLabel}>{t('contactLabel')}</p>
-              <p className="font-display text-lg font-semibold leading-snug text-white">{t('closeTitle')}</p>
+              <p className="font-display text-lg font-semibold leading-snug text-white">{siteCopy.mobileBar.prompt}</p>
               <Link
-                href="/contact"
+                href={{ pathname: '/contact', query: { intent: 'unsure', quick: 'outcome', conversion_source: 'footer' } }}
                 className="group mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-brand-400"
               >
-                {t('sendMessage')}
+                {siteCopy.cta.button}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
               </Link>
               <p className="mt-3 text-xs leading-relaxed text-white/60">{tCommon('ctaSubtext')}</p>

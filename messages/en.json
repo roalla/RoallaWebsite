@@ -215,7 +215,7 @@
     "digitalCreations": "Digital Enablement",
     "assessment": "Assessment",
     "faq": "FAQ",
-    "partners": "Ecosystem",
+    "partners": "Technology Partners",
     "technologyAdvisory": "Technology Advisory & Solution Sourcing",
     "security": "Security",
     "aiEmployee": "AI Employee",
@@ -238,7 +238,7 @@
     "aiBusinessTeam": "AI Business Team",
     "scheduleInquiry": "Service Inquiry",
     "copyright": "© {year} Roalla Business Enablement Group. All Rights Reserved.",
-    "subtitle": "Advise · Source · Agentic · Build / Connect · Improve",
+    "subtitle": "Outcome first · Independent advice · Hands-on delivery",
     "closeTitle": "Tell us what needs to improve.",
     "digitalEnablement": "Digital",
     "programs": "Advisory",
@@ -274,8 +274,8 @@
     "improveLink": "Explore managed optimization"
   },
   "home": {
-    "metadataTitle": "Technology Advisory, Commercialization & Engineering | ROALLA",
-    "metadataDescription": "ROALLA helps organizations select, develop, integrate and commercialize technology to drive business growth, operational performance and resilience.",
+    "metadataTitle": "Start With the Outcome: Business Technology for Canadian SMBs | ROALLA",
+    "metadataDescription": "Tell us the outcome you need. ROALLA helps Canadian businesses attract customers, improve how work gets done, choose technology and protect their data.",
     "positioning": {
       "hero": {
         "eyebrow": "ROALLA",
@@ -1321,7 +1321,7 @@
     "compareBuildingLink": "Explore Digital Enablement",
     "jumpNavLabel": "Jump to a service",
     "jumpNavPillarsLabel": "Jump to a phase",
-    "requestConsultation": "Discuss This Advisory Need",
+    "requestConsultation": "Discuss your needs",
     "learnMore": "Learn More",
     "outcomeLabel": "Outcome:",
     "starterOfferLabel": "Recommended starting offer",
@@ -1368,7 +1368,7 @@
     "ctaSubtitle": "Share your priorities and we'll identify the right entry point and a clear, leadership-aligned plan.",
     "ctaQualifier": "Best fit for growth-stage teams that need strategic clarity, operating discipline, and measurable execution.",
     "ctaBadge": "Executive planning",
-    "ctaButton": "Plan Your Next Move",
+    "ctaButton": "Tell us your goal",
     "ctaAssessment": "Not sure which service fits? Take our 5-min assessment (secondary option)",
     "confidentialityLink": "Questions about confidentiality? Contact us to discuss your needs",
     "ctaConfidentialTitle": "Confidentiality",

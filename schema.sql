@@ -153,6 +153,17 @@ CREATE INDEX IF NOT EXISTS consultation_leads_remind_due_idx
 
 CREATE INDEX IF NOT EXISTS consultation_leads_email_idx ON consultation_leads(email);
 
+CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  email TEXT NOT NULL UNIQUE,
+  locale TEXT NOT NULL DEFAULT 'en',
+  source_page TEXT NOT NULL DEFAULT '',
+  consent_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  unsubscribed_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 CREATE TABLE IF NOT EXISTS header_insight_selection (
   position SMALLINT PRIMARY KEY CHECK (position BETWEEN 1 AND 5),
   slug TEXT NOT NULL,

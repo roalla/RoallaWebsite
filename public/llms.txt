@@ -32,14 +32,16 @@ Workshop tickets are not sold online. A host inquires to book a half-day or full
 - [AI policy](https://www.roalla.com/en/ai-policy): How ROALLA describes AI use
 - [Privacy](https://www.roalla.com/en/privacy): Privacy policy
 
-## Solutions by need
+## Outcomes
 
-- [Solutions](https://www.roalla.com/en/solutions): Outcome pathways for growth, experience, automation, risk, and execution
-- [Growth and visibility](https://www.roalla.com/en/solutions/need/growth-visibility): Findability, AI answers, email deliverability
-- [Experience and products](https://www.roalla.com/en/solutions/need/experience-products): Websites, journeys, communications, UC, AI Employee, point of sale
-- [Automation and AI](https://www.roalla.com/en/solutions/need/automation-ai): Connected operations, capacity, repetitive work
-- [Security and compliance](https://www.roalla.com/en/solutions/need/security-compliance): Security gaps, MDR, SOC 2, Bill C-8 / CCSPA, continuity and recovery, cloud migration, network
-- [Execution](https://www.roalla.com/en/solutions/need/execution): Priorities, ownership, delivery rhythm
+ROALLA starts with the outcome a business needs, then brings the process and technology to reach it.
+
+- [Attract more customers](https://www.roalla.com/en/outcomes/attract-more-customers): Website, search and AI visibility, and CRM follow-up that turn visits into inquiries
+- [Improve how work gets done](https://www.roalla.com/en/outcomes/improve-how-work-gets-done): Automation, CRM, integrations and AI assistants that cut manual follow-up
+- [Choose technology with confidence](https://www.roalla.com/en/outcomes/choose-technology-with-confidence): Independent comparison of phone, contact centre, CRM, cloud and connectivity options
+- [Protect your data and manage risk](https://www.roalla.com/en/outcomes/protect-your-data): Security, privacy, backup and compliance readiness for Canadian rules
+- [Bring your technology to market](https://www.roalla.com/en/outcomes/bring-your-technology-to-market): For technology providers: market validation, partner channels and pilots in Canada
+- [Solutions](https://www.roalla.com/en/solutions): Detailed solution paths by technology area
 - [Executive insights](https://www.roalla.com/en/executive-insights): Downloadable executive guides, including EI-49 Bill C-8 readiness
 - [Digital presence snapshot](https://www.roalla.com/en/tools/digital-presence-snapshot): Free automated visibility check
 - [Bill C-8 relevance check](https://www.roalla.com/en/tools/bill-c8-relevance): Six-question directional check for CCSPA exposure and customer flow-down. Informational only, not legal advice

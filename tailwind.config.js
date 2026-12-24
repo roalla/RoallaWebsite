@@ -31,7 +31,53 @@ module.exports = {
           DEFAULT: '#0f172a',
           secondary: '#475569',
           muted: '#64748b',
+          600: '#2a3566',
+          700: '#1c2650',
+          800: '#121a36',
+          900: '#0a1024',
+          950: '#050816',
         },
+        brand: {
+          50: '#e6f8fa',
+          100: '#c2eef3',
+          300: '#5fd3df',
+          400: '#26c3d2',
+          500: '#00b4c5',
+          600: '#008f9c',
+          700: '#007a87',
+          800: '#005f6c',
+        },
+        gold: {
+          300: '#f9dc6b',
+          400: '#f7d045',
+          500: '#f5c518',
+          600: '#d4a80f',
+          700: '#8a6d00',
+        },
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-8px)' },
+        },
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
+        'pulse-ring': {
+          '0%': { boxShadow: '0 0 0 0 rgb(0 180 197 / 0.5)' },
+          '100%': { boxShadow: '0 0 0 12px rgb(0 180 197 / 0)' },
+        },
+        'panel-in': {
+          from: { opacity: '0', transform: 'translateY(8px)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+      },
+      animation: {
+        float: 'float 6s ease-in-out infinite',
+        marquee: 'marquee 40s linear infinite',
+        'pulse-ring': 'pulse-ring 2.4s ease-out infinite',
+        'panel-in': 'panel-in 0.18s ease-out both',
       },
       fontFamily: {
         sans: ['var(--roalla-font-body)'],

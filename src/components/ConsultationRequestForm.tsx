@@ -192,6 +192,7 @@ type ConsultationRequestFormProps = {
   initialSourcePage?: string | null;
   initialOutcome?: string | null;
   initialWebsiteUrl?: string | null;
+  initialEmail?: string | null;
   fromAssessment?: boolean;
   fromFoundingOffer?: boolean;
   visibilityReview?: boolean;
@@ -395,6 +396,7 @@ export default function ConsultationRequestForm({
   initialSourcePage = null,
   initialOutcome = null,
   initialWebsiteUrl = null,
+  initialEmail = null,
   fromAssessment = false,
   fromFoundingOffer = false,
   visibilityReview = false,
@@ -477,6 +479,7 @@ export default function ConsultationRequestForm({
     eventGoal: initialEventGoal ?? "",
     workshopTopic: initialWorkshopTopic ?? "",
     currentSiteUrl: initialWebsiteUrl ?? "",
+    email: initialEmail ?? "",
     ...skippedStep2Defaults,
   });
   const hasEstimate = Boolean(estimateGoal?.trim());

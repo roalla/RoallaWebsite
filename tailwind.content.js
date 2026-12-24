@@ -21,6 +21,7 @@ const homeContent = [
   './src/components/home/**/*.{js,ts,jsx,tsx}',
   './src/components/ask-roalla/**/*.{js,ts,jsx,tsx}',
   './src/components/motion/**/*.{js,ts,jsx,tsx}',
+  './src/components/site2027/**/*.{js,ts,jsx,tsx}',
 ]
 
 const siteContent = [

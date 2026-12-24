@@ -9,6 +9,9 @@ import ConditionalLayout from '@/components/ConditionalLayout'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
 import JsonLd from '@/components/JsonLd'
 import { getHeaderInsightSlugs } from '@/lib/header-insights-store'
+import { listedInsightCount } from '@/lib/insights'
+import { EXECUTIVE_GUIDES } from '@/lib/executive-guides'
+import { USE_CASES } from '@/lib/use-cases'
 import { organizationJsonLd, websiteJsonLd } from '@/lib/structured-data'
 import { OG_IMAGE, OG_IMAGE_ALT, SITE_URL } from '@/lib/site'
 import { trustedTypesBootstrap } from '@/lib/security-headers'
@@ -154,6 +157,7 @@ export default async function RootLayout({
         <Providers>
           <NextIntlClientProvider messages={messages}>
             <ConditionalLayout featuredInsightSlugs={featuredInsightSlugs}
+              contentCounts={{ insights: listedInsightCount(), guides: EXECUTIVE_GUIDES.length, useCases: USE_CASES.length }}
               askRoallaGatewayEnabled={Boolean(process.env.ASK_ROALLA_GATEWAY_TOKEN && process.env.ASK_ROALLA_GATEWAY_MODEL)}>
               {children}
             </ConditionalLayout>

@@ -18,6 +18,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { trackAnalyticsEvent } from '@/lib/analytics'
 import { Link } from '@/i18n/navigation'
 import { assessmentFollowUp, assessmentStartingPoint, assessmentStartingPoints } from '@/lib/assessment-starting-points'
+import { outcomeHrefForGroup } from '@/lib/site-2027'
 import {
   ASSESSMENT_QUESTION_IDS,
   DIRECTION_VALUES,
@@ -601,7 +602,7 @@ function AssessmentResultsView({
       <div className="space-y-3">
         <div className="flex justify-center">
           <Link
-            href={{ pathname: '/solutions/need/[groupId]', params: { groupId: result.outcomeGroup } }}
+            href={outcomeHrefForGroup(result.outcomeGroup)}
             className="btn-secondary inline-flex items-center"
           >
             {t('viewOutcomePathway')}

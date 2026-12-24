@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test'
 
 const heroRoutes = [
-  { path: '/en', testId: 'connected-intelligence-hero', image: 'roalla-hero-homepage-desktop-1.webp' },
   { path: '/en/services/technology-advisory', testId: 'digital-command-centre-hero', image: 'technology-advisory-hero.opt.webp' },
   { path: '/en/services/automation', testId: 'digital-transformation-hero', image: 'automation-hero.opt.webp' },
 ] as const
@@ -24,10 +23,10 @@ test.describe('ROALLA animated heroes', () => {
 
   test('hero motion respects reduced-motion preferences', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('/en')
+    await page.goto('/en/services/technology-advisory')
 
     const animationNames = await page
-      .getByTestId('connected-intelligence-hero')
+      .getByTestId('digital-command-centre-hero')
       .locator('*')
       .evaluateAll((elements) => elements.map((element) => getComputedStyle(element).animationName))
     expect(animationNames.every((name) => name === 'none')).toBe(true)

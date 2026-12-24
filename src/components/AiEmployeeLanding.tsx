@@ -10,6 +10,7 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import type { AiEmployeeCopy } from '@/lib/ai-employee-content'
 import { isAiEmployeeIndustryId } from '@/lib/ai-employee-content'
 import { trackAnalyticsEvent } from '@/lib/analytics'
+import { outcomeHrefForGroup } from '@/lib/site-2027'
 import {
   appendAttributionToHref,
   readAttributionFromSearch,
@@ -354,7 +355,7 @@ export default function AiEmployeeLanding({
                 {content.relatedLinks.map((item) => (
                   <li key={item.groupId}>
                     <Link
-                      href={{ pathname: '/solutions/need/[groupId]', params: { groupId: item.groupId } }}
+                      href={outcomeHrefForGroup(item.groupId)}
                       onClick={() =>
                         trackCta(
                           item.groupId === 'automation-ai' ? 'related_automation' : 'related_experience',

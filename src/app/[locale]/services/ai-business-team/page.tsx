@@ -7,6 +7,7 @@ import AiBusinessTeamExamples from "@/components/AiBusinessTeamExamples";
 import { Link } from "@/i18n/navigation";
 import { aiBusinessTeamContent } from "@/lib/ai-business-team-content";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getCopy } from "@/lib/site-2027";
 import { breadcrumbJsonLd, servicePageJsonLd, webPageJsonLd } from "@/lib/structured-data";
 import AiBusinessTeamExperience from "./AiBusinessTeamExperience";
 import styles from "./page.module.css";
@@ -37,6 +38,7 @@ export default async function AiBusinessTeamPage({ params }: Props) {
   const language = locale === "fr" ? "fr" : "en";
   const copy = aiBusinessTeamContent[language];
   const estimateLabel = language === "fr" ? "Préparer une estimation" : "Build your estimate";
+  const heroLead = getCopy(language).featured.title;
   const consultationHref = {
     pathname: "/contact" as const,
     query: { offer: "ai-business-team", intent: "ai-support", goal: copy.title, from_page: path },
@@ -64,14 +66,15 @@ export default async function AiBusinessTeamPage({ params }: Props) {
       <div className="container mx-auto px-4 pb-16 pt-24 sm:px-6 lg:px-8 lg:pt-28">
         <header className={styles.hero} data-header-tone="dark">
           <div className={styles.heroCopy}>
-            <h1 className="font-serif text-4xl font-bold leading-tight text-white md:text-5xl xl:text-6xl">{copy.title}</h1>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-gold-400">{heroLead}</p>
+            <h1 className="mt-3 font-display text-4xl font-bold leading-tight tracking-[-0.02em] text-white md:text-5xl xl:text-6xl">{copy.title}</h1>
             <p className="mt-5 text-lg leading-7 text-slate-200">{copy.description}</p>
             <p className="mt-4 leading-7 text-slate-200">{copy.intro}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/ai-business-team-estimate" className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-brand-gold px-6 py-3 font-semibold text-slate-950 hover:bg-brand-gold-light">
+              <Link href="/ai-business-team-estimate" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-500 px-6 py-3 font-semibold text-ink-950 shadow-lg shadow-brand-500/30 hover:bg-brand-400">
                 {estimateLabel}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
               </Link>
-              <Link href={consultationHref} className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">
+              <Link href={consultationHref} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10">
                 {copy.cta}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
               </Link>
             </div>

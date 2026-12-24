@@ -3,7 +3,7 @@ import { Link, usePathname } from '@/i18n/navigation'
 import { trackAnalyticsEvent } from '@/lib/analytics'
 import { rememberMenuChoice, type HeaderLocation } from '@/lib/menu-attribution'
 
-const groups = [
+export const BROWSE_SERVICE_GROUPS = [
   {
     title: 'helpGetFound',
     featured: [
@@ -47,6 +47,7 @@ const groups = [
     ],
   },
 ] as const
+const groups = BROWSE_SERVICE_GROUPS
 
 type Group = (typeof groups)[number]
 type Service = Group['featured' | 'more'][number]

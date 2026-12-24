@@ -1137,3 +1137,48 @@
     }
   }
 }
+
+/* 2027 design: base h1-h6 are slate-900, so s27 sections let headings inherit their section colour. */
+@layer components {
+  .s27 {
+    color: theme('colors.ink.900');
+  }
+  .s27 :is(h1, h2, h3, h4) {
+    color: inherit;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .bg-aurora {
+    background-color: theme('colors.ink.950');
+    background-image:
+      radial-gradient(60rem 30rem at 15% 85%, rgb(0 180 197 / 0.28), transparent 60%),
+      radial-gradient(40rem 26rem at 85% 10%, rgb(245 197 24 / 0.16), transparent 60%),
+      radial-gradient(50rem 30rem at 60% 60%, rgb(0 122 135 / 0.22), transparent 65%);
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .text-gradient {
+    background: linear-gradient(90deg, theme('colors.brand.300'), theme('colors.brand.500') 60%, theme('colors.gold.400'));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glass {
+    background: rgb(255 255 255 / 0.07);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .s27 .animate-float,
+    .s27 .animate-marquee,
+    .s27 .animate-pulse-ring,
+    .s27 .animate-panel-in {
+      animation: none;
+    }
+  }
+}

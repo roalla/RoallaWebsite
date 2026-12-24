@@ -7,11 +7,6 @@ const motionExamples = [
     screenshot: 'ai-agents',
   },
   {
-    path: '/en',
-    label: 'Animated journey from decision to outcome',
-    screenshot: 'home-journey',
-  },
-  {
     path: '/en/services/technology-advisory',
     label: 'Animated technology decision map',
     screenshot: 'technology-decision',

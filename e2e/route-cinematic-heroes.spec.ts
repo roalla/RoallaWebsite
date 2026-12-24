@@ -1,11 +1,6 @@
 import { expect, test } from '@playwright/test'
 
 const routes = [
-  ['/en/solutions/need/growth-visibility', 'growth-visibility'],
-  ['/en/solutions/need/automation-ai', 'automation-ai'],
-  ['/en/solutions/need/execution', 'execution'],
-  ['/en/solutions/need/experience-products', 'experience-products'],
-  ['/en/solutions/need/security-compliance', 'security-compliance'],
   ['/en/services/digital-products', 'digital-products'],
   ['/en/services/ai-agents', 'ai-agents'],
   ['/en/services/security-risk-compliance', 'security-risk-compliance'],
@@ -26,8 +21,8 @@ test.describe('route cinematic heroes', () => {
 
   test('mobile keeps the right-weighted artwork behind readable hero copy', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/en/solutions/need/growth-visibility')
-    await expect(page.locator('[data-hero-variant="growth-visibility"] svg')).toBeVisible()
+    await page.goto('/en/services/digital-products')
+    await expect(page.locator('[data-hero-variant="digital-products"] svg')).toBeVisible()
     await expect(page.locator('h1')).toBeVisible()
   })
 

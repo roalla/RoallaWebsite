@@ -113,7 +113,11 @@ export type AnalyticsEventName =
   | "learning_adoption_brief_started"
   | "learning_adoption_brief_complete"
   | "learning_adoption_brief_soft_capture"
-  | "digital_family_product_click";
+  | "digital_family_product_click"
+  | "nav_menu_open"
+  | "goal_form_submit"
+  | "mobile_goal_bar_click"
+  | "newsletter_signup";
 
 export function trackAnalyticsEvent(
   eventName: AnalyticsEventName,

@@ -98,6 +98,11 @@ export type InsightGroup = "digital" | "advisory";
 export type InsightBrowserArea = "digital" | "business" | "technology";
 
 /** Articles grouped for the header and insights index. Order is the reading order in each group. */
+/** Articles shown on /insights (some published slugs are reachable by URL only). */
+export function listedInsightCount(): number {
+  return new Set(Object.values(INSIGHT_GROUPS).flat()).size
+}
+
 export const INSIGHT_GROUPS: Record<InsightGroup, readonly InsightSlug[]> = {
   digital: [
     "web-development-digital-experience-outlook-2027",

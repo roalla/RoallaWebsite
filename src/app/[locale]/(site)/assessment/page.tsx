@@ -30,7 +30,7 @@ export default async function AssessmentPage({ params }: Props) {
   const tBc = await getTranslations('breadcrumb')
 
   return (
-    <div className="page-shell">
+    <div className="s27 page-shell">
       <JsonLd
         data={[
           breadcrumbJsonLd(locale, [
@@ -40,19 +40,25 @@ export default async function AssessmentPage({ params }: Props) {
           webPageJsonLd(locale, '/assessment', t('title'), t('metadataDescription')),
         ]}
       />
-      <div className="h-1 bg-gradient-to-r from-transparent via-primary to-transparent" aria-hidden />
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-28 pb-16">
-        <Breadcrumb items={[{ label: tBc('home'), href: '/' }, { label: tBc('assessment') }]} />
-
-        <div className="max-w-3xl mx-auto text-center mb-10">
-          <h1 className="text-3xl sm:text-4xl font-serif font-extrabold text-slate-900">{t('title')}</h1>
-          <p className="mt-2 text-sm text-primary font-medium">{t('preview')}</p>
-          <p className="mt-4 text-lg text-slate-600">{t('description')}</p>
-          <p className="mt-3 text-sm text-slate-500">{t('whatHappensNext')}</p>
+      <section data-header-tone="dark" className="bg-aurora relative isolate overflow-hidden text-white">
+        <div aria-hidden className="bg-grid absolute inset-0 -z-10" />
+        <div className="mx-auto max-w-7xl px-5 pb-16 pt-28 lg:px-8 lg:pb-20 lg:pt-36">
+          <div className="[&_a]:text-white/75 [&_a:hover]:text-white [&_li]:text-white/75 [&_span]:text-white/75">
+            <Breadcrumb items={[{ label: tBc('home'), href: '/' }, { label: tBc('assessment') }]} />
+          </div>
+          <div className="mx-auto mt-6 max-w-3xl text-center">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-300">{t('preview')}</p>
+            <h1 className="mt-3 text-4xl font-bold leading-[1.1] sm:text-5xl">{t('title')}</h1>
+            <p className="mt-5 text-lg text-white/75">{t('description')}</p>
+            <p className="mt-3 text-sm text-white/65">{t('whatHappensNext')}</p>
+          </div>
         </div>
-
-        <InteractiveAssessment />
-        <AssessmentFAQ />
+      </section>
+      <div className="bg-ink-900/[0.03]">
+        <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8 lg:py-20">
+          <InteractiveAssessment />
+          <AssessmentFAQ />
+        </div>
       </div>
     </div>
   )

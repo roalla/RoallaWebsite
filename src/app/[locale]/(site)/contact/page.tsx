@@ -227,6 +227,9 @@ function ScheduleContent() {
   const websiteParam = searchParams.get('website')
   const initialWebsiteUrl =
     websiteParam && websiteParam.length <= 2048 ? websiteParam : null
+  const emailParam = searchParams.get('email')?.trim()
+  const initialEmail =
+    emailParam && emailParam.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailParam) ? emailParam : null
 
   const { goal: referenceGoal, referenceId, referenceLabel, referenceImage } = useMemo(
     () => resolvePortfolioReference(referenceParam, t, tPortfolio),
@@ -419,6 +422,7 @@ function ScheduleContent() {
               initialSourcePage={initialSourcePage}
               initialOutcome={initialOutcome}
               initialWebsiteUrl={initialWebsiteUrl}
+              initialEmail={initialEmail}
               fromAssessment={fromAssessment}
               fromFoundingOffer={fromPackageOffer}
               visibilityReview={visibilityReview}

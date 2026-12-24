@@ -12,6 +12,7 @@ import RouteCinematicHero, { type CinematicHeroVariant } from "@/components/hero
 import { DigitalTransformationVisual } from "@/components/hero/RoallaHeroVisuals";
 import ServiceVisualTiles, { ServiceDetails } from "@/components/services/ServiceVisualTiles";
 import { serviceOutcomeTiles } from "@/lib/service-outcome-tiles";
+import { outcomeHrefForGroup } from "@/lib/site-2027";
 
 export type OutcomeServiceId =
   | "automation"
@@ -400,10 +401,7 @@ export default function OutcomeServiceLanding({
               ) : null}
               {engagement.secondary?.kind === "need" ? (
                 <Link
-                  href={{
-                    pathname: "/solutions/need/[groupId]",
-                    params: { groupId: engagement.secondary.groupId },
-                  }}
+                  href={outcomeHrefForGroup(engagement.secondary.groupId)}
                   className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-white/30 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   {engagement.secondary.label[lang]}
@@ -418,7 +416,7 @@ export default function OutcomeServiceLanding({
                 {engagement.situations.map((groupId) => (
                   <li key={groupId}>
                     <Link
-                      href={{ pathname: "/solutions/need/[groupId]", params: { groupId } }}
+                      href={outcomeHrefForGroup(groupId)}
                       className="inline-flex min-h-11 items-center rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-semibold text-slate-100 transition-colors hover:border-primary-light hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       {needGroupLabels[groupId][lang]}

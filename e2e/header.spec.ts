@@ -10,49 +10,60 @@ test.describe("Header", () => {
     await expect(page.locator("#main-content")).toBeVisible();
   });
 
-  test("How We Help exposes needs and the comprehensive outcome browser", async ({
-    page,
-  }) => {
+  test("Outcomes menu leads to the outcome pages", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/en");
 
-    const toggle = page.getByLabel("Main navigation").getByRole("button", { name: "How We Help" });
+    const navigation = page.getByRole("navigation", { name: "Main" });
+    const toggle = navigation.getByRole("button", { name: "Outcomes" });
     await toggle.click();
-    const menu = page.locator('[aria-labelledby="digital-dropdown-desktop"]');
-    await expect(menu.getByText("What needs to change next?", { exact: true })).toBeVisible();
-    await expect(
-      menu.locator('a[href="/en/solutions/need/growth-visibility"]'),
-    ).toHaveAttribute("role", "menuitem");
-    await expect(menu.getByRole("menuitem", { name: /Improve how work gets done/ })).toHaveAttribute("href", "/en/solutions/need/automation-ai");
-    await expect(menu.getByRole("menuitem", { name: /Protect your data and manage risk/ })).toHaveAttribute("href", "/en/services/business-technology-risk");
-    await expect(menu.getByRole("menuitem", { name: "Technology selection & supplier comparison" })).toHaveAttribute("href", "/en/services/technology-advisory");
-    await expect(menu.getByRole("menuitem", { name: "Privacy policies & compliance" })).toHaveAttribute("href", "/en/services/security-risk-compliance");
-    await expect(
-      menu.getByRole("menuitem", { name: /View all outcome pathways/i }),
-    ).toHaveAttribute("href", "/en/solutions");
-    await expect(menu.getByRole("group", { name: "Browse services" }).getByRole("menuitem")).toHaveCount(11);
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    for (const slug of ["attract-more-customers", "improve-how-work-gets-done", "choose-technology-with-confidence", "protect-your-data", "bring-your-technology-to-market"]) {
+      await expect(navigation.locator(`a[href="/en/outcomes/${slug}"]`)).toBeVisible();
+    }
+    await expect(navigation.locator('a[href="/en/solutions"]')).toBeVisible();
+    await expect(navigation.locator('a[href="/en/services/ai-business-team"]')).toBeVisible();
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await toggle.press("Enter");
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await toggle.press("Escape");
-    await expect(toggle).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
-  test("Technology Partners exposes three destinations grouped by audience", async ({ page }) => {
+  test("Technology Partners exposes three destinations", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/en");
 
-    const navigation = page.getByLabel("Main navigation");
+    const navigation = page.getByRole("navigation", { name: "Main" });
     await navigation.getByRole("button", { name: "Technology Partners", exact: true }).click();
-    const menu = page.locator('[aria-labelledby="ecosystem-dropdown-desktop"]');
-    await expect(menu.locator('a[role="menuitem"]')).toHaveCount(3);
-    await expect(menu.getByText("For businesses")).toBeVisible();
-    await expect(menu.getByText("For technology companies")).toBeVisible();
-    await expect(menu.getByRole("menuitem", { name: /Our technology partners/ })).toHaveAttribute("href", "/en/partners");
-    await expect(menu.getByRole("menuitem", { name: /How we stay independent/ })).toHaveAttribute("href", "/en/partners/evaluation-standard");
-    await expect(menu.getByRole("menuitem", { name: /Bring your technology to market/ })).toHaveAttribute("href", "/en/partners/commercialization");
-    await expect(navigation.getByRole("button", { name: "Technology Partners", exact: true })).toHaveCount(1);
+    await expect(navigation.locator('a[href="/en/partners"]')).toBeVisible();
+    await expect(navigation.locator('a[href="/en/partners/evaluation-standard"]')).toBeVisible();
+    await expect(navigation.locator('a[href="/en/providers"]')).toBeVisible();
+  });
+
+  test("Services menu keeps every service destination", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto("/en");
+
+    const navigation = page.getByRole("navigation", { name: "Main" });
+    await navigation.getByRole("button", { name: "Services", exact: true }).click();
+    await expect(navigation.getByRole("group")).toHaveCount(4);
+    for (const href of [
+      "/en/website-design",
+      "/en/services/search-ai-visibility",
+      "/en/services/customer-conversion-systems",
+      "/en/services/ai-business-team",
+      "/en/services/automation",
+      "/en/services/technology-advisory",
+      "/en/services/business-advisory",
+      "/en/programs/workshops",
+      "/en/services/security-risk-compliance",
+      "/en/services/post-quantum-readiness",
+    ]) {
+      await expect(navigation.locator(`a[href="${href}"]`).first()).toBeVisible();
+    }
+    await expect(navigation.getByRole("link", { name: "See all services" })).toHaveAttribute("href", "/en/services");
   });
 
   test("digital portfolio remains a global destination", async ({ page }) => {
@@ -66,20 +77,18 @@ test.describe("Header", () => {
     ).toHaveAttribute("href", "/en/services/portfolio");
   });
 
-  test("business advisory and workshops share one navigation category", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1280, height: 720 });
+  test("mobile menu opens, lists services and closes with Escape", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/en");
 
-    const menuButton = page.getByRole("button", { name: "How We Help", exact: true })
-    await expect(menuButton).toBeEnabled()
-    await menuButton.press('Enter');
-    const menu = page.getByRole("menu", { name: "How We Help" });
-    await menu.locator("summary").filter({ hasText: "Advisory & Workshops" }).press("Enter");
-    await expect(menu.getByRole("menuitem", { name: "Business planning & priorities" })).toHaveAttribute("href", "/en/services/business-advisory");
-    await expect(menu.getByRole("menuitem", { name: "Team Workshops" })).toHaveAttribute("href", "/en/programs/workshops");
-    await expect(menu.getByRole("menuitem", { name: /Focus Circle/ })).toHaveCount(0);
+    const menuButton = page.getByRole("button", { name: "Open menu" });
+    await menuButton.click();
+    const mobileNav = page.getByRole("navigation", { name: "Mobile" });
+    await mobileNav.getByRole("button", { name: "Services", exact: true }).click();
+    await expect(mobileNav.locator('a[href="/en/programs/workshops"]')).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(mobileNav).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
   });
 
   test("primary service routes are reachable", async ({ page }) => {
@@ -128,7 +137,7 @@ test.describe("Header", () => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/en/website-design");
 
-    const promo = page.getByLabel("Main navigation").getByRole("link", { name: /website packages/i });
+    const promo = page.getByRole("banner").getByRole("link", { name: /website packages/i });
     await expect(promo).toBeVisible();
     await expect(promo).toHaveAttribute("href", "/en/website-package");
   });

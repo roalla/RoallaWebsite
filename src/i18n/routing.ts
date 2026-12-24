@@ -9,6 +9,7 @@ export const routing = defineRouting({
     "/solutions": "/solutions",
     "/solutions/need/[groupId]": "/solutions/need/[groupId]",
     "/solutions/[slug]": "/solutions/[slug]",
+    "/outcomes/[slug]": "/outcomes/[slug]",
     "/services": "/services",
     "/services/digital": "/services/digital",
     "/services/ai-agents": "/services/ai-agents",

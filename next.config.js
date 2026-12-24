@@ -2,6 +2,14 @@ const path = require("path");
 const withNextIntl = require("next-intl/plugin")("./src/i18n/request.ts");
 // CSP is set per-request in middleware via src/lib/security-headers.ts (nonce + strict-dynamic).
 
+const OUTCOME_GROUP_REDIRECTS = {
+  "growth-visibility": "attract-more-customers",
+  "experience-products": "improve-how-work-gets-done",
+  "automation-ai": "improve-how-work-gets-done",
+  "security-compliance": "protect-your-data",
+  execution: "choose-technology-with-confidence",
+};
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
@@ -373,6 +381,19 @@ const nextConfig = {
         destination: "/:locale/services/business-advisory",
         permanent: true,
       },
+      // 2027 redesign: need-group pages replaced by /outcomes/[slug]. Keep in sync with OUTCOME_GROUP_TO_SLUG.
+      ...Object.entries(OUTCOME_GROUP_REDIRECTS).flatMap(([groupId, slug]) => [
+        {
+          source: `/solutions/need/${groupId}`,
+          destination: `/en/outcomes/${slug}`,
+          permanent: true,
+        },
+        {
+          source: `/:locale(en|fr)/solutions/need/${groupId}`,
+          destination: `/:locale/outcomes/${slug}`,
+          permanent: true,
+        },
+      ]),
       {
         source: "/:path*",
         has: [{ type: "host", value: "roalla.com" }],

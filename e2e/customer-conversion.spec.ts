@@ -43,9 +43,7 @@ test("growth pathway preserves the offer and attribution through review confirma
     await route.fulfill({ json: { success: true } });
   });
 
-  await page.goto("/en/solutions/need/growth-visibility");
-  await page.getByRole("link", { name: "Explore Customer Conversion Systems" }).click();
-  await expect(page).toHaveURL(/entry=growth-pathway/);
+  await page.goto("/en/services/customer-conversion-systems?entry=growth-pathway");
   await expect(page.getByText("Measurement plan for response and conversion", { exact: true })).toBeVisible();
   await page.locator("#conversion-review").getByRole("link", { name: "Request a Customer Conversion Review" }).click();
   await expect(page.getByRole("heading", { name: "Customer Conversion Review", level: 1 })).toBeVisible();
@@ -62,7 +60,6 @@ test("growth pathway preserves the offer and attribution through review confirma
   await expect(page.getByRole("status").getByText("Demo requests from events need better follow-up.")).toBeVisible();
 
   await expect.poll(() => events.filter(({ name }) => /^(conversion_review_|consultation_request_submitted)/.test(name))).toEqual([
-    { name: "conversion_review_entry_click", parameters: { entry: "growth-pathway", locale: "en", offer: "customer-conversion-review" } },
     ...["conversion_review_cta_click", "conversion_review_form_start", "consultation_request_submitted"].map((name) => ({
       name,
       parameters: {
@@ -90,8 +87,7 @@ test("mobile Digital Enablement visitors retain the review when switching langua
   const query = new URL(page.url()).search;
 
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.locator("#locale-dropdown-desktop").click();
-  await page.getByRole("option", { name: "FR", exact: true }).click();
+  await page.getByRole("banner").getByRole("button", { name: "FR, Français" }).click();
   await expect(page.getByRole("heading", { name: "Revue de conversion client", level: 1 })).toBeVisible();
   expect(new URL(page.url()).search).toBe(query);
   const frenchGoal = page.getByLabel("Que souhaitez-vous améliorer?");
@@ -99,8 +95,7 @@ test("mobile Digital Enablement visitors retain the review when switching langua
   await expect(frenchGoal).toBeEditable();
   await frenchGoal.fill("Nous voulons mieux suivre les demandes de démonstration.");
   await expect(frenchGoal).toHaveValue("Nous voulons mieux suivre les demandes de démonstration.");
-  await page.locator("#locale-dropdown-desktop").click();
-  await page.getByRole("option", { name: "EN", exact: true }).click();
+  await page.getByRole("banner").getByRole("button", { name: "EN, English" }).click();
   await expect(page.getByLabel("What would you like to improve?")).toHaveValue("Nous voulons mieux suivre les demandes de démonstration.");
   expect(new URL(page.url()).search).toBe(query);
 });

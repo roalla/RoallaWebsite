@@ -5,6 +5,7 @@ import { ConversionReviewCta } from "@/components/conversion/ConversionReviewLin
 import { ConversionFollowUpMotion } from "@/components/motion/OperationalMotion";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { conversionEntry } from "@/lib/customer-conversion";
+import { outcomeHrefForGroup } from "@/lib/site-2027";
 import { breadcrumbJsonLd, servicePageJsonLd, webPageJsonLd } from "@/lib/structured-data";
 
 type Props = {
@@ -208,7 +209,7 @@ export default async function Page({ params, searchParams }: Props) {
               <ConversionReviewCta placement="hero" className={secondaryCtaClass} />
               {fromGrowthPathway ? (
                 <Link
-                  href={{ pathname: "/solutions/need/[groupId]", params: { groupId: "growth-visibility" } }}
+                  href={outcomeHrefForGroup("growth-visibility")}
                   className={secondaryCtaClass}
                 >
                   {c.secondaryGrowthCta}

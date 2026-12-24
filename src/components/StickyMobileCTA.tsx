@@ -88,7 +88,8 @@ export default function StickyMobileCTA({
     }
   }, [])
 
-  if (!visible) return null
+  if (!visible) return <span data-sticky-cta hidden />
+
 
   const buttonClass =
     'flex w-full flex-col items-center justify-center rounded-lg bg-primary-dark hover:bg-primary-darker text-white font-semibold py-3 px-6 text-sm shadow-md transition-colors'
@@ -109,6 +110,7 @@ export default function StickyMobileCTA({
 
   return (
     <div
+      data-sticky-cta
       className="fixed bottom-0 inset-x-0 z-30 xl:hidden border-t border-slate-200 bg-white/95 backdrop-blur-md px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(15,23,42,0.12)]"
       role="region"
       aria-label={label}

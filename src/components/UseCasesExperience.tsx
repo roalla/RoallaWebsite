@@ -44,6 +44,7 @@ import {
   type UseCaseServiceKey,
 } from '@/lib/use-cases'
 import type { CaseStudySlug } from '@/lib/portfolio-case-studies'
+import { outcomeHrefForGroup } from '@/lib/site-2027'
 
 type UseCaseItem = (typeof USE_CASES)[number]
 
@@ -204,7 +205,7 @@ function UseCaseActions({ item }: { item: UseCaseItem }) {
         {t('discussCta')}<ArrowRight className="h-4 w-4" aria-hidden />
       </Link>
       <Link
-        href={{ pathname: '/solutions/need/[groupId]', params: { groupId: item.outcomeGroup } }}
+        href={outcomeHrefForGroup(item.outcomeGroup)}
         className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-primary/50 hover:text-primary-dark"
       >
         {t('outcomePathwayCta')}<ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -518,7 +519,7 @@ export default function UseCasesExperience() {
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-md md:hidden">
+      <div data-sticky-cta className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-md md:hidden">
         <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
           <p className="text-sm font-semibold text-slate-700" aria-live="polite">{t('stickyCount', { count: visibleCases.length })}</p>
           <Link href="/assessment" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark">{t('stickyCta')}<ArrowRight className="h-4 w-4" aria-hidden /></Link>

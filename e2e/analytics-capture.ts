@@ -19,19 +19,29 @@ export async function captureAnalytics(page: Page) {
       __captureAnalyticsEvent: (name: string, parameters: Record<string, string>) => void
     }
     const dataLayer = (analyticsWindow.dataLayer = analyticsWindow.dataLayer || [])
-    let push: (...entries: Entry[]) => number = Array.prototype.push
-    Object.defineProperty(dataLayer, 'push', {
-      configurable: true,
-      get: () => (...entries: Entry[]) => {
+    const arrayPush: (...entries: Entry[]) => number = Array.prototype.push
+    let push = arrayPush
+    let capturing = false
+    // Google's replacement push calls whatever push it read before, which is this wrapper.
+    const wrapper = (...entries: Entry[]) => {
+      if (capturing) return arrayPush.apply(dataLayer, entries)
+      capturing = true
+      try {
         for (const entry of entries) {
           if (entry && typeof entry === 'object' && entry[0] === 'event' && typeof entry[1] === 'string') {
             analyticsWindow.__captureAnalyticsEvent(entry[1], (entry[2] ?? {}) as Record<string, string>)
           }
         }
         return push.apply(dataLayer, entries)
-      },
+      } finally {
+        capturing = false
+      }
+    }
+    Object.defineProperty(dataLayer, 'push', {
+      configurable: true,
+      get: () => wrapper,
       set: (next: typeof push) => {
-        push = next
+        if (next !== wrapper) push = next
       },
     })
     if (!analyticsWindow.gtag) {

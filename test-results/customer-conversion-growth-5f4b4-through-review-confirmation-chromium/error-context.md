@@ -1,0 +1,176 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "Skip to main content" [ref=e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=e4]:
+      - link "ROALLA home" [ref=e5] [cursor=pointer]:
+        - /url: /en
+        - generic [ref=e6]: ROALLA
+      - navigation "Main" [ref=e7]:
+        - button "Outcomes" [ref=e9] [cursor=pointer]:
+          - text: Outcomes
+          - img [ref=e10]
+        - button "Services" [ref=e13] [cursor=pointer]:
+          - text: Services
+          - img [ref=e14]
+        - link "Approach" [ref=e16] [cursor=pointer]:
+          - /url: /en#approach
+        - button "Insights" [ref=e18] [cursor=pointer]:
+          - text: Insights
+          - img [ref=e19]
+        - button "Technology Partners" [ref=e22] [cursor=pointer]:
+          - text: Technology Partners
+          - img [ref=e23]
+        - button "About" [ref=e26] [cursor=pointer]:
+          - text: About
+          - img [ref=e27]
+      - generic [ref=e29]:
+        - link "Client portal" [ref=e30] [cursor=pointer]:
+          - /url: https://portal.roalla.com
+          - img [ref=e31]
+          - text: Client portal
+        - group "Language" [ref=e34]:
+          - button "EN, English" [pressed] [ref=e35] [cursor=pointer]: EN
+          - button "FR, Français" [ref=e36] [cursor=pointer]: FR
+        - link "Discuss your needs" [ref=e37] [cursor=pointer]:
+          - /url: /en/contact
+  - main [ref=e38]:
+    - generic [ref=e42]:
+      - generic [ref=e43]:
+        - paragraph [ref=e44]: ROALLA·Service inquiry
+        - heading "Customer Conversion Review" [level=1] [ref=e45]
+        - paragraph [ref=e46]: Tell us where inquiries come from and where follow-up tends to stall.
+        - paragraph [ref=e47]: ROALLA will review your request and follow up within one business day to discuss your customer journey and confirm scope and timing.
+      - generic [ref=e48]:
+        - status [ref=e49]:
+          - img [ref=e51]
+          - heading "Customer Conversion Review request received" [level=2] [ref=e54]
+          - paragraph [ref=e55]: We’ve received your request and will use the details you shared to prepare for the conversation.
+          - paragraph [ref=e56]: ROALLA will review your request and follow up within one business day to discuss your customer journey and confirm scope and timing.
+          - generic [ref=e57]:
+            - paragraph [ref=e58]: Your review goal
+            - paragraph [ref=e59]: Demo requests from events need better follow-up.
+          - paragraph [ref=e60]: Need to talk sooner? Call us at (289) 838-5868 or email sales@roalla.com.
+          - generic [ref=e61]:
+            - link "Call (289) 838-5868" [ref=e62] [cursor=pointer]:
+              - /url: tel:+12898385868
+            - link "Explore Digital Enablement" [ref=e63] [cursor=pointer]:
+              - /url: /en/services/digital
+              - text: Explore Digital Enablement
+              - img [ref=e64]
+            - link "Back to home" [ref=e66] [cursor=pointer]:
+              - /url: /en
+        - complementary [ref=e67]:
+          - paragraph [ref=e68]: What you'll get
+          - list [ref=e69]:
+            - listitem [ref=e70]:
+              - img [ref=e71]
+              - text: Identify where inquiries are lost
+            - listitem [ref=e74]:
+              - img [ref=e75]
+              - text: Clarify follow-up ownership and next steps
+            - listitem [ref=e78]:
+              - img [ref=e79]
+              - text: Choose what to measure in a first pilot
+      - paragraph [ref=e82]:
+        - link "Prefer a self-guided start? Take our 5-minute assessment" [ref=e83] [cursor=pointer]:
+          - /url: /en/assessment
+  - contentinfo [ref=e84]:
+    - generic [ref=e85]:
+      - generic [ref=e86]:
+        - generic [ref=e87]:
+          - link "ROALLA" [ref=e88] [cursor=pointer]:
+            - /url: /en
+            - generic [ref=e89]: ROALLA
+          - paragraph [ref=e90]: Technology advice and hands-on implementation for Canadian businesses.
+          - paragraph [ref=e91]: Advise · Source · Agentic · Build / Connect · Improve
+          - generic [ref=e92]:
+            - link "ROALLA on LinkedIn" [ref=e93] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/102042431/
+              - img [ref=e94]
+            - link "ROALLA on YouTube" [ref=e98] [cursor=pointer]:
+              - /url: https://www.youtube.com/@RoallaGroup
+              - img [ref=e99]
+        - generic [ref=e102]:
+          - generic [ref=e103]:
+            - paragraph [ref=e104]: Outcomes
+            - navigation "Outcomes" [ref=e105]:
+              - link "Attract more customers" [ref=e106] [cursor=pointer]:
+                - /url: /en/outcomes/attract-more-customers
+              - link "Improve how work gets done" [ref=e107] [cursor=pointer]:
+                - /url: /en/outcomes/improve-how-work-gets-done
+              - link "Choose technology with confidence" [ref=e108] [cursor=pointer]:
+                - /url: /en/outcomes/choose-technology-with-confidence
+              - link "Protect your data and manage risk" [ref=e109] [cursor=pointer]:
+                - /url: /en/outcomes/protect-your-data
+              - link "Bring your technology to market" [ref=e110] [cursor=pointer]:
+                - /url: /en/outcomes/bring-your-technology-to-market
+          - generic [ref=e111]:
+            - paragraph [ref=e112]: Explore
+            - navigation "Explore" [ref=e113]:
+              - link "Website design" [ref=e114] [cursor=pointer]:
+                - /url: /en/website-design
+              - link "SEO & AI visibility" [ref=e115] [cursor=pointer]:
+                - /url: /en/services/search-ai-visibility
+              - link "AI & automation" [ref=e116] [cursor=pointer]:
+                - /url: /en/services/ai-agents
+              - link "AI Business Team" [ref=e117] [cursor=pointer]:
+                - /url: /en/services/ai-business-team
+              - link "Security" [ref=e118] [cursor=pointer]:
+                - /url: /en/services/security-risk-compliance
+              - link "Industries" [ref=e119] [cursor=pointer]:
+                - /url: /en/industries
+              - link "Digital" [ref=e120] [cursor=pointer]:
+                - /url: /en/services/digital
+              - link "Solutions" [ref=e121] [cursor=pointer]:
+                - /url: /en/solutions
+              - link "Team Workshops" [ref=e122] [cursor=pointer]:
+                - /url: /en/programs/workshops
+              - link "Advisory" [ref=e123] [cursor=pointer]:
+                - /url: /en/services/business-advisory
+              - link "Portfolio" [ref=e124] [cursor=pointer]:
+                - /url: /en/services/portfolio
+          - generic [ref=e125]:
+            - paragraph [ref=e126]: Company
+            - navigation "Company" [ref=e127]:
+              - link "About" [ref=e128] [cursor=pointer]:
+                - /url: /en/about
+              - link "ROALLA Digital Family" [ref=e129] [cursor=pointer]:
+                - /url: /en/digital-family
+              - link "Insights" [ref=e130] [cursor=pointer]:
+                - /url: /en/insights
+              - link "Ecosystem" [ref=e131] [cursor=pointer]:
+                - /url: /en/partners
+              - link "Contact" [ref=e132] [cursor=pointer]:
+                - /url: /en/contact
+          - generic [ref=e133]:
+            - paragraph [ref=e134]: Contact
+            - paragraph [ref=e135]: Tell us what needs to improve.
+            - link "Send a message" [ref=e136] [cursor=pointer]:
+              - /url: /en/contact
+              - text: Send a message
+              - img [ref=e137]
+            - paragraph [ref=e139]: ~3 min · No obligation · Reply in 1 business day
+      - generic [ref=e140]:
+        - paragraph [ref=e141]: © 2026 Roalla Business Enablement Group. All Rights Reserved.
+        - generic [ref=e142]:
+          - link "Terms & Conditions" [ref=e143] [cursor=pointer]:
+            - /url: /en/terms
+          - link "Privacy Policy" [ref=e144] [cursor=pointer]:
+            - /url: /en/privacy
+          - link "AI Policy" [ref=e145] [cursor=pointer]:
+            - /url: /en/ai-policy
+          - link "Sign in to the Roalla Client Portal" [ref=e146] [cursor=pointer]:
+            - /url: https://portal.roalla.com
+            - text: Client Portal
+            - img [ref=e147]
+          - link "SSO Home" [ref=e150] [cursor=pointer]:
+            - /url: https://sso.roalla.com/home.html
+            - text: SSO Home
+            - img [ref=e151]
+  - button "Ask ROALLA" [ref=e154] [cursor=pointer]
+  - alert [ref=e155]: Contact ROALLA | Burlington, Ontario
+```

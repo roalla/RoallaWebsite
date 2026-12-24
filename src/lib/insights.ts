@@ -98,9 +98,15 @@ export type InsightGroup = "digital" | "advisory";
 export type InsightBrowserArea = "digital" | "business" | "technology";
 
 /** Articles grouped for the header and insights index. Order is the reading order in each group. */
+/** Listed first on /insights, ahead of the grouped articles. */
+export const INSIGHT_INDEX_LEADS = [
+  "saas-ai-business-technology-risk",
+  "unified-communications-contact-centre-outlook-2027",
+] as const satisfies readonly InsightSlug[]
+
 /** Articles shown on /insights (some published slugs are reachable by URL only). */
 export function listedInsightCount(): number {
-  return new Set(Object.values(INSIGHT_GROUPS).flat()).size
+  return new Set([...INSIGHT_INDEX_LEADS, ...Object.values(INSIGHT_GROUPS).flat()]).size
 }
 
 export const INSIGHT_GROUPS: Record<InsightGroup, readonly InsightSlug[]> = {

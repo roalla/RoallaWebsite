@@ -5,7 +5,7 @@ import Breadcrumb from '@/components/Breadcrumb'
 import InsightsBrowser, { type InsightBrowserCard } from '@/components/insights/InsightsBrowser'
 import JsonLd from '@/components/JsonLd'
 import { getEnrichedInsight } from '@/lib/enriched-insights'
-import { INSIGHT_GROUPS, insightBrowserArea, type InsightBrowserArea, type InsightSlug } from '@/lib/insights'
+import { INSIGHT_GROUPS, INSIGHT_INDEX_LEADS, insightBrowserArea, type InsightBrowserArea, type InsightSlug } from '@/lib/insights'
 import { formatInsightReadTime } from '@/lib/insight-read-time'
 import { buildPageMetadata } from '@/lib/page-metadata'
 import { breadcrumbJsonLd, webPageJsonLd } from '@/lib/structured-data'
@@ -68,8 +68,7 @@ export default async function InsightsIndexPage({ params }: Props) {
   ]
 
   const orderedSlugs: { slug: InsightSlug; group: InsightBrowserArea }[] = [
-    { slug: 'saas-ai-business-technology-risk', group: 'technology' },
-    { slug: 'unified-communications-contact-centre-outlook-2027', group: 'technology' },
+    ...INSIGHT_INDEX_LEADS.map((slug) => ({ slug, group: 'technology' as const })),
     ...INSIGHT_GROUPS.digital.map((slug) => ({ slug, group: 'digital' as const })),
     ...INSIGHT_GROUPS.advisory.map((slug) => ({ slug, group: insightBrowserArea(slug) })),
   ]

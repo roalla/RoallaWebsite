@@ -63,7 +63,6 @@ test.describe("Header", () => {
     ]) {
       await expect(navigation.locator(`a[href="${href}"]`).first()).toBeVisible();
     }
-    await expect(navigation.getByRole("link", { name: "See all services" })).toHaveAttribute("href", "/en/services");
   });
 
   test("digital portfolio remains a global destination", async ({ page }) => {

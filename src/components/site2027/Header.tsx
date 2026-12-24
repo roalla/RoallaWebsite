@@ -99,7 +99,6 @@ function useNavItems(counts: ContentCounts): NavItem[] {
       label: tn('services'),
       links: [],
       groups: serviceGroups,
-      footer: { label: t.allServices, href: '/services' },
     },
     { id: 'approach', label: t.approach, href: { pathname: '/', hash: 'approach' }, wideOnly: true },
     {

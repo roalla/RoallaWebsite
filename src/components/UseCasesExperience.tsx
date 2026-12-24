@@ -373,6 +373,7 @@ export default function UseCasesExperience() {
       const hash = window.location.hash.replace('#', '')
       if (!isUseCaseId(hash)) return
       const item = USE_CASES.find((candidate) => candidate.id === hash)!
+      // eslint-disable-next-line react-hooks/rules-of-hooks -- "use case" helper, not a React hook
       if (!useCaseMatchesFacets(item, facetsRef.current)) {
         commitFacets(DEFAULT_USE_CASE_FACETS)
         writeUrl(DEFAULT_USE_CASE_FACETS, hash)

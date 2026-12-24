@@ -589,6 +589,7 @@ export function useCaseForAssessmentResult(result: AssessmentResult): UseCaseId 
 export function useCaseHrefForAssessment(result: AssessmentResult): UseCasePageHref | null {
   const id = useCaseForAssessmentResult(result)
   if (id === null) return null
+  // eslint-disable-next-line react-hooks/rules-of-hooks -- "use case" helper, not a React hook
   return useCasePageHref(id)
 }
 

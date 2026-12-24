@@ -2,11 +2,6 @@ import { expect, test } from '@playwright/test'
 
 const motionExamples = [
   {
-    path: '/en/services/ai-agents',
-    label: 'Animated example of an AI agent workflow',
-    screenshot: 'ai-agents',
-  },
-  {
     path: '/en/services/technology-advisory',
     label: 'Animated technology decision map',
     screenshot: 'technology-decision',
@@ -37,11 +32,11 @@ test.describe('Operational motion', () => {
     })
   }
 
-  test('the AI workflow remains readable at a mobile viewport', async ({ page }) => {
+  test('the technology decision map remains readable at a mobile viewport', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/en/services/ai-agents')
+    await page.goto('/en/services/technology-advisory')
 
-    const motion = page.locator('figure[aria-label="Animated example of an AI agent workflow"]')
+    const motion = page.locator('figure[aria-label="Animated technology decision map"]')
     await motion.scrollIntoViewIfNeeded()
     await expect(motion).toBeVisible()
 

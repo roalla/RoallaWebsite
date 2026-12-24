@@ -151,7 +151,7 @@ export function renderInquiryEmail(options: {
                 &nbsp;&middot;&nbsp;
                 <a href="${termsUrl}" style="color:#8fdbe6;text-decoration:none;">${fr ? "Conditions" : "Terms"}</a>
               </p>
-              <p style="margin:0 0 12px;font-family:${FONT};font-size:12px;line-height:1.5;color:#94a3b8;">Assess · Build · Optimize · Automate · Evolve</p>
+              <p style="margin:0 0 12px;font-family:${FONT};font-size:12px;line-height:1.5;color:#94a3b8;">${fr ? "Le résultat d’abord · Conseils indépendants · Mise en œuvre concrète" : "Outcome first · Independent advice · Hands-on delivery"}</p>
               <p style="margin:0 0 12px;font-family:${FONT};font-size:12px;line-height:1.55;color:#94a3b8;">${footerNote}</p>
               <p style="margin:0;font-family:${FONT};font-size:11px;line-height:1.5;color:#64748b;">&copy; ${year} Roalla Business Enablement Group. ${fr ? "Tous droits réservés." : "All rights reserved."}</p>
             </td>

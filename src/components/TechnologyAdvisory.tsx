@@ -297,6 +297,14 @@ const TechnologyAdvisory = () => {
                     {copy.journeys.decisionOutput}
                   </p>
                   <p className="mt-2 text-sm leading-6 text-slate-700">{selectedNeed.output}</p>
+                  <Link
+                    href={contactHref}
+                    onClick={() => trackJourneyCta('advisor', selectedNeed.id)}
+                    className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-ink-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  >
+                    {copy.journeys.talkCta}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
                 </div>}
               </div>
             </article>
@@ -312,7 +320,7 @@ const TechnologyAdvisory = () => {
               <div className="p-6 sm:p-7">
                 <p className="text-sm font-bold text-slate-950">{copy.journeys.categoryPrompt}</p>
                 <p className="mt-1 text-xs text-slate-500">{copy.journeys.selectHint}</p>
-                <div className="mt-4 flex flex-wrap gap-2" role="list" aria-label={copy.journeys.categoryPrompt}>
+                <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={copy.journeys.categoryPrompt}>
                   {copy.journeys.categories.map((category) => {
                     const selected = category.id === selection
                     return (
@@ -468,7 +476,7 @@ const TechnologyAdvisory = () => {
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary-dark">
                       <Icon className="h-5 w-5" aria-hidden />
                     </span>
-                    <span className="font-serif text-3xl font-bold text-slate-200">0{index + 1}</span>
+                    <span className="font-serif text-3xl font-bold text-primary-dark">0{index + 1}</span>
                   </div>
                   <h3 className="mt-5 font-serif text-xl font-bold text-slate-950">{step.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-700">{step.body}</p>
@@ -547,11 +555,11 @@ const TechnologyAdvisory = () => {
         <Reveal className="mt-8 bg-primary-dark px-6 py-10 text-white sm:px-8 lg:px-10 lg:py-12">
           <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-200">{copy.finalCta.eyebrow}</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-100">{copy.finalCta.eyebrow}</p>
               <h2 className="mt-3 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">
                 {copy.finalCta.title}
               </h2>
-              <p className="mt-3 text-base leading-7 text-cyan-50/90">{copy.finalCta.body}</p>
+              <p className="mt-3 text-base leading-7 text-white">{copy.finalCta.body}</p>
               <p className="mt-4 text-sm font-medium text-cyan-100">{copy.finalCta.clarity}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">

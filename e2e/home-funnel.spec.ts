@@ -1,25 +1,5 @@
-import { test, expect, type Page } from '@playwright/test'
-
-type CapturedEvent = { name: string; parameters: Record<string, string> }
-
-async function captureAnalytics(page: Page) {
-  const events: CapturedEvent[] = []
-  await page.exposeFunction('captureHomeEvent', (name: string, parameters: Record<string, string>) => events.push({ name, parameters }))
-  await page.addInitScript(() => {
-    const analyticsWindow = window as typeof window & {
-      gtag?: (command: string, name: string, parameters: Record<string, string>) => void
-      captureHomeEvent: (name: string, parameters: Record<string, string>) => void
-    }
-    Object.defineProperty(analyticsWindow, 'gtag', {
-      configurable: true,
-      get: () => (command: string, name: string, parameters: Record<string, string>) => {
-        if (command === 'event') analyticsWindow.captureHomeEvent(name, parameters)
-      },
-      set: () => undefined,
-    })
-  })
-  return events
-}
+import { test, expect } from '@playwright/test'
+import { captureAnalytics } from './analytics-capture'
 
 test.describe('Homepage funnel', () => {
   test('hero leads with the outcome and offers both next steps', async ({ page }) => {

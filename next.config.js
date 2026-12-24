@@ -13,6 +13,8 @@ const OUTCOME_GROUP_REDIRECTS = {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  // Next 14's built-in lint cannot drive ESLint 9; `npm run lint` runs ESLint directly.
+  eslint: { ignoreDuringBuilds: true },
   // Terser instead of SWC: SWC cannot parse the minified ONNX Runtime bundle used by
   // the on-device voice fallback. Terser handles it, and the rest of the site is unaffected.
   swcMinify: false,

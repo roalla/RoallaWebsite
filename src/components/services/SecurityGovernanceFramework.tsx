@@ -95,7 +95,7 @@ export default function SecurityGovernanceFramework({ locale, compact = false, s
           </ol>
           <p className={`mt-6 text-sm ${compact ? 'text-slate-600' : 'text-slate-400'}`}>{c.note}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href="/services/business-technology-risk" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-5 py-3 text-sm font-bold text-white hover:bg-primary-dark">
+            <Link href="/services/business-technology-risk" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary-dark px-5 py-3 text-sm font-bold text-white hover:bg-ink-900">
               {c.assessment}<ArrowRight className="ml-2 h-4 w-4" aria-hidden />
             </Link>
             <Link href={{ pathname: '/insights/[slug]', params: { slug: 'saas-ai-business-technology-risk' } }} className={`inline-flex min-h-12 items-center justify-center rounded-lg border px-5 py-3 text-sm font-bold ${compact ? 'border-slate-300 bg-white text-slate-800 hover:border-primary' : 'border-white/25 text-white hover:bg-white/10'}`}>

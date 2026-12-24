@@ -460,6 +460,7 @@ export function computeAssessmentResult(answers: AssessmentAnswers): AssessmentR
       supportingServiceHref: supportingServiceHrefForLane(resolvedLane),
     }
     partial.scheduleGoal = buildScheduleGoalSummary(partial)
+    // eslint-disable-next-line react-hooks/rules-of-hooks -- "use case" helper, not a React hook
     partial.useCaseHref = useCaseHrefForAssessment(partial)
     return partial
   }
@@ -486,6 +487,7 @@ export function computeAssessmentResult(answers: AssessmentAnswers): AssessmentR
   }
 
   result.scheduleGoal = buildScheduleGoalSummary(result)
+  // eslint-disable-next-line react-hooks/rules-of-hooks -- "use case" helper, not a React hook
   result.useCaseHref = useCaseHrefForAssessment(result)
   return result
 }

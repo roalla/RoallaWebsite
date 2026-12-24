@@ -2,7 +2,44 @@ import { NextRequest, NextResponse } from "next/server";
 import { dbConfigured, dbQuery } from "@/lib/db";
 import { escapeHtml } from "@/lib/email-markup";
 import { hubMailConfigured, sendHubMail } from "@/lib/roalla-auth/hub-mail";
-import { CONTACT } from "@/lib/site";
+import { CONTACT, SITE_URL } from "@/lib/site";
+import { inquiryEmailButton, inquiryEmailParagraph, inquiryEmailPlainFooter, renderInquiryEmail } from "@/lib/inquiry-email";
+import { createNewsletterUnsubscribeUrl, newsletterTokensConfigured } from "@/lib/newsletter-token.server";
+
+function newsletterWelcomeEmail(email: string, locale: "en" | "fr") {
+  const fr = locale === "fr";
+  const insightsUrl = `${SITE_URL}/${locale}/insights`;
+  const unsubscribeUrl = createNewsletterUnsubscribeUrl(email, locale, SITE_URL);
+  const note = fr
+    ? "Vous recevez ce courriel parce que vous vous êtes abonné aux perspectives ROALLA sur roalla.com."
+    : "You are receiving this email because you subscribed to ROALLA insights at roalla.com.";
+  const intro = fr
+    ? "Merci de vous être abonné. Vous recevrez à l’occasion de nouveaux guides pratiques sur la technologie, l’IA, la croissance et la sécurité pour les entreprises canadiennes. Pas plus d’un ou deux courriels par mois."
+    : "Thanks for subscribing. You’ll occasionally receive new practical guides on technology, AI, growth and security for Canadian businesses. No more than one or two emails a month.";
+  const unsubscribeLine = fr
+    ? "Vous pouvez vous désabonner en tout temps :"
+    : "You can unsubscribe at any time:";
+  const subject = fr ? "Bienvenue aux perspectives ROALLA" : "Welcome to ROALLA insights";
+  return {
+    subject,
+    html: renderInquiryEmail({
+      title: subject,
+      preheader: intro,
+      eyebrow: fr ? "Perspectives ROALLA" : "ROALLA insights",
+      headline: fr ? "Vous êtes abonné." : "You’re subscribed.",
+      bodyHtml: [
+        inquiryEmailParagraph(escapeHtml(intro)),
+        inquiryEmailButton(insightsUrl, fr ? "Lire les dernières perspectives" : "Read the latest insights"),
+        inquiryEmailParagraph(
+          `<br>${escapeHtml(unsubscribeLine)} <a href="${escapeHtml(unsubscribeUrl)}" style="color:#007a87;">${fr ? "se désabonner" : "unsubscribe"}</a>.`,
+        ),
+      ].join(""),
+      footerNote: note,
+      locale,
+    }),
+    text: [intro, "", insightsUrl, "", `${unsubscribeLine} ${unsubscribeUrl}`, inquiryEmailPlainFooter(note, locale)].join("\n"),
+  };
+}
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const WINDOW_MS = 10 * 60 * 1000;
@@ -87,6 +124,11 @@ export async function POST(request: NextRequest) {
       if (!result.ok) console.warn("Newsletter notification failed:", result.error);
     } else if (!stored) {
       console.log("Newsletter signup (no database or mail configured):", { email, locale, sourcePage });
+    }
+
+    if (hubMailConfigured() && newsletterTokensConfigured()) {
+      const welcome = await sendHubMail({ to: email, ...newsletterWelcomeEmail(email, locale) });
+      if (!welcome.ok) console.warn("Newsletter welcome email failed:", welcome.error);
     }
 
     return NextResponse.json({ success: true });

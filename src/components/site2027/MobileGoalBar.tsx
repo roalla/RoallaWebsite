@@ -9,7 +9,7 @@ import { ASK_ROALLA_TOGGLE_EVENT } from '@/lib/ask-roalla-events'
 import { getCopy, langOf } from '@/lib/site-2027'
 import { cx } from './cx'
 
-const HIDDEN_ON = /^\/(?:contact|assessment|hub|auth|private|delivery|terms|privacy|ai-policy)(?:\/|$)/
+const HIDDEN_ON = /^\/(?:contact|assessment|hub|auth|private|delivery|terms|privacy|ai-policy|newsletter)(?:\/|$)/
 
 export default function MobileGoalBar() {
   const pathname = usePathname() ?? '/'

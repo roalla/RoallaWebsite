@@ -33,7 +33,7 @@ test.describe('ROALLA Digital Family', () => {
 
     await expect(page.getByRole('heading', { level: 1, name: 'La famille numérique ROALLA' })).toBeVisible()
     await expect(page.locator('#products article')).toHaveCount(7)
-    await expect(page).toHaveTitle(/Famille numérique ROALLA/)
+    await expect(page).toHaveTitle(/Famille numérique : produits développés par ROALLA/)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.roalla.com/fr/digital-family')
   })
 

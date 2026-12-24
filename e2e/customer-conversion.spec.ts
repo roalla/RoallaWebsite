@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { captureAnalytics } from "./analytics-capture";
 
 const conversionPath = "/services/customer-conversion-systems";
 
@@ -17,23 +18,7 @@ test("dark service headings stay white and visibility has one main landmark", as
 
 test("growth pathway preserves the offer and attribution through review confirmation", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  const events: { name: string; parameters: Record<string, string> }[] = [];
-  await page.exposeFunction("captureReviewEvent", (name: string, parameters: Record<string, string>) =>
-    events.push({ name, parameters }),
-  );
-  await page.addInitScript(() => {
-    const analyticsWindow = window as typeof window & {
-      gtag?: (command: string, name: string, parameters: Record<string, string>) => void;
-      captureReviewEvent: (name: string, parameters: Record<string, string>) => void;
-    };
-    Object.defineProperty(analyticsWindow, "gtag", {
-      configurable: true,
-      get: () => (command: string, name: string, parameters: Record<string, string>) => {
-        if (command === "event") analyticsWindow.captureReviewEvent(name, parameters);
-      },
-      set: () => undefined,
-    });
-  });
+  const events = await captureAnalytics(page);
   await page.route("**/api/consultation-request", async (route) => {
     expect(route.request().postDataJSON()).toMatchObject({
       intent: "automation",

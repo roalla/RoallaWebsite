@@ -117,7 +117,8 @@ export type AnalyticsEventName =
   | "nav_menu_open"
   | "goal_form_submit"
   | "mobile_goal_bar_click"
-  | "newsletter_signup";
+  | "newsletter_signup"
+  | "newsletter_unsubscribe";
 
 export function trackAnalyticsEvent(
   eventName: AnalyticsEventName,

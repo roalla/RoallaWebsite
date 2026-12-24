@@ -1199,7 +1199,7 @@ export default function ConsultationRequestForm({
                   setQuickMode(false);
                   setStep(form.intent ? 2 : 1);
                 }}
-                className="text-sm text-primary font-medium hover:underline"
+                className="text-sm text-primary-dark font-medium hover:underline"
               >
                 {t("digitalLightMoreDetail")}
               </button>
@@ -1265,7 +1265,7 @@ export default function ConsultationRequestForm({
             {!reviewCopy && !preserveQuickIntent && <button
               type="button"
               onClick={() => setQuickMode(false)}
-              className="text-sm text-primary font-medium hover:underline"
+              className="text-sm text-primary-dark font-medium hover:underline"
             >
               {t("back")}
             </button>}
@@ -1288,7 +1288,7 @@ export default function ConsultationRequestForm({
                       setQuickMode(true);
                       setDigitalLightMode(false);
                     }}
-                    className="text-sm text-primary font-medium hover:underline"
+                    className="text-sm text-primary-dark font-medium hover:underline"
                   >
                     {t("quickInquiryToggle")}
                   </button>

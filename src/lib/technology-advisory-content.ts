@@ -43,6 +43,7 @@ export type TechnologyAdvisoryCopy = {
     leadershipQuestions: string
     decisionOutput: string
     restart: string
+    talkCta: string
     selectHint: string
     selectedLabel: string
     readyTitle: string
@@ -86,6 +87,7 @@ const en: TechnologyAdvisoryCopy = {
     leadershipQuestions: "Leadership questions to resolve",
     decisionOutput: "What ROALLA prepares",
     restart: "Choose a different priority",
+    talkCta: "Talk it through with ROALLA",
     selectHint: "Select one to continue",
     selectedLabel: "Selected",
     readyTitle: "I know the domain",
@@ -253,6 +255,7 @@ const fr: TechnologyAdvisoryCopy = {
     leadershipQuestions: "Questions de direction à résoudre",
     decisionOutput: "Ce que ROALLA prépare",
     restart: "Choisir une autre priorité",
+    talkCta: "En discuter avec ROALLA",
     selectHint: "Choisissez une option pour continuer",
     selectedLabel: "Sélectionné",
     readyTitle: "Je connais le domaine",

@@ -38,6 +38,7 @@ export default async function UseCasesPage({ params }: Props) {
             { name: t('useCases') },
           ]),
           webPageJsonLd(locale, '/use-cases', tPage('metadataTitle'), tPage('metadataDescription')),
+          // eslint-disable-next-line react-hooks/rules-of-hooks -- "use case" helper, not a React hook
           useCaseItemListJsonLd(
             locale,
             tPage('title'),

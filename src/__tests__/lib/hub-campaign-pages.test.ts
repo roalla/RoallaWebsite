@@ -16,6 +16,7 @@ describe('hub campaign page shortcuts', () => {
       'compliance-readiness-review',
       'pci-dss-readiness-review',
       'continuity-recovery-review',
+      'bill-c8-readiness-review',
       'digital-visibility-optimization',
       'digital-presence-snapshot',
       'website-packages',

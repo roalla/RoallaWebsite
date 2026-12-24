@@ -7,7 +7,6 @@ export const routing = defineRouting({
   pathnames: {
     "/": "/",
     "/solutions": "/solutions",
-    "/solutions/need/[groupId]": "/solutions/need/[groupId]",
     "/solutions/[slug]": "/solutions/[slug]",
     "/outcomes/[slug]": "/outcomes/[slug]",
     "/services": "/services",
@@ -106,6 +105,7 @@ export const routing = defineRouting({
     "/terms": "/terms",
     "/privacy": "/privacy",
     "/ai-policy": "/ai-policy",
+    "/newsletter/unsubscribe": "/newsletter/unsubscribe",
     "/insights": "/insights",
     "/insights/[slug]": "/insights/[slug]",
     "/executive-insights": "/executive-insights",

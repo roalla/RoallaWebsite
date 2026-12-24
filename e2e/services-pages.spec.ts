@@ -39,12 +39,12 @@ test.describe("Service pages", () => {
     await page.getByRole("button", { name: "Cybersecurity & continuity" }).click();
     await expect(page.getByText("SOC / MDR operations")).toBeVisible();
     await expect(page.getByText(/Build a defensible security and continuity program/)).toBeVisible();
-    await expect(page.getByRole("link", { name: "Discuss Cybersecurity & continuity" })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "Book an executive technology review" }).first()).toHaveAttribute(
       "href",
       /need=cybersecurity-continuity/,
     );
 
-    await expect(page.getByRole("heading", { name: "A decision partner—not another product pitch.", level: 2 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Enough detail to decide. Enough structure to deliver.", level: 2 })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Clarity, market reach, and follow-through.", level: 2 })).toBeVisible();
     await expect(page.getByText("Supplier access, independence, and compensation")).toBeVisible();
     await expect(page.locator("#strategy-roadmaps")).toHaveCount(0);
@@ -68,12 +68,12 @@ test.describe("Service pages", () => {
   test("contact path uses slim light form", async ({ page }) => {
     await page.goto("/en/contact?intent=website");
     await expect(
-      page.getByRole("heading", { name: /Tell us how to reach you/i }),
+      page.getByRole("heading", { name: /Tell us what should be better/i }),
     ).toBeVisible();
     await expect(page.getByLabel(/Primary goal or challenge/i)).toBeVisible();
     await expect(page.getByLabel(/Full name/i)).toBeVisible();
     await expect(page.getByLabel(/Work email/i)).toBeVisible();
-    await expect(page.getByLabel(/One-line note/i)).toBeVisible();
+    await expect(page.getByLabel(/What should be better\?/i)).toBeVisible();
     await expect(
       page.getByRole("button", { name: /Send my request/i }),
     ).toBeVisible();
@@ -83,16 +83,18 @@ test.describe("Service pages", () => {
     await page.goto("/en/schedule?intent=website");
     await expect(page).toHaveURL(/\/en\/contact\?intent=website/);
     await expect(
-      page.getByRole("heading", { name: /Tell us how to reach you/i }),
+      page.getByRole("heading", { name: /Tell us what should be better/i }),
     ).toBeVisible();
   });
 
   test("contact page starts with the customer's outcome", async ({ page }) => {
     await page.goto("/en/contact");
     await expect(
-      page.getByRole("heading", { name: /Tell us what needs to change/i, level: 1 }),
+      page.getByRole("heading", { name: /What would you like to improve or decide\?/i, level: 1 }),
     ).toBeVisible();
-    await expect(page.getByRole("button", { name: /Attract more customers/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /How can we reach you\?/i, level: 2 })).toBeVisible();
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect(page.getByRole("button", { name: /Attract more qualified customers/i })).toBeVisible();
   });
 
   test("new service architecture routes are bilingual and reachable", async ({

@@ -1,7 +1,7 @@
 import React, { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
-import Breadcrumb from '@/components/Breadcrumb'
+import PageHero, { heroPrimaryClass, heroSecondaryClass } from '@/components/site2027/PageHero'
 import InsightsBrowser, { type InsightBrowserCard } from '@/components/insights/InsightsBrowser'
 import JsonLd from '@/components/JsonLd'
 import { getEnrichedInsight } from '@/lib/enriched-insights'
@@ -115,33 +115,32 @@ export default async function InsightsIndexPage({ params }: Props) {
           webPageJsonLd(locale, '/insights', t('indexTitle'), t('metadataDescription')),
         ]}
       />
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-28 pb-16">
-        <Breadcrumb items={[{ label: tBc('home'), href: '/' }, { label: t('indexTitle') }]} />
-        <header className="max-w-3xl mb-12">
-          <h1 className="text-3xl sm:text-4xl font-serif font-extrabold text-slate-900">{t('indexTitle')}</h1>
-          <p className="mt-4 text-lg text-slate-600">{t('indexSubtitle')}</p>
-          <p className="mt-4">
-            <a
-              href={locale === 'fr' ? '/feed.xml?locale=fr' : '/feed.xml'}
-              className="text-sm font-semibold text-primary-dark hover:underline"
-            >
-              {t('rssSubscribe')}
-            </a>
-          </p>
-        </header>
-        <section className="mb-12 grid gap-6 overflow-hidden bg-slate-950 p-7 text-white shadow-card sm:p-9 lg:grid-cols-[1fr_auto] lg:items-end" aria-labelledby="executive-guides-title">
+      <PageHero
+        breadcrumb={[{ label: tBc('home'), href: '/' }, { label: t('indexTitle') }]}
+        breadcrumbLabel={tBc('label')}
+        title={t('indexTitle')}
+        lead={<p>{t('indexSubtitle')}</p>}
+        actions={
+          <a href={locale === 'fr' ? '/feed.xml?locale=fr' : '/feed.xml'} className={heroSecondaryClass}>
+            {t('rssSubscribe')}
+          </a>
+        }
+      />
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-12 lg:pt-16 pb-16">
+        <section className="s27 bg-aurora relative isolate mb-12 grid gap-6 overflow-hidden rounded-3xl p-7 text-white shadow-xl sm:p-9 lg:grid-cols-[1fr_auto] lg:items-end" aria-labelledby="executive-guides-title">
+          <div aria-hidden className="bg-grid absolute inset-0 -z-10" />
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-light">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">
               {locale === 'fr' ? 'Perspectives pour dirigeants' : 'ROALLA Executive Insights'}
             </p>
-            <h2 id="executive-guides-title" className="mt-4 max-w-3xl font-serif text-3xl font-normal leading-tight text-white">
+            <h2 id="executive-guides-title" className="mt-4 max-w-3xl text-3xl font-semibold leading-tight">
               {locale === 'fr' ? 'Des guides décisionnels pour les enjeux qui façonnent la suite.' : 'Decision guides for the issues that shape what comes next.'}
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300">
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/70">
               {locale === 'fr' ? 'Explorez des cadres pratiques sur l’IA, la croissance, la technologie, le risque, les opérations et la valeur d’entreprise.' : 'Explore practical frameworks for AI, growth, technology, risk, operations, and enterprise value.'}
             </p>
           </div>
-          <Link href="/executive-insights" className="inline-flex min-h-12 items-center justify-center bg-primary px-5 text-sm font-bold text-slate-950">
+          <Link href="/executive-insights" className={`${heroPrimaryClass} justify-self-start`}>
             {locale === 'fr' ? 'Explorer les guides' : 'Explore executive guides'}
           </Link>
         </section>

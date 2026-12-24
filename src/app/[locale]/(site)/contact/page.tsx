@@ -6,6 +6,7 @@ import { assessmentStartingPoints } from '@/lib/assessment-starting-points'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { CheckCircle2 } from 'lucide-react'
+import PageHero from '@/components/site2027/PageHero'
 import ConsultationRequestForm, {
   resolveInitialAiGoal,
   resolveInitialAutomationGoal,
@@ -279,33 +280,25 @@ function ScheduleContent() {
     : t('whatToExpect')
 
   return (
-    <div className="relative isolate overflow-hidden bg-gradient-to-b from-slate-50 via-cyan-50/40 to-white">
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_rgba(0,180,197,0.16),_transparent_55%),radial-gradient(ellipse_at_bottom_right,_rgba(242,193,78,0.12),_transparent_45%)]"
-        aria-hidden
-      />
-      <div className="h-1.5 bg-gradient-to-r from-brand-gold via-primary to-primary-dark" aria-hidden />
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-28 pb-16">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-10 lg:mb-12">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-dark">
-              <span className="text-brand-gold-dark">ROALLA</span>
-              <span className="mx-2 text-slate-300" aria-hidden>
-                ·
-              </span>
-              {pageEyebrow}
-            </p>
-            <h1 className="mt-3 text-4xl md:text-5xl font-serif font-extrabold text-slate-900">
-              {title}
-            </h1>
-            <p className="mt-4 text-lg text-slate-600">{subtitle}</p>
-            <p className="mt-3 text-sm text-slate-500">{expectation}</p>
+    <div className="relative bg-gradient-to-b from-slate-50 to-white">
+      <PageHero
+        eyebrow={pageEyebrow}
+        title={title}
+        compact
+        lead={
+          <>
+            <p>{subtitle}</p>
+            <p className="mt-3 text-sm text-white/60">{expectation}</p>
             {genericInquiry && (
-              <Link href="/partners/commercialization" className="mt-4 inline-flex font-semibold text-primary-dark underline underline-offset-4">
+              <Link href="/partners/commercialization" className="mt-4 inline-flex text-base font-semibold text-brand-300 underline underline-offset-4 hover:text-white">
                 {locale === 'fr' ? 'Vous voulez commercialiser votre technologie?' : 'Looking to bring your technology to market?'}
               </Link>
             )}
-          </div>
+          </>
+        }
+      />
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-10 lg:pt-12 pb-16">
+        <div className="max-w-5xl mx-auto">
 
           {selectedOffer && (
             <section aria-labelledby="requested-offer" className="mb-8 rounded-2xl border border-primary/25 bg-cyan-50 p-5">

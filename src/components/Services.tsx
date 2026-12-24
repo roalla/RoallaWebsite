@@ -144,6 +144,7 @@ function ConsultingServiceCard({
 const Services = () => {
   const t = useTranslations("services");
   const tCommon = useTranslations("common");
+  const tBreadcrumb = useTranslations("breadcrumb");
   const locale = useLocale();
   const french = locale === "fr";
   const router = useRouter();
@@ -246,8 +247,11 @@ const Services = () => {
   ];
 
   return (
-    <section id="services" className="section-padding relative bg-slate-50/60">
+    <section id="services" className="relative bg-slate-50/60 pb-16">
       <ServicePageHero
+        layout="bleed"
+        breadcrumb={[{ label: tBreadcrumb("home"), href: "/" }, { label: tBreadcrumb("businessEnablement") }]}
+        breadcrumbLabel={tBreadcrumb("label")}
         variant="consulting"
         backgroundImage="/images/services/business-advisory-hero.opt.webp"
         backgroundScrim="strong"
@@ -268,7 +272,7 @@ const Services = () => {
           />
         }
         primaryCta={
-          <ScheduleButton variant="primary" size="lg" icon>
+          <ScheduleButton variant="hero" size="md" icon>
             {t("ctaButton")}
           </ScheduleButton>
         }
@@ -276,7 +280,7 @@ const Services = () => {
         tertiaryLink={{ href: "/assessment", label: t("heroCtaAssessment") }}
       />
 
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto px-4 pt-12 sm:px-6 lg:px-8 lg:pt-16">
         <Reveal className="mb-10 grid gap-4 md:grid-cols-3">
           {[
             { href: "/assessment" as const, title: french ? "Plan de valeur d’affaires" : "Business Value Blueprint", body: french ? "Obtenez un point de départ et une direction simple sur 90 jours." : "Get a recommended starting point and a simple 90-day direction." },

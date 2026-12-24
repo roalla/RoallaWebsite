@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { trackAnalyticsEvent } from '@/lib/analytics'
+import { heroPrimaryClass, heroSecondaryClass } from '@/components/site2027/PageHero'
 import { isCaseStudySlug } from '@/lib/portfolio-case-studies'
 import { outcomeGroups, type OutcomeGroupId } from '@/lib/solution-outcome-pages'
 import type { SolutionsByNeedContent } from '@/lib/solutions-by-need'
@@ -202,23 +203,20 @@ export default function SolutionsByNeedPage({ content, locale }: { content: Solu
 
   return (
     <div className="page-shell flex flex-col bg-white">
-      <section data-header-tone="dark" className="order-1 relative isolate overflow-hidden bg-slate-950 px-4 pb-16 pt-32 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-36">
-        <div className="absolute inset-0 -z-10" aria-hidden>
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_28%,rgba(8,184,199,0.18),transparent_32%),radial-gradient(circle_at_12%_90%,rgba(14,116,144,0.16),transparent_28%)]" />
-          <div className="absolute inset-0 opacity-[0.08] [background-image:linear-gradient(rgba(255,255,255,.18)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.18)_1px,transparent_1px)] [background-size:64px_64px]" />
-        </div>
+      <section data-header-tone="dark" className="s27 bg-aurora order-1 relative isolate overflow-hidden px-5 pb-16 pt-32 text-white lg:px-8 lg:pb-20 lg:pt-40">
+        <div aria-hidden className="bg-grid absolute inset-0 -z-10" />
 
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(390px,.95fr)] lg:items-center lg:gap-16">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary-light">{content.eyebrow}</p>
-            <h1 className="mt-5 max-w-4xl font-serif text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl xl:text-7xl">{copy.heroTitle}</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200 sm:text-xl">{copy.heroBody}</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-300">{content.eyebrow}</p>
+            <h1 className="mt-3 max-w-4xl text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">{copy.heroTitle}</h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">{copy.heroBody}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href="#outcome-finder" onClick={() => trackAnalyticsEvent('outcome_cta_click', { location: 'solutions_hero_finder' })} className="inline-flex min-h-[50px] items-center justify-center rounded-lg bg-brand-gold px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-brand-gold/10 transition hover:-translate-y-0.5 hover:bg-brand-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-                {copy.heroExplore}<ArrowDown className="ml-2 h-4 w-4" aria-hidden />
+              <a href="#outcome-finder" onClick={() => trackAnalyticsEvent('outcome_cta_click', { location: 'solutions_hero_finder' })} className={`${heroPrimaryClass} justify-center`}>
+                {copy.heroExplore}<ArrowDown className="h-4 w-4" aria-hidden />
               </a>
-              <Link href={{ pathname: '/contact', query: { from_page: '/solutions', conversion_source: 'solutions_hero_contact', campaign: 'solutions-index' } }} onClick={() => trackAnalyticsEvent('outcome_cta_click', { location: 'solutions_hero_contact' })} className="inline-flex min-h-[50px] items-center justify-center rounded-lg border border-white/25 bg-white/5 px-6 py-3 font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-                {copy.heroTalk}<ArrowRight className="ml-2 h-4 w-4" aria-hidden />
+              <Link href={{ pathname: '/contact', query: { from_page: '/solutions', conversion_source: 'solutions_hero_contact', campaign: 'solutions-index' } }} onClick={() => trackAnalyticsEvent('outcome_cta_click', { location: 'solutions_hero_contact' })} className={`${heroSecondaryClass} justify-center`}>
+                {copy.heroTalk}<ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
           </div>

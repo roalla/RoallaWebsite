@@ -1,7 +1,6 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
-import Breadcrumb from '@/components/Breadcrumb'
 import About from '@/components/About'
 import JsonLd from '@/components/JsonLd'
 import { buildPageMetadata } from '@/lib/page-metadata'
@@ -44,9 +43,6 @@ export default async function AboutPage({ params }: Props) {
           serviceMiniFaqJsonLd((key) => tAbout(key), ABOUT_FAQ_KEYS),
         ]}
       />
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-28">
-        <Breadcrumb items={[{ label: t('home'), href: '/' }, { label: t('about') }]} />
-      </div>
       <About />
     </div>
   )

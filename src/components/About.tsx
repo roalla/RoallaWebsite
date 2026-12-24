@@ -7,6 +7,7 @@ import {
   Award,
   Bot,
   Building2,
+  ChevronRight,
   GraduationCap,
   Headset,
   Layers3,
@@ -41,6 +42,7 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/stevenrobin/'
 
 const About = () => {
   const t = useTranslations('about')
+  const tBreadcrumb = useTranslations('breadcrumb')
   const proofPoints = proofIcons.map((icon, index) => ({
     value: t(`proof${index + 1}Value`),
     label: t(`proof${index + 1}Label`),
@@ -60,21 +62,27 @@ const About = () => {
 
   return (
     <div id="about">
-      <section data-header-tone="dark" className="relative isolate overflow-hidden bg-slate-950 text-white">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="about-aurora absolute -left-32 -top-40 h-[34rem] w-[34rem] rounded-full bg-primary/25 blur-3xl" />
-          <div className="about-aurora about-aurora-slow absolute -bottom-48 -right-24 h-[36rem] w-[36rem] rounded-full bg-brand-gold/10 blur-3xl" />
-          <div className="about-aurora about-aurora-offset absolute left-1/2 top-1/4 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-primary-dark/25 blur-3xl" />
-          <div className="about-grid absolute inset-0" />
-        </div>
+      <section data-header-tone="dark" className="s27 bg-aurora relative isolate overflow-hidden text-white">
+        <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 -z-10" />
 
-        <div className="container mx-auto px-4 pb-24 pt-14 sm:px-6 lg:px-8 lg:pb-28 lg:pt-20">
+        <div className="mx-auto max-w-7xl px-5 pb-24 pt-32 lg:px-8 lg:pb-28 lg:pt-40">
+          <nav aria-label={tBreadcrumb('label')} className="mb-10">
+            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/70">
+              <li>
+                <Link href="/" className="hover:text-white">{tBreadcrumb('home')}</Link>
+              </li>
+              <li className="flex items-center gap-1.5 text-white">
+                <ChevronRight className="size-3.5 text-white/40" aria-hidden />
+                <span aria-current="page">{tBreadcrumb('about')}</span>
+              </li>
+            </ol>
+          </nav>
           <Reveal when="mount" className="mx-auto max-w-3xl text-center">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-slate-200 sm:text-sm">
-              <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-primary-light" />
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-white/80 sm:text-sm">
+              <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-300" />
               {t('heroBadge')}
             </p>
-            <h1 className="about-shimmer-text mt-6 font-serif text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-4xl font-bold leading-[1.05] md:text-5xl lg:text-6xl">
               {t('title')}
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-300 md:text-xl">
@@ -91,10 +99,10 @@ const About = () => {
             </Reveal>
 
             <Reveal when="mount" delayMs={220} as="article" aria-labelledby="founder-heading">
-              <h2 id="founder-heading" className="font-serif text-3xl font-extrabold text-white md:text-4xl">
+              <h2 id="founder-heading" className="text-3xl font-bold md:text-4xl">
                 {t('founderName')}
               </h2>
-              <p className="mt-2 text-lg font-semibold text-primary-light">{t('founderRole')}</p>
+              <p className="mt-2 text-lg font-semibold text-brand-300">{t('founderRole')}</p>
               <div
                 aria-hidden="true"
                 className="about-rule mt-5 h-px w-28 bg-gradient-to-r from-primary via-brand-gold to-transparent"
@@ -103,15 +111,12 @@ const About = () => {
               <p className="mt-5 leading-relaxed text-slate-400">{t('founderBio1')}</p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <ScheduleButton
-                  variant="secondary"
-                  className="border-0 bg-white text-primary-dark hover:bg-slate-100"
-                >
+                <ScheduleButton variant="hero" icon>
                   {t('ctaButton')}
                 </ScheduleButton>
                 <Link
                   href="/services/portfolio"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-primary hover:bg-white/5"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
                 >
                   {t('workCta')}
                 </Link>
@@ -120,7 +125,7 @@ const About = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t('linkedinCta')}
-                  className="group inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-primary hover:bg-white/5"
+                  className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
                 >
                   <Linkedin
                     aria-hidden="true"

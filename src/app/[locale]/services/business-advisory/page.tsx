@@ -71,10 +71,7 @@ export default async function BusinessAdvisoryPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <div className="h-1 bg-gradient-to-r from-transparent via-primary to-transparent" aria-hidden />
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-28 pb-16">
-        <Services />
-      </div>
+      <Services />
       <SecurityGovernanceFramework locale={locale} service="business" />
     </div>
   )

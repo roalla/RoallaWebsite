@@ -1,7 +1,6 @@
 'use client'
 
 import React from 'react'
-import Image from 'next/image'
 import Reveal from './motion/Reveal'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
@@ -23,6 +22,7 @@ import StickyMobileCTA from './StickyMobileCTA'
 import ServiceMiniFAQ from './services/ServiceMiniFAQ'
 import BrowserFrame from './digital/BrowserFrame'
 import WebsiteDesignLogoStrip from './WebsiteDesignLogoStrip'
+import PageHero, { heroPrimaryClass, heroSecondaryClass } from './site2027/PageHero'
 import {
   getPortfolioItem,
   portfolioImageAlts,
@@ -134,6 +134,7 @@ function SectionHeading({
 export default function WebsiteDesignLanding() {
   const t = useTranslations('websiteDesign')
   const tPortfolio = useTranslations('digitalCreations')
+  const tBreadcrumb = useTranslations('breadcrumb')
 
   const stats = [
     { value: t('stat1Value'), label: t('stat1Label'), icon: Clock },
@@ -152,84 +153,62 @@ export default function WebsiteDesignLanding() {
 
   return (
     <div id="website-design">
-      <section
-        data-header-tone="dark"
-        className="relative isolate overflow-hidden bg-slate-950 px-4 pb-16 pt-28 text-white sm:px-6 lg:px-8 lg:pb-20 lg:pt-36"
-      >
-        <div className="absolute inset-0 -z-10" aria-hidden>
-          <Image
-            src="/images/services/website-design-hero.opt.webp"
-            alt=""
-            fill
-            priority
-            unoptimized
-            sizes="100vw"
-            className="object-cover object-[72%_center] opacity-45"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/88 to-slate-950/50" />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-transparent to-slate-950/80" />
-        </div>
-
-        <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-          <Reveal when="mount">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">{t('heroEyebrow')}</p>
-            <h1 className="mt-4 max-w-3xl font-serif text-4xl font-bold leading-[1.05] text-white sm:text-5xl lg:text-6xl">
-              {t('heroTitle')}
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200">{t('heroSubtitle')}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link
-                href={estimateHref('website_design_hero')}
-                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-gold px-6 py-3 font-bold text-slate-950 hover:bg-brand-gold-light"
-              >
-                {t('heroCtaPrimary')}
-                <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-              </Link>
-              <Link
-                href={contactHref('website_design_hero_contact', 'new')}
-                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/30 bg-white/10 px-6 py-3 font-bold text-white hover:bg-white/15"
-              >
-                {t('heroCtaSecondary')}
-              </Link>
-              <Link
-                href="/services/portfolio"
-                className="inline-flex min-h-12 items-center justify-center rounded-lg px-4 py-3 text-sm font-semibold text-slate-200 underline-offset-4 hover:text-white hover:underline"
-              >
-                {t('heroCtaTertiary')}
-              </Link>
-            </div>
-            <p className="mt-4 text-sm text-slate-400">{t('heroCtaSubtext')}</p>
-          </Reveal>
-
-          <Reveal when="mount" delayMs={100} className="rounded-2xl border border-white/15 bg-slate-950/70 p-5 backdrop-blur-sm sm:p-6">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-gold">{t('heroProofTitle')}</p>
-            <p className="mt-2 text-sm leading-6 text-slate-300">{t('heroProofSubtitle')}</p>
+      <PageHero
+        breadcrumb={[{ label: tBreadcrumb('home'), href: '/' }, { label: tBreadcrumb('websiteDesign') }]}
+        breadcrumbLabel={tBreadcrumb('label')}
+        eyebrow={t('heroEyebrow')}
+        title={t('heroTitle')}
+        lead={<p>{t('heroSubtitle')}</p>}
+        backgroundImage="/images/services/website-design-hero.opt.webp"
+        backgroundObjectClass="object-[72%_center]"
+        actions={
+          <>
+            <Link href={estimateHref('website_design_hero')} className={heroPrimaryClass}>
+              {t('heroCtaPrimary')}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <Link href={contactHref('website_design_hero_contact', 'new')} className={heroSecondaryClass}>
+              {t('heroCtaSecondary')}
+            </Link>
+            <Link
+              href="/services/portfolio"
+              className="inline-flex min-h-12 items-center px-2 text-sm font-semibold text-white/80 underline-offset-4 hover:text-white hover:underline"
+            >
+              {t('heroCtaTertiary')}
+            </Link>
+          </>
+        }
+        aside={
+          <div className="rounded-3xl bg-white/[0.06] p-6 ring-1 ring-white/10 backdrop-blur-sm sm:p-7">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-400">{t('heroProofTitle')}</p>
+            <p className="mt-2 text-sm leading-6 text-white/70">{t('heroProofSubtitle')}</p>
             <ul className="mt-5 space-y-3">
               {[t('heroOutcome1'), t('heroOutcome2'), t('heroOutcome3')].map((item) => (
-                <li key={item} className="flex gap-3 text-sm font-medium leading-6 text-slate-100">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" aria-hidden />
+                <li key={item} className="flex gap-3 text-sm font-medium leading-6 text-white/90">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" aria-hidden />
                   {item}
                 </li>
               ))}
             </ul>
-          </Reveal>
-        </div>
-
-        <Reveal when="mount" delayMs={140} className="relative mx-auto mt-10 grid max-w-6xl gap-3 border-t border-white/15 pt-6 sm:grid-cols-3">
+          </div>
+        }
+      >
+        <p className="mt-4 text-sm text-white/60">{t('heroCtaSubtext')}</p>
+        <div className="mt-10 grid gap-3 border-t border-white/15 pt-6 sm:grid-cols-3">
           {stats.map(({ value, label, icon: Icon }) => (
-            <div key={label} className="flex items-center gap-3 text-sm text-slate-200">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-cyan-300">
+            <div key={label} className="flex items-center gap-3 text-sm text-white/80">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-brand-300">
                 <Icon className="h-4 w-4" aria-hidden />
               </span>
               <span>
-                <span className="block font-serif text-xl font-bold text-white">{value}</span>
-                <span className="text-slate-400">{label}</span>
+                <span className="block font-display text-xl font-bold text-white">{value}</span>
+                <span className="text-white/60">{label}</span>
               </span>
             </div>
           ))}
-        </Reveal>
-        <p className="relative mx-auto mt-4 max-w-6xl text-xs text-slate-400">{t('heroStatsNote')}</p>
-      </section>
+        </div>
+        <p className="mt-4 text-xs text-white/60">{t('heroStatsNote')}</p>
+      </PageHero>
 
       <div className="border-b border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

@@ -1,7 +1,8 @@
 'use client'
 
-import React from 'react'
+import React, { type ComponentProps } from 'react'
 import Image from 'next/image'
+import PageHero from '@/components/site2027/PageHero'
 import {
   ArrowRight,
   ArrowDown,
@@ -54,6 +55,10 @@ type ServicePageHeroProps = {
   backgroundScrim?: 'default' | 'strong'
   backgroundObjectClass?: string
   className?: string
+  /** `bleed` renders the full-width 2027 hero; the page must not add its own top padding. */
+  layout?: 'card' | 'bleed'
+  breadcrumb?: ComponentProps<typeof PageHero>['breadcrumb']
+  breadcrumbLabel?: string
 }
 
 const heroGlassTile =
@@ -142,10 +147,78 @@ export function ServicePageHero({
   backgroundScrim = 'default',
   backgroundObjectClass = 'object-[62%_center]',
   className = '',
+  layout = 'card',
+  breadcrumb,
+  breadcrumbLabel,
 }: ServicePageHeroProps) {
   const subtitleParts = subtitleHighlight ? subtitle.split(subtitleHighlight) : [subtitle]
   const hasHighlight = subtitleHighlight && subtitleParts.length > 1
   const statsGridClass = stats.length >= 4 ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-3'
+
+  if (layout === 'bleed') {
+    return (
+      <PageHero
+        eyebrow={eyebrow}
+        title={title}
+        breadcrumb={breadcrumb}
+        breadcrumbLabel={breadcrumbLabel}
+        backgroundImage={backgroundImage}
+        backgroundObjectClass={backgroundObjectClass}
+        className={className}
+        lead={
+          <>
+            <p>
+              {hasHighlight ? (
+                <>
+                  {subtitleParts[0]}
+                  <span className="font-semibold text-white">{subtitleHighlight}</span>
+                  {subtitleParts[1]}
+                </>
+              ) : (
+                subtitle
+              )}
+            </p>
+            {journeyLine && <p className="mt-3 text-sm font-medium text-brand-300">{journeyLine}</p>}
+          </>
+        }
+        actions={
+          <>
+            {primaryCta}
+            {secondaryCta}
+          </>
+        }
+        aside={visual}
+      >
+        {ctaSubtext && <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/60">{ctaSubtext}</p>}
+        {tertiaryLink && (
+          <p className="mt-2">
+            <Link href={tertiaryLink.href} className="text-sm text-brand-300 underline underline-offset-4 transition-colors hover:text-white">
+              {tertiaryLink.label}
+            </Link>
+          </p>
+        )}
+        {stats.length > 0 && (
+          <dl className={`mt-8 grid ${statsGridClass} gap-3`}>
+            {stats.map((stat) => {
+              const Icon = stat.icon
+              return (
+                <div key={stat.label} className="rounded-2xl bg-white/[0.06] px-4 py-3 ring-1 ring-white/10">
+                  <div className="flex items-center gap-2.5">
+                    {Icon && <Icon className="h-4 w-4 shrink-0 text-brand-300" aria-hidden />}
+                    <div>
+                      <dt className="font-display text-xl font-bold leading-none tabular-nums text-white md:text-2xl">{stat.value}</dt>
+                      <dd className="mt-1 text-[11px] font-medium uppercase tracking-wider text-white/60">{stat.label}</dd>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </dl>
+        )}
+        {statsNote && <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/60">{statsNote}</p>}
+      </PageHero>
+    )
+  }
   const bgClass =
     variant === 'digital'
       ? 'bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950'
@@ -493,8 +566,9 @@ export function ServicePageCTA({
   return (
     <Reveal
       as="aside"
-      className="mt-16 rounded-xl border border-slate-700 bg-slate-900 px-6 py-12 sm:px-8 md:px-14 md:py-16 text-center shadow-xl"
+      className="s27 bg-aurora relative isolate mt-16 overflow-hidden rounded-3xl px-6 py-12 sm:px-8 md:px-14 md:py-16 text-center text-white shadow-xl"
     >
+      <div aria-hidden className="bg-grid absolute inset-0 -z-10" />
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-light mb-4">{badge}</p>
       <h2 className="text-2xl md:text-3xl font-serif font-bold text-white tracking-tight">{title}</h2>
       <p className="mt-4 text-base md:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed">{subtitle}</p>
@@ -531,13 +605,13 @@ export function ServicePageCTA({
 }
 
 export const serviceCardClass =
-  'group relative h-full bg-white rounded-xl border border-slate-300 shadow-card hover:shadow-card-hover hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 flex flex-col'
+  'group relative h-full bg-white rounded-2xl border border-slate-200 shadow-card hover:shadow-card-hover hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 flex flex-col'
 
 export const serviceCardIconMotionClass =
   'transition-transform duration-300 group-hover:scale-105'
 
 export const serviceMiniTileClass =
-  'group rounded-lg border border-slate-300 bg-white p-5 shadow-sm hover:shadow-card-hover hover:border-primary/40 hover:-translate-y-1 transition-all duration-300'
+  'group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:shadow-card-hover hover:border-primary/40 hover:-translate-y-1 transition-all duration-300'
 
 export const serviceSecondaryButtonClass =
   'inline-flex items-center rounded-md border-2 border-slate-400 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 hover:border-primary-dark hover:text-primary-dark transition-colors'
@@ -546,4 +620,4 @@ export const serviceHeroSecondaryButtonClass =
   'inline-flex items-center rounded-md border-2 border-white/25 bg-white/10 backdrop-blur-sm px-5 py-2.5 text-sm font-semibold text-white hover:border-white/40 hover:bg-white/15 transition-colors'
 
 export const servicePrimaryLinkClass =
-  'inline-flex w-full items-center justify-center rounded-lg bg-primary-dark hover:bg-primary-darker text-white font-semibold py-2.5 px-4 text-sm transition-colors shadow-md hover:shadow-lg'
+  'inline-flex w-full items-center justify-center rounded-full bg-ink-950 hover:bg-ink-800 text-white font-semibold py-2.5 px-4 text-sm transition-colors shadow-md hover:shadow-lg'

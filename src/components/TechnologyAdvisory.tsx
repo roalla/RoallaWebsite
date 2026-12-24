@@ -23,6 +23,7 @@ import { readAttributionFromSearch, type AttributionBag } from '@/lib/conversion
 import { trackAnalyticsEvent } from '@/lib/analytics'
 import { getTechnologyAdvisoryCopy, type AdvisorNeedId } from '@/lib/technology-advisory-content'
 import { DigitalCommandCentreVisual } from '@/components/hero/RoallaHeroVisuals'
+import PageHero, { heroPrimaryClass, heroSecondaryClass } from '@/components/site2027/PageHero'
 
 const deliverableKeys = [
   'technologyDeliverable1',
@@ -78,6 +79,7 @@ function DetailList({ items }: { items: string[] }) {
 const TechnologyAdvisory = () => {
   const locale = useLocale()
   const t = useTranslations('services')
+  const tBreadcrumb = useTranslations('breadcrumb')
   const tCommon = useTranslations('common')
   const copy = getTechnologyAdvisoryCopy(locale)
   const [selection, setSelection] = useState('')
@@ -137,65 +139,43 @@ const TechnologyAdvisory = () => {
 
   return (
     <section id="technology-advisory" className="relative bg-white pb-10">
-      <header
-        data-header-tone="dark"
-        className="relative isolate overflow-hidden bg-slate-950 px-4 pb-14 pt-28 text-white sm:px-6 lg:px-8 lg:pb-16 lg:pt-32"
+      <PageHero
+        breadcrumb={[{ label: tBreadcrumb('home'), href: '/' }, { label: copy.hero.eyebrow }]}
+        breadcrumbLabel={tBreadcrumb('label')}
+        eyebrow={copy.hero.eyebrow}
+        title={copy.hero.title}
+        background={<DigitalCommandCentreVisual priority className="absolute inset-0" />}
+        lead={
+          <>
+            <p>{copy.hero.body}</p>
+            <p className="mt-4 text-sm font-semibold tracking-wide text-brand-300">{copy.hero.proof}</p>
+          </>
+        }
+        actions={
+          <>
+            <a href="#choose-your-path" onClick={() => trackJourneyCta('hero', 'choose-path')} className={heroPrimaryClass}>
+              {copy.hero.primary}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </a>
+            <Link href={contactHref} onClick={() => trackJourneyCta('hero', 'contact')} className={heroSecondaryClass}>
+              {t('requestConsultation')}
+            </Link>
+          </>
+        }
       >
-        <DigitalCommandCentreVisual priority className="absolute inset-0 -z-30" />
-        <div
-          className="absolute inset-0 -z-20 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/35"
-          aria-hidden
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/25 via-transparent to-slate-950/85" aria-hidden />
-
-        <div className="relative mx-auto max-w-6xl lg:pr-[25rem]">
-          <Reveal when="mount">
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
-              <span className="h-2 w-2 rounded-full bg-cyan-300" aria-hidden />
-              {copy.hero.eyebrow}
-            </p>
-          </Reveal>
-          <Reveal when="mount" delayMs={60}>
-            <h1 className="mt-5 max-w-4xl font-serif text-4xl font-bold leading-[1.03] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
-              {copy.hero.title}
-            </h1>
-          </Reveal>
-          <Reveal when="mount" delayMs={110}>
-            <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-200">{copy.hero.body}</p>
-          </Reveal>
-          <Reveal when="mount" delayMs={150}>
-            <p className="mt-4 text-xs font-semibold tracking-wide text-cyan-100">{copy.hero.proof}</p>
-          </Reveal>
-          <Reveal when="mount" delayMs={180}>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <a
-                href="#choose-your-path"
-                onClick={() => trackJourneyCta('hero', 'choose-path')}
-                className="inline-flex min-h-12 items-center justify-center text-sm font-semibold text-cyan-200 underline underline-offset-4 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                {copy.hero.primary}
-                <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-              </a>
-            </div>
-          </Reveal>
-          <Reveal when="mount" delayMs={220}>
-            <div className="mt-8 max-w-2xl border-l-2 border-cyan-300/80 bg-black/25 px-4 py-3 backdrop-blur-[2px] sm:px-5">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-300">{copy.hero.lensTitle}</p>
-              <ol className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
-                {copy.hero.questions.map((question, index) => (
-                  <li key={question} className="flex gap-2 text-sm font-semibold text-white">
-                    <span className="text-cyan-300">0{index + 1}</span>
-                    <span>{question}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </Reveal>
-          <Reveal when="mount" delayMs={260}>
-            <TechnologyDecisionMotion />
-          </Reveal>
+        <div className="mt-10 max-w-2xl rounded-2xl bg-white/[0.06] px-5 py-4 ring-1 ring-white/10">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-300">{copy.hero.lensTitle}</p>
+          <ol className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
+            {copy.hero.questions.map((question, index) => (
+              <li key={question} className="flex gap-2 text-sm font-semibold text-white">
+                <span className="text-brand-300">0{index + 1}</span>
+                <span>{question}</span>
+              </li>
+            ))}
+          </ol>
         </div>
-      </header>
+        <TechnologyDecisionMotion />
+      </PageHero>
 
       <aside className="border-b border-slate-200 bg-slate-50 px-4 py-6 sm:px-6 lg:px-8" aria-label={copy.credibility.eyebrow}>
         <div className="mx-auto max-w-6xl">

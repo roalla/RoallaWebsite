@@ -8,7 +8,8 @@ import type { ConsultationIntent, ConsultingFocus } from '@/lib/consultation-req
 interface ScheduleButtonProps {
   children: React.ReactNode
   className?: string
-  variant?: 'primary' | 'secondary'
+  /** `hero` is the 2027 pill button for dark heroes. */
+  variant?: 'primary' | 'secondary' | 'hero'
   size?: 'sm' | 'md' | 'lg'
   icon?: boolean
   intent?: ConsultationIntent
@@ -44,9 +45,11 @@ const ScheduleButton: React.FC<ScheduleButtonProps> = ({
   const hintId = useId()
   const variants = {
     primary:
-      'bg-primary-dark hover:bg-primary-darker text-white shadow-md hover:shadow-lg border border-primary-darker/20',
+      'rounded-lg bg-primary-dark hover:bg-primary-darker text-white shadow-md hover:shadow-lg border border-primary-darker/20',
     secondary:
-      'bg-transparent hover:bg-primary/10 text-primary-dark border-2 border-primary-dark hover:border-primary-darker',
+      'rounded-lg bg-transparent hover:bg-primary/10 text-primary-dark border-2 border-primary-dark hover:border-primary-darker',
+    hero:
+      'rounded-full bg-brand-500 hover:bg-brand-400 text-ink-950 shadow-lg shadow-brand-500/30',
   }
   const sizes = {
     sm: 'py-2 px-4 text-sm',
@@ -73,7 +76,7 @@ const ScheduleButton: React.FC<ScheduleButtonProps> = ({
       href={href}
       title={hoverHint}
       aria-describedby={hoverHint ? hintId : undefined}
-      className={`inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-300 hover:scale-[1.02] ${variants[variant]} ${sizes[size]} ${block ? 'w-full' : ''} ${className}`}
+      className={`inline-flex items-center justify-center font-semibold transition-all duration-300 hover:scale-[1.02] ${variants[variant]} ${sizes[size]} ${block ? 'w-full' : ''} ${className}`}
     >
       {icon && <ArrowRight className="w-5 h-5 mr-2" aria-hidden />}
       {children}

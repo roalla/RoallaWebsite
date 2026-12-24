@@ -12,12 +12,14 @@ import {
   Cpu,
   Gauge,
   Waypoints,
+  Wrench,
   type LucideIcon,
 } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/motion/Reveal";
 import CtaBand from "@/components/site2027/CtaBand";
 import InsightCard from "@/components/site2027/InsightCard";
+import OutcomeToolkit from "@/components/solutions/OutcomeToolkit";
 import { Link } from "@/i18n/navigation";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/structured-data";
@@ -26,6 +28,7 @@ import {
   OUTCOME_INSIGHTS,
   OUTCOME_SLUG_LIST,
   OUTCOME_SOLUTION,
+  OUTCOME_TOOL_GROUPS,
   getCopy,
   getOutcome,
   getOutcomePage,
@@ -86,6 +89,7 @@ export default async function OutcomePage({ params }: Props) {
     cover: insightCoverImage(insightSlug),
   }));
   const path = `/outcomes/${slug}`;
+  const toolGroups = OUTCOME_TOOL_GROUPS[key];
 
   return (
     <div className="s27">
@@ -127,13 +131,21 @@ export default async function OutcomePage({ params }: Props) {
           <p className="mt-6 inline-block rounded-2xl rounded-tl-sm bg-white/10 px-4 py-3 italic text-white/85 ring-1 ring-white/10">
             {outcome.quote}
           </p>
-          <div className="mt-9">
+          <div className="mt-9 flex flex-wrap gap-3">
             <Link
               href={{ pathname: "/outcomes/[slug]", params: { slug }, hash: "contact" }}
               className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3.5 font-semibold text-ink-950 shadow-lg shadow-brand-500/30 transition hover:bg-brand-400"
             >
               {copy.cta.button} <ArrowRight className="size-4" aria-hidden />
             </Link>
+            {toolGroups.length > 0 && (
+              <Link
+                href={{ pathname: "/outcomes/[slug]", params: { slug }, hash: "tools" }}
+                className="inline-flex items-center rounded-full border border-white/25 px-6 py-3.5 font-semibold text-white transition hover:bg-white/10"
+              >
+                {t.toolsHeroCta}
+              </Link>
+            )}
           </div>
         </div>
       </section>
@@ -166,6 +178,19 @@ export default async function OutcomePage({ params }: Props) {
           </Reveal>
         </div>
       </section>
+
+      {toolGroups.length > 0 && (
+        <section id="tools" className="scroll-mt-24 pb-20 lg:pb-28">
+          <div className="mx-auto max-w-5xl px-5 lg:px-8">
+            <SectionHeading icon={Wrench} eyebrow={t.toolsEyebrow} title={t.toolsTitle} />
+            {toolGroups.map((groupId) => (
+              <div key={groupId} className="mt-8">
+                <OutcomeToolkit groupId={groupId} locale={lang} fromPage={path} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="bg-ink-900/[0.03] py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">

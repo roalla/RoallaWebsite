@@ -64,6 +64,15 @@ export const OUTCOME_SOLUTION: Record<OutcomeKey, SolutionPathId> = {
   providers: 'digital-experience',
 }
 
+/** Situation pickers (website check, quote estimators, evidence tools) shown on each outcome page. */
+export const OUTCOME_TOOL_GROUPS: Record<OutcomeKey, OutcomeGroupId[]> = {
+  customers: ['growth-visibility'],
+  workflow: ['automation-ai', 'experience-products'],
+  choose: ['execution'],
+  risk: ['security-compliance'],
+  providers: [],
+}
+
 type Outcome = { title: string; quote: string; fix: string; uses: string[]; navDescription: string }
 
 const outcomes: Record<Lang, Record<OutcomeKey, Outcome>> = {
@@ -389,6 +398,9 @@ const copy = {
       relatedEyebrow: 'Related insights',
       relatedTitle: 'Guides to share with your team',
       allInsights: 'All insights',
+      toolsEyebrow: 'Start here',
+      toolsTitle: 'Pick your situation for a free check or a quick estimate.',
+      toolsHeroCta: 'Free check and estimates',
       deeper: 'Go deeper',
       deeperBody: 'See the detailed solution path, examples and technology options.',
       deeperCta: 'View the detailed solution',
@@ -616,6 +628,9 @@ const copy = {
       relatedEyebrow: 'Analyses connexes',
       relatedTitle: 'Des guides à partager avec votre équipe',
       allInsights: 'Toutes les analyses',
+      toolsEyebrow: 'Commencez ici',
+      toolsTitle: 'Choisissez votre situation pour une vérification gratuite ou une estimation rapide.',
+      toolsHeroCta: 'Vérification gratuite et estimations',
       deeper: 'Aller plus loin',
       deeperBody: 'Consultez le parcours de solution détaillé, des exemples et les options technologiques.',
       deeperCta: 'Voir la solution détaillée',

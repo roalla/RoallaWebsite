@@ -62,6 +62,36 @@ test.describe('Solutions by Need', () => {
     await expect(mobileNav.locator('a[href="/en/solutions"]')).toBeVisible()
   })
 
+  test('attract-more-customers keeps the website check and quote estimators', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/en/outcomes/attract-more-customers')
+    await expect(page.getByRole('link', { name: 'Free check and estimates' })).toHaveAttribute('href', '/en/outcomes/attract-more-customers#tools')
+    const tools = page.locator('#tools')
+    const guidance = tools.locator('.outcome-situation-guidance')
+
+    await tools.getByRole('button', { name: /Buyers can’t find us/ }).click()
+    await expect(guidance.getByRole('heading', { name: 'Buyers can’t find us', exact: true })).toBeVisible()
+    await tools.getByLabel('Your website address').fill('example.com')
+    await tools.getByRole('button', { name: /Check my website/ }).click()
+    await expect(page).toHaveURL(/\/en\/tools\/digital-presence-snapshot\?.*url=/)
+
+    await page.goBack()
+    await expect(page.locator('#tools a[href^="/en/conversion-review-estimate"]')).toBeVisible()
+    await page.locator('#tools').getByRole('button', { name: /Traffic doesn’t convert/ }).click()
+    await expect(page.locator('#tools').getByLabel('Your website address')).toHaveCount(0)
+    await page.locator('#tools').getByRole('button', { name: /Campaign emails aren’t reaching customers/ }).click()
+    await expect(page.locator('#tools a[href^="/en/email-reach-estimate"]').first()).toBeVisible()
+  })
+
+  test('other outcome pages keep their situation tools', async ({ page }) => {
+    for (const slug of ['improve-how-work-gets-done', 'choose-technology-with-confidence', 'protect-your-data']) {
+      await page.goto(`/en/outcomes/${slug}`)
+      await expect(page.locator('#tools').getByRole('button').first()).toBeVisible()
+    }
+    await page.goto('/en/outcomes/bring-your-technology-to-market')
+    await expect(page.locator('#tools')).toHaveCount(0)
+  })
+
   test('dedicated outcome page is visual, concise, and preserves context in its quick inquiry', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/en/solutions/automation-ai')

@@ -3,11 +3,8 @@
 import React, { useState } from 'react'
 import Image from 'next/image'
 
-/** Drop the founder photo here (square crop, ideally 800x800 or larger). */
-export const FOUNDER_PORTRAIT_SRC = '/images/team/steven-robin.webp'
-
-const RING_GRADIENT =
-  'conic-gradient(from 0deg, transparent 0deg, #00b4c5 80deg, #7fe6f0 150deg, #f5c518 215deg, transparent 320deg)'
+/** About-page portrait. Homepage uses a square crop of the same seated photo. */
+export const FOUNDER_PORTRAIT_SRC = '/images/team/steven-robin-about.webp'
 
 function initialsFrom(name: string): string {
   return name
@@ -22,50 +19,36 @@ function initialsFrom(name: string): string {
 type FounderPortraitProps = {
   name: string
   alt: string
+  caption: string
 }
 
-export default function FounderPortrait({ name, alt }: FounderPortraitProps) {
+export default function FounderPortrait({ name, alt, caption }: FounderPortraitProps) {
   const [imageFailed, setImageFailed] = useState(false)
 
   return (
-    <div className="group relative mx-auto w-full max-w-[20rem] lg:max-w-sm">
-      <div
-        aria-hidden="true"
-        className="about-pulse-glow pointer-events-none absolute -inset-8 rounded-full bg-primary/30 blur-3xl"
-      />
-
-      <div aria-hidden="true" className="pointer-events-none absolute -inset-[3px] rounded-full">
-        <div
-          className="about-ring-spin h-full w-full rounded-full opacity-80"
-          style={{ background: RING_GRADIENT }}
-        />
-      </div>
-
-      <div className="about-float relative">
-        <div className="relative aspect-square overflow-hidden rounded-full border border-white/20 bg-slate-900 shadow-2xl ring-1 ring-inset ring-white/10">
-          {imageFailed ? (
-            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary-dark via-primary-darker to-slate-900">
-              <span className="font-serif text-6xl font-extrabold tracking-wide text-white/90">
-                {initialsFrom(name)}
-              </span>
-            </div>
-          ) : (
-            <Image
-              src={FOUNDER_PORTRAIT_SRC}
-              alt={alt}
-              fill
-              priority
-              sizes="(max-width: 1024px) 20rem, 24rem"
-              className="object-cover object-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
-              onError={() => setImageFailed(true)}
-            />
-          )}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"
+    <figure className="relative mx-auto w-full max-w-[26rem] overflow-hidden rounded-xl border border-slate-200 bg-slate-100 lg:mx-0 lg:max-w-none">
+      <div className="relative aspect-[2/3]">
+        {imageFailed ? (
+          <div className="flex h-full w-full items-center justify-center bg-slate-200">
+            <span className="font-serif text-6xl font-extrabold tracking-wide text-slate-500">
+              {initialsFrom(name)}
+            </span>
+          </div>
+        ) : (
+          <Image
+            src={FOUNDER_PORTRAIT_SRC}
+            alt={alt}
+            fill
+            priority
+            sizes="(max-width: 1024px) 26rem, 32rem"
+            className="object-cover object-top"
+            onError={() => setImageFailed(true)}
           />
-        </div>
+        )}
       </div>
-    </div>
+      <figcaption className="border-t border-slate-200 bg-white/95 py-3 pl-4 pr-36 text-sm leading-snug text-slate-600 lg:pr-4">
+        {caption}
+      </figcaption>
+    </figure>
   )
 }

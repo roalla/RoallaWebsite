@@ -340,7 +340,7 @@ const copy = {
       body: 'Founder and principal consultant Steven Robin leads every engagement himself, from the first call to launch. Specialist AI assistants speed up research, security checks and delivery under his review, and vetted technology partners join when a project needs them.',
       photoAlt: 'Steven Robin, Founder and Principal Consultant',
       stats: [
-        { value: '30+ yrs', label: 'of business transformation and technology leadership' },
+        { value: '30+ yrs', label: 'in IT, MSP and telecom' },
         { value: '~25 yrs', label: 'of that at Bell Canada in senior roles' },
         { value: '300+', label: 'strategic B2B engagements supported' },
         { value: 'Bravo', label: 'Award, Bell’s highest employee honour' },
@@ -570,7 +570,7 @@ const copy = {
       body: 'Le fondateur et consultant principal Steven Robin dirige lui-même chaque mandat, du premier appel au lancement. Des assistants IA spécialisés accélèrent la recherche, les vérifications de sécurité et la réalisation sous sa supervision, et des partenaires technologiques sélectionnés se joignent au besoin.',
       photoAlt: 'Steven Robin, fondateur et consultant principal',
       stats: [
-        { value: '30+ ans', label: 'en transformation d’entreprise et en direction technologique' },
+        { value: '30+ ans', label: 'en TI, MSP et télécom' },
         { value: '~25 ans', label: 'chez Bell Canada dans des postes de direction' },
         { value: '300+', label: 'mandats B2B stratégiques soutenus' },
         { value: 'Bravo', label: 'Prix Bravo, la plus haute distinction des employés de Bell' },

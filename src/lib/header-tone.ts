@@ -13,7 +13,6 @@ export function headerStartsOverDark(pathname: string): boolean {
     pathname === '/industries' ||
     pathname.startsWith('/industries/') ||
     pathname === '/executive-insights' ||
-    pathname === '/about' ||
     pathname === '/partners' ||
     pathname.startsWith('/partners/') ||
     pathname === '/services/ai-business-team' ||

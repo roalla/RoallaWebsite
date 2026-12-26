@@ -12,7 +12,7 @@ export default function Proof({ lang }: { lang: Lang }) {
         <div className="grid items-center gap-12 lg:grid-cols-[auto_1fr]">
           <Reveal className="mx-auto lg:mx-0">
             <Image
-              src="/images/team/steven-robin.webp"
+              src="/images/team/steven-robin-home.webp"
               alt={t.photoAlt}
               width={224}
               height={224}
